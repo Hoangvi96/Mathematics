@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode">
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
    - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
    - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
@@ -380,6 +380,33 @@
       xs.forEach((x, i) => text(ctx, caps[i], x, cy + R + 24, col(cur), { size: 13, weight: 700, align: "center" }));
       text(ctx, "φ(a + b) = φ(a) · φ(b)", 14, 26, P.ink, { size: wide ? 17 : 14, weight: 700, font: serif });
       if (wide) text(ctx, "ba thế giới, một cấu trúc", 14, 48, P.muted, { size: 13 });
+    },
+  };
+
+  SCENES.ode = {
+    still: 5.4,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const per = 14, tt = t % per, w0 = 2.6, al = 0.22, x = tt => Math.exp(-al * tt) * Math.cos(w0 * tt);
+      const cx = wide ? w * 0.12 : w * 0.14, top = h * 0.2, eq = h * 0.58, sc = h * 0.26, y = eq - x(tt) * sc;
+      // lò xo
+      ctx.fillStyle = P.muted; ctx.fillRect(cx - 26, top - 6, 52, 6);
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(cx, top);
+      for (let i = 1; i <= 12; i++) ctx.lineTo(cx + (i % 2 ? 12 : -12), top + (y - 20 - top) * i / 13);
+      ctx.lineTo(cx, y - 20); ctx.lineTo(cx, y - 15); ctx.stroke();
+      ctx.fillStyle = P.c1; ctx.fillRect(cx - 20, y - 15, 40, 30);
+      // đồ thị x(t)
+      const L = cx + 56, R = w - 18, X = s => L + s / per * (R - L), Y = v => eq - v * sc;
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, eq); ctx.lineTo(R, eq); ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(P.c2, 0.7); ctx.lineWidth = 1.2;
+      for (const sg of [1, -1]) { ctx.beginPath(); for (let i = 0; i <= 200; i++) { const s = per * i / 200; i ? ctx.lineTo(X(s), Y(sg * Math.exp(-al * s))) : ctx.moveTo(X(s), Y(sg * Math.exp(-al * s))); } ctx.stroke(); }
+      ctx.setLineDash([]);
+      ctx.beginPath(); for (let i = 0; i <= 400; i++) { const s = tt * i / 400; i ? ctx.lineTo(X(s), Y(x(s))) : ctx.moveTo(X(s), Y(x(s))); }
+      stroke(ctx, P, P.c1, 2.6, true);
+      ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = rgba(P.c1, 0.5); ctx.beginPath(); ctx.moveTo(cx + 22, y); ctx.lineTo(X(tt), y); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = P.c1; ctx.beginPath(); ctx.arc(X(tt), y, 5, 0, TAU); ctx.fill();
+      text(ctx, "m x″ + c x′ + k x = 0", wide ? L : 14, 26, P.ink, { size: wide ? 17 : 14, weight: 700, font: serif });
+      if (wide) text(ctx, "x(t) = e^(−ct/2m) cos(ω t)", L, 48, P.muted, { size: 13 });
     },
   };
 

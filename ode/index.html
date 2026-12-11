@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="ode" data-page="ode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Phương trình vi phân · giải thích trực quan">
+<meta property="og:description" content="Viết ra quy luật thay đổi rồi tìm lại chính đại lượng ấy: phương trình cấp 1, Bernoulli, Riccati, phương trình cấp 2, dao động điều hoà, tắt dần, cộng hưởng và giải số, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/ode/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/ode.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phương trình vi phân · giải thích trực quan">
+<meta name="twitter:card" content="summary_large_image">
+<title>Phương trình vi phân · giải thích trực quan</title>
+<meta name="description" content="Phương trình vi phân thường: lịch sử từ Newton, Leibniz, anh em Bernoulli, Riccati, Euler đến Cauchy và Runge–Kutta; phương trình tách biến, tuyến tính cấp 1, Bernoulli, Riccati; phương trình tuyến tính cấp 2 hệ số hằng; dao động điều hoà, tắt dần, cưỡng bức và cộng hưởng; con lắc; phương pháp Euler và Runge–Kutta, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="ode.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="ode.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../cycloid/index.html">Bài liên quan: Đường cycloid →</a>
+  <h4>Phương trình vi phân</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích · Vật lý</p>
+  <h1>Phương trình vi phân</h1>
+  <p class="lead">Thiên nhiên hiếm khi cho ta biết trực tiếp một đại lượng bằng bao nhiêu. Nó chỉ cho biết đại lượng ấy <i>thay đổi thế nào</i>: cốc trà nguội nhanh khi còn nóng, quần thể sinh sôi theo số cá thể đang có, lò xo kéo ngược lại theo độ giãn. Viết quy luật thay đổi ấy thành công thức là được một phương trình vi phân; giải nó là tìm lại chính đại lượng ban đầu. Bài này đi từ những phương trình cấp 1 của thế kỷ 17 đến dao động, cộng hưởng và cách máy tính giải chúng ngày nay.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="ode" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một lò xo dao động tắt dần: vật nặng chuyển động lên xuống, đồ thị x(t) ghi lại biên độ giảm dần theo hàm mũ. Cả chuyển động nằm gọn trong một dòng: m x″ + c x′ + k x = 0.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Quy luật thay đổi = phương trình</span><span class="arr">→</span>
+    <span class="box">Cấp 1: tách biến, thừa số tích phân</span><span class="arr">→</span>
+    <span class="box">Bernoulli, Riccati: đổi biến để tuyến tính</span><span class="arr">→</span>
+    <span class="box">Cấp 2: nghiệm eʳᵗ và phương trình đặc trưng</span><span class="arr">→</span>
+    <span class="box">Dao động, cộng hưởng</span><span class="arr">→</span>
+    <span class="box">Giải số khi không giải được</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-y">nghiệm y, x</span> ·
+<span class="sym sym-dy">đạo hàm y′, độ dốc</span> ·
+<span class="sym sym-w">tần số ω, tham số dao động</span> ·
+<span class="sym sym-f">ngoại lực, vế phải</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> đạo hàm, tích phân, hàm mũ và logarit; số phức ở mức $e^{i\theta}=\cos\theta+i\sin\theta$ cho mục 4. Bài <a href="../cycloid/index.html">Đường cycloid</a> và bài <a href="../fourier-series/index.html">Chuỗi Fourier</a> có nhiều chỗ liên quan nhưng không bắt buộc.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Phương trình vi phân là gì?</h2>
+
+<p>Một <b>phương trình vi phân thường</b> là một hệ thức giữa một hàm chưa biết $\cy(x)$ và các đạo hàm của nó. <b>Cấp</b> của phương trình là cấp đạo hàm cao nhất có mặt. Ba ví dụ sẽ gặp lại trong bài:</p>
+<div class="eq">
+$$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{T'=-k\,(T-T_{\text{phòng}})}_{\text{định luật làm nguội Newton}}\qquad\underbrace{m\,x''=-k\,x}_{\text{lò xo}}$$
+</div>
+<p>Nghiệm không phải là một con số mà là cả một <b>hàm</b>. Và thường có vô số nghiệm: $\cdy=\cy$ có nghiệm $\cy=Ce^x$ với mọi hằng số $C$. Muốn chọn ra một nghiệm, cần thêm <b>điều kiện ban đầu</b> như $\cy(0)=2$. Phương trình cấp $n$ cần $n$ điều kiện: với lò xo, cần biết cả vị trí lẫn vận tốc lúc đầu.</p>
+
+<h3 id="s1-1">1.1 Nhìn phương trình như một bản đồ độ dốc</h3>
+<p>Phương trình cấp 1 dạng $\cdy=f(x,\cy)$ nói rằng: tại mỗi điểm $(x,y)$ của mặt phẳng, đồ thị nghiệm đi qua đó phải có độ dốc đúng bằng $f(x,y)$. Vẽ một gạch nhỏ với độ dốc ấy tại mỗi điểm, ta được <b>trường hướng</b>. Giải phương trình nghĩa là vẽ một đường cong luôn tiếp xúc với các gạch, như một chiếc lá trôi theo dòng nước.</p>
+
+<div class="widget" id="w-field">
+  <div class="widget-head"><span class="widget-title">Trường hướng: bấm vào đâu, nghiệm mọc ra từ đó</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Mỗi gạch nhỏ có độ dốc $f(x,y)$. Bấm (hoặc chạm) vào bất kỳ điểm nào: máy giải phương trình với điều kiện ban đầu tại điểm đó, vẽ nghiệm theo cả hai chiều. Bốn phương trình ứng với bốn loại sẽ học ở mục 3. Để ý phương trình Riccati: nghiệm phóng thẳng lên vô cực sau một khoảng hữu hạn.</p>
+  <canvas id="field-cv" class="touch-draw" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-ode="sep">y′ = −2xy (tách biến)</button>
+    <button class="btn" data-ode="lin">y′ = x − y (tuyến tính)</button>
+    <button class="btn" data-ode="log">y′ = y(1 − y) (Bernoulli)</button>
+    <button class="btn" data-ode="ric">y′ = x² + y² (Riccati)</button>
+    <button class="btn" id="w1-clear">Xoá nghiệm</button>
+  </div>
+  <div class="readout" id="w1-read"></div>
+</div>
+
+<h3 id="s1-2">1.2 Có nghiệm không, và có duy nhất không?</h3>
+<p>Câu hỏi nghe có vẻ triết học, nhưng rất thực tế: nếu một mô hình vật lý có hai nghiệm cùng điều kiện ban đầu, nó không dự đoán được gì. <b>Định lý Cauchy–Lipschitz</b> (hay Picard–Lindelöf) khẳng định: nếu $f$ liên tục và không thay đổi quá đột ngột theo $y$ (điều kiện Lipschitz, chẳng hạn khi $\partial f/\partial y$ bị chặn), thì qua mỗi điểm có <b>đúng một</b> nghiệm, ít nhất trong một khoảng gần điểm đó. Hình học: các đường nghiệm trong trường hướng không bao giờ cắt nhau.</p>
+<p>Chữ "trong một khoảng" là quan trọng. Nghiệm của $\cdy=x^2+\cy^2$ với $\cy(0)=0$ tồn tại và duy nhất, nhưng tiến ra vô cực khi $x\to2{,}0031\ldots$: nó không kéo dài được mãi.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Lịch sử: từ "bài toán ngược của tiếp tuyến" đến máy tính</h2>
+
+<div class="timeline">
+  <div><b>Khoảng 1583 – 1673</b>: Galileo nhận thấy chu kỳ con lắc gần như không phụ thuộc biên độ. Christiaan Huygens chế tạo đồng hồ quả lắc (1656), và trong <i>Horologium Oscillatorium</i> (1673) chứng minh rằng con lắc chạy trên cung cycloid mới thật sự đẳng thời (xem <a href="../cycloid/index.html">bài Đường cycloid</a>). Đó là những bài toán vi phân trước khi có giải tích.</div>
+  <div><b>1671</b>: Isaac Newton viết <i>Methodus fluxionum</i> (in năm 1736), chia phương trình "fluxion" cấp 1 thành ba loại và giải bằng chuỗi luỹ thừa. Định luật thứ hai $F=ma$ trong <i>Principia</i> (1687) thực chất là một phương trình vi phân cấp 2.</div>
+  <div><b>1675 – 1694</b>: Gottfried Leibniz đặt ký hiệu $dy/dx$ và $\int$. Khoảng năm 1691 ông dùng <b>phương pháp tách biến</b>, năm 1694 giải được phương trình tuyến tính cấp 1. Người thời đó gọi lĩnh vực này là "bài toán ngược của tiếp tuyến": biết độ dốc, tìm đường cong.</div>
+  <div><b>1678</b>: Robert Hooke công bố định luật lò xo <i>ut tensio, sic vis</i> ("giãn bao nhiêu, lực bấy nhiêu"), nền của mọi mô hình dao động.</div>
+  <div><b>1695 – 1697</b>: Jakob Bernoulli đặt ra phương trình $y'+P(x)y=Q(x)y^n$. Năm 1696 Leibniz giải nó bằng phép đổi biến $z=y^{1-n}$; em trai Johann Bernoulli đưa ra cách giải khác.</div>
+  <div><b>1724</b>: Bá tước Jacopo Riccati nghiên cứu phương trình $y'=ay^2+bx^m$. Daniel Bernoulli tìm ra các giá trị $m$ giải được. Năm 1763 d'Alembert gọi dạng tổng quát $y'=q_0+q_1y+q_2y^2$ là <b>phương trình Riccati</b>.</div>
+  <div><b>1739 – 1743</b>: Leonhard Euler giải trọn phương trình tuyến tính hệ số hằng bằng cách thử nghiệm dạng $e^{rx}$, đưa mọi thứ về một <b>phương trình đặc trưng</b> đại số. Năm 1768, trong <i>Institutiones calculi integralis</i>, ông mô tả phương pháp số mang tên mình.</div>
+  <div><b>1774</b>: Joseph-Louis Lagrange hoàn thiện phương pháp <b>biến thiên hằng số</b> để giải phương trình tuyến tính không thuần nhất, dùng trong cơ học thiên thể.</div>
+  <div><b>1820 – 1890</b>: Augustin-Louis Cauchy chứng minh định lý tồn tại nghiệm đầu tiên (thập niên 1820); Rudolf Lipschitz (1868) và Émile Picard (1890) hoàn thiện nó. Năm 1841 Joseph Liouville chứng minh $y'=x^2+y^2$ <b>không</b> giải được bằng các hàm sơ cấp và tích phân của chúng.</div>
+  <div><b>1881 – 1901</b>: Henri Poincaré mở ra lý thuyết định tính: thay vì tìm công thức, hãy hỏi nghiệm trông như thế nào, có tuần hoàn không, có ổn định không. Carl Runge (1895) và Wilhelm Kutta (1901) xây dựng các phương pháp số chính xác, ngày nay chạy trong mọi phần mềm mô phỏng.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Phương trình cấp 1</h2>
+
+<p>Không có công thức chung cho mọi phương trình cấp 1. Thay vào đó, có một bộ sưu tập các dạng giải được, mỗi dạng một mẹo. Bốn dạng dưới đây chiếm phần lớn các bài toán thực tế.</p>
+
+<h3 id="s3-1">3.1 Tách biến</h3>
+<p>Nếu vế phải là tích của một hàm theo $x$ và một hàm theo $y$, ta đưa mỗi biến về một phía rồi tích phân hai vế:</p>
+<div class="eq"><span class="tag">tách biến</span>
+$$\frac{dy}{dx}=g(x)\,h(y)\quad\Longrightarrow\quad\int\frac{dy}{h(y)}=\int g(x)\,dx+C$$
+</div>
+<p>Ví dụ quan trọng nhất là $\cdy=k\cy$: $\int dy/y=\int k\,dx$ cho $\ln|y|=kx+C$, tức $\cy=\cy_0e^{kx}$. Với $k&gt;0$ đó là <b>tăng trưởng mũ</b> (lãi kép, vi khuẩn), với $k&lt;0$ là <b>phân rã mũ</b>.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Định tuổi bằng carbon-14.</b> Cơ thể sống luôn giữ một tỉ lệ $^{14}\mathrm C$ cố định. Khi chết, lượng $^{14}\mathrm C$ phân rã theo $N'=-\lambda N$, nên $N(t)=N_0e^{-\lambda t}$ với chu kỳ bán rã $\ln2/\lambda\approx5730$ năm. Một mẩu than còn $25\%$ lượng $^{14}\mathrm C$ ban đầu thì đã trải qua hai chu kỳ bán rã, khoảng $11\,460$ năm.
+</div></div>
+
+<p><b>Định luật làm nguội Newton</b> (1701): tốc độ nguội tỉ lệ với chênh lệch nhiệt độ, $T'=-k(T-T_p)$. Tách biến cho $T(t)=T_p+(T_0-T_p)e^{-kt}$. Pháp y dùng đúng công thức này để ước tính thời điểm tử vong từ nhiệt độ cơ thể.</p>
+
+<h3 id="s3-2">3.2 Phương trình tuyến tính cấp 1 và thừa số tích phân</h3>
+<div class="eq"><span class="tag">tuyến tính cấp 1</span>
+$$\cdy+p(x)\,\cy=\cq(x)$$
+</div>
+<p>Mẹo của Leibniz: nhân hai vế với $\mu(x)=e^{\int p\,dx}$. Vì $\mu'=p\mu$, vế trái trở thành đạo hàm của một tích, $(\mu y)'=\mu y'+\mu p y$. Vậy $(\mu\cy)'=\mu\cq$, tích phân một lần là xong:</p>
+<div class="eq">
+$$\cy(x)=\frac{1}{\mu(x)}\Big(\int\mu(x)\,\cq(x)\,dx+C\Big),\qquad\mu=e^{\int p\,dx}$$
+</div>
+<p>Ví dụ $\cdy=x-\cy$ ở mô phỏng trên: $p=1$, $\mu=e^x$, $(e^xy)'=xe^x$, nên $\cy=x-1+Ce^{-x}$. Mọi nghiệm đều tiến về đường thẳng $y=x-1$, đúng như trường hướng cho thấy. Mạch điện RC, bể pha loãng nước muối, thuốc truyền vào máu với tốc độ đều đều là những phương trình loại này.</p>
+
+<h3 id="s3-3">3.3 Phương trình Bernoulli</h3>
+<div class="eq"><span class="tag">Bernoulli</span>
+$$\cdy+p(x)\,\cy=\cq(x)\,\cy^{\,n},\qquad n\ne0,1$$
+</div>
+<p>Số hạng $y^n$ làm phương trình phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ ta được</p>
+<div class="eq">
+$$z'+(1-n)\,p(x)\,z=(1-n)\,\cq(x)$$
+</div>
+<p>là một phương trình <b>tuyến tính</b> theo $z$, giải bằng thừa số tích phân ở mục 3.2.</p>
+<p><b>Ví dụ: mô hình logistic.</b> Một quần thể tăng theo tỉ lệ $r$, nhưng môi trường chỉ nuôi được tối đa $K$ cá thể (Verhulst, 1838):</p>
+<div class="eq"><span class="tag">logistic</span>
+$$\cdy=r\,\cy\Big(1-\frac{\cy}{K}\Big)\qquad\xrightarrow{\ z=1/y\ }\qquad z'=-r\,z+\frac rK$$
+</div>
+<p>Đây là Bernoulli với $n=2$. Phương trình theo $z$ chỉ là "làm nguội Newton": $z$ tiến về $1/K$ theo hàm mũ. Đổi ngược lại:</p>
+<div class="eq">
+$$\cy(t)=\frac{K}{1+\big(K/\cy_0-1\big)e^{-rt}}$$
+</div>
+
+<div class="widget" id="w-bern">
+  <div class="widget-head"><span class="widget-title">Mẹo Bernoulli: đường chữ S hoá thành đường mũ</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Bên trái là nghiệm logistic $y(t)$, có dạng chữ S và tiến về sức chứa $K$. Bên phải là cùng nghiệm ấy sau khi đổi biến $z=1/y$: một đường mũ đơn giản tiến về $1/K$. Kéo các thanh trượt: dù $y_0$ lớn hơn hay nhỏ hơn $K$, bên phải luôn là một đường mũ.</p>
+  <canvas id="bern-cv" style="height:280px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$r$ <input type="range" id="w2-r" min="0.2" max="2" step="0.01" value="0.8"><output id="w2-r-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$K$ <input type="range" id="w2-K" min="0.5" max="3" step="0.01" value="2"><output id="w2-K-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$y_0$ <input type="range" id="w2-y0" min="0.05" max="3.5" step="0.01" value="0.1"><output id="w2-y0-out"></output></label>
+  </div>
+</div>
+
+<h3 id="s3-4">3.4 Phương trình Riccati</h3>
+<div class="eq"><span class="tag">Riccati</span>
+$$\cdy=q_0(x)+q_1(x)\,\cy+q_2(x)\,\cy^{\,2}$$
+</div>
+<p>Khác Bernoulli ở chỗ có thêm số hạng tự do $q_0$, và chính số hạng đó làm phương trình nói chung <b>không</b> giải được bằng công thức: Liouville đã chứng minh điều này cho $y'=x^2+y^2$. Nhưng có hai lối thoát:</p>
+<ul>
+  <li><b>Biết trước một nghiệm.</b> Nếu đoán được một nghiệm riêng $y_1$, đặt $\cy=y_1+1/z$ thì phương trình theo $z$ là tuyến tính. Một nghiệm mở khoá tất cả các nghiệm còn lại.</li>
+  <li><b>Lên cấp 2.</b> Đặt $\cy=-u'/(q_2u)$, phương trình Riccati trở thành một phương trình <b>tuyến tính cấp 2</b> theo $u$. Với $y'=x^2+y^2$ đó là $u''+x^2u=0$, có nghiệm là hàm Bessel. Nghiệm $y$ nổ ra vô cực đúng tại các không điểm của $u$: hiện tượng ở mô phỏng đầu bài.</li>
+</ul>
+
+<p><b>Ví dụ vật lý: rơi có sức cản không khí.</b> Với vật lớn và nhanh như người nhảy dù, lực cản tỉ lệ với bình phương vận tốc:</p>
+<div class="eq"><span class="tag">rơi có cản</span>
+$$m\,v'=m\,g-c\,v^2$$
+</div>
+<p>Đây là một phương trình Riccati (với hệ số hằng). Nghiệm riêng dễ đoán: khi lực cản cân bằng trọng lực thì vận tốc không đổi, $v_t=\sqrt{mg/c}$, gọi là <b>vận tốc giới hạn</b>. Đặt $v=v_t+1/z$ rồi giải, với $v(0)=0$ ta được</p>
+<div class="eq">
+$$v(t)=v_t\tanh\!\Big(\frac{g\,t}{v_t}\Big),\qquad v_t=\sqrt{\frac{mg}{c}}$$
+</div>
+<p>Người nhảy dù tư thế nằm sấp đạt khoảng $55$ m/s (gần $200$ km/h) sau chừng 12 giây, rồi không nhanh thêm nữa. Khi dù mở, $c$ tăng gần trăm lần và $v_t$ giảm xuống còn vài m/s.</p>
+
+<div class="widget" id="w-drag">
+  <div class="widget-head"><span class="widget-title">Nhảy dù: vận tốc giới hạn từ phương trình Riccati</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Đường xanh là vận tốc $v(t)$ của người nhảy dù, đường nét đứt là rơi tự do $v=gt$ (không có không khí). Đường ngang là vận tốc giới hạn $v_t$. Bật "mở dù" để thấy vận tốc tụt về một giới hạn mới. Chấm chạy trên đường cong là thời điểm hiện tại; bên trái là độ cao còn lại (nhảy từ 4000 m).</p>
+  <canvas id="drag-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$m$ (kg) <input type="range" id="w3-m" min="50" max="120" step="1" value="80"><output id="w3-m-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">$c$ (kg/m) <input type="range" id="w3-c" min="0.15" max="0.6" step="0.01" value="0.25"><output id="w3-c-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w3-open" checked> mở dù ở giây thứ 40</label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Phương trình tuyến tính cấp 2 hệ số hằng</h2>
+
+<p>Định luật Newton $F=ma$ chứa gia tốc, tức đạo hàm cấp 2 của vị trí, nên hầu hết các bài toán cơ học là phương trình cấp 2. Dạng quan trọng nhất là</p>
+<div class="eq"><span class="tag">thuần nhất</span>
+$$a\,\cy''+b\,\cy'+c\,\cy=0$$
+</div>
+<p><b>Mẹo của Euler</b>: hàm mũ là hàm duy nhất mà đạo hàm tỉ lệ với chính nó, nên thử $\cy=e^{rx}$. Thay vào: $(ar^2+br+c)e^{rx}=0$. Vì $e^{rx}\ne0$, phải có</p>
+<div class="eq"><span class="tag">phương trình đặc trưng</span>
+$$a\,r^2+b\,r+c=0$$
+</div>
+<p>Một bài toán giải tích đã trở thành một phương trình bậc hai! Có ba trường hợp theo dấu của $\Delta=b^2-4ac$:</p>
+<ul>
+  <li><b>$\Delta&gt;0$, hai nghiệm thực $r_1\ne r_2$:</b> $\cy=C_1e^{r_1x}+C_2e^{r_2x}$.</li>
+  <li><b>$\Delta=0$, nghiệm kép $r$:</b> $\cy=(C_1+C_2x)e^{rx}$. Số hạng $xe^{rx}$ xuất hiện để bù cho nghiệm bị "trùng".</li>
+  <li><b>$\Delta&lt;0$, nghiệm phức $r=\alpha\pm i\beta$:</b> nhờ công thức Euler $e^{i\beta x}=\cos\beta x+i\sin\beta x$,
+  $$\cy=e^{\alpha x}\big(C_1\cos\beta x+C_2\sin\beta x\big).$$
+  Phần thực $\alpha$ quyết định biên độ lớn dần hay nhỏ dần, phần ảo $\beta$ là tần số dao động.</li>
+</ul>
+<p>Vì phương trình tuyến tính, tổng hai nghiệm cũng là nghiệm: tập nghiệm là một <b>không gian vectơ hai chiều</b>, đẳng cấu với $\mathbb R^2$ qua điều kiện ban đầu $(\cy(0),\cy'(0))$ (xem <a href="../isomorphism/index.html">bài Đẳng cấu</a>).</p>
+
+<h3 id="s4-1">4.1 Khi có vế phải</h3>
+<p>Với phương trình không thuần nhất $a\cy''+b\cy'+c\cy=\cf(x)$, nghiệm tổng quát bằng <b>nghiệm tổng quát của phương trình thuần nhất</b> cộng <b>một nghiệm riêng</b> bất kỳ. Nghiệm riêng tìm bằng cách đoán dạng (nếu $\cf$ là đa thức, hàm mũ, sin, cos) hoặc bằng phương pháp biến thiên hằng số của Lagrange. Mục 5.3 dùng đúng điều này để hiểu cộng hưởng.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Dao động</h2>
+
+<h3 id="s5-1">5.1 Dao động điều hoà</h3>
+<p>Vật khối lượng $m$ gắn vào lò xo độ cứng $k$. Định luật Hooke: lực kéo về $F=-kx$. Định luật Newton:</p>
+<div class="eq"><span class="tag">dao động điều hoà</span>
+$$m\,x''+k\,x=0\qquad\Longleftrightarrow\qquad x''+\cw_0^2\,x=0,\quad\cw_0=\sqrt{k/m}$$
+</div>
+<p>Phương trình đặc trưng $r^2+\omega_0^2=0$ cho $r=\pm i\omega_0$, nên</p>
+<div class="eq">
+$$x(t)=A\cos(\cw_0t+\varphi),\qquad T=\frac{2\pi}{\cw_0}=2\pi\sqrt{\frac mk}$$
+</div>
+<p>Biên độ $A$ và pha $\varphi$ do điều kiện ban đầu quyết định, nhưng <b>chu kỳ thì không</b>: kéo lò xo ra xa gấp đôi, nó vẫn dao động cùng nhịp. Cơ năng $\tfrac12mx'^2+\tfrac12kx^2$ được bảo toàn. Phương trình này xuất hiện ở khắp nơi: mạch LC, nguyên tử trong tinh thể, dây đàn, và mọi hệ dao động nhỏ quanh vị trí cân bằng.</p>
+
+<h3 id="s5-2">5.2 Con lắc: khi xấp xỉ sin θ ≈ θ hết đúng</h3>
+<p>Con lắc đơn dài $L$ thoả <b>phương trình phi tuyến</b> $\theta''+\frac gL\sin\theta=0$. Với góc nhỏ, $\sin\theta\approx\theta$ và ta quay về dao động điều hoà với $T_0=2\pi\sqrt{L/g}$. Nhưng với góc lớn, chu kỳ thật dài hơn:</p>
+<div class="eq">
+$$T=\frac{2}{\pi}\,K\!\Big(\sin\frac{\theta_0}{2}\Big)\cdot T_0\ \approx\ T_0\Big(1+\frac{\theta_0^2}{16}+\dots\Big)$$
+</div>
+<p>với $K$ là tích phân elliptic loại một. Ở $\theta_0=10^\circ$ sai số chỉ $0{,}2\%$; ở $90^\circ$ chu kỳ dài hơn $18\%$. Đó là lý do Huygens cần đến cung cycloid để có đồng hồ thật chính xác.</p>
+
+<div class="widget" id="w-pend">
+  <div class="widget-head"><span class="widget-title">Con lắc thật và con lắc "điều hoà"</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Hai con lắc cùng thả từ góc $\theta_0$. Con lắc đỏ theo phương trình thật $\theta''=-\frac gL\sin\theta$, con lắc xám theo phương trình xấp xỉ $\theta''=-\frac gL\theta$. Với góc nhỏ chúng chạy gần như trùng nhau. Tăng $\theta_0$ để thấy con lắc thật chậm dần lại so với bản xấp xỉ.</p>
+  <canvas id="pend-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--red)">$\theta_0$ <input type="range" id="w4-th" min="5" max="175" step="1" value="60"><output id="w4-th-out"></output></label>
+    <button class="btn" id="w4-reset">Thả lại</button>
+  </div>
+</div>
+
+<h3 id="s5-3">5.3 Dao động tắt dần</h3>
+<p>Thêm lực ma sát tỉ lệ với vận tốc, $-cx'$ (giảm xóc, không khí, dầu):</p>
+<div class="eq"><span class="tag">tắt dần</span>
+$$m\,x''+c\,x'+k\,x=0,\qquad r=\frac{-c\pm\sqrt{c^2-4mk}}{2m}$$
+</div>
+<p>Ba trường hợp của mục 4 giờ có tên vật lý. Đặt <b>hệ số tắt dần</b> $\zeta=\dfrac{c}{2\sqrt{mk}}$:</p>
+<ul>
+  <li><b>$\zeta&lt;1$, dao động tắt dần</b> (nghiệm phức): vật vẫn qua lại, biên độ giảm theo $e^{-ct/2m}$.</li>
+  <li><b>$\zeta=1$, tắt dần tới hạn</b> (nghiệm kép): về vị trí cân bằng <i>nhanh nhất</i> mà không vọt qua.</li>
+  <li><b>$\zeta&gt;1$, quá tắt</b> (hai nghiệm thực âm): bò chậm về cân bằng, không dao động.</li>
+</ul>
+<p>Kỹ sư thiết kế giảm xóc ô tô, cơ cấu tự đóng cửa, kim đồng hồ đo điện ở gần mức tới hạn: đủ "mềm" để không giật, đủ "cứng" để không rung mãi.</p>
+
+<div class="widget" id="w-osc">
+  <div class="widget-head"><span class="widget-title">Lò xo tắt dần và nghiệm của phương trình đặc trưng</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Bên trái là vật nặng trên lò xo, giữa là đồ thị $x(t)$, bên phải là hai nghiệm $r$ của phương trình đặc trưng $mr^2+cr+k=0$ trên mặt phẳng phức. Tăng $c$: hai nghiệm phức trượt dần về trục thực, gặp nhau ở tắt dần tới hạn rồi tách ra trên trục thực. Bấm "Kéo rồi thả" để làm lại.</p>
+  <canvas id="osc-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$m$ <input type="range" id="w5-m" min="0.5" max="4" step="0.01" value="1"><output id="w5-m-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">$k$ <input type="range" id="w5-k" min="1" max="20" step="0.1" value="9"><output id="w5-k-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$c$ <input type="range" id="w5-c" min="0" max="16" step="0.05" value="1"><output id="w5-c-out"></output></label>
+    <button class="btn" id="w5-crit">Đặt c tới hạn</button>
+    <button class="btn primary" id="w5-reset">Kéo rồi thả</button>
+  </div>
+</div>
+
+<h3 id="s5-4">5.4 Dao động cưỡng bức và cộng hưởng</h3>
+<p>Giờ đẩy vật bằng một lực tuần hoàn $\cf(t)=F_0\cos\omega t$:</p>
+<div class="eq"><span class="tag">cưỡng bức</span>
+$$x''+2\zeta\cw_0\,x'+\cw_0^2\,x=\frac{F_0}{m}\cos\omega t$$
+</div>
+<p>Theo mục 4.1, nghiệm = nghiệm thuần nhất (tắt dần, sẽ biến mất sau một lúc) + một nghiệm riêng dao động đúng theo tần số lực đẩy $\omega$, với biên độ</p>
+<div class="eq"><span class="tag">biên độ</span>
+$$A(\omega)=\frac{F_0/m}{\sqrt{\big(\cw_0^2-\omega^2\big)^2+\big(2\zeta\cw_0\,\omega\big)^2}}$$
+</div>
+<p>Khi $\omega$ gần tần số riêng $\cw_0$ và ma sát nhỏ, mẫu số gần bằng $0$ và biên độ vọt lên: <b>cộng hưởng</b>. Với $\zeta$ nhỏ, biên độ đỉnh xấp xỉ $\dfrac{1}{2\zeta}$ lần độ lệch tĩnh $F_0/k$.</p>
+
+<div class="widget" id="w-res">
+  <div class="widget-head"><span class="widget-title">Cộng hưởng: đẩy đúng nhịp</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Bên trái là đường cong biên độ $A(\omega)$ (tính theo đơn vị $F_0/k$), chấm là tần số đang đẩy. Bên phải là chuyển động $x(t)$ từ lúc đứng yên, nét đứt mảnh là lực đẩy. Đẩy đúng $\omega=\omega_0$ với $\zeta$ nhỏ: biên độ lớn dần qua nhiều chu kỳ rồi mới ổn định. Đẩy quá nhanh: vật gần như đứng yên và dao động ngược pha với lực.</p>
+  <canvas id="res-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">$\omega/\omega_0$ <input type="range" id="w6-w" min="0.1" max="2.5" step="0.01" value="1"><output id="w6-w-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$\zeta$ <input type="range" id="w6-z" min="0.02" max="1" step="0.01" value="0.08"><output id="w6-z-out"></output></label>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Cộng hưởng ngoài đời, và một hiểu lầm phổ biến.</b> Năm 1831, cầu treo Broughton ở Anh sập khi một đoàn lính đi đều bước qua; từ đó quân đội Anh ra lệnh lính phải đi lệch bước khi qua cầu. Năm 2000, cầu Millennium ở London rung ngang mạnh tới mức phải đóng cửa hai ngày sau khi khánh thành: người đi bộ vô thức bước theo nhịp rung, tự đẩy cây cầu đúng tần số riêng. Cầu được lắp thêm bộ giảm chấn (tăng $\zeta$) và mở lại năm 2002. Còn cầu Tacoma Narrows (1940), ví dụ hay bị gọi là "cộng hưởng", thật ra sập vì <i>dao động tự kích do khí đàn hồi</i> (flutter): gió đều không có tần số nào để "trùng", chính cây cầu dao động đã tạo ra lực đẩy nó.
+</div></div>
+
+<h3 id="s5-5">5.5 Một phương trình, nhiều thế giới</h3>
+<p>Mạch điện gồm cuộn cảm $L$, điện trở $R$, tụ $C$ và nguồn $E(t)$ thoả</p>
+<div class="eq">
+$$L\,q''+R\,q'+\frac1C\,q=E(t)$$
+</div>
+<p>với $q$ là điện tích trên tụ. Đây <i>chính xác</i> là phương trình lò xo, với $L\leftrightarrow m$, $R\leftrightarrow c$, $1/C\leftrightarrow k$. Vặn núm dò đài radio là thay đổi $C$ để tần số riêng $1/\sqrt{LC}$ trùng tần số của đài muốn nghe: cộng hưởng chọn ra một đài giữa hàng trăm sóng cùng lúc. Trước khi có máy tính số, kỹ sư còn dựng mạch điện để "giải" bài toán cơ học bằng cách đo dòng điện.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Giải số: khi không có công thức</h2>
+
+<p>Phần lớn phương trình gặp trong thực tế (con lắc góc lớn, quỹ đạo ba vật, khí hậu, dịch tễ) không có nghiệm dạng công thức. Ta giải gần đúng bằng cách bước từng bước nhỏ $h$.</p>
+<ul>
+  <li><b>Phương pháp Euler</b> (1768): đi theo độ dốc tại điểm hiện tại, $y_{n+1}=y_n+h\,f(x_n,y_n)$. Đơn giản, nhưng sai số tỉ lệ với $h$: muốn chính xác gấp 10 phải bước nhỏ gấp 10.</li>
+  <li><b>Runge–Kutta bậc 4 (RK4)</b>: mỗi bước "thăm dò" độ dốc ở bốn điểm rồi lấy trung bình có trọng số. Sai số tỉ lệ với $h^4$: bước nhỏ gấp 10 thì chính xác gấp $10\,000$. Mọi mô phỏng trong bài này đều dùng RK4.</li>
+</ul>
+<p>Với dao động $x''=-x$, phương pháp Euler mắc một lỗi có hệ thống: mỗi bước nhân bán kính trong mặt phẳng pha với $\sqrt{1+h^2}&gt;1$, nên vật "tự tăng năng lượng" và quỹ đạo xoắn ốc ra ngoài thay vì khép thành vòng tròn.</p>
+
+<div class="widget" id="w-num">
+  <div class="widget-head"><span class="widget-title">Euler và Runge–Kutta trên một dao động</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Mặt phẳng pha của $x''=-x$: trục ngang là vị trí $x$, trục dọc là vận tốc $v$. Nghiệm đúng là vòng tròn (nét đứt, cơ năng không đổi). Đường đỏ là phương pháp Euler, đường xanh là RK4, cùng chạy tới $t=20$ (khoảng 3 vòng). Kéo bước $h$: Euler xoắn ra ngoài rất nhanh, RK4 vẫn bám sát vòng tròn đến khi $h$ khá lớn.</p>
+  <canvas id="num-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--red)">$h$ <input type="range" id="w7-h" min="0.01" max="0.8" step="0.01" value="0.1"><output id="w7-h-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Ứng dụng khác</h2>
+<ul>
+  <li><b>Dược động học.</b> Thuốc bị đào thải theo $C'=-kC$; uống đều đặn mỗi 8 giờ thì nồng độ dao động quanh một mức ổn định. Bác sĩ chọn liều và khoảng cách từ chu kỳ bán thải.</li>
+  <li><b>Dịch tễ học.</b> Mô hình SIR (Kermack–McKendrick, 1927) là một hệ ba phương trình cấp 1 cho số người dễ nhiễm, đang nhiễm và đã khỏi; "hệ số lây nhiễm cơ bản" $R_0$ đến từ đây.</li>
+  <li><b>Cơ học thiên thể.</b> Newton suy ra quỹ đạo elip của hành tinh từ $m\,\mathbf r''=-GMm\,\mathbf r/|\mathbf r|^3$. Với ba vật trở lên không có công thức, và quỹ đạo tàu vũ trụ được tính bằng phương pháp số.</li>
+  <li><b>Kỹ thuật điều khiển.</b> Bộ điều khiển PID trong máy điều hoà, drone, xe tự lái được thiết kế để phương trình của hệ kín có nghiệm đặc trưng nằm bên trái mặt phẳng phức: dao động tắt dần, không rung, không trôi.</li>
+  <li><b>Kinh tế và tài chính.</b> Lãi kép liên tục $A'=rA$, mô hình tăng trưởng Solow, và phương trình Black–Scholes (phương trình đạo hàm riêng) định giá quyền chọn.</li>
+  <li><b>Vật liệu có trí nhớ.</b> Khi lực cản phụ thuộc cả lịch sử chuyển động, người ta dùng đạo hàm cấp phân số thay cho $x'$ (xem bài <a href="../fractional/index.html">Fractional Calculus</a>).</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>Giải $y'=xy^2$ với $y(0)=1$. Nghiệm tồn tại đến đâu?</summary>
+<p>Tách biến: $\int y^{-2}dy=\int x\,dx$, tức $-1/y=x^2/2+C$. Từ $y(0)=1$ có $C=-1$, nên $y=\dfrac{2}{2-x^2}$. Nghiệm nổ khi $x\to\pm\sqrt2$: dù phương trình trông vô hại, nghiệm chỉ sống trên khoảng $(-\sqrt2,\sqrt2)$.</p></details>
+
+<details><summary>Một cốc cà phê $90^\circ$C để trong phòng $25^\circ$C, sau 10 phút còn $60^\circ$C. Bao lâu nữa thì còn $40^\circ$C?</summary>
+<p>$T-25=65e^{-kt}$. Từ $35=65e^{-10k}$ có $e^{-10k}=7/13$. Cần $15=65e^{-kt}$, tức $e^{-kt}=3/13$, $t=10\cdot\dfrac{\ln(13/3)}{\ln(13/7)}\approx23{,}7$ phút kể từ đầu, tức khoảng 13,7 phút nữa.</p></details>
+
+<details><summary>Đưa $y'+y=xy^3$ về phương trình tuyến tính.</summary>
+<p>Bernoulli với $n=3$: đặt $z=y^{-2}$, $z'=-2y^{-3}y'$. Nhân phương trình với $-2y^{-3}$: $z'-2z=-2x$. Thừa số tích phân $e^{-2x}$ cho $z=x+\tfrac12+Ce^{2x}$, nên $y=\pm\big(x+\tfrac12+Ce^{2x}\big)^{-1/2}$.</p></details>
+
+<details><summary>Kiểm tra $y_1=1/x$ là một nghiệm của $y'=-y^2$, rồi dùng nó giải $y'=-y^2+\dfrac{2}{x^2}$ biết một nghiệm là $y_1=\dfrac2x$.</summary>
+<p>Câu đầu: $(1/x)'=-1/x^2=-(1/x)^2$. Câu sau là Riccati với $q_0=2/x^2$, $q_2=-1$. Thử $y_1=2/x$: $y_1'=-2/x^2$, còn $-y_1^2+2/x^2=-4/x^2+2/x^2=-2/x^2$. Đúng. Đặt $y=2/x+1/z$: sau khi rút gọn $z'=\tfrac4x z+1$, giải được $z=-\tfrac x3+Cx^4$. Vậy $y=\dfrac2x+\dfrac{1}{Cx^4-x/3}$.</p></details>
+
+<details><summary>Lò xo $m=2$ kg, $k=50$ N/m. Cần hệ số cản $c$ bằng bao nhiêu để tắt dần tới hạn? Chu kỳ khi không có cản là bao nhiêu?</summary>
+<p>Tới hạn khi $c^2=4mk=400$, tức $c=20$ N·s/m. Không cản: $\omega_0=\sqrt{50/2}=5$ rad/s, $T=2\pi/5\approx1{,}26$ s.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Phương trình vi phân mô tả quy luật thay đổi; nghiệm là một hàm, được chọn ra nhờ điều kiện ban đầu. Khi $f$ đủ "đẹp", nghiệm tồn tại và duy nhất, nhưng có thể nổ sau thời gian hữu hạn.</li>
+<li>Cấp 1: tách biến khi vế phải là tích $g(x)h(y)$; tuyến tính thì nhân thừa số tích phân $e^{\int p}$.</li>
+<li>Bernoulli $y'+py=qy^n$: đặt $z=y^{1-n}$ thành tuyến tính (logistic là một ví dụ). Riccati $y'=q_0+q_1y+q_2y^2$: cần biết một nghiệm, hoặc đổi thành phương trình tuyến tính cấp 2.</li>
+<li>Tuyến tính cấp 2 hệ số hằng: thử $e^{rt}$, giải phương trình đặc trưng. Nghiệm phức $\alpha\pm i\beta$ nghĩa là dao động tần số $\beta$, biên độ theo $e^{\alpha t}$.</li>
+<li>Dao động điều hoà có chu kỳ $2\pi\sqrt{m/k}$ không phụ thuộc biên độ; ma sát cho ba chế độ tắt dần; đẩy đúng tần số riêng gây cộng hưởng. Khi không giải được bằng công thức, dùng RK4 thay vì Euler.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../isomorphism/index.html"><small>← Bài trước</small>Đẳng cấu</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. E. Boyce, R. C. DiPrima, D. B. Meade, <em>Elementary Differential Equations and Boundary Value Problems</em>, 11th ed., Wiley, 2017. (Mục 3, 4, 5.)</li>
+<li>G. F. Simmons, <em>Differential Equations with Applications and Historical Notes</em>, 3rd ed., CRC Press, 2016. (Lịch sử, Bernoulli, Riccati; mục 2, 3.)</li>
+<li>V. I. Arnold, <em>Ordinary Differential Equations</em>, Springer, 1992. (Trường hướng, định lý tồn tại; mục 1.)</li>
+<li>S. H. Strogatz, <em>Nonlinear Dynamics and Chaos</em>, 2nd ed., Westview Press, 2015. (Logistic, con lắc, mặt phẳng pha.)</li>
+<li>E. Hairer, S. P. Nørsett, G. Wanner, <em>Solving Ordinary Differential Equations I</em>, 2nd ed., Springer, 1993. (Lịch sử và phương pháp Euler, Runge–Kutta; mục 6.)</li>
+<li>E. L. Ince, <em>Ordinary Differential Equations</em>, Dover, 1956, phụ lục “Historical note”. (Bernoulli, Riccati, Liouville.)</li>
+<li>C. Huygens, <em>Horologium Oscillatorium</em>, Paris, 1673. (Con lắc cycloid; mục 2, 5.2.)</li>
+<li>P. Dallard và cộng sự, “The London Millennium Footbridge”, <em>The Structural Engineer</em> 79(22) (2001), 17–33. (Mục 5.4.)</li>
+<li>K. Y. Billah, R. H. Scanlan, “Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks”, <em>American Journal of Physics</em> 59(2) (1991), 118–124. (Mục 5.4.)</li>
+</ol>
+
+<footer class="page">
+Các mô phỏng giải phương trình bằng Runge–Kutta bậc 4 trực tiếp trong trình duyệt; đường "nghiệm đúng" dùng công thức trong bài.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

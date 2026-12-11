@@ -14,6 +14,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Hàm Gamma | [`gamma/`](gamma/index.html) |
 | Fractional Calculus | [`fractional/`](fractional/index.html) |
 | Đẳng cấu | [`isomorphism/`](isomorphism/index.html) |
+| Phương trình vi phân | [`ode/`](ode/index.html) |
 
 ## Cấu trúc
 
