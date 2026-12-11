@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Giải tích cấp phân số · giải thích trực quan">
-<meta property="og:description" content="Đạo hàm &quot;nửa lần&quot; nghĩa là gì? Từ câu hỏi của L'Hôpital năm 1695 đến tích phân Riemann–Liouville, đạo hàm Caputo, bài toán Abel và hiện tượng trí nhớ dài, có mô phỏng tương tác.">
+<meta property="og:description" content="Đạo hàm cấp ½ nghĩa là gì? Từ câu hỏi của L'Hôpital năm 1695 đến tích phân Riemann–Liouville, đạo hàm Caputo, bài toán Abel và hiện tượng trí nhớ dài, có mô phỏng tương tác.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/fractional/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/fractional.png">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
 <header class="hero">
   <p class="eyebrow">Toán ứng dụng · Giải tích · Toán tử</p>
   <h1>Giải tích cấp phân số</h1>
-  <p class="lead">Đạo hàm một lần, hai lần, ba lần thì ai cũng biết. Còn đạo hàm <i>nửa</i> lần thì sao? Năm 1695 L'Hôpital hỏi Leibniz đúng câu ấy, và Leibniz đoán rằng "một ngày kia nghịch lý này sẽ cho ra những hệ quả hữu ích". Ba thế kỷ sau, đạo hàm cấp phân số mô tả cao su, mô sinh học, khuếch tán dị thường và cả những hệ "có trí nhớ".</p>
+  <p class="lead">Đạo hàm cấp một, cấp hai, cấp ba thì ai cũng biết. Còn đạo hàm <i>cấp một phần hai</i> thì sao? Năm 1695 L'Hôpital hỏi Leibniz đúng câu ấy, và Leibniz đoán rằng "một ngày kia nghịch lý này sẽ cho ra những hệ quả hữu ích". Ba thế kỷ sau, đạo hàm cấp phân số mô tả cao su, mô sinh học, khuếch tán dị thường và cả những hệ "có trí nhớ".</p>
   <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
 </header>
 
@@ -80,16 +80,16 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 </div></div>
 
 <!-- ======================================================= -->
-<h2 id="s1"><span class="num">1</span>Đạo hàm "nửa lần" có nghĩa gì?</h2>
+<h2 id="s1"><span class="num">1</span>Đạo hàm cấp ½ nghĩa là gì?</h2>
 
-<p>Một phép toán làm hai lần ra đạo hàm thì đáng gọi là "nửa đạo hàm": ta muốn một toán tử $\cD^{1/2}$ sao cho $\cD^{1/2}\cD^{1/2}f=f'$. Tổng quát hơn, ta muốn một họ toán tử $\cD^{\cA}$ với $\cA$ thực, khớp với đạo hàm thường khi $\cA$ nguyên và thoả <b>luật số mũ</b> $\cD^{\cA}\cD^{\beta}=\cD^{\cA+\beta}$ (ít nhất trong những trường hợp đẹp).</p>
+<p>Một phép toán mà thực hiện hai lần thì ra đạo hàm xứng đáng được gọi là <b>đạo hàm cấp ½</b>: ta muốn một toán tử $\cD^{1/2}$ sao cho $\cD^{1/2}\cD^{1/2}f=f'$. Tổng quát hơn, ta muốn một họ toán tử $\cD^{\cA}$ với $\cA$ thực, khớp với đạo hàm thường khi $\cA$ nguyên và thoả <b>luật số mũ</b> $\cD^{\cA}\cD^{\beta}=\cD^{\cA+\beta}$ (ít nhất trong những trường hợp đẹp).</p>
 
 <h3 id="s1-1">1.1 Ba hàm dễ đoán</h3>
 <p><b>Luỹ thừa.</b> Đạo hàm $n$ lần của $x^m$ là $m(m-1)\cdots(m-n+1)\,x^{m-n}=\dfrac{m!}{(m-n)!}x^{m-n}$. Viết giai thừa bằng hàm Gamma thì công thức không còn đòi $n$ nguyên nữa:</p>
 <div class="eq"><span class="tag">luỹ thừa</span>
 $$\cD^{\cA}x^m=\frac{\Gamma(m+1)}{\Gamma(m+1-\cA)}\,x^{m-\cA}$$
 </div>
-<p>Đây chính là bước của Euler năm 1730 và Lacroix năm 1819. Lacroix tính ra $\cD^{1/2}x=\dfrac{\Gamma(2)}{\Gamma(3/2)}x^{1/2}=2\sqrt{x/\pi}$. Thử lại: $\cD^{1/2}\big(2\pi^{-1/2}x^{1/2}\big)=2\pi^{-1/2}\cdot\dfrac{\Gamma(3/2)}{\Gamma(1)}x^{0}=1=\cD x$. Hai lần "nửa đạo hàm" cho đúng một đạo hàm.</p>
+<p>Đây chính là bước của Euler năm 1730 và Lacroix năm 1819. Lacroix tính ra $\cD^{1/2}x=\dfrac{\Gamma(2)}{\Gamma(3/2)}x^{1/2}=2\sqrt{x/\pi}$. Thử lại: $\cD^{1/2}\big(2\pi^{-1/2}x^{1/2}\big)=2\pi^{-1/2}\cdot\dfrac{\Gamma(3/2)}{\Gamma(1)}x^{0}=1=\cD x$. Hai lần đạo hàm cấp ½ cho đúng một đạo hàm.</p>
 
 <p><b>Hàm mũ.</b> $\cD^n e^{kx}=k^ne^{kx}$, nên rất tự nhiên đặt $\cD^{\cA}e^{kx}=k^{\cA}e^{kx}$. Đây là con đường của Liouville năm 1832.</p>
 
@@ -121,7 +121,7 @@ $$\cD^{\cA}\sin(\omega x)=\omega^{\cA}\sin\!\Big(\omega x+\cA\frac{\pi}{2}\Big)$
   <div><b>1730</b>: Euler, trong bài báo về nội suy giai thừa (chính là bài khai sinh <a href="../gamma/index.html">hàm Gamma</a>), nhận xét rằng công thức đạo hàm của $x^m$ có nghĩa cả khi số lần đạo hàm không nguyên.</div>
   <div><b>1812 – 1819</b>: Laplace định nghĩa đạo hàm phân số qua tích phân. Sylvestre Lacroix viết hẳn một mục trong giáo trình, tính $\cD^{1/2}x=2\sqrt{x/\pi}$.</div>
   <div><b>1822</b>: Joseph Fourier định nghĩa đạo hàm cấp bất kỳ qua tích phân Fourier: nhân với $(i\omega)^{\alpha}$.</div>
-  <div><b>1823</b>: Niels Henrik Abel, 21 tuổi, giải bài toán "đường đẳng thời tổng quát" bằng một phương trình tích phân mà ngày nay ta đọc là một <b>nửa tích phân</b>. Đây là ứng dụng thực sự đầu tiên (mục 6.1).</div>
+  <div><b>1823</b>: Niels Henrik Abel, 21 tuổi, giải bài toán "đường đẳng thời tổng quát" bằng một phương trình tích phân mà ngày nay ta đọc là một <b>tích phân cấp ½</b>. Đây là ứng dụng thực sự đầu tiên (mục 6.1).</div>
   <div><b>1832 – 1837</b>: Joseph Liouville viết một loạt bài báo lớn, định nghĩa $\cD^{\alpha}e^{ax}=a^\alpha e^{ax}$ và áp dụng cho các bài toán hình học, vật lý.</div>
   <div><b>1847</b>: Bernhard Riemann, khi còn là sinh viên, viết ra dạng tích phân dùng đến ngày nay. Bản thảo chỉ được in năm 1876, sau khi ông mất. Cái tên <b>Riemann–Liouville</b> ra đời từ đó.</div>
   <div><b>1867 – 1868</b>: Anton Grünwald (Praha) và Aleksey Letnikov (Moskva) độc lập định nghĩa đạo hàm phân số bằng giới hạn của tỉ sai phân (mục 5).</div>
@@ -134,7 +134,7 @@ $$\cD^{\cA}\sin(\omega x)=\omega^{\cA}\sin\!\Big(\omega x+\cA\frac{\pi}{2}\Big)$
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Tích phân cấp phân số</h2>
 
-<p>Đi thẳng vào đạo hàm thì khó, vì đạo hàm là một phép toán <i>cục bộ</i> và không có công thức nào cho "nửa giới hạn". Con đường đúng là đi vòng qua <b>tích phân</b>, vốn đã là một phép toán nhìn vào cả quá khứ.</p>
+<p>Đi thẳng vào đạo hàm thì khó, vì đạo hàm là một phép toán <i>cục bộ</i> và phép lấy giới hạn không thể chia nhỏ thành từng phần. Con đường đúng là đi vòng qua <b>tích phân</b>, vốn đã là một phép toán nhìn vào cả quá khứ.</p>
 
 <h3 id="s3-1">3.1 Tích phân lặp n lần chỉ cần một dấu tích phân</h3>
 <p>Ký hiệu $\cI f(x)=\int_0^x f(t)\,dt$ là phép lấy nguyên hàm triệt tiêu tại 0. Lấy hai lần:</p>
@@ -181,7 +181,7 @@ $$\cI^{\cA}\cI^{\beta}f=\cI^{\cA+\beta}f\qquad(\cA,\beta&gt;0)$$
 <details class="proof"><summary>Chứng minh: đổi thứ tự rồi gặp hàm Beta</summary>
 <p>$\cI^{\cA}\cI^{\beta}f(x)=\dfrac{1}{\Gamma(\cA)\Gamma(\beta)}\int_0^x f(t)\Big(\int_t^x (x-s)^{\cA-1}(s-t)^{\beta-1}ds\Big)dt$. Đổi biến $s=t+u(x-t)$, tích phân trong bằng $(x-t)^{\cA+\beta-1}\int_0^1(1-u)^{\cA-1}u^{\beta-1}du=(x-t)^{\cA+\beta-1}B(\cA,\beta)$. Với $B(\cA,\beta)=\dfrac{\Gamma(\cA)\Gamma(\beta)}{\Gamma(\cA+\beta)}$, các Gamma triệt tiêu và còn lại đúng $\cI^{\cA+\beta}f(x)$.</p>
 </details>
-<p>Đặc biệt $\cI^{1/2}\cI^{1/2}=\cI$: hai lần "nửa tích phân" là một tích phân. Phía tích phân mọi thứ đều đẹp. Phía đạo hàm thì không hẳn.</p>
+<p>Đặc biệt $\cI^{1/2}\cI^{1/2}=\cI$: lấy tích phân cấp ½ hai lần là được một tích phân. Phía tích phân mọi thứ đều đẹp. Phía đạo hàm thì không hẳn.</p>
 
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Đạo hàm cấp phân số: Riemann–Liouville và Caputo</h2>
@@ -263,7 +263,7 @@ $$T(y_0)=\int_0^{y_0}\frac{\varphi(y)\,dy}{\sqrt{2g\,(y_0-y)}}=\sqrt{\frac{\pi}{
 <div class="eq">
 $$\varphi=\sqrt{\frac{2g}{\pi}}\;\cD^{1/2}T$$
 </div>
-<p>Muốn <b>đẳng thời</b> ($T$ không phụ thuộc $y_0$, bằng hằng số $T_0$), ta cần nửa đạo hàm của một hằng số, mà mục 4.1 đã cho: $\cD^{1/2}T_0=T_0/\sqrt{\pi y}$. Vậy $\varphi(y)=\dfrac{T_0\sqrt{2g}}{\pi\sqrt{y}}$, tức $s=\text{const}\cdot\sqrt{y}$. Đó đúng là phương trình độ dài cung của <a href="../cycloid/index.html">đường cycloid</a>: $s=\sqrt{8ry}$, cho $T_0=\pi\sqrt{r/g}$, khớp với chu kỳ con lắc cycloid của Huygens. Cái "nghịch lý" $\cD^{1/2}1\ne0$ hoá ra lại chính là lời giải.</p>
+<p>Muốn <b>đẳng thời</b> ($T$ không phụ thuộc $y_0$, bằng hằng số $T_0$), ta cần đạo hàm cấp ½ của một hằng số, mà mục 4.1 đã cho: $\cD^{1/2}T_0=T_0/\sqrt{\pi y}$. Vậy $\varphi(y)=\dfrac{T_0\sqrt{2g}}{\pi\sqrt{y}}$, tức $s=\text{const}\cdot\sqrt{y}$. Đó đúng là phương trình độ dài cung của <a href="../cycloid/index.html">đường cycloid</a>: $s=\sqrt{8ry}$, cho $T_0=\pi\sqrt{r/g}$, khớp với chu kỳ con lắc cycloid của Huygens. Cái "nghịch lý" $\cD^{1/2}1\ne0$ hoá ra lại chính là lời giải.</p>
 
 <h3 id="s6-2">6.2 Sự tắt dần có trí nhớ và hàm Mittag-Leffler</h3>
 <p>Phương trình $y'=-y$, $y(0)=1$ cho $y=e^{-t}$: tắt dần hàm mũ, quên quá khứ rất nhanh. Thay đạo hàm thường bằng đạo hàm Caputo cấp $\cA$:</p>
@@ -290,7 +290,7 @@ $${}^{C}\!\cD^{\cA}y=-y,\quad y(0)=1\qquad\Longrightarrow\qquad y(t)=E_{\cA}(-t^
 <ul>
   <li><b>Vật liệu nhớt đàn hồi.</b> Lò xo cho ứng suất $\sigma=E\,\varepsilon$ (cấp 0), giảm chấn nhớt cho $\sigma=\eta\,\cD\varepsilon$ (cấp 1). Nhiều vật liệu thật (polyme, mô sinh học, nhựa đường) nằm giữa: $\sigma=\eta\,\cD^{\cA}\varepsilon$, gọi là "spring-pot". Chỉ hai tham số mà khớp dữ liệu đo trên nhiều bậc độ lớn tần số.</li>
   <li><b>Khuếch tán dị thường.</b> Trong khuếch tán thường, bình phương quãng đường tăng như $t$. Trong gel, tế bào, đá xốp, người ta đo được $t^{\cA}$ với $\cA&lt;1$. Phương trình khuếch tán với đạo hàm thời gian cấp $\cA$ mô tả đúng điều đó: hạt bị "kẹt" trong các bẫy với thời gian chờ có đuôi dài.</li>
-  <li><b>Điện hoá và mạch điện.</b> Trở kháng Warburg của điện cực tỉ lệ với $(i\omega)^{-1/2}$: một "nửa tụ điện". Đường truyền dài không tổn hao điện cảm của Heaviside cũng cho ra $\sqrt{p}$.</li>
+  <li><b>Điện hoá và mạch điện.</b> Trở kháng Warburg của điện cực tỉ lệ với $(i\omega)^{-1/2}$: một phần tử nằm giữa điện trở và tụ điện. Đường truyền dài không tổn hao điện cảm của Heaviside cũng cho ra $\sqrt{p}$.</li>
   <li><b>Điều khiển.</b> Bộ điều khiển $PI^{\lambda}D^{\mu}$ (Podlubny, 1999) thêm hai bậc tự do vào bộ PID quen thuộc, giúp chỉnh độ dự trữ pha linh hoạt hơn.</li>
   <li><b>Xử lý ảnh và tài chính.</b> Đạo hàm cấp phân số làm nét ảnh mà ít khuếch đại nhiễu hơn đạo hàm nguyên. Chuyển động Brown phân thứ, thực chất là tích phân cấp phân số của nhiễu trắng, là nền của các mô hình "biến động nhám" (rough volatility).</li>
 </ul>
@@ -320,7 +320,7 @@ $${}^{C}\!\cD^{\cA}y=-y,\quad y(0)=1\qquad\Longrightarrow\qquad y(t)=E_{\cA}(-t^
 <li>$\cI^\alpha\cI^\beta=\cI^{\alpha+\beta}$ luôn đúng. Đạo hàm cấp phân số là "tích phân phân số rồi đạo hàm nguyên" (Riemann–Liouville) hoặc ngược lại (Caputo).</li>
 <li>$\cD^\alpha x^m=\dfrac{\Gamma(m+1)}{\Gamma(m+1-\alpha)}x^{m-\alpha}$, $\cD^{1/2}1=1/\sqrt{\pi x}$ theo Riemann–Liouville nhưng bằng 0 theo Caputo.</li>
 <li>Toán tử cấp phân số không cục bộ: kết quả phụ thuộc cả quá khứ kể từ điểm gốc. Trọng số Grünwald–Letnikov giảm theo luỹ thừa, đó là "trí nhớ dài".</li>
-<li>Abel giải bài toán đẳng thời bằng nửa đạo hàm. Hàm Mittag-Leffler $E_\alpha(-t^\alpha)$ thay cho $e^{-t}$ trong các hệ có trí nhớ: vật liệu nhớt đàn hồi, khuếch tán dị thường.</li>
+<li>Abel giải bài toán đẳng thời bằng đạo hàm cấp ½. Hàm Mittag-Leffler $E_\alpha(-t^\alpha)$ thay cho $e^{-t}$ trong các hệ có trí nhớ: vật liệu nhớt đàn hồi, khuếch tán dị thường.</li>
 </ol>
 </div>
 
