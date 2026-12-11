@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -409,6 +409,33 @@
       ctx.fillStyle = P.c1; ctx.beginPath(); ctx.arc(X(tt), y, 5, 0, TAU); ctx.fill();
       text(ctx, "m x″ + c x′ + k x = 0", wide ? L : 14, 26, P.ink, { size: wide ? 17 : 14, weight: 700, font: serif });
       if (wide) text(ctx, "x(t) = e^(−ct/2m) cos(ω t)", L, 48, P.muted, { size: 13 });
+    },
+  };
+
+  /* ---------- Phong thuỷ: hai vòng can (10) và chi (12) quay cùng nhịp ---------- */
+  SCENES.fengshui = {
+    still: 0.9,
+    draw(ctx, w, h, t, P) {
+      const CAN = "Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý".split(" "), CHI = "Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi".split(" ");
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, per = 1.3, k = Math.floor(t / per), f = ease(clamp((t % per) / 0.5, 0, 1));
+      const Y = 2026 + k, n = Y - 4, p = n - 1 + f;
+      const R2 = Math.min(h * 0.42, w * 0.2), R1 = R2 * 0.6, cx = wide ? w * 0.2 : w * 0.3, cy = h / 2 + 6;
+      ctx.strokeStyle = P.faint; ctx.lineWidth = 1; [R1, R2].forEach(r => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); });
+      const ring = (N, R, names, col, cur) => names.forEach((s, i) => { const a = (i - p) * TAU / N - PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), on = i === cur;
+        ctx.beginPath(); ctx.arc(x, y, on ? 15 : 12, 0, TAU); ctx.fillStyle = on ? col : rgba(col, 0.1); ctx.fill();
+        text(ctx, s, x, y + 4, on ? "#fff" : col, { size: on ? 10.5 : 9, weight: 700, align: "center" }); });
+      ring(12, R2, CHI, P.c2, ((n % 12) + 12) % 12); ring(10, R1, CAN, P.c1, ((n % 10) + 10) % 10);
+      ctx.fillStyle = P.ink; ctx.beginPath(); ctx.moveTo(cx, cy - R2 - 18); ctx.lineTo(cx - 6, cy - R2 - 29); ctx.lineTo(cx + 6, cy - R2 - 29); ctx.closePath(); ctx.fill();
+      const tx = wide ? w * 0.42 : w * 0.58;
+      text(ctx, `${CAN[((n % 10) + 10) % 10]} ${CHI[((n % 12) + 12) % 12]}`, tx, cy - 6, P.ink, { size: wide ? 34 : 22, weight: 700, font: serif });
+      text(ctx, `năm ${Y}`, tx, cy + 22, P.muted, { size: wide ? 15 : 12 });
+      text(ctx, "ℤ₁₀ × ℤ₁₂ ⊃ ⟨(1, 1)⟩ ≅ ℤ₆₀", wide ? tx : 14, wide ? cy + 52 : 22, P.c4, { size: wide ? 15 : 12, weight: 700, font: serif });
+      if (wide) { // Lạc thư nhỏ
+        const L = [[4, 9, 2], [3, 5, 7], [8, 1, 6]], s = Math.min(h * 0.17, 34), gx = w - 3 * s - 26, gy = cy - 1.5 * s;
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { ctx.strokeStyle = P.faint; ctx.strokeRect(gx + c * s, gy + r * s, s, s);
+          text(ctx, String(L[r][c]), gx + (c + 0.5) * s, gy + (r + 0.5) * s + 5, r === 1 && c === 1 ? P.c4 : P.muted, { size: 14, weight: 700, align: "center", font: serif }); }
+        text(ctx, "Lạc thư", gx + 1.5 * s, gy + 3 * s + 18, P.muted, { size: 11, align: "center" });
+      }
     },
   };
 
