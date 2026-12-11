@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="bezier" data-page="bezier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đường cong Bézier · giải thích trực quan">
+<meta property="og:description" content="Từ phép nội suy tuyến tính lặp lại đến phông chữ, phần mềm vẽ và hoạt hình CSS, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/bezier/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/bezier.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Đường cong Bézier · giải thích trực quan">
+<meta name="twitter:card" content="summary_large_image">
+<title>Đường cong Bézier · giải thích trực quan</title>
+<meta name="description" content="Đường cong Bézier: lịch sử từ Citroën và Renault, thuật toán de Casteljau, đa thức Bernstein, đạo hàm và tích phân, ghép đoạn trơn, chia đôi, phông chữ và hoạt hình CSS, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="bezier.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="bezier.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../cycloid/index.html">Bài liên quan: Đường cycloid →</a>
+  <h4>Đường cong Bézier</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích · Đồ hoạ máy tính</p>
+  <h1>Đường cong Bézier</h1>
+  <p class="lead">Mỗi chữ bạn đang đọc, mỗi biểu tượng trên điện thoại, mỗi nét vẽ bằng công cụ "bút" trong phần mềm thiết kế đều được ghép từ những đường cong rất đơn giản này. Để vẽ chúng, chỉ cần một phép toán lớp 10: lấy một điểm nằm giữa hai điểm, rồi làm đi làm lại.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="bezier" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Thuật toán de Casteljau: nội suy tuyến tính lặp lại giữa bốn điểm điều khiển. Điểm cuối cùng vạch ra đường cong Bézier bậc ba.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Nội suy tuyến tính lặp lại (de Casteljau)</span><span class="arr">→</span>
+    <span class="box">Công thức đa thức Bernstein</span><span class="arr">→</span>
+    <span class="box">Đạo hàm, tích phân, độ dài</span><span class="arr">→</span>
+    <span class="box">Ghép đoạn trơn, chia đôi</span><span class="arr">→</span>
+    <span class="box">Phông chữ, SVG, hoạt hình CSS</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-pp">điểm điều khiển Pᵢ</span> ·
+<span class="sym sym-tt">tham số t</span> ·
+<span class="sym sym-bz">đường cong B(t)</span> ·
+<span class="sym sym-dd">đạo hàm B′(t)</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> toạ độ của một điểm, cách cộng hai vector và nhân vector với một số, khai triển $(a+b)^n$ (nhị thức Newton), và đạo hàm của đa thức. Phần tích phân chỉ dùng tích phân của đa thức.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Một phép toán lớp 10, lặp lại</h2>
+
+<p>Cho hai điểm $A$ và $B$. Điểm nằm trên đoạn $AB$, cách $A$ một phần $\ct$ của cả đoạn ($0\le\ct\le1$), là</p>
+<div class="eq"><span class="tag">nội suy tuyến tính</span>
+$$\operatorname{lerp}(A,B,\ct)=(1-\ct)\,A+\ct\,B$$
+</div>
+<p>Khi $\ct=0$ ta đứng ở $A$, khi $\ct=1$ ta tới $B$, còn $\ct=\tfrac12$ là trung điểm. Cho $\ct$ chạy từ 0 tới 1 thì điểm này vạch ra đoạn thẳng $AB$. Đó là đường Bézier <b>bậc 1</b>.</p>
+<p>Giờ lấy ba điểm $\cP0,\cP1,\cP2$. Với cùng một giá trị $\ct$, làm hai lần nội suy trên hai cạnh rồi nội suy thêm một lần giữa hai kết quả:</p>
+<div class="eq"><span class="tag">bậc 2</span>
+$$Q_0=\operatorname{lerp}(\cP0,\cP1,\ct),\quad Q_1=\operatorname{lerp}(\cP1,\cP2,\ct),\qquad \cB(\ct)=\operatorname{lerp}(Q_0,Q_1,\ct)$$
+</div>
+<p>Điểm $\cB(\ct)$ không còn chạy trên đường thẳng: nó vạch ra một cung parabol, bắt đầu ở $\cP0$, kết thúc ở $\cP2$ và bị $\cP1$ "kéo" về phía mình. Với bốn điểm thì làm ba tầng, với $n+1$ điểm thì làm $n$ tầng. Cách dựng này gọi là <b>thuật toán de Casteljau</b>, và đường cong thu được là <b>đường cong Bézier bậc $n$</b>.</p>
+
+<div class="widget" id="w-cast">
+  <div class="widget-head"><span class="widget-title">Thuật toán de Casteljau</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo các <b>điểm điều khiển</b> (chấm tròn có số). Mỗi tầng nội suy có một màu. Điểm cuối cùng, màu cam, nằm trên đường cong. Bấm ▶ để $t$ tự chạy, hoặc kéo thanh trượt.</p>
+  <canvas id="cast-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn primary" id="w1-play">⏸ Dừng</button>
+    <label class="lab" style="--c:var(--c3)">$t$ <input type="range" id="w1-t" min="0" max="1" step="0.005" value="0.4"><output id="w1-t-out"></output></label>
+    <span class="sep"></span>
+    <button class="btn" data-deg="1">Bậc 1</button>
+    <button class="btn" data-deg="2">Bậc 2</button>
+    <button class="btn on" data-deg="3">Bậc 3</button>
+    <button class="btn" data-deg="4">Bậc 4</button>
+    <button class="btn" data-deg="5">Bậc 5</button>
+  </div>
+</div>
+
+<p>Để ý rằng đường cong <b>đi qua</b> điểm đầu và điểm cuối, nhưng thường <b>không đi qua</b> các điểm ở giữa. Các điểm ở giữa giống như những thỏi nam châm kéo đường cong về phía mình. Chính điều này làm Bézier dễ dùng: người thiết kế chỉ cần kéo vài điểm, không phải nhập phương trình nào.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Hai kỹ sư ô tô và một bí mật công nghiệp</h2>
+
+<p>Đường cong Bézier ra đời từ một câu hỏi rất thực tế: làm sao mô tả chính xác <b>hình dáng thân xe ô tô</b> bằng con số, để máy phay điều khiển số có thể cắt đúng khuôn? Trước đó, hình dáng xe được truyền đạt bằng bản vẽ tay, mẫu gỗ và đất sét, và mỗi lần sao chép lại sai lệch một chút.</p>
+
+<div class="timeline">
+  <div><b>1912</b>: Nhà toán học Nga Sergei Bernstein đưa ra một họ đa thức mới để chứng minh định lý xấp xỉ Weierstrass (mọi hàm liên tục trên một đoạn đều xấp xỉ được bằng đa thức). Lập luận của ông dựa trên xác suất của việc tung đồng xu. Gần 60 năm sau, các đa thức này mới gặp lại đường cong Bézier.</div>
+  <div><b>1959</b>: Paul de Casteljau, một nhà toán học trẻ vừa vào làm ở hãng <b>Citroën</b>, nghĩ ra cách dựng đường cong bằng nội suy lặp lại (mục 1). Citroën coi đây là bí mật công nghiệp, nên các báo cáo của ông chỉ lưu hành nội bộ suốt nhiều năm.</div>
+  <div><b>Những năm 1960</b>: Ở hãng đối thủ <b>Renault</b>, kỹ sư Pierre Bézier độc lập phát triển cùng loại đường cong cho hệ thống thiết kế và gia công UNISURF. Ông xuất bản và giới thiệu công trình rộng rãi, nên tên ông được gắn với đường cong. Tên de Casteljau được gắn với thuật toán dựng hình.</div>
+  <div><b>1972 – 1974</b>: A. Robin Forrest chỉ ra rằng đường cong của Bézier viết được gọn gàng bằng đa thức Bernstein. William Gordon và Richard Riesenfeld nối chúng với lý thuyết B-spline. Ngành <b>thiết kế hình học có máy tính hỗ trợ</b> (CAGD) hình thành.</div>
+  <div><b>1984</b>: Adobe ra mắt ngôn ngữ mô tả trang <b>PostScript</b>. Mọi đường cong, kể cả nét chữ của phông Type 1, đều là Bézier bậc ba. Từ đây Bézier đi vào ngành in, rồi vào phần mềm vẽ như Illustrator với công cụ "bút".</div>
+  <div><b>1991</b>: Apple đưa phông <b>TrueType</b> vào hệ điều hành. TrueType dùng Bézier bậc hai, rẻ hơn khi tính toán trên máy tính thời đó.</div>
+  <div><b>2001 – nay</b>: Chuẩn đồ hoạ web <b>SVG</b> có lệnh <code>Q</code> (bậc hai) và <code>C</code> (bậc ba). CSS dùng <code>cubic-bezier(…)</code> để mô tả nhịp của hoạt hình (mục 7). Ngày nay đường cong Bézier có mặt trong gần như mọi phần mềm đồ hoạ, phông chữ và giao diện.</div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+Một câu hỏi lịch sử thú vị: tại sao đường cong của de Casteljau ra đời trước, mà lại mang tên Bézier? Câu trả lời nằm ở chữ "bí mật công nghiệp". Mãi tới những năm 1970, khi các nhà nghiên cứu tìm lại các báo cáo nội bộ của Citroën, công lao của de Casteljau mới được công nhận. Đến lúc đó, cái tên "đường cong Bézier" đã quá quen thuộc.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Từ hình học tới công thức: đa thức Bernstein</h2>
+
+<p>Khai triển thuật toán de Casteljau bậc 2 ra:</p>
+<div class="eq">
+$$\cB(\ct)=(1-\ct)\big[(1-\ct)\cP0+\ct\,\cP1\big]+\ct\big[(1-\ct)\cP1+\ct\,\cP2\big]=(1-\ct)^2\cP0+2\ct(1-\ct)\cP1+\ct^2\cP2$$
+</div>
+<p>Các hệ số $(1-\ct)^2,\ 2\ct(1-\ct),\ \ct^2$ chính là ba số hạng khi khai triển $\big((1-\ct)+\ct\big)^2$. Tổng quát cho bậc $n$:</p>
+<div class="eq"><span class="tag">đường cong Bézier bậc n</span>
+$$\cB(\ct)=\sum_{i=0}^{n} b_{i,n}(\ct)\,\cP{i},\qquad b_{i,n}(\ct)=\binom{n}{i}\,\ct^{\,i}\,(1-\ct)^{n-i}$$
+</div>
+<p>Các hàm $b_{i,n}$ gọi là <b>đa thức Bernstein</b>. Với bậc ba, dạng hay gặp nhất:</p>
+<div class="eq"><span class="tag">bậc 3</span>
+$$\cB(\ct)=(1-\ct)^3\cP0+3\ct(1-\ct)^2\cP1+3\ct^2(1-\ct)\cP2+\ct^3\cP3$$
+</div>
+<p>Có thể hiểu $\cB(\ct)$ là một <b>trung bình có trọng số</b> của các điểm điều khiển, với trọng số thay đổi theo $\ct$. Ba tính chất của trọng số giải thích gần như mọi thứ về đường cong:</p>
+<ol class="steps">
+<li><b>Không âm:</b> $b_{i,n}(\ct)\ge0$ với mọi $\ct\in[0,1]$.</li>
+<li><b>Tổng bằng 1:</b> $\sum_i b_{i,n}(\ct)=\big((1-\ct)+\ct\big)^n=1$, theo nhị thức Newton. Vì vậy đường cong nằm trọn trong <b>bao lồi</b> của các điểm điều khiển (hình đa giác nhỏ nhất chứa chúng), và khi xoay, co giãn hay tịnh tiến các điểm điều khiển thì đường cong cũng biến đổi theo đúng như vậy.</li>
+<li><b>Mỗi trọng số đạt lớn nhất tại $\ct=i/n$:</b> điểm $\cP{i}$ có ảnh hưởng mạnh nhất lên đoạn đường cong quanh vị trí đó.</li>
+</ol>
+
+<div class="widget" id="w-bern">
+  <div class="widget-head"><span class="widget-title">Trọng số của từng điểm</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Bên trái là đồ thị các đa thức Bernstein $b_{i,n}(t)$, bên phải là đường cong. Kéo vạch dọc trên đồ thị để đổi $t$. Bán kính mỗi vòng tròn quanh điểm điều khiển tỉ lệ với trọng số của nó, và thanh màu bên dưới cho thấy các trọng số luôn cộng lại bằng 1.</p>
+  <canvas id="bern-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn" data-bn="2">Bậc 2</button>
+    <button class="btn on" data-bn="3">Bậc 3</button>
+    <button class="btn" data-bn="4">Bậc 4</button>
+    <button class="btn" data-bn="6">Bậc 6</button>
+  </div>
+</div>
+
+<div class="callout key"><div class="icon">🎲</div><div>
+<b>Đồng xu của Bernstein.</b> Tung $n$ lần một đồng xu có xác suất ra mặt ngửa là $\ct$. Xác suất được đúng $i$ lần ngửa là $\binom{n}{i}\ct^{\,i}(1-\ct)^{n-i}=b_{i,n}(\ct)$. Vậy $\cB(\ct)$ là <b>vị trí trung bình</b> nếu ta đứng ở $\cP{i}$ mỗi khi được $i$ lần ngửa. Bernstein dùng đúng ý này năm 1912: khi $n$ lớn, số lần ngửa tập trung quanh $n\ct$, nên đa thức của ông bám sát hàm số cần xấp xỉ.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Đạo hàm và tích phân</h2>
+
+<h3 id="s4-1">4.1 Đạo hàm của một đường Bézier là một đường Bézier</h3>
+<p>Coi $\ct$ là thời gian, $\cB(\ct)$ là vị trí của một chiếc xe. Lấy đạo hàm từng số hạng của công thức Bernstein rồi gom lại, ta được một kết quả rất gọn:</p>
+<div class="eq"><span class="tag">vận tốc</span>
+$$\cBd(\ct)=n\sum_{i=0}^{n-1} b_{i,n-1}(\ct)\,\big(\cP{i+1}-\cP{i}\big)$$
+</div>
+<p>Vận tốc là một đường Bézier <b>bậc $n-1$</b> với các "điểm điều khiển" $n(\cP{i+1}-\cP{i})$, tức các cạnh của đa giác điều khiển nhân với $n$. Đường cong này gọi là <b>đồ thị vận tốc</b> (hodograph). Hai hệ quả quan trọng:</p>
+<ul>
+<li>$\cBd(0)=n(\cP1-\cP0)$ và $\cBd(1)=n(\cP{n}-\cP{n-1})$: <b>tiếp tuyến tại hai đầu</b> nằm dọc theo cạnh đầu và cạnh cuối của đa giác điều khiển. Trong phần mềm vẽ, đó là hai "tay cầm" bạn kéo khi dùng công cụ bút.</li>
+<li>Lấy đạo hàm lần nữa, $\cB''(\ct)=n(n-1)\sum_i b_{i,n-2}(\ct)\,(\cP{i+2}-2\cP{i+1}+\cP{i})$, cho ta gia tốc và <b>độ cong</b> $\kappa=\dfrac{|x'y''-y'x''|}{(x'^2+y'^2)^{3/2}}$.</li>
+</ul>
+
+<details class="proof"><summary>Chứng minh công thức đạo hàm</summary>
+<p>Đạo hàm một đa thức Bernstein: $\dfrac{d}{dt}b_{i,n}(t)=n\big(b_{i-1,n-1}(t)-b_{i,n-1}(t)\big)$, với quy ước $b_{-1,n-1}=b_{n,n-1}=0$. Thật vậy,</p>
+$$\frac{d}{dt}\binom{n}{i}t^i(1-t)^{n-i}=\binom{n}{i}\big[i\,t^{i-1}(1-t)^{n-i}-(n-i)\,t^i(1-t)^{n-i-1}\big],$$
+<p>và $\binom{n}{i}i=n\binom{n-1}{i-1}$, $\binom{n}{i}(n-i)=n\binom{n-1}{i}$. Thay vào $\sum_i b_{i,n}'(t)\,P_i$ rồi đổi chỉ số ở tổng thứ nhất:</p>
+$$B'(t)=n\sum_{i=1}^{n}b_{i-1,n-1}P_i-n\sum_{i=0}^{n-1}b_{i,n-1}P_i=n\sum_{i=0}^{n-1}b_{i,n-1}(t)\,(P_{i+1}-P_i).$$
+</details>
+
+<h3 id="s4-2">4.2 Tích phân: một kết quả đẹp và một bài toán khó</h3>
+<p>Tích phân của mỗi đa thức Bernstein trên $[0,1]$ đều bằng nhau:</p>
+<div class="eq"><span class="tag">tích phân Bernstein</span>
+$$\int_0^1 b_{i,n}(\ct)\,d\ct=\binom{n}{i}\frac{i!\,(n-i)!}{(n+1)!}=\frac{1}{n+1}\qquad\text{với mọi } i$$
+</div>
+<p>(dùng tích phân Beta $\int_0^1 t^a(1-t)^b\,dt=\frac{a!\,b!}{(a+b+1)!}$). Hệ quả: <b>vị trí trung bình theo thời gian</b> của điểm chạy trên đường cong đúng bằng trọng tâm của các điểm điều khiển, $\int_0^1\cB(\ct)\,d\ct=\frac{1}{n+1}\sum_i\cP{i}$.</p>
+<p><b>Diện tích</b> cũng tính chính xác được. Theo công thức Green, diện tích miền giới hạn bởi đường cong và dây cung $\cP{n}\to\cP0$ là $\frac12\int_0^1(x\,y'-y\,x')\,d\ct$ (dây cung không đóng góp gì vì nó đi qua gốc toạ độ khi ta đặt $\cP0$ làm gốc). Biểu thức dưới dấu tích phân là một đa thức, nên kết quả là một biểu thức đại số của toạ độ các điểm điều khiển.</p>
+<p><b>Độ dài</b> thì khác hẳn:</p>
+<div class="eq"><span class="tag">độ dài</span>
+$$L=\int_0^1\big|\cBd(\ct)\big|\,d\ct=\int_0^1\sqrt{x'(\ct)^2+y'(\ct)^2}\;d\ct$$
+</div>
+<p>Với bậc 2, biểu thức dưới căn là đa thức bậc 2 và tích phân có công thức đóng (dính logarit). Với bậc 3, dưới căn là đa thức bậc 4, và nói chung tích phân này <b>không biểu diễn được bằng các hàm sơ cấp</b> (nó thuộc loại tích phân elliptic). Các phần mềm phải tính gần đúng, thường bằng phương pháp cầu phương Gauss–Legendre: chỉ cần vài điểm lấy mẫu mà sai số đã rất nhỏ.</p>
+
+<div class="widget" id="w-deriv">
+  <div class="widget-head"><span class="widget-title">Vận tốc, độ dài, diện tích</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Bên trái: đường cong, vector vận tốc $B'(t)$ (tím) và phần diện tích giữa đường cong với dây cung. Bên phải: đồ thị vận tốc, chính là một đường Bézier bậc hai có các điểm điều khiển $3(P_{i+1}-P_i)$. Kéo các điểm điều khiển. Thanh trượt $m$ chia đường cong thành $m$ đoạn thẳng để ước lượng độ dài.</p>
+  <canvas id="deriv-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn primary" id="w3-play">⏸ Dừng</button>
+    <label class="lab" style="--c:var(--c3)">$m$ <input type="range" id="w3-m" min="1" max="40" step="1" value="4"><output id="w3-m-out"></output></label>
+  </div>
+  <div class="readout" id="w3-read"></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Ghép nhiều đoạn: khi nào thì "trơn"?</h2>
+
+<p>Một đường Bézier bậc cao rất khó điều khiển: kéo một điểm thì cả đường cong đều thay đổi. Vì vậy trong thực tế người ta ghép nhiều đoạn <b>bậc ba</b> nối đuôi nhau, gọi là đường <b>spline</b> Bézier. Chỗ nối giữa đoạn $\cP0\cP1\cP2\cP3$ và đoạn $Q_0Q_1Q_2Q_3$ có ba mức độ trơn:</p>
+<ul>
+<li><b>$C^0$ (liền nét):</b> $Q_0=\cP3$. Hai đoạn chạm nhau nhưng có thể tạo thành góc nhọn.</li>
+<li><b>$G^1$ (liền tiếp tuyến):</b> thêm điều kiện $\cP2,\cP3,Q_1$ thẳng hàng. Mắt nhìn thấy trơn. Trong Illustrator, đây là "điểm neo trơn" với hai tay cầm thẳng hàng nhưng có thể dài khác nhau.</li>
+<li><b>$C^1$ (liền vận tốc):</b> thêm điều kiện $Q_1-Q_0=\cP3-\cP2$, tức hai tay cầm dài bằng nhau. Theo mục 4, vận tốc ở cuối đoạn đầu và đầu đoạn sau bằng nhau, nên một vật chạy dọc đường cong không bị giật.</li>
+</ul>
+<p>Còn mức $C^2$ (liền gia tốc) nữa, quan trọng với đường ray tàu và mặt xe ô tô: phản chiếu ánh sáng trên thân xe chỉ mượt khi độ cong biến thiên liên tục. Đòi hỏi này dẫn tới B-spline, phần mở rộng tự nhiên của Bézier.</p>
+
+<div class="widget" id="w-join">
+  <div class="widget-head"><span class="widget-title">Công cụ "bút": ghép hai đoạn</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Hai đoạn bậc ba nối nhau ở điểm neo giữa. Kéo bất kỳ điểm nào. Ở chế độ $G^1$ và $C^1$, khi bạn kéo một tay cầm, tay cầm bên kia tự điều chỉnh để giữ điều kiện. Đồ thị nhỏ bên dưới là độ lớn vận tốc dọc theo đường: ở chế độ $C^0$ và $G^1$ nó nhảy bậc tại điểm nối.</p>
+  <canvas id="join-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-jm="c0">$C^0$: chỉ liền nét</button>
+    <button class="btn" data-jm="g1">$G^1$: liền tiếp tuyến</button>
+    <button class="btn on" data-jm="c1">$C^1$: liền vận tốc</button>
+    <label class="ck"><input type="checkbox" id="w4-comb" checked> Vẽ "lược" độ cong</label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Chia đôi đường cong và cách máy tính vẽ nó</h2>
+
+<p>Thuật toán de Casteljau còn cho một món quà nữa. Dựng tam giác nội suy tại một giá trị $\ct$, thì:</p>
+<ul>
+<li>các điểm ở <b>cạnh trái</b> tam giác ($\cP0$, điểm đầu tiên của mỗi tầng, …, $\cB(\ct)$) là các điểm điều khiển của <b>phần đường cong từ 0 tới $\ct$</b>;</li>
+<li>các điểm ở <b>cạnh phải</b> ($\cB(\ct)$, …, điểm cuối của mỗi tầng, $\cP{n}$) là các điểm điều khiển của <b>phần còn lại</b>.</li>
+</ul>
+<p>Mỗi lần chia đôi, đa giác điều khiển của các mảnh bám sát đường cong hơn, và khoảng cách giữa chúng giảm khoảng 4 lần. Sau vài lần chia, các đa giác đã gần như thẳng. Máy tính lúc đó chỉ việc vẽ chúng như những đoạn thẳng. Đây là cách nhiều thư viện đồ hoạ "làm phẳng" (flatten) đường cong trước khi tô màu lên màn hình.</p>
+<p>Tính chất bao lồi (mục 3) giúp các phép tính khác nhanh hơn. Muốn biết hai đường cong có cắt nhau không, trước hết kiểm tra hai bao lồi. Nếu hai bao lồi tách rời thì chắc chắn không cắt. Nếu không, chia đôi và kiểm tra tiếp.</p>
+
+<div class="widget" id="w-sub">
+  <div class="widget-head"><span class="widget-title">Chia đôi liên tiếp</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Mỗi lần chia, mỗi mảnh được thay bằng hai mảnh nhỏ với đa giác điều khiển riêng (các màu xen kẽ). Thanh "vị trí cắt" chọn chỗ cắt lần đầu tiên. Số bên phải là khoảng cách lớn nhất từ các đa giác điều khiển tới đường cong thật.</p>
+  <canvas id="sub-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">số lần chia <input type="range" id="w5-k" min="0" max="6" step="1" value="1"><output id="w5-k-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">vị trí cắt <input type="range" id="w5-t" min="0.1" max="0.9" step="0.01" value="0.5"><output id="w5-t-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Bézier quanh ta</h2>
+
+<h3 id="s7-1">7.1 Nhịp của chuyển động: <code>cubic-bezier</code> trong CSS</h3>
+<p>Khi một nút bấm trượt ra hay một cửa sổ mở lên, tốc độ của nó thay đổi theo một <b>hàm nhịp</b> (easing): chậm lúc đầu, nhanh ở giữa, êm lúc cuối. CSS mô tả hàm này bằng một đường Bézier bậc ba với $\cP0=(0,0)$ và $\cP3=(1,1)$: trục ngang là thời gian, trục dọc là tiến độ. Bạn chỉ cần cho hai điểm giữa: <code>cubic-bezier(x₁, y₁, x₂, y₂)</code>. Để biết ở thời điểm $x$ thì tiến độ là bao nhiêu, trình duyệt phải giải phương trình bậc ba $x(\ct)=x$ để tìm $\ct$, rồi mới tính $y(\ct)$.</p>
+
+<div class="widget" id="w-ease">
+  <div class="widget-head"><span class="widget-title">Trình chỉnh nhịp cubic-bezier</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Kéo hai tay cầm (toạ độ ngang bị giới hạn trong $[0,1]$ như CSS quy định, toạ độ dọc thì không, nên có thể tạo hiệu ứng "nảy"). Quả bóng bên phải chuyển động theo đúng nhịp này. Quả bóng mờ đi đều để so sánh.</p>
+  <canvas id="ease-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-ez="0,0,1,1">linear</button>
+    <button class="btn on" data-ez="0.25,0.1,0.25,1">ease</button>
+    <button class="btn" data-ez="0.42,0,1,1">ease-in</button>
+    <button class="btn" data-ez="0,0,0.58,1">ease-out</button>
+    <button class="btn" data-ez="0.42,0,0.58,1">ease-in-out</button>
+    <button class="btn" data-ez="0.34,1.56,0.64,1">nảy</button>
+  </div>
+  <div class="readout"><code id="w6-css"></code></div>
+</div>
+
+<h3 id="s7-2">7.2 Những chỗ khác</h3>
+<ul>
+<li><b>Phông chữ:</b> nét chữ trong phông TrueType là Bézier bậc hai, trong phông PostScript/OpenType CFF là bậc ba. Khi phóng to một chữ trên màn hình, máy tính vẽ lại đường cong ở độ phân giải mới, nên chữ không bao giờ bị vỡ hạt.</li>
+<li><b>SVG và phần mềm vẽ:</b> lệnh <code>M 10 80 C 40 10, 65 10, 95 80</code> trong SVG vẽ một đường bậc ba. Công cụ bút trong Illustrator, Figma, Inkscape, Photoshop đều tạo ra chuỗi các đoạn như vậy.</li>
+<li><b>Thiết kế công nghiệp:</b> mặt cong thân xe, cánh máy bay, vỏ điện thoại dùng <b>mặt Bézier</b> và NURBS, là phiên bản hai tham số $(u,v)$ của cùng một ý tưởng.</li>
+<li><b>Hoạt hình và trò chơi:</b> quỹ đạo camera, đường bay của nhân vật, đường cong khung hình chính (keyframe) trong After Effects hay Blender.</li>
+<li><b>Robot và xe tự lái:</b> quỹ đạo chuyển động thường là các đoạn Bézier hoặc spline nối trơn, để vận tốc và gia tốc biến thiên liên tục.</li>
+</ul>
+
+<div class="callout warn"><div class="icon">⭕</div><div>
+<b>Giới hạn: Bézier không vẽ được đường tròn.</b> Đường Bézier là đa thức, còn đường tròn thì không có tham số hoá nào bằng đa thức. Người ta xấp xỉ một phần tư đường tròn bán kính 1 bằng đoạn bậc ba có tay cầm dài $k=\tfrac43\big(\sqrt2-1\big)\approx0{,}5523$. Sai số lớn nhất chỉ khoảng 0,027% bán kính, đủ để mắt không phân biệt được. Muốn vẽ đúng tuyệt đối thì cần <b>Bézier hữu tỉ</b> (thêm trọng số cho từng điểm), cơ sở của NURBS.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>Đường Bézier bậc hai với $P_0=(0,0)$, $P_1=(1,2)$, $P_2=(2,0)$. Điểm cao nhất của nó cao bao nhiêu?</summary>
+<p>$y(t)=2\cdot2t(1-t)=4t(1-t)$, lớn nhất tại $t=\tfrac12$ với $y=1$. Điểm cao nhất chỉ cao bằng <b>một nửa</b> điểm điều khiển $P_1$. Đường cong bị $P_1$ kéo về phía nó, nhưng không chạm tới.</p></details>
+
+<details><summary>Vì sao đường cong luôn nằm trong bao lồi của các điểm điều khiển?</summary>
+<p>Vì $B(t)$ là tổ hợp của các $P_i$ với trọng số không âm có tổng bằng 1 (mục 3). Một tổ hợp như vậy luôn nằm trong bao lồi, giống như trọng tâm của một hệ vật nặng luôn nằm trong vùng chứa các vật.</p></details>
+
+<details><summary>Một đoạn bậc ba có $P_0=(0,0)$, $P_1=(1,0)$. Vận tốc tại $t=0$ là bao nhiêu?</summary>
+<p>$B'(0)=3(P_1-P_0)=(3,0)$. Tay cầm dài 1 cho vận tốc 3 lần độ dài ấy. Đây là lý do khi kéo dài tay cầm trong phần mềm vẽ, đường cong "lao" ra xa hơn trước khi uốn.</p></details>
+
+<details><summary>Tính $\int_0^1 3t^2(1-t)\,dt$ theo hai cách.</summary>
+<p>Cách trực tiếp: $\int_0^1(3t^2-3t^3)\,dt=1-\tfrac34=\tfrac14$. Cách nhanh: đây là $b_{2,3}(t)$, và mọi đa thức Bernstein bậc 3 đều có tích phân $\tfrac{1}{3+1}=\tfrac14$.</p></details>
+
+<details><summary>Trong CSS, <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> làm vật chuyển động thế nào?</summary>
+<p>Vì $y_1=1{,}56&gt;1$, đồ thị tiến độ vượt quá 1 trước khi quay về 1. Vật chạy quá vị trí đích một chút rồi lùi lại, tạo cảm giác "nảy". Toạ độ $x$ phải nằm trong $[0,1]$ để thời gian luôn tiến về phía trước, còn $y$ thì được tự do.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Đường Bézier được dựng bằng nội suy tuyến tính lặp lại giữa các điểm điều khiển (de Casteljau).</li>
+<li>Công thức: $B(t)=\sum\binom{n}{i}t^i(1-t)^{n-i}P_i$. Trọng số Bernstein không âm, tổng bằng 1, nên đường cong nằm trong bao lồi.</li>
+<li>Đạo hàm là đường Bézier bậc thấp hơn một bậc. Tiếp tuyến ở hai đầu nằm dọc cạnh đầu và cạnh cuối của đa giác điều khiển.</li>
+<li>Mỗi đa thức Bernstein bậc $n$ có tích phân $\frac{1}{n+1}$. Diện tích tính chính xác được, còn độ dài của đường bậc ba thì phải tính gần đúng.</li>
+<li>Ghép nhiều đoạn bậc ba với điều kiện $G^1$ hoặc $C^1$ cho đường cong trơn. Chia đôi bằng de Casteljau giúp máy tính vẽ, cắt và kiểm tra va chạm.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../cycloid/index.html"><small>← Bài trước</small>Đường cycloid</a>
+  <a href="../gamma/index.html" style="text-align:right"><small>Đọc tiếp →</small>Hàm Gamma</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>S. N. Bernstein, “Démonstration du théorème de Weierstrass fondée sur le calcul des probabilités”, <em>Communications de la Société Mathématique de Kharkov</em> 13 (1912), 1–2. (Đa thức Bernstein; mục 3.)</li>
+<li>P. de Casteljau, <em>Outillages méthodes calcul</em>, báo cáo nội bộ, André Citroën Automobiles, Paris, 1959. (Thuật toán de Casteljau; mục 1.)</li>
+<li>P. Bézier, <em>Numerical Control: Mathematics and Applications</em>, John Wiley &amp; Sons, 1972. (Hệ UNISURF ở Renault; mục 2.)</li>
+<li>A. R. Forrest, “Interactive interpolation and approximation by Bézier polynomials”, <em>The Computer Journal</em> 15(1) (1972), 71–79. <a href="https://doi.org/10.1093/comjnl/15.1.71">doi:10.1093/comjnl/15.1.71</a></li>
+<li>W. J. Gordon, R. F. Riesenfeld, “Bernstein–Bézier methods for the computer-aided design of free-form curves and surfaces”, <em>Journal of the ACM</em> 21(2) (1974), 293–310. <a href="https://doi.org/10.1145/321812.321824">doi:10.1145/321812.321824</a></li>
+<li>G. Farin, <em>Curves and Surfaces for CAGD: A Practical Guide</em>, 5th ed., Morgan Kaufmann, 2002. (De Casteljau, Bernstein, đạo hàm, chia đôi, độ trơn; mục 3–6.)</li>
+<li>G. Farin, “A history of curves and surfaces in CAGD”, trong <em>Handbook of Computer Aided Geometric Design</em>, Elsevier, 2002, 1–21. (Lịch sử; mục 2.)</li>
+<li>R. T. Farouki, “The Bernstein polynomial basis: a centennial retrospective”, <em>Computer Aided Geometric Design</em> 29(6) (2012), 379–419. <a href="https://doi.org/10.1016/j.cagd.2012.03.001">doi:10.1016/j.cagd.2012.03.001</a></li>
+<li>Adobe Systems, <em>PostScript Language Reference Manual</em>, Addison-Wesley, 1985. (Lệnh <code>curveto</code>, phông Type 1.)</li>
+<li>W3C, <em>Scalable Vector Graphics (SVG) 1.1</em>, mục “Paths”; <em>CSS Easing Functions Level 1</em>, mục “cubic-bezier()”. (Mục 7.)</li>
+</ol>
+
+<footer class="page">
+Đường cong trong các mô phỏng được vẽ bằng chính thuật toán de Casteljau. Độ dài "chính xác" được tính bằng cầu phương Gauss–Legendre trên nhiều đoạn con, còn diện tích được tích phân chính xác vì biểu thức dưới dấu tích phân là đa thức.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

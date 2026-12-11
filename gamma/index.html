@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="gamma" data-page="gamma">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Hàm Gamma · giải thích trực quan">
+<meta property="og:description" content="Giai thừa của một nửa bằng bao nhiêu? Từ thư của Euler năm 1729 đến công thức Stirling, quả cầu nhiều chiều và đạo hàm cấp phân số, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/gamma/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/gamma.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hàm Gamma · giải thích trực quan">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hàm Gamma · giải thích trực quan</title>
+<meta name="description" content="Hàm Gamma: mở rộng giai thừa cho số thực, lịch sử từ Euler, tích phân và đạo hàm, Γ(1/2) = √π, giá trị âm và cực, định lý Bohr–Mollerup, công thức Stirling, thể tích quả cầu n chiều, đạo hàm cấp phân số, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="gamma.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="gamma.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../fourier-transform/index.html">Bài liên quan: Biến đổi Fourier →</a>
+  <h4>Hàm Gamma</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích · Hàm đặc biệt</p>
+  <h1>Hàm Gamma</h1>
+  <p class="lead">$3!=6$ và $4!=24$, nhưng "giai thừa của một nửa" bằng bao nhiêu? Câu hỏi tưởng như vô nghĩa ấy dẫn Euler tới một trong những hàm số quan trọng nhất của toán học. Nó có mặt trong xác suất, vật lý, thống kê, và trả lời được cả những câu hỏi lạ như "quả cầu 5 chiều to bao nhiêu".</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="gamma" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Đồ thị Γ(x): đi qua mọi giai thừa Γ(n+1) = n!, vọt lên vô cùng tại 0, −1, −2, … và đổi dấu giữa các điểm ấy.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Nối các chấm n! bằng đường cong trơn</span><span class="arr">→</span>
+    <span class="box">Tích phân Euler: Γ(x+1) = x·Γ(x)</span><span class="arr">→</span>
+    <span class="box">Γ(½) = √π, giá trị âm, cực</span><span class="arr">→</span>
+    <span class="box">Lồi logarit ⇒ duy nhất</span><span class="arr">→</span>
+    <span class="box">Stirling, quả cầu n chiều, đạo hàm cấp ½</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-gam">hàm Γ</span> ·
+<span class="sym sym-xx">biến x</span> ·
+<span class="sym sym-fac">giai thừa n!</span> ·
+<span class="sym sym-ig">hàm dưới dấu tích phân tˣ⁻¹e⁻ᵗ</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> giai thừa $n!=1\cdot2\cdots n$, hàm mũ $e^{x}$ và logarit $\ln x$, đạo hàm và tích phân cơ bản, tích phân từng phần. Phần tích phân Gauss có dùng đổi sang toạ độ cực, nhưng sẽ được giải thích.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Nối các chấm giai thừa</h2>
+
+<p>Giai thừa chỉ định nghĩa cho số tự nhiên: $0!=1$, $1!=1$, $2!=2$, $3!=6$, $4!=24$, … Vẽ chúng lên mặt phẳng, ta được một dãy chấm rời rạc tăng rất nhanh. Câu hỏi: có <b>đường cong trơn</b> nào đi qua tất cả các chấm ấy không? Và nếu có, nó cho $\left(\tfrac12\right)!$ bằng bao nhiêu?</p>
+<p>Câu trả lời đầu tiên là: <b>có vô số đường như vậy</b>. Lấy một đường bất kỳ, cộng thêm $c\sin(\pi x)$, một hàm bằng 0 tại mọi số nguyên, là được đường khác vẫn đi qua mọi chấm. Vậy câu hỏi đúng phải là: đường nào là <b>tự nhiên nhất</b>? Phải thêm điều kiện gì để chỉ còn đúng một đường?</p>
+
+<div class="widget" id="w-dots">
+  <div class="widget-head"><span class="widget-title">Những đường cong đi qua mọi n!</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Các chấm là $n!$ với $n=0,1,\dots,4$. Đường cam là hàm Gamma (dịch một đơn vị: $x!=\Gamma(x+1)$). Thanh trượt $c$ nhân thêm "nhiễu" $1+c\sin(\pi x)$, vẫn đi qua mọi chấm. Đồ thị nhỏ bên phải vẽ logarit của đường cong và tô đỏ chỗ nó cong xuống (không lồi). Với Gamma ($c=0$) không có chỗ đỏ nào. Đây là chìa khoá của mục 5.</p>
+  <canvas id="dots-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">$x$ <input type="range" id="w1-x" min="0" max="5" step="0.01" value="0.5"><output id="w1-x-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">$c$ <input type="range" id="w1-c" min="-0.6" max="0.6" step="0.01" value="0"><output id="w1-c-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Từ thư tay của Euler đến hàm Γ</h2>
+
+<p>Hàm Gamma được sinh ra qua thư từ. Thế kỷ 18 chưa có tạp chí khoa học theo nghĩa ngày nay, các nhà toán học trao đổi kết quả qua những lá thư dài.</p>
+
+<div class="timeline">
+  <div><b>1729</b>: Christian Goldbach đặt câu hỏi nội suy giai thừa. Tháng 10/1729, Daniel Bernoulli và Leonhard Euler (khi ấy 22 tuổi, đang ở St. Petersburg) gần như cùng lúc gửi cho ông lời giải dưới dạng <b>tích vô hạn</b>.</div>
+  <div><b>Tháng 1/1730</b>: Trong thư tiếp theo, Euler tìm ra dạng <b>tích phân</b>, tiền thân của định nghĩa dùng ngày nay. Ông nhận ra $\left(\tfrac12\right)!$ dính tới $\sqrt\pi$, tức tới diện tích hình tròn, và rất ngạc nhiên vì điều đó.</div>
+  <div><b>1730</b>: James Stirling công bố công thức gần đúng cho $n!$ với $n$ lớn, hoàn thiện một kết quả của Abraham de Moivre (mục 6).</div>
+  <div><b>Khoảng 1809 – 1811</b>: Adrien-Marie Legendre đặt tên chữ cái Hy Lạp <b>Γ</b> và quy ước $\Gamma(n)=(n-1)!$, lệch một đơn vị so với giai thừa. Quy ước này gây phiền cho học sinh suốt hai thế kỷ, nhưng vẫn là chuẩn ngày nay.</div>
+  <div><b>1812</b>: Carl Friedrich Gauss nghiên cứu cùng hàm này dưới tên $\Pi(x)=x!$ và chứng minh công thức nhân của nó. Ký hiệu của Gauss gọn hơn, nhưng ký hiệu của Legendre thắng.</div>
+  <div><b>1856</b>: Karl Weierstrass viết $1/\Gamma$ thành một tích vô hạn, cho thấy $1/\Gamma$ là một hàm "đẹp" xác định trên toàn mặt phẳng phức, chỉ bằng 0 tại $0,-1,-2,\dots$ (mục 4).</div>
+  <div><b>1887</b>: Otto Hölder chứng minh Γ không thoả mãn <b>bất kỳ</b> phương trình vi phân đại số nào. Nó thực sự là một hàm "mới", không thể xây từ các hàm quen thuộc.</div>
+  <div><b>1922</b>: Harald Bohr và Johannes Mollerup chứng minh định lý trả lời dứt điểm câu hỏi ở mục 1: Γ là hàm <b>duy nhất</b> nội suy giai thừa mà có logarit lồi (mục 5). Emil Artin biến định lý này thành nền tảng cho cả lý thuyết trong cuốn sách nhỏ năm 1931.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Tích phân Euler</h2>
+
+<h3 id="s3-1">3.1 Định nghĩa</h3>
+<p>Với $\cx&gt;0$, hàm Gamma được định nghĩa bằng một tích phân suy rộng:</p>
+<div class="eq"><span class="tag">tích phân Euler</span>
+$$\cG(\cx)=\int_0^{\infty}\cig\,dt$$
+</div>
+<p>Tích phân hội tụ vì ở gần $t=0$, $t^{x-1}$ chỉ "nổ" chậm như $1/t^{1-x}$ với $1-x&lt;1$, còn ở xa thì $e^{-t}$ giảm nhanh hơn mọi luỹ thừa của $t$. Hàm dưới dấu tích phân là một "ngọn đồi" đạt đỉnh tại $t=\cx-1$ (khi $\cx&gt;1$). Diện tích dưới ngọn đồi ấy chính là $\cG(\cx)$.</p>
+
+<h3 id="s3-2">3.2 Tích phân từng phần cho ra giai thừa</h3>
+<p>Đặt $u=t^{x}$, $dv=e^{-t}dt$, ta có $du=x\,t^{x-1}dt$, $v=-e^{-t}$:</p>
+<div class="eq"><span class="tag">phương trình hàm</span>
+$$\cG(\cx+1)=\int_0^\infty t^{x}e^{-t}\,dt=\Big[-t^{x}e^{-t}\Big]_0^{\infty}+\cx\int_0^\infty t^{x-1}e^{-t}\,dt=\cx\,\cG(\cx)$$
+</div>
+<p>Số hạng trong ngoặc vuông bằng 0 ở cả hai đầu. Cùng với $\cG(1)=\int_0^\infty e^{-t}dt=1$, ta suy ra ngay</p>
+<div class="eq"><span class="tag">giai thừa</span>
+$$\cG(2)=1\cdot\cG(1)=1,\quad \cG(3)=2\cdot\cG(2)=2,\quad\dots,\quad \cG(n+1)=n\cdot\cG(n)=\cfac{n}$$
+</div>
+<p>Phương trình $\cG(\cx+1)=\cx\cG(\cx)$ chính là "$n!=n\cdot(n-1)!$", nhưng đúng với mọi số thực dương $\cx$, không riêng số nguyên.</p>
+
+<div class="widget" id="w-int">
+  <div class="widget-head"><span class="widget-title">Diện tích dưới ngọn đồi tˣ⁻¹e⁻ᵗ</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Vùng tô màu có diện tích đúng bằng $\Gamma(x)$. Kéo $x$: ngọn đồi dịch sang phải và phình to, đỉnh nằm tại $t=x-1$. Khi $x&lt;1$, hàm dưới dấu tích phân vọt lên vô cùng ở gần $t=0$ nhưng diện tích vẫn hữu hạn. Nét đứt là ngọn đồi của $x+1$: diện tích của nó gấp đúng $x$ lần.</p>
+  <canvas id="int-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">$x$ <input type="range" id="w2-x" min="0.3" max="6" step="0.01" value="2.5"><output id="w2-x-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w2-next" checked> Vẽ ngọn đồi của x + 1</label>
+  </div>
+  <div class="readout" id="w2-read"></div>
+</div>
+
+<h3 id="s3-3">3.3 Đạo hàm của Γ và hằng số Euler</h3>
+<p>Đạo hàm theo $\cx$ dưới dấu tích phân (được phép vì tích phân hội tụ đều trên mỗi đoạn $[a,b]\subset(0,\infty)$), dùng $\frac{d}{dx}t^{x-1}=t^{x-1}\ln t$:</p>
+<div class="eq"><span class="tag">đạo hàm</span>
+$$\cG'(\cx)=\int_0^\infty t^{x-1}\ln t\;e^{-t}\,dt,\qquad \cG''(\cx)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\,dt&gt;0$$
+</div>
+<p>Đạo hàm cấp hai dương, nên Γ <b>lồi</b> trên $(0,\infty)$. Vì $\cG(1)=\cG(2)=1$, hàm phải có một điểm cực tiểu ở giữa: tính số ra được $x_{\min}\approx1{,}46163$ với $\Gamma(x_{\min})\approx0{,}88560$. Tại $\cx=1$, đạo hàm cho một hằng số nổi tiếng:</p>
+<div class="eq"><span class="tag">hằng số Euler–Mascheroni</span>
+$$\cG'(1)=\int_0^\infty \ln t\;e^{-t}\,dt=-\gamma,\qquad \gamma=\lim_{n\to\infty}\Big(1+\tfrac12+\cdots+\tfrac1n-\ln n\Big)\approx0{,}5772$$
+</div>
+<p>Người ta thường dùng <b>hàm digamma</b> $\psi(\cx)=\dfrac{\cG'(\cx)}{\cG(\cx)}=\dfrac{d}{dx}\ln\cG(\cx)$. Lấy đạo hàm logarit của $\cG(x+1)=x\,\cG(x)$ cho $\psi(x+1)=\psi(x)+\frac1x$, nên $\psi(n+1)=-\gamma+1+\frac12+\cdots+\frac1n$: đạo hàm của "giai thừa" là tổng điều hoà.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Giai thừa của một nửa, và của số âm</h2>
+
+<h3 id="s4-1">4.1 Γ(½) = √π</h3>
+<p>Thay $\cx=\tfrac12$ và đổi biến $t=u^2$ ($dt=2u\,du$):</p>
+<div class="eq">
+$$\cG\!\left(\tfrac12\right)=\int_0^\infty t^{-1/2}e^{-t}\,dt=\int_0^\infty \frac{1}{u}\,e^{-u^2}\,2u\,du=\int_{-\infty}^{\infty}e^{-u^2}\,du$$
+</div>
+<p>Đây là <b>tích phân Gauss</b>, chính là diện tích dưới đường cong hình chuông của phân phối chuẩn. Mẹo tính nó là bình phương lên rồi chuyển sang toạ độ cực ($dx\,dy=r\,dr\,d\theta$):</p>
+<div class="eq"><span class="tag">tích phân Gauss</span>
+$$\Big(\int_{-\infty}^{\infty}e^{-x^2}dx\Big)^2=\iint_{\mathbb R^2}e^{-(x^2+y^2)}\,dx\,dy=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}\,r\,dr\,d\theta=2\pi\cdot\tfrac12=\pi$$
+</div>
+<p>Vậy $\Gamma(\tfrac12)=\sqrt\pi$ và $\left(\tfrac12\right)!=\Gamma(\tfrac32)=\tfrac12\sqrt\pi\approx0{,}8862$. Dùng phương trình hàm, mọi "bán nguyên" đều tính được: $\Gamma(n+\tfrac12)=\dfrac{(2n)!}{4^n\,n!}\sqrt\pi$. Số $\pi$, vốn sinh ra từ đường tròn, xuất hiện trong giai thừa vì đường tròn "trốn" bên trong tích phân Gauss.</p>
+
+<h3 id="s4-2">4.2 Đi ngược về số âm</h3>
+<p>Tích phân Euler chỉ hội tụ khi $\cx&gt;0$. Nhưng phương trình hàm viết ngược lại, $\cG(\cx)=\dfrac{\cG(\cx+1)}{\cx}$, cho phép <b>định nghĩa</b> Γ cho số âm: muốn biết $\Gamma(-0{,}5)$, lấy $\Gamma(0{,}5)/(-0{,}5)=-2\sqrt\pi$. Lặp lại nhiều lần, ta phủ được cả trục số, trừ những điểm mà phép chia gặp số 0:</p>
+<ul>
+<li>Tại $\cx=0,-1,-2,\dots$, Γ có <b>cực</b>: giá trị vọt lên $\pm\infty$. Gần $\cx=-n$, $\cG(\cx)\approx\dfrac{(-1)^n}{n!\,(\cx+n)}$. Đây là lý do "giai thừa của số nguyên âm" không tồn tại.</li>
+<li>Giữa hai cực liên tiếp, Γ <b>đổi dấu</b>: âm trên $(-1,0)$, dương trên $(-2,-1)$, âm trên $(-3,-2)$, …</li>
+<li>Hàm nghịch đảo $1/\cG$ thì không có điểm kỳ dị nào: nó chỉ bằng 0 tại các số nguyên không dương.</li>
+</ul>
+<p>Một công thức đẹp nối hai nửa trục số là <b>công thức phản xạ</b> của Euler:</p>
+<div class="eq"><span class="tag">công thức phản xạ</span>
+$$\cG(\cx)\,\cG(1-\cx)=\frac{\pi}{\sin(\pi \cx)}$$
+</div>
+<p>Thay $\cx=\tfrac12$ là ra lại $\Gamma(\tfrac12)^2=\pi$. Các cực của Γ khớp đúng với các nghiệm của $\sin(\pi x)$.</p>
+
+<div class="widget" id="w-real">
+  <div class="widget-head"><span class="widget-title">Γ trên cả trục số</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo điểm $x$ (hoặc thanh trượt) về phía âm. Các mũi tên cho thấy cách tính: nhảy lên từng bước $+1$ cho tới khi vào vùng $x&gt;0$, nơi tích phân Euler hội tụ, rồi chia ngược lại cho $x(x+1)\cdots$. Bật "1/Γ" để thấy hàm nghịch đảo trơn tru, không có cực.</p>
+  <canvas id="real-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">$x$ <input type="range" id="w3-x" min="-4.8" max="4.8" step="0.01" value="-1.5"><output id="w3-x-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w3-inv"> Vẽ 1/Γ(x)</label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Vì sao lại chính là Γ? Định lý Bohr–Mollerup</h2>
+
+<p>Quay lại câu hỏi mục 1: trong vô số đường cong nối các chấm giai thừa, vì sao Γ được chọn? Câu trả lời của Bohr và Mollerup (1922):</p>
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Định lý Bohr–Mollerup.</b> Γ là hàm <b>duy nhất</b> $f:(0,\infty)\to(0,\infty)$ thoả mãn đồng thời ba điều kiện:
+<ol style="margin:6px 0 0">
+<li>$f(1)=1$;</li>
+<li>$f(x+1)=x\,f(x)$ với mọi $x&gt;0$;</li>
+<li>$\ln f$ là hàm <b>lồi</b>.</li>
+</ol>
+</div></div>
+<p>Điều kiện 3 nghĩa là $\ln f$ cong lên đều đặn, không lượn sóng. Các đường "giả" trong widget mục 1 đều vi phạm nó: phần $c\sin(\pi x)$ làm $\ln f$ lúc cong lên lúc cong xuống. Với $c$ rất nhỏ, chỗ cong xuống có thể chưa hiện ra trên đoạn $[0,5]$, nhưng độ cong của $\ln\Gamma$ giảm dần về 0 khi $x$ lớn, nên xét trên cả nửa trục dương thì mọi $c\ne0$ đều làm mất tính lồi. Γ thoả điều kiện này vì $(\ln\Gamma)''(x)=\psi'(x)=\sum_{k=0}^\infty\dfrac{1}{(x+k)^2}&gt;0$.</p>
+
+<details class="proof"><summary>Ý tưởng chứng minh: lồi logarit ép giá trị vào một khe hẹp</summary>
+<p>Giả sử $f$ thoả ba điều kiện, $0&lt;x\le1$ và $n$ là số nguyên dương. Vì $\ln f$ lồi, độ dốc của các dây cung tăng dần. So sánh dây cung trên các đoạn $[n,n+1]$, $[n+1,n+1+x]$ và $[n+1,n+2]$:</p>
+$$\ln n\;\le\;\frac{\ln f(n+1+x)-\ln f(n+1)}{x}\;\le\;\ln(n+1).$$
+<p>Dùng $f(n+1)=n!$ và $f(n+1+x)=(x+n)(x+n-1)\cdots x\,f(x)$ (điều kiện 2), rồi lấy mũ:</p>
+$$\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\;\le\;f(x)\;\le\;\frac{n!\,(n+1)^x}{x(x+1)\cdots(x+n)}.$$
+<p>Tỉ số giữa hai vế ngoài là $\big(\tfrac{n+1}{n}\big)^x\to1$. Vậy $f(x)$ bị kẹp và buộc phải bằng giới hạn</p>
+$$f(x)=\lim_{n\to\infty}\frac{n!\;n^{x}}{x(x+1)\cdots(x+n)},$$
+<p>không còn chỗ cho lựa chọn nào khác. Đây chính là <b>công thức tích của Gauss</b>, và nó cũng là tích vô hạn Euler tìm ra năm 1729. Với $x&gt;1$ thì dùng điều kiện 2 để đưa về $(0,1]$.</p>
+</details>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Công thức Stirling: n! khi n rất lớn</h2>
+
+<p>$70!$ đã lớn hơn $10^{100}$. Muốn biết độ lớn của $n!$ mà không nhân hết các số, ta dùng tích phân Euler và một ý tưởng của Laplace. Viết hàm dưới dấu tích phân thành $t^ne^{-t}=e^{\,n\ln t-t}$. Số mũ $g(t)=n\ln t-t$ lớn nhất tại $t=n$, với $g''(n)=-1/n$. Khai triển Taylor bậc hai quanh đỉnh:</p>
+<div class="eq">
+$$n\ln t-t\approx(n\ln n-n)-\frac{(t-n)^2}{2n}$$
+</div>
+<p>Vậy gần đỉnh, ngọn đồi gần như một <b>đường cong hình chuông</b> có độ rộng $\sqrt n$. Khi $n$ lớn, gần như toàn bộ diện tích nằm ở đó, nên dùng lại tích phân Gauss:</p>
+<div class="eq"><span class="tag">công thức Stirling</span>
+$$\cfac{n}=\int_0^\infty e^{\,n\ln t-t}\,dt\approx n^ne^{-n}\int_{-\infty}^{\infty}e^{-\frac{s^2}{2n}}\,ds=\sqrt{2\pi n}\,\Big(\frac{n}{e}\Big)^{n}$$
+</div>
+<p>Sai số tương đối chỉ khoảng $\frac{1}{12n}$: với $n=10$ đã dưới 1%, với $n=100$ dưới 0,1%. Lại một lần nữa $\pi$ và $e$ xuất hiện cùng nhau trong một bài toán đếm. Công thức Stirling là công cụ hằng ngày trong vật lý thống kê (đếm số trạng thái, entropy), lý thuyết thông tin và tổ hợp.</p>
+
+<div class="widget" id="w-stir">
+  <div class="widget-head"><span class="widget-title">Phương pháp Laplace</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Đường cam là $t^ne^{-t}$ đã chia cho giá trị đỉnh $n^ne^{-n}$, đường đứt là hình chuông $e^{-(t-n)^2/2n}$. Trục ngang đã được co giãn quanh đỉnh theo đơn vị $\sqrt n$. Kéo $n$ lớn dần: hai đường trùng nhau gần như hoàn toàn. Bảng bên dưới so sánh $n!$ thật với công thức Stirling.</p>
+  <canvas id="stir-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w4-n" min="1" max="100" step="1" value="5"><output id="w4-n-out"></output></label>
+  </div>
+  <div class="readout" id="w4-read"></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Γ ở khắp nơi</h2>
+
+<h3 id="s7-1">7.1 Thể tích quả cầu n chiều</h3>
+<p>Một áp dụng bất ngờ: thể tích quả cầu bán kính $R$ trong không gian $n$ chiều là</p>
+<div class="eq"><span class="tag">quả cầu n chiều</span>
+$$V_n(R)=\frac{\pi^{n/2}}{\cG\!\left(\frac n2+1\right)}\,R^n$$
+</div>
+<p>Kiểm tra: $n=2$ cho $\pi R^2$, $n=3$ cho $\frac{\pi^{3/2}}{\Gamma(5/2)}R^3=\frac{\pi^{3/2}}{\frac34\sqrt\pi}R^3=\frac43\pi R^3$. Công thức được chứng minh bằng cùng mẹo của tích phân Gauss: tính $\int_{\mathbb R^n}e^{-|x|^2}dx=\pi^{n/2}$ theo hai cách, một lần theo từng toạ độ, một lần theo các lớp vỏ cầu. Điều lạ: với $R=1$, thể tích <b>lớn nhất ở 5 chiều</b> ($V_5=\frac{8\pi^2}{15}\approx5{,}26$) rồi <b>giảm dần về 0</b> khi số chiều tăng. Trong không gian nhiều chiều, gần như toàn bộ thể tích của hình lập phương nằm ở các góc, ngoài quả cầu nội tiếp.</p>
+
+<div class="widget" id="w-ball">
+  <div class="widget-head"><span class="widget-title">Quả cầu đơn vị qua các chiều</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Cột cam là thể tích $V_n(R)$, cột xanh là diện tích mặt cầu $S_{n-1}(R)=\frac{d}{dR}V_n=\frac{n}{R}V_n(R)$. Kéo $R$: chiều có thể tích lớn nhất dịch chuyển, nhưng với bất kỳ $R$ nào, thể tích cuối cùng vẫn tiến về 0 vì $\Gamma$ ở mẫu số tăng nhanh hơn mọi luỹ thừa.</p>
+  <canvas id="ball-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$R$ <input type="range" id="w5-r" min="0.6" max="1.6" step="0.01" value="1"><output id="w5-r-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w5-log"> Thang logarit</label>
+  </div>
+</div>
+
+<h3 id="s7-2">7.2 Đạo hàm cấp một nửa</h3>
+<p>Đạo hàm $k$ lần của $x^m$ là $\dfrac{m!}{(m-k)!}x^{m-k}$. Viết giai thừa bằng Γ thì công thức có nghĩa với cả $k$ không nguyên:</p>
+<div class="eq"><span class="tag">đạo hàm cấp α</span>
+$$D^{\alpha}x^{m}=\frac{\cG(m+1)}{\cG(m+1-\alpha)}\,x^{m-\alpha}$$
+</div>
+<p>Chẳng hạn $D^{1/2}x=\dfrac{\Gamma(2)}{\Gamma(3/2)}x^{1/2}=2\sqrt{x/\pi}$, và áp dụng $D^{1/2}$ thêm lần nữa thì ra đúng $D^1x=1$. Đây là ý tưởng của <b>giải tích cấp phân số</b> (Leibniz đã hỏi về nó từ năm 1695, Riemann và Liouville xây dựng thành lý thuyết ở thế kỷ 19). Ngày nay nó dùng để mô tả các vật liệu "nửa đàn hồi nửa nhớt", sự khuếch tán bất thường và điều khiển tự động.</p>
+
+<div class="widget" id="w-frac">
+  <div class="widget-head"><span class="widget-title">Đạo hàm cấp α, liên tục từ 0 tới 2</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Đường đậm là $D^{\alpha}f$ với $f=x^m$. Kéo $\alpha$ từ 0 (chính hàm $f$) tới 1 (đạo hàm thường) và 2 (đạo hàm cấp hai): đồ thị biến hình liên tục. Các nét mờ là $\alpha=0;\ 0{,}5;\ 1;\ 1{,}5;\ 2$.</p>
+  <canvas id="frac-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$\alpha$ <input type="range" id="w6-a" min="0" max="2" step="0.01" value="0.5"><output id="w6-a-out"></output></label>
+    <button class="btn" data-fm="1">f = x</button>
+    <button class="btn on" data-fm="2">f = x²</button>
+    <button class="btn" data-fm="3">f = x³</button>
+  </div>
+</div>
+
+<h3 id="s7-3">7.3 Những chỗ khác</h3>
+<ul>
+<li><b>Xác suất và thống kê:</b> phân phối Gamma (thời gian chờ $k$ sự kiện), phân phối khi bình phương, phân phối Student, phân phối Beta. Tất cả đều có Γ trong hằng số chuẩn hoá.</li>
+<li><b>Hàm Beta:</b> $B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}dt=\dfrac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$. Đây là bản liên tục của hệ số nhị thức $\binom{n}{k}$. Năm 1968, Gabriele Veneziano dùng đúng hàm này để mô tả va chạm hạt, và công thức ấy trở thành hạt giống của lý thuyết dây.</li>
+<li><b>Hàm zeta của Riemann:</b> phương trình hàm của $\zeta(s)$, nền tảng của giả thuyết Riemann, chứa $\Gamma(s/2)$.</li>
+<li><b>Tổ hợp và thuật toán:</b> công thức Stirling cho biết sắp xếp $n$ phần tử bằng phép so sánh cần ít nhất khoảng $\log_2 n!\approx n\log_2 n$ phép so sánh.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>Tính $\Gamma(5)$ và $\Gamma(\tfrac52)$.</summary>
+<p>$\Gamma(5)=4!=24$. $\Gamma(\tfrac52)=\tfrac32\cdot\Gamma(\tfrac32)=\tfrac32\cdot\tfrac12\sqrt\pi=\tfrac34\sqrt\pi\approx1{,}329$.</p></details>
+
+<details><summary>Tính $\int_0^\infty t^4e^{-2t}\,dt$ mà không tích phân từng phần 4 lần.</summary>
+<p>Đổi biến $s=2t$: $\int_0^\infty\frac{s^4}{16}e^{-s}\frac{ds}{2}=\frac{\Gamma(5)}{32}=\frac{24}{32}=\frac34$. Tổng quát: $\int_0^\infty t^{x-1}e^{-at}dt=\Gamma(x)/a^x$.</p></details>
+
+<details><summary>Tính $\Gamma(-\tfrac12)$ và $\Gamma(-\tfrac32)$.</summary>
+<p>$\Gamma(-\tfrac12)=\dfrac{\Gamma(\tfrac12)}{-\tfrac12}=-2\sqrt\pi\approx-3{,}545$. $\Gamma(-\tfrac32)=\dfrac{\Gamma(-\tfrac12)}{-\tfrac32}=\tfrac43\sqrt\pi\approx2{,}363$. Dấu đổi đúng như dự đoán: âm trên $(-1,0)$, dương trên $(-2,-1)$.</p></details>
+
+<details><summary>Dùng công thức Stirling, $100!$ có khoảng bao nhiêu chữ số?</summary>
+<p>$\log_{10}100!\approx\log_{10}\sqrt{200\pi}+100\log_{10}\frac{100}{e}\approx1{,}399+156{,}57=157{,}97$. Vậy $100!\approx9{,}33\cdot10^{157}$, có <b>158 chữ số</b>, khớp với giá trị thật.</p></details>
+
+<details><summary>Thể tích quả cầu đơn vị 4 chiều là bao nhiêu?</summary>
+<p>$V_4=\dfrac{\pi^2}{\Gamma(3)}=\dfrac{\pi^2}{2}\approx4{,}935$, lớn hơn $V_3=\frac43\pi\approx4{,}189$ nhưng nhỏ hơn $V_5\approx5{,}264$.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>$\Gamma(x)=\int_0^\infty t^{x-1}e^{-t}dt$ với $x&gt;0$. Tích phân từng phần cho $\Gamma(x+1)=x\Gamma(x)$, nên $\Gamma(n+1)=n!$.</li>
+<li>$\Gamma(\tfrac12)=\sqrt\pi$ nhờ tích phân Gauss. Phương trình hàm mở rộng Γ ra số âm, với cực tại $0,-1,-2,\dots$</li>
+<li>Γ lồi, có cực tiểu tại $x\approx1{,}4616$. $\Gamma'(1)=-\gamma$, và $\psi=\Gamma'/\Gamma$ nối Γ với tổng điều hoà.</li>
+<li>Bohr–Mollerup: Γ là cách nội suy giai thừa duy nhất có logarit lồi.</li>
+<li>Stirling: $n!\approx\sqrt{2\pi n}(n/e)^n$. Γ xuất hiện trong thể tích quả cầu $n$ chiều, đạo hàm cấp phân số, xác suất và vật lý.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../bezier/index.html"><small>← Bài trước</small>Đường cong Bézier</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>P. J. Davis, “Leonhard Euler's integral: a historical profile of the Gamma function”, <em>American Mathematical Monthly</em> 66(10) (1959), 849–869. <a href="https://doi.org/10.1080/00029890.1959.11989422">doi:10.1080/00029890.1959.11989422</a> (Lịch sử; mục 2.)</li>
+<li>E. Artin, <em>Einführung in die Theorie der Gammafunktion</em>, Teubner, 1931. Bản tiếng Anh: <em>The Gamma Function</em>, Holt, Rinehart and Winston, 1964. (Định lý Bohr–Mollerup làm nền tảng; mục 5.)</li>
+<li>H. Bohr, J. Mollerup, <em>Lærebog i matematisk Analyse</em>, tập III, Copenhagen, 1922.</li>
+<li>E. T. Whittaker, G. N. Watson, <em>A Course of Modern Analysis</em>, 4th ed., Cambridge University Press, 1927, chương 12. (Tích Weierstrass, công thức phản xạ, Stirling.)</li>
+<li>NIST, <em>Digital Library of Mathematical Functions</em>, chương 5: “Gamma Function”. <a href="https://dlmf.nist.gov/5">dlmf.nist.gov/5</a> (Các giá trị và hằng số dùng trong bài.)</li>
+<li>C. Lanczos, “A precision approximation of the gamma function”, <em>SIAM Journal on Numerical Analysis, Ser. B</em> 1 (1964), 86–96. <a href="https://doi.org/10.1137/0701008">doi:10.1137/0701008</a> (Cách các widget tính Γ.)</li>
+<li>J. Havil, <em>Gamma: Exploring Euler's Constant</em>, Princeton University Press, 2003. (Hằng số γ, hàm digamma.)</li>
+<li>J. Stirling, <em>Methodus Differentialis</em>, London, 1730. (Công thức Stirling; mục 6.)</li>
+<li>K. B. Oldham, J. Spanier, <em>The Fractional Calculus</em>, Academic Press, 1974. (Đạo hàm cấp phân số; mục 7.2.)</li>
+<li>G. Veneziano, “Construction of a crossing-symmetric, Regge-behaved amplitude for linearly rising trajectories”, <em>Il Nuovo Cimento A</em> 57 (1968), 190–197. <a href="https://doi.org/10.1007/BF02824451">doi:10.1007/BF02824451</a> (Hàm Beta trong vật lý hạt.)</li>
+</ol>
+
+<footer class="page">
+Các widget tính Γ bằng xấp xỉ Lanczos (sai số tương đối khoảng 10⁻¹⁵) kết hợp công thức phản xạ cho x &lt; ½. Diện tích trong widget mục 3 được tích phân số để đối chiếu với giá trị đó.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma">
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
    - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
    - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
@@ -261,6 +261,65 @@
       for (let i = F.length - 1; i >= 0; i--) { const s = F[i] * ph, f = 2 * Math.acos(clamp(s, -1, 1));   // s = cos(φ/2) ∈ [−1, 1]
         const x = Xb(f - Math.sin(f) - PI), y = Yb(1 + Math.cos(f)); ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.fillStyle = C[i]; ctx.fill(); }
       text(ctx, "T = π√(r/g): mọi viên bi chạm đáy cùng lúc", w - 14, 24, P.muted, { size: 12.5, align: "right" });
+    },
+  };
+
+  /* ---------- Bézier: thuật toán de Casteljau, các điểm điều khiển trôi nhẹ ---------- */
+  SCENES.bezier = {
+    still: 2.9,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", L = 30, R = w - 30, T = 40, B = h - 24;
+      const base = [[0.02, 0.92], [0.22, 0.02], [0.72, 0.08], [0.94, 0.86]];
+      const Q = base.map(([x, y], i) => [L + (R - L) * (x + 0.035 * Math.sin(t * 0.7 + i * 1.9)), T + (B - T) * (y + 0.07 * Math.cos(t * 0.9 + i * 2.3))]);
+      const per = 5.2, c = t % per, u = ease(clamp(c / (per - 0.9), 0, 1)), fade = c > per - 0.45 ? ease((per - c) / 0.45) : 1;
+      const lv = [Q]; while (lv[lv.length - 1].length > 1) { const p = lv[lv.length - 1]; lv.push(p.slice(1).map((q, i) => [p[i][0] + (q[0] - p[i][0]) * u, p[i][1] + (q[1] - p[i][1]) * u])); }
+      const bz = s => { let p = Q; while (p.length > 1) p = p.slice(1).map((q, i) => [p[i][0] + (q[0] - p[i][0]) * s, p[i][1] + (q[1] - p[i][1]) * s]); return p[0]; };
+      const curve = (a, b) => { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const p = bz(a + (b - a) * i / 120); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } };
+      curve(0, 1); ctx.strokeStyle = rgba(P.c2, 0.18); ctx.lineWidth = 5; ctx.stroke();
+      ctx.globalAlpha = fade; if (u > 0.003) { curve(0, u); ctx.lineJoin = "round"; stroke(ctx, P, P.c2, 3, true); }
+      const cols = [P.c1, P.c3, P.c4];
+      lv.slice(0, 3).forEach((p, k) => { ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+        if (k === 0) ctx.setLineDash([5, 5]); ctx.strokeStyle = k ? cols[k] : rgba(P.c1, 0.6); ctx.lineWidth = k ? 1.8 : 1.4; ctx.stroke(); ctx.setLineDash([]);
+        p.forEach(q => { ctx.beginPath(); ctx.arc(q[0], q[1], k ? 4 : 6.5, 0, TAU); if (k) { ctx.fillStyle = cols[k]; ctx.fill(); } else { ctx.fillStyle = P.grid; ctx.fill(); ctx.strokeStyle = P.c1; ctx.lineWidth = 2; ctx.stroke(); } }); });
+      const b = lv[3][0]; ctx.beginPath(); ctx.arc(b[0], b[1], 7, 0, TAU); ctx.fillStyle = P.c2; ctx.fill();
+      ctx.globalAlpha = 1;
+      Q.forEach((q, i) => text(ctx, "P" + "₀₁₂₃"[i], q[0] + (i === 3 ? -10 : 10), q[1] + (i === 0 || i === 3 ? -10 : 20), P.c1, { size: 13, weight: 700, align: i === 3 ? "right" : "left" }));
+      text(ctx, "B(t) = (1−t)³P₀ + 3t(1−t)²P₁ + 3t²(1−t)P₂ + t³P₃", 14, 24, P.ink, { size: w < 560 ? 12 : 15, weight: 700, font: serif });
+      text(ctx, `t = ${u.toFixed(2)}`, w - 14, 24, P.c3, { size: 13, weight: 700, align: "right" });
+    },
+  };
+
+  /* ---------- Gamma: đồ thị Γ(x) với các cực, một điểm chạy qua các giai thừa ---------- */
+  const LP = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  const gam = x => { if (x < 0.5) { const s = Math.sin(PI * x); return Math.abs(s) < 1e-12 ? Infinity : PI / (s * gam(1 - x)); }
+    x -= 1; let a = LP[0]; const t = x + 7.5; for (let i = 1; i < 9; i++) a += LP[i] / (x + i); return Math.sqrt(2 * PI) * t ** (x + 0.5) * Math.exp(-t) * a; };
+  SCENES.gamma = {
+    still: 2.6,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const x0 = wide ? -3.97 : -2.6, x1 = 5.0, y0 = -5.5, y1 = 7.5, L = 18, R = w - 18, T = 34, B = h - 16;
+      const X = x => L + (x - x0) / (x1 - x0) * (R - L), Y = y => B - (y - y0) / (y1 - y0) * (B - T);
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(R, Y(0)); ctx.moveTo(X(0), T); ctx.lineTo(X(0), B); ctx.stroke();
+      ctx.setLineDash([4, 5]); ctx.strokeStyle = rgba(P.red, 0.45);
+      for (let k = 0; k >= Math.ceil(x0); k--) { ctx.beginPath(); ctx.moveTo(X(k), T); ctx.lineTo(X(k), B); ctx.stroke(); } ctx.setLineDash([]);
+      ctx.save(); ctx.beginPath(); ctx.rect(L, T, R - L, B - T); ctx.clip();
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= 1400; i++) { const x = x0 + (x1 - x0) * i / 1400, y = gam(x);
+        if (!isFinite(y) || Math.abs(y) > 40) { pen = false; continue; } const px = X(x), py = Y(Math.max(-12, Math.min(14, y))); pen ? ctx.lineTo(px, py) : ctx.moveTo(px, py); pen = true; }
+      ctx.lineJoin = "round"; stroke(ctx, P, P.c2, 2.6, true);
+      // điểm chạy qua lại trên nhánh dương, dừng ở các giai thừa
+      const per = 9, c = (t % per) / per, u = c < 0.5 ? ease(c * 2) : ease(2 - c * 2), x = 0.35 + u * 3.7, y = gam(x);
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(P.c3, 0.8); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(y)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+      [[1, "0!"], [2, "1!"], [3, "2!"], [4, "3!"]].forEach(([n, s], i) => { const v = gam(n); ctx.beginPath(); ctx.arc(X(n), Y(v), 4.5, 0, TAU); ctx.fillStyle = P.c1; ctx.fill();
+        text(ctx, s, X(n) + 7, Y(v) + (i === 1 ? 16 : -7), P.c1, { size: 12.5, weight: 700 }); });
+      ctx.beginPath(); ctx.arc(X(x), Y(y), 6.5, 0, TAU); ctx.fillStyle = P.c3; ctx.fill();
+      text(ctx, `Γ(${x.toFixed(2)}) = ${y.toFixed(3)}`, X(x) + (x > 3.2 ? -12 : 10), Y(y) + (x > 3.2 ? 4 : -10), P.c3, { size: 13, weight: 700, align: x > 3.2 ? "right" : "left" });
+      { const fs = wide ? 16 : 13; ctx.font = `700 ${fs}px ${serif}`; const w1 = ctx.measureText("Γ(x) = ∫").width;
+        text(ctx, "Γ(x) = ∫", 14, 22, P.ink, { size: fs, weight: 700, font: serif });
+        text(ctx, "∞", 14 + w1 + 1, 14, P.ink, { size: fs * 0.62, weight: 700, font: serif }); text(ctx, "0", 14 + w1 + 1, 27, P.ink, { size: fs * 0.62, weight: 700, font: serif });
+        text(ctx, "tˣ⁻¹ e⁻ᵗ dt", 14 + w1 + fs * 0.75, 22, P.ink, { size: fs, weight: 700, font: serif }); }
+      if (wide) text(ctx, "Γ(n+1) = n!   ·   Γ(½) = √π", w - 14, 22, P.muted, { size: 13, align: "right" });
     },
   };
 

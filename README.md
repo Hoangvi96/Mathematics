@@ -10,6 +10,8 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Phân rã giá trị kỳ dị (SVD) | [`svd/`](svd/index.html) |
 | Quaternion | [`quaternion/`](quaternion/index.html) |
 | Đường cycloid | [`cycloid/`](cycloid/index.html) |
+| Đường cong Bézier | [`bezier/`](bezier/index.html) |
+| Hàm Gamma | [`gamma/`](gamma/index.html) |
 
 ## Cấu trúc
 

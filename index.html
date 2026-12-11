@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Toán học, một miền thơ">
-<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid.">
+<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Toán học, một miền thơ">
 <meta name="twitter:card" content="summary_large_image">
 <title>Toán ứng dụng · giải thích trực quan</title>
-<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid.">
+<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma.">
 <link rel="stylesheet" href="assets/css/mml.css">
 <style>
   main { padding-top: 56px; }
@@ -50,7 +50,7 @@
 </header>
 
 <div class="callout tip"><div class="icon">🧭</div><div>
-<b>Gợi ý thứ tự đọc:</b> Chuỗi Fourier → Biến đổi Fourier → Navier–Stokes. Hai bài Fourier xây nền cho ý tưởng "tách thành các tần số", rồi bài Navier–Stokes dùng lại ý tưởng đó khi nói về độ nhớt và chảy rối. Ba bài SVD, Quaternion và Đường cycloid đứng riêng, đọc lúc nào cũng được (SVD trước thì vào Quaternion dễ hơn).
+<b>Gợi ý thứ tự đọc:</b> Chuỗi Fourier → Biến đổi Fourier → Navier–Stokes. Hai bài Fourier xây nền cho ý tưởng "tách thành các tần số", rồi bài Navier–Stokes dùng lại ý tưởng đó khi nói về độ nhớt và chảy rối. Các bài SVD, Quaternion, Đường cycloid, Đường cong Bézier và Hàm Gamma đứng riêng, đọc lúc nào cũng được (SVD trước thì vào Quaternion dễ hơn).
 </div></div>
 
 <div class="cards">
@@ -104,6 +104,27 @@
     <div><div class="k">Giải tích · Cơ học</div><h3>Đường cycloid</h3>
       <p>Đường do một điểm trên bánh xe lăn vạch ra: lịch sử "nàng Helen của các nhà hình học", đạo hàm và tích phân trên cycloid, bài toán đường đi nhanh nhất giải bằng khúc xạ ánh sáng, và tính đẳng thời của con lắc Huygens.</p>
       <div class="tags"><span>5 mô phỏng</span><span>cuộc đua hạt cườm</span><span>định luật Snell</span></div></div>
+  </a>
+  <a class="card" href="bezier/index.html">
+    <svg viewBox="0 0 120 84"><g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M12 70L30 12L86 16L108 66" stroke="#2a78d6" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M12 70C30 12 86 16 108 66" stroke="#e0782b"/>
+      <path d="M21 41L58 14L97 41" stroke="#2fa36b" stroke-width="1.4"/><path d="M39.5 27.5L77.5 27.5" stroke="#8b5cf6" stroke-width="1.4"/>
+      <circle cx="12" cy="70" r="3" fill="#2a78d6" stroke="#2a78d6"/><circle cx="30" cy="12" r="3" fill="#2a78d6" stroke="#2a78d6"/><circle cx="86" cy="16" r="3" fill="#2a78d6" stroke="#2a78d6"/><circle cx="108" cy="66" r="3" fill="#2a78d6" stroke="#2a78d6"/>
+      <circle cx="58.5" cy="27.5" r="3.4" fill="#e0782b" stroke="#e0782b"/></g></svg>
+    <div><div class="k">Giải tích · Đồ hoạ máy tính</div><h3>Đường cong Bézier</h3>
+      <p>Từ phép nội suy tuyến tính lặp lại đến phông chữ, công cụ "bút" và hoạt hình CSS: lịch sử ở Citroën và Renault, đa thức Bernstein, đạo hàm và tích phân, ghép đoạn trơn, chia đôi.</p>
+      <div class="tags"><span>6 mô phỏng</span><span>kéo thả điểm điều khiển</span><span>trình chỉnh cubic-bezier</span></div></div>
+  </a>
+  <a class="card" href="gamma/index.html">
+    <svg viewBox="0 0 120 84"><g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M6 60.5H116M60.5 4V80" stroke="#b9b3a8" stroke-width="1"/>
+      <path d="M40 4V80" stroke="#d64545" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M63.0 16.5 L64.0 27.9 L65.0 34.6 L66.0 39.1 L67.0 42.2 L68.0 44.5 L69.0 46.2 L70.0 47.6 L71.0 48.7 L72.0 49.6 L73.0 50.3 L74.0 50.9 L75.0 51.4 L76.0 51.9 L77.0 52.2 L78.0 52.5 L79.0 52.8 L80.0 53.0 L81.0 53.2 L82.0 53.3 L83.0 53.5 L84.0 53.6 L85.0 53.7 L86.0 53.7 L87.0 53.8 L88.0 53.8 L89.0 53.8 L90.0 53.8 L91.0 53.8 L92.0 53.7 L93.0 53.7 L94.0 53.6 L95.0 53.6 L96.0 53.5 L97.0 53.4 L98.0 53.3 L99.0 53.1 L100.0 53.0 L101.0 52.8 L102.0 52.7 L103.0 52.5 L104.0 52.3 L105.0 52.1 L106.0 51.8 L107.0 51.6 L108.0 51.3 L109.0 51.0 L110.0 50.7 L111.0 50.4 L112.0 50.0 L113.0 49.6 L114.0 49.2 L115.0 48.7 L116.0 48.3 L117.0 47.8 L118.0 47.2 L119.0 46.6 L120.0 46.0 L121.0 45.3 L122.0 44.6 L123.0 43.9 L124.0 43.0 L125.0 42.2 L126.0 41.2 L127.0 40.2 L128.0 39.1 L129.0 38.0 L130.0 36.7 L131.0 35.4 L132.0 34.0 L133.0 32.4 L134.0 30.8 L135.0 29.0 L136.0 27.1 L137.0 25.1 L138.0 22.9 L139.0 20.5 L140.0 18.0 L141.0 15.3" stroke="#e0782b"/><path d="M41.6 116.0 L42.4 116.0 L43.2 108.4 L44.0 100.2 L44.8 94.9 L45.6 91.3 L46.4 88.8 L47.2 87.0 L48.0 85.9 L48.8 85.2 L49.6 84.8 L50.4 84.9 L51.2 85.3 L52.0 86.1 L52.8 87.3 L53.6 89.1 L54.4 91.7 L55.2 95.4 L56.0 100.7 L56.8 109.1 L57.6 116.0" stroke="#e0782b"/>
+      <circle cx="80.0" cy="53.0" r="2.8" fill="#2a78d6" stroke="#2a78d6"/><circle cx="100.0" cy="53.0" r="2.8" fill="#2a78d6" stroke="#2a78d6"/><circle cx="120.0" cy="46.0" r="2.8" fill="#2a78d6" stroke="#2a78d6"/><circle cx="140.0" cy="18.0" r="2.8" fill="#2a78d6" stroke="#2a78d6"/></g></svg>
+    <div><div class="k">Giải tích · Hàm đặc biệt</div><h3>Hàm Gamma</h3>
+      <p>Giai thừa của một nửa bằng bao nhiêu? Tích phân Euler, Γ(½) = √π, giá trị âm và cực, định lý Bohr–Mollerup, công thức Stirling, quả cầu n chiều và đạo hàm cấp phân số.</p>
+      <div class="tags"><span>6 mô phỏng</span><span>Stirling với số nguyên lớn</span><span>quả cầu 20 chiều</span></div></div>
   </a>
 </div>
 
