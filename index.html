@@ -42,30 +42,8 @@
   .card p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); }
   .card .tags { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
   .card .tags span { font-size: 12.5px; background: #f1efe9; border-radius: 99px; padding: 2px 10px; color: var(--muted); }
-  /* bài nổi bật */
-  .featured-wrap { margin: 36px 0 0; }
-  .card.featured { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  .card.featured .thumb { height: auto; min-height: 270px; border-bottom: 0; border-right: 1px solid var(--faint); }
-  .card.featured .body { padding: 28px 32px; justify-content: center; }
-  .card.featured h3 { font-size: 32px; }
-  .card.featured p { font-size: 17px; }
-  .card.featured .tags { margin-top: 16px; }
-  .new { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-accent, #fff);
-    background: var(--accent); border-radius: 99px; padding: 2px 12px; margin-bottom: 10px; }
-  /* lộ trình */
-  .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin-top: 14px; }
-  .track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 14px; }
-  .track a { text-decoration: none; color: var(--ink); font-size: 15.5px; font-weight: 600; padding: 4px 13px; border-radius: 99px; background: var(--paper);
-    border: 1px solid color-mix(in srgb, var(--g) 45%, transparent); box-shadow: inset 3px 0 0 var(--g); transition: .15s; }
-  .track a:hover { background: color-mix(in srgb, var(--g) 12%, var(--paper)); }
-  .track i { font-style: normal; color: var(--muted); }
-  .track.solo span { font-size: 14px; color: var(--muted); margin-right: 4px; }
-  .roadmap .note { font-size: 15px; color: var(--muted); margin: 12px 0 0; }
   @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 860px) { .card.featured { grid-template-columns: 1fr; } .card.featured .thumb { min-height: 200px; border-right: 0; border-bottom: 1px solid var(--faint); }
-    .card.featured .body { padding: 18px 20px 20px; } .card.featured h3 { font-size: 26px; } .tracks { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } .content h2.sec { font-size: 24px; margin-top: 40px; }
-    .track { padding: 10px; gap: 6px; } .track a { font-size: 14.5px; padding: 3px 11px; } }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } .hero h1 { font-size: 36px; } .content h2.sec { font-size: 24px; margin-top: 40px; } }
 </style>
 <link rel="stylesheet" href="assets/css/themes.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,31 +59,9 @@
 <header class="hero">
   <p class="eyebrow">Toán ứng dụng · Giải thích trực quan</p>
   <h1>Toán&nbsp;học, một miền&nbsp;thơ</h1>
-  <p class="lead">Những bài viết tiếng Việt giải thích các phương trình nổi tiếng bằng hình vẽ và mô phỏng tương tác ngay trong trình duyệt. Bạn không cần biết trước nhiều vật lý hay giải tích.</p>
+  <p class="lead">Những bài viết tiếng Việt kể lại các ý tưởng lớn của toán học, từ chuỗi Fourier và phương trình vi phân đến đại số và hình học, bằng hình vẽ, lịch sử và mô phỏng tương tác chạy ngay trong trình duyệt. Mỗi bài đọc riêng được, và phần lớn chỉ cần nền toán phổ thông.</p>
   <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
 </header>
-
-<section class="featured-wrap" aria-label="Bài mới nhất">
-  <a class="card featured" data-g="g4" href="fengshui/index.html">
-    <div class="thumb" data-scene="fengshui"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round"><circle cx="40" cy="42" r="32" stroke="#e0782b" stroke-width="1" opacity=".5"/><circle cx="40" cy="42" r="19" stroke="#2a78d6" stroke-width="1" opacity=".5"/><circle cx="40.0" cy="10.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="56.0" cy="14.3" r="2.6" fill="#e0782b" stroke="none"/><circle cx="67.7" cy="26.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="72.0" cy="42.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="67.7" cy="58.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="56.0" cy="69.7" r="2.6" fill="#e0782b" stroke="none"/><circle cx="40.0" cy="74.0" r="4" fill="#e0782b" stroke="none"/><circle cx="24.0" cy="69.7" r="2.6" fill="#e0782b" stroke="none"/><circle cx="12.3" cy="58.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="8.0" cy="42.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="12.3" cy="26.0" r="2.6" fill="#e0782b" stroke="none"/><circle cx="24.0" cy="14.3" r="2.6" fill="#e0782b" stroke="none"/><circle cx="40.0" cy="23.0" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="51.2" cy="26.6" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="58.1" cy="36.1" r="3.6" fill="#2a78d6" stroke="none"/><circle cx="58.1" cy="47.9" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="51.2" cy="57.4" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="40.0" cy="61.0" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="28.8" cy="57.4" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="21.9" cy="47.9" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="21.9" cy="36.1" r="2.3" fill="#2a78d6" stroke="none"/><circle cx="28.8" cy="26.6" r="2.3" fill="#2a78d6" stroke="none"/><path d="M84 70H114" stroke="#8b5cf6" stroke-width="4.5"/><path d="M84 61H96M102 61H114" stroke="#8b5cf6" stroke-width="4.5"/><path d="M84 52H114" stroke="#8b5cf6" stroke-width="4.5"/><path d="M84 43H96M102 43H114" stroke="#8b5cf6" stroke-width="4.5"/><path d="M84 34H114" stroke="#8b5cf6" stroke-width="4.5"/><path d="M84 25H96M102 25H114" stroke="#8b5cf6" stroke-width="4.5"/></g></svg></div>
-    <div class="body"><span class="new">Bài mới</span><div class="k">Đại số · Văn hoá</div><h3>Phong thuỷ và tử vi dưới góc nhìn đại số</h3>
-      <p>Can chi là số học đồng dư với chu kỳ lcm(10, 12) = 60, ngũ hành là ℤ₅, xung và tam hợp là lớp kề trong ℤ₁₂, bát quái là không gian vector 𝔽₂³, phi tinh là tịnh tiến trong ℤ₉.</p>
-      <div class="tags"><span>8 mô phỏng</span><span>máy tính can chi</span><span>64 quẻ và Leibniz</span></div></div>
-  </a>
-</section>
-
-<section class="roadmap">
-  <h2 class="sec">Nên đọc theo thứ tự nào?</h2>
-  <div class="tracks">
-    <div class="track"><a data-g="g1" href="fourier-series/index.html">Chuỗi Fourier</a><i aria-hidden="true">→</i><a data-g="g1" href="fourier-transform/index.html">Biến đổi Fourier</a><i aria-hidden="true">→</i><a data-g="g1" href="navier-stokes/index.html">Navier–Stokes</a></div>
-    <div class="track"><a data-g="g2" href="ode/index.html">Phương trình vi phân</a><i aria-hidden="true">→</i><a data-g="g1" href="navier-stokes/index.html">Navier–Stokes</a></div>
-    <div class="track"><a data-g="g2" href="gamma/index.html">Hàm Gamma</a><i aria-hidden="true">→</i><a data-g="g2" href="fractional/index.html">Fractional Calculus</a></div>
-    <div class="track"><a data-g="g4" href="svd/index.html">SVD</a><i aria-hidden="true">→</i><a data-g="g4" href="quaternion/index.html">Quaternion</a></div>
-    <div class="track"><a data-g="g4" href="isomorphism/index.html">Đẳng cấu</a><i aria-hidden="true">→</i><a data-g="g4" href="fengshui/index.html">Phong thuỷ và tử vi</a></div>
-    <div class="track solo"><span>Đọc lúc nào cũng được</span><a data-g="g3" href="cycloid/index.html">Đường cycloid</a><a data-g="g3" href="bezier/index.html">Đường cong Bézier</a></div>
-  </div>
-  <p class="note">Mũi tên nghĩa là đọc bài trước thì bài sau dễ hơn, không có bài nào bắt buộc. Bài Đẳng cấu nhắc lại nhiều ý của các bài khác dưới một góc nhìn chung, nên đọc sau cùng sẽ thấy thú vị hơn; bài Phong thuỷ và tử vi dùng lại nhóm ℤₙ và định lý phần dư Trung Hoa từ bài đó.</p>
-</section>
 
 <section class="group" data-g="g1">
   <h2 class="sec">Fourier và chất lưu</h2>

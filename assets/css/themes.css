@@ -236,6 +236,4 @@ body { transition: background-color .3s, color .3s; }
 /* ---------- trang chủ: thumbnail và lộ trình ---------- */
 [data-theme="dark"] .thumb { background: var(--canvas-bg); border-color: var(--faint); }
 [data-theme="academia"] .thumb { background: linear-gradient(rgba(252,248,238,.55), rgba(252,248,238,.55)), var(--grain), #fcf8ee; background-size: auto, 260px 260px; border-color: var(--line); }
-[data-theme="academia"] .card.featured .thumb { border-color: var(--line); }
-[data-theme="academia"] .track a { background: rgba(250,244,229,.9); }
 [data-theme="dark"] .card:hover { box-shadow: var(--shadow), 0 0 0 1px var(--g, var(--accent)); }
