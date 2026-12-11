@@ -225,3 +225,10 @@ body { transition: background-color .3s, color .3s; }
 @media (max-width: 600px) { .cover { height: 190px; } }
 [data-theme="dark"] .cover { background: var(--canvas-bg); border-color: var(--faint); }
 [data-theme="academia"] .cover { background: linear-gradient(rgba(252,248,238,.55), rgba(252,248,238,.55)), var(--grain), #fcf8ee; background-size: auto, 260px 260px; border-color: var(--line); }
+
+/* cột "Các bài viết" bên phải */
+[data-theme="dark"] .rail { background: var(--toc-bg); }
+[data-theme="dark"] .rail-thumb svg { filter: brightness(1.25) saturate(1.1); }
+[data-theme="academia"] .rail { border-left: 1px solid var(--line); background: rgba(236,224,196,.45); }
+[data-theme="academia"] .rail h4 { font-variant: small-caps; text-transform: none; letter-spacing: .1em; font-size: 15.5px; color: var(--accent); }
+[data-theme="academia"] .rail-txt small { font-variant: small-caps; text-transform: none; font-size: 12px; letter-spacing: .06em; }
