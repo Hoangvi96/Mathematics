@@ -1,6 +1,8 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes">
+   Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
+   (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
    - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
    - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
@@ -410,6 +412,36 @@
     },
   };
 
+  /* ---------- Navier–Stokes: dòng chảy qua trụ tròn, đường xoáy Kármán phía sau ---------- */
+  SCENES["navier-stokes"] = {
+    still: 6,
+    init: () => ({ vx: [], last: 0, spawn: 0, sign: 1 }),
+    draw(ctx, w, h, t, P, st) {
+      const cx = w * 0.27, cy = h * 0.55, R = h * 0.12, U = Math.max(60, w * 0.11);
+      const dt = clamp(t - st.last, 0, 0.05); st.last = t;
+      const cols = [P.c1, P.c4, P.c2];
+      // xoáy rời khỏi trụ luân phiên trên dưới
+      st.spawn -= dt; if (st.spawn <= 0) { st.spawn = 0.9; st.sign = -st.sign; st.vx.push({ x: cx + 1.4 * R, y: cy + st.sign * 0.42 * R, g: st.sign * 0.9 * PI * R * U }); }
+      st.vx.forEach(v => { v.x += 0.75 * U * dt; v.g *= Math.exp(-0.25 * dt); }); st.vx = st.vx.filter(v => v.x < w + 60);
+      const vel = (x, y) => { const X = x - cx, Y = y - cy, r2 = X * X + Y * Y, r4 = r2 * r2 + 1e-6;
+        let u = U * (1 - R * R * (X * X - Y * Y) / r4), v = -U * 2 * R * R * X * Y / r4;
+        for (const q of st.vx) { const dx = x - q.x, dy = y - q.y, d2 = dx * dx + dy * dy + R * R * 0.12; u += -q.g * dy / (TAU * d2); v += q.g * dx / (TAU * d2); }
+        return [u, v]; };
+      // đường dòng tức thời: đi theo trường vận tốc từ mép trái, nét đứt trôi theo dòng
+      ctx.lineCap = "round"; ctx.setLineDash([16, 9]); ctx.lineDashOffset = -t * U * 0.7;
+      const N = 15;
+      for (let k = 0; k < N; k++) {
+        let x = 0, y = h * 0.1 + (k + 0.5) / N * h * 0.88; ctx.beginPath(); ctx.moveTo(x, y);
+        for (let i = 0; i < 500 && x < w + 5; i++) { const [u, v] = vel(x, y), sp = Math.hypot(u, v) || 1; x += 4 * u / sp; y += 4 * v / sp; ctx.lineTo(x, y);
+          if (Math.hypot(x - cx, y - cy) < R * 0.9) break; }
+        ctx.strokeStyle = rgba(cols[Math.min(2, Math.floor(k / N * 3))], 0.75); ctx.lineWidth = 1.8; ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = P.muted; ctx.fill();
+      text(ctx, "∂u/∂t + (u·∇)u = −∇p/ρ + ν∇²u", 14, 24, P.ink, { size: w >= 560 ? 16 : 13, weight: 700, font: "Georgia, 'Times New Roman', serif" });
+    },
+  };
+
   /* ---------- khung chạy chung ---------- */
   function mount(fig) {
     const S = SCENES[fig.dataset.scene], cv = fig.querySelector("canvas"); if (!S || !cv) return;
@@ -431,5 +463,34 @@
     size(); kick();
   }
   const start = () => document.querySelectorAll("figure.cover[data-scene]").forEach(mount);
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+
+  /* ---------- thumbnail ở trang chủ: vẽ ở khổ ảo rộng VW rồi thu nhỏ ---------- */
+  function thumb(el) {
+    const S = SCENES[el.dataset.scene]; if (!S) return;
+    const cv = document.createElement("canvas"); el.appendChild(cv); el.classList.add("live");
+    const ctx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)"), hover = matchMedia("(hover: hover) and (pointer: fine)");
+    const VW = +el.dataset.vw || 600, card = el.closest("a") || el;
+    let st = {}, t = 0, w = 0, VH = 0, raf = 0, last = 0, running = false, stopAt = Infinity, played = false;
+    const paint = () => { if (!w) return; ctx.clearRect(0, 0, VW, VH); ctx.save(); S.draw(ctx, VW, VH, t, pal(), st); ctx.restore(); };
+    const sim = to => { st = S.init ? S.init() : {}; for (let s = 0; s < to; s += 1 / 30) { t = s; paint(); } t = to; paint(); };
+    function frame(now) { raf = 0; if (!running) return; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt;
+      if (t >= stopAt) { t = stopAt; running = false; } paint(); if (running) raf = requestAnimationFrame(frame); }
+    const play = (until = Infinity) => { if (reduce.matches) return; running = true; stopAt = until; if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+    const pause = () => { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
+    function size() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (!r.width) return;
+      const k = r.width / VW; w = r.width; VH = r.height / k; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      ctx.setTransform(d * k, 0, 0, d * k, 0, 0); if (!running) sim(S.still); else paint(); }
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(cv); else addEventListener("resize", size);
+    addEventListener("themechange", paint);
+    card.addEventListener("mouseenter", () => { if (hover.matches) play(); });
+    card.addEventListener("mouseleave", () => { if (hover.matches) pause(); });
+    card.addEventListener("focus", () => play()); card.addEventListener("blur", pause);
+    // màn hình cảm ứng: chạy một lần (khoảng 4 giây, kết thúc ở khung tĩnh) khi thẻ hiện ra
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => {
+      if (played || hover.matches || reduce.matches || !es[es.length - 1].isIntersecting) return; played = true; io.disconnect();
+      sim(Math.max(0, S.still - 4)); play(S.still); }, { threshold: 0.6 }); io.observe(el); }
+  }
+  window.MMLCover = { thumb };
+  const startAll = () => { start(); document.querySelectorAll(".thumb[data-scene]").forEach(thumb); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", startAll) : startAll();
 })();
