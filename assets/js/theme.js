@@ -25,7 +25,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -35,6 +35,8 @@
       "q = cos(θ/2) + u sin(θ/2)", "slerp(q₀, q₁; t)", "q̇ = ½ ω q", "e^{θu} = cos θ + u sin θ", "ℍ ≅ ℝ⁴", "SU(2) → SO(3)"],
     svd: ["A = U Σ Vᵀ", "A = Σ σᵢ uᵢ vᵢᵀ", "AᵀA = V Σ² Vᵀ", "‖A − Aₖ‖₂ = σₖ₊₁",
       "A⁺ = V Σ⁺ Uᵀ", "κ(A) = σ₁ / σₙ", "‖A‖²_F = Σ σᵢ²", "A vᵢ = σᵢ uᵢ", "|det A| = Π σᵢ", "UᵀU = I"],
+    cycloid: ["x = r(t − sin t)", "y = r(1 − cos t)", "T = π √(r/g)", "sin θ / v = const", "y (1 + y′²) = 2r",
+      "L = 8r", "S = 3πr²", "dy/dx = cot(t/2)", "s̈ = −(g/4r) s", "δ ∫ ds / v = 0"],
     home: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "i² = j² = k² = ijk = −1", "∇·u = 0", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Re = ρUL/μ", "v′ = q v q*", "e^{iπ} + 1 = 0", "ω = ∇ × u"],
   };

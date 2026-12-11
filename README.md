@@ -9,6 +9,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Phương trình Navier–Stokes | [`navier-stokes/`](navier-stokes/index.html) |
 | Phân rã giá trị kỳ dị (SVD) | [`svd/`](svd/index.html) |
 | Quaternion | [`quaternion/`](quaternion/index.html) |
+| Đường cycloid | [`cycloid/`](cycloid/index.html) |
 
 ## Cấu trúc
 

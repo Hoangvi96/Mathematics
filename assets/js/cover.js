@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid">
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
    - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
    - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
@@ -219,6 +219,48 @@
       text(ctx, "q =", x, y, P.muted, { size: 13.5, font: "ui-monospace, Menlo, Consolas, monospace" }); x += ctx.measureText("q = ").width + 2;
       parts.forEach(([s, col]) => { ctx.font = `600 13.5px ui-monospace, Menlo, Consolas, monospace`; text(ctx, s, x, y, col, { size: 13.5, font: "ui-monospace, Menlo, Consolas, monospace" }); ctx.font = `600 13.5px ui-monospace, Menlo, Consolas, monospace`; x += ctx.measureText(s).width; });
       text(ctx, "SLERP: nội suy cầu giữa các hướng", 14, 22, P.muted, { size: 12.5 });
+    },
+  };
+
+  /* ---------- Cycloid: bánh xe lăn vạch ra cycloid · máng cycloid đẳng thời ---------- */
+  SCENES.cycloid = {
+    still: 3.4,
+    draw(ctx, w, h, t, P) {
+      const wide = w >= 560, serif = "Georgia, 'Times New Roman', serif";
+      // bên trái: bánh xe lăn
+      const R = Math.min(h * 0.2, w * 0.065), gy = h * 0.82, x0 = 16 + R, span = (wide ? w * 0.58 : w - 16) - x0 - R;
+      const turns = Math.max(1, Math.floor(span / (TAU * R))), L = turns * TAU, per = L / 1.15 + 1.2;
+      const th = Math.min(L, (t % per) * 1.15), fade = ease(clamp((per - (t % per)) / 0.6, 0, 1));
+      const X = u => x0 + u * R, Y = v => gy - v * R;
+      ctx.strokeStyle = P.faint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(8, gy + 0.5); ctx.lineTo(x0 + L * R + R, gy + 0.5); ctx.stroke();
+      ctx.setLineDash([3, 5]); ctx.beginPath();
+      for (let i = 0; i <= 160 * turns; i++) { const u = L * i / (160 * turns); const x = X(u - Math.sin(u)), y = Y(1 - Math.cos(u)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = rgba(P.c1, 0.28); ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = fade;
+      if (th > 0.02) { ctx.beginPath(); for (let i = 0; i <= 200; i++) { const u = th * i / 200; const x = X(u - Math.sin(u)), y = Y(1 - Math.cos(u)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.lineJoin = "round"; stroke(ctx, P, P.c1, 2.6, true); }
+      const cx = X(th), cy = Y(1), px = X(th - Math.sin(th)), py = Y(1 - Math.cos(th));
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.strokeStyle = rgba(P.ink, 0.7); ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.strokeStyle = rgba(P.ink, 0.25); ctx.lineWidth = 1;
+      for (let k = 0; k < 6; k++) { const a = -th + k * PI / 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - Math.sin(a) * R, cy + Math.cos(a) * R); ctx.stroke(); }
+      ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(th), gy); ctx.lineTo(px, py); ctx.strokeStyle = rgba(P.muted, 0.8); ctx.stroke(); ctx.setLineDash([]);
+      const vx = 1 - Math.cos(th), vy = Math.sin(th);
+      if (Math.hypot(vx, vy) > 0.05) arrow(ctx, px, py, px + vx * R * 0.7, py - vy * R * 0.7, P.c2, 2);
+      ctx.beginPath(); ctx.arc(px, py, 5, 0, TAU); ctx.fillStyle = P.c2; ctx.fill();
+      ctx.globalAlpha = 1;
+      text(ctx, "x = r(t − sin t),  y = r(1 − cos t)", 14, 24, P.ink, { size: 15, weight: 700, font: serif });
+      if (!wide) return;
+      // bên phải: máng cycloid, bốn viên bi thả ở bốn độ cao cùng chạm đáy
+      const r = Math.min(h * 0.3, (w * 0.36) / (2 * PI)), bx = w * 0.8, by = h * 0.82;
+      const Xb = x => bx + x * r, Yb = y => by - y * r;
+      ctx.beginPath(); for (let i = 0; i <= 120; i++) { const f = TAU * i / 120; const x = Xb(f - Math.sin(f) - PI), y = Yb(1 + Math.cos(f)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = rgba(P.ink, 0.65); ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.stroke(); ctx.lineCap = "butt";
+      const ph = Math.cos(t * TAU / 3.2), F = [0.95, 0.7, 0.45, 0.2], C = [P.c2, P.c1, P.c3, P.c4];
+      const near = Math.abs(ph) < 0.12 ? 1 - Math.abs(ph) / 0.12 : 0;
+      if (near > 0) { ctx.beginPath(); ctx.arc(Xb(0), Yb(0), 9 + 10 * (1 - near), 0, TAU); ctx.strokeStyle = rgba(P.c2, 0.6 * near); ctx.lineWidth = 2; ctx.stroke(); }
+      for (let i = F.length - 1; i >= 0; i--) { const s = F[i] * ph, f = 2 * Math.acos(clamp(s, -1, 1));   // s = cos(φ/2) ∈ [−1, 1]
+        const x = Xb(f - Math.sin(f) - PI), y = Yb(1 + Math.cos(f)); ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.fillStyle = C[i]; ctx.fill(); }
+      text(ctx, "T = π√(r/g): mọi viên bi chạm đáy cùng lúc", w - 14, 24, P.muted, { size: 12.5, align: "right" });
     },
   };
 

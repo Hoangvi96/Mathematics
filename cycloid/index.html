@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="cycloid" data-page="cycloid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<title>Đường cycloid · giải thích trực quan</title>
+<meta name="description" content="Đường cycloid: lịch sử, đạo hàm và tích phân, bài toán đường đi nhanh nhất qua khúc xạ ánh sáng, và tính đẳng thời của con lắc Huygens, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="cycloid.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="cycloid.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../fourier-series/index.html">Bài liên quan: Chuỗi Fourier →</a>
+  <h4>Đường cycloid</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích · Cơ học</p>
+  <h1>Đường cycloid</h1>
+  <p class="lead">Lấy một điểm trên vành bánh xe rồi cho bánh xe lăn: điểm ấy vạch ra một đường cong trông rất bình thường. Vậy mà chính đường cong này là con đường trượt xuống nhanh nhất, là chiếc bát mà mọi viên bi thả vào đều chạm đáy cùng lúc, và là nơi ánh sáng, cơ học và phép tính vi tích phân gặp nhau.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="cycloid" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một điểm trên vành bánh xe lăn không trượt vạch ra đường cycloid. Mỗi vòm có diện tích gấp ba hình tròn và dài đúng tám lần bán kính.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Bánh xe lăn → đường cycloid</span><span class="arr">→</span>
+    <span class="box">Đạo hàm, tích phân: dài 8r, diện tích 3πr²</span><span class="arr">→</span>
+    <span class="box">Đường nhanh nhất (brachistochrone)</span><span class="arr">→</span>
+    <span class="box">Lời giải bằng khúc xạ ánh sáng</span><span class="arr">→</span>
+    <span class="box">Đẳng thời: mọi viên bi chạm đáy cùng lúc</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-r">bán kính r</span> ·
+<span class="sym sym-t">tham số t (góc bánh xe đã quay)</span> ·
+<span class="sym sym-vel">vận tốc v</span> ·
+<span class="sym sym-time">thời gian T</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> đạo hàm là độ dốc, tích phân là "cộng dồn rất nhiều mẩu nhỏ", và vật trượt không ma sát thì động năng đổi từ thế năng: rơi xuống độ sâu $y$ thì có vận tốc $v=\sqrt{2gy}$. Mọi thứ khác sẽ được giải thích dần.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Đường cycloid là gì?</h2>
+
+<p>Cho một bánh xe bán kính $\rr$ lăn không trượt trên mặt đường thẳng. Đánh dấu một điểm $P$ trên vành bánh. Khi bánh quay được góc $\pt$ (tính bằng radian), tâm bánh đã đi được quãng đường đúng bằng cung vừa lăn qua, tức $\rr\pt$. Ghép chuyển động tịnh tiến của tâm với chuyển động quay của $P$ quanh tâm, ta được <b>phương trình tham số</b> của đường <b>cycloid</b> (tiếng Việt còn gọi là <b>đường lăn</b>):</p>
+<div class="eq"><span class="tag">cycloid</span>
+$$x=\rr\,(\pt-\sin\pt),\qquad y=\rr\,(1-\cos\pt)$$
+</div>
+<p>Mỗi vòng quay của bánh ($\pt$ đi từ $0$ tới $2\pi$) vẽ ra một <b>vòm</b> rộng $2\pi\rr$ và cao $2\rr$. Ở chỗ điểm $P$ chạm đất, đường cong có một <b>mũi nhọn</b> (cusp) dựng đứng.</p>
+
+<div class="widget" id="w-roll">
+  <div class="widget-head"><span class="widget-title">Bánh xe lăn</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Bấm ▶ để bánh lăn. Thanh trượt $d/r$ dời điểm đánh dấu vào trong ($d&lt;r$) hoặc ra ngoài vành ($d&gt;r$, như một mấu trên bánh tàu hoả). Mũi tên là vận tốc của điểm. Nó luôn vuông góc với đoạn nét đứt nối tới <b>điểm tiếp đất</b>, vì ở mỗi khoảnh khắc bánh xe đang quay quanh chính điểm ấy.</p>
+  <canvas id="roll-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <button class="btn primary" id="w1-play">⏸ Dừng</button>
+    <label class="lab" style="--c:var(--c1)">$d/r$ <input type="range" id="w1-d" min="0" max="1.6" step="0.05" value="1"><output id="w1-d-out"></output></label>
+    <button class="btn" data-d="0.5">Điểm bên trong</button>
+    <button class="btn" data-d="1">Trên vành</button>
+    <button class="btn" data-d="1.5">Mấu bên ngoài</button>
+  </div>
+</div>
+
+<p>Hai điều đáng để ý trong mô phỏng trên:</p>
+<ul>
+<li><b>Điểm chạm đất đứng yên trong một khoảnh khắc</b>. Đó là ý nghĩa của "lăn không trượt". Ngược lại, điểm cao nhất của bánh chạy nhanh <b>gấp đôi</b> chiếc xe. Mục 3 sẽ chứng minh điều này bằng đạo hàm.</li>
+<li>Khi $d&gt;r$ (mấu trên bánh tàu hoả), đường cong có những vòng xoắn nhỏ: có lúc điểm ấy <b>chạy giật lùi</b>, dù cả đoàn tàu đang tiến về phía trước.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>"Nàng Helen của các nhà hình học"</h2>
+
+<p>Trong thế kỷ 17, đường cycloid là đề tài tranh luận sôi nổi bậc nhất của toán học châu Âu. Bao nhiêu khám phá đẹp đẽ, kéo theo bấy nhiêu cuộc cãi vã ai là người tìm ra trước. Vì thế nó được đặt biệt danh <b>"nàng Helen của các nhà hình học"</b>, theo tên người đẹp đã gây ra cuộc chiến thành Troy.</p>
+
+<div class="timeline">
+  <div><b>1501</b>: Charles de Bovelles mô tả đường cong do một điểm trên bánh xe lăn vạch ra. Ông nhầm tưởng đó là một cung tròn.</div>
+  <div><b>Khoảng 1599</b>: Galileo đặt tên <i>cicloide</i>. Ông thử tìm diện tích dưới một vòm bằng cách cắt hình ra rồi đem cân. Theo các ghi chép còn lại, ông thấy nó gần gấp 3 hình tròn, nhưng lại ngờ rằng tỉ số ấy không đúng bằng 3.</div>
+  <div><b>1634</b>: Gilles de Roberval chứng minh diện tích đúng bằng $3\pi r^2$, gấp đúng ba lần hình tròn lăn. Bài toán này do Marin Mersenne, người kết nối thư từ giữa các nhà khoa học thời đó, đặt ra.</div>
+  <div><b>1638</b>: Descartes và Fermat, mỗi người một cách, tìm ra tiếp tuyến của cycloid. Cùng năm, trong cuốn <i>Hai khoa học mới</i>, Galileo chứng minh rằng trượt theo cung tròn nhanh hơn trượt theo dây cung. Ông còn ngờ rằng cung tròn là đường nhanh nhất. Điều này hoá ra sai (mục 4).</div>
+  <div><b>1644</b>: Evangelista Torricelli công bố cách tính diện tích. Roberval cho rằng mình bị đạo ý tưởng, và cuộc tranh cãi kéo dài nhiều năm.</div>
+  <div><b>1658</b>: Blaise Pascal mở một cuộc thi giải các bài toán về cycloid dưới bút danh Amos Dettonville. Theo giai thoại, ông quay lại với đề tài này để quên cơn đau răng. Cũng năm ấy, Christopher Wren tính được độ dài một vòm: đúng $8r$.</div>
+  <div><b>1659 – 1673</b>: Christiaan Huygens phát hiện <b>tính đẳng thời</b>: thả vật trên máng hình cycloid ở bất kỳ độ cao nào, nó luôn xuống đáy sau cùng một khoảng thời gian. Ông dựa vào đó chế tạo đồng hồ quả lắc chính xác hơn, và trình bày tất cả trong cuốn <i>Horologium Oscillatorium</i> (1673).</div>
+  <div><b>Tháng 6/1696</b>: Johann Bernoulli thách đố "những nhà toán học tài giỏi nhất thế giới" trên tạp chí <i>Acta Eruditorum</i>: tìm đường trượt nhanh nhất giữa hai điểm (bài toán <b>brachistochrone</b>).</div>
+  <div><b>Tháng 5/1697</b>: Các lời giải được công bố, của chính Johann Bernoulli, của anh trai ông là Jakob, và của Leibniz, l'Hôpital, Tschirnhaus. Isaac Newton gửi lời giải không ký tên, nhưng Bernoulli nhận ra ngay tác giả: <i>"tanquam ex ungue leonem"</i> (nhìn vết móng là biết con sư tử). Đáp án của tất cả: <b>đường cycloid</b>.</div>
+  <div><b>1744 – 1760</b>: Phương pháp của Jakob Bernoulli được Euler rồi Lagrange phát triển thành một ngành mới: <b>phép tính biến phân</b>, nền móng của cơ học giải tích và lý thuyết điều khiển tối ưu hiện đại.</div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+Hai tính chất "nổi tiếng" nhất của cycloid là <b>nhanh nhất</b> (brachistochrone, tiếng Hy Lạp: <i>brachistos</i> = ngắn nhất, <i>chronos</i> = thời gian) và <b>đẳng thời</b> (tautochrone: <i>tauto</i> = như nhau). Chúng được tìm ra cách nhau gần 40 năm, bởi những người khác nhau. Mãi về sau người ta mới thấy chúng là hai mặt của cùng một đường cong.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Đạo hàm và tích phân trên đường cycloid</h2>
+
+<h3 id="s3-1">3.1 Đạo hàm: vận tốc và tiếp tuyến</h3>
+<p>Coi $\pt$ là thời gian (bánh quay đều 1 radian mỗi giây). Đạo hàm từng toạ độ cho ta <b>vận tốc</b> của điểm $P$:</p>
+<div class="eq"><span class="tag">vận tốc</span>
+$$\frac{dx}{d\pt}=\rr\,(1-\cos\pt),\qquad \frac{dy}{d\pt}=\rr\sin\pt,\qquad \cvel=\sqrt{\Big(\frac{dx}{d\pt}\Big)^2+\Big(\frac{dy}{d\pt}\Big)^2}=2\rr\,\Big|\sin\frac{\pt}{2}\Big|$$
+</div>
+<p>Rút gọn bằng công thức $1-\cos\pt=2\sin^2\frac{\pt}{2}$. Tâm bánh đi với vận tốc $\rr$, còn điểm $P$ có vận tốc $2\rr|\sin\frac{\pt}{2}|$: bằng $0$ khi chạm đất ($\pt=0$) và bằng $2\rr$, <b>gấp đôi tâm</b>, khi ở đỉnh ($\pt=\pi$).</p>
+<p>Chia hai đạo hàm cho nhau được <b>hệ số góc tiếp tuyến</b>:</p>
+<div class="eq"><span class="tag">tiếp tuyến</span>
+$$\frac{dy}{dx}=\frac{\sin\pt}{1-\cos\pt}=\frac{2\sin\frac{\pt}{2}\cos\frac{\pt}{2}}{2\sin^2\frac{\pt}{2}}=\cot\frac{\pt}{2}$$
+</div>
+<p>Khi $\pt\to0$, $\cot\frac{\pt}{2}\to\infty$: tiếp tuyến dựng đứng, giải thích mũi nhọn. Một hệ quả hình học rất đẹp, đúng như Descartes đã tìm ra: <b>tiếp tuyến tại $P$ luôn đi qua đỉnh của bánh xe</b>, còn pháp tuyến đi qua điểm tiếp đất.</p>
+
+<h3 id="s3-2">3.2 Tích phân: độ dài và diện tích</h3>
+<p>Độ dài một vòm là tích phân của vận tốc theo thời gian:</p>
+<div class="eq"><span class="tag">độ dài (Wren, 1658)</span>
+$$L=\int_0^{2\pi}2\rr\sin\frac{\pt}{2}\,d\pt=\Big[-4\rr\cos\frac{\pt}{2}\Big]_0^{2\pi}=4\rr+4\rr=8\rr$$
+</div>
+<p>Diện tích dưới một vòm là $\int y\,dx$. Đổi biến sang $\pt$ với $dx=\rr(1-\cos\pt)\,d\pt$:</p>
+<div class="eq"><span class="tag">diện tích (Roberval, 1634)</span>
+$$S=\int_0^{2\pi}\rr^2(1-\cos\pt)^2\,d\pt=\rr^2\int_0^{2\pi}\big(1-2\cos\pt+\cos^2\pt\big)\,d\pt=\rr^2\,(2\pi-0+\pi)=3\pi\rr^2$$
+</div>
+<p>Kết quả gọn đến bất ngờ: độ dài không dính tới $\pi$, còn diện tích đúng gấp ba hình tròn đã lăn. Các nhà toán học trước Newton và Leibniz phải mất nhiều năm, dùng những lập luận hình học rất khéo, mới tìm ra. Với phép tính tích phân, mỗi kết quả chỉ còn một dòng.</p>
+
+<div class="widget" id="w-calc">
+  <div class="widget-head"><span class="widget-title">Tiếp tuyến, độ dài, diện tích</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint"><b>Tiếp tuyến:</b> điểm chạy dọc vòm, đường tiếp tuyến luôn đi qua đỉnh bánh xe. <b>Độ dài / Diện tích:</b> chia vòm thành $n$ mẩu rồi cộng dồn (đúng tinh thần tích phân). Kéo $n$ lớn dần để xem tổng tiến tới $8r$ và $3\pi r^2$.</p>
+  <canvas id="calc-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-cm="tan">Tiếp tuyến</button>
+    <button class="btn" data-cm="len">Độ dài</button>
+    <button class="btn" data-cm="area">Diện tích</button>
+    <label class="lab" style="--c:var(--c3)">$n$ <input type="range" id="w2-n" min="2" max="80" step="1" value="6"><output id="w2-n-out"></output></label>
+  </div>
+  <div class="readout" id="w2-read"></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Bài toán đường đi nhanh nhất</h2>
+
+<p>Đề bài của Johann Bernoulli (1696): cho hai điểm $A$ và $B$, $B$ thấp hơn và không nằm ngay dưới $A$. Một hạt cườm trượt không ma sát theo một sợi dây từ $A$ xuống $B$ dưới tác dụng của trọng lực. <b>Phải uốn sợi dây theo hình gì để hạt tới $B$ nhanh nhất?</b></p>
+<p>Đường thẳng là đường <i>ngắn</i> nhất, nhưng chưa chắc <i>nhanh</i> nhất. Đổ dốc thật gắt lúc đầu thì hạt lấy được đà sớm, rồi đi phần còn lại với vận tốc lớn. Có điều đổ dốc quá thì đường lại dài ra. Phải cân bằng giữa hai điều đó.</p>
+<p>Đặt trục $y$ hướng <b>xuống dưới</b>, $A$ ở gốc toạ độ. Ở độ sâu $y$, bảo toàn năng lượng cho $\cvel=\sqrt{2gy}$. Một mẩu đường dài $ds$ tốn thời gian $ds/\cvel$, nên tổng thời gian là một tích phân:</p>
+<div class="eq"><span class="tag">thời gian trượt</span>
+$$\cT[y]=\int_A^B\frac{ds}{\cvel}=\int_0^{x_B}\frac{\sqrt{1+y'(x)^2}}{\sqrt{2g\,y(x)}}\,dx$$
+</div>
+<p>Đây là một bài toán kiểu mới. Ta không tìm <i>một con số</i> làm hàm số nhỏ nhất, mà tìm <i>cả một hàm số</i> $y(x)$ làm tích phân nhỏ nhất. Mục 5 sẽ giải nó. Trước hết, hãy xem một cuộc đua.</p>
+
+<div class="widget" id="w-race">
+  <div class="widget-head"><span class="widget-title">Cuộc đua của bốn hạt cườm</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Bốn hạt cùng thả từ $A$ và trượt không ma sát xuống $B$: theo <b>đường thẳng</b>, theo <b>cung tròn</b> mà Galileo đề xuất, theo đường <b>rơi thẳng rồi trượt ngang</b>, và theo <b>cycloid</b>. Kéo điểm $B$ trên hình (hoặc dùng thanh trượt) rồi bấm "Thả hạt". Hoạt hình được làm chậm lại cho dễ xem, còn thời gian ghi bên dưới là thời gian thật, tính với $g=9{,}8\ \text{m/s}^2$ và độ dài đo bằng mét.</p>
+  <canvas id="race-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn primary" id="w4-go">▶ Thả hạt</button>
+    <label class="lab" style="--c:var(--c1)">$x_B$ <input type="range" id="w4-bx" min="1" max="6" step="0.05" value="3.14"><output id="w4-bx-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$y_B$ <input type="range" id="w4-by" min="0.4" max="3" step="0.05" value="2"><output id="w4-by-out"></output></label>
+  </div>
+  <div class="readout" id="w4-read"></div>
+</div>
+
+<p>Dù $B$ ở đâu, cycloid luôn về nhất. Khi $B$ ở xa theo chiều ngang, đường cycloid thậm chí <b>lặn xuống thấp hơn $B$ rồi mới đi lên</b>: hạt tranh thủ lấy thật nhiều đà, rồi mới leo dốc ngược lên cuối đường. Thứ trực giác khó đoán trước được, nhưng phép tính thì không sai.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Lời giải bằng khúc xạ ánh sáng</h2>
+
+<h3 id="s5-1">5.1 Ánh sáng cũng "lười"</h3>
+<p>Khi ánh sáng đi từ không khí vào nước, nó bị bẻ cong. Năm 1662, Fermat giải thích điều này bằng <b>nguyên lý thời gian ngắn nhất</b>: giữa hai điểm, ánh sáng chọn con đường đi <i>mất ít thời gian nhất</i>, chứ không phải con đường ngắn nhất. Ở môi trường chậm thì nó đi đường ngắn, ở môi trường nhanh thì đi đường dài hơn. Từ nguyên lý này suy ra <b>định luật Snell</b>:</p>
+<div class="eq"><span class="tag">định luật Snell</span>
+$$\frac{\sin\theta_1}{\cvel_1}=\frac{\sin\theta_2}{\cvel_2}$$
+</div>
+<p>trong đó $\theta$ là góc giữa tia sáng và <b>phương thẳng đứng</b> (pháp tuyến của mặt phân cách), còn $\cvel$ là vận tốc ánh sáng trong từng môi trường. Đi vào môi trường nhanh hơn thì tia sáng ngả xa phương thẳng đứng hơn.</p>
+
+<h3 id="s5-2">5.2 Ý tưởng của Johann Bernoulli</h3>
+<p>Hạt cườm cũng muốn đi nhanh nhất, và vận tốc của nó $\cvel=\sqrt{2gy}$ tăng dần theo độ sâu. Bernoulli tưởng tượng không gian bị <b>chia thành nhiều lớp mỏng nằm ngang</b>, mỗi lớp như một môi trường trong suốt mà ánh sáng đi với đúng vận tốc ấy. Tia sáng đi qua các lớp, bị khúc xạ ở mỗi mặt phân cách, và tại mọi lớp đều thoả định luật Snell:</p>
+<div class="eq"><span class="tag">Snell qua mọi lớp</span>
+$$\frac{\sin\theta}{\cvel}=\text{hằng số}$$
+</div>
+<p>Cho các lớp mỏng dần tới không, đường gấp khúc của tia sáng trở thành một đường cong trơn. Đường cong đó chính là con đường nhanh nhất của hạt cườm.</p>
+
+<div class="widget" id="w-snell">
+  <div class="widget-head"><span class="widget-title">Tia sáng qua các lớp ngày càng "loãng"</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mỗi dải ngang là một lớp. Lớp càng đậm thì ánh sáng đi càng chậm. Vận tốc trong mỗi lớp xấp xỉ $\sqrt{2gy}$ ở độ sâu của lớp đó, giống hệt hạt cườm. Tia sáng (chấm sáng chạy theo đúng vận tốc từng lớp) bị bẻ cong ở mỗi mặt phân cách theo định luật Snell. Tới lớp dưới cùng, nó phản xạ toàn phần và đi ngược lên. Các điểm gãy luôn nằm trên cycloid (nét đứt). Tăng số lớp để thấy đường gấp khúc trùng dần với nó.</p>
+  <canvas id="snell-cv" style="height:270px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">số lớp <input type="range" id="w3-n" min="2" max="80" step="1" value="5"><output id="w3-n-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w3-norm" checked> Vẽ phương thẳng đứng và góc θ</label>
+  </div>
+</div>
+
+<h3 id="s5-3">5.3 Từ định luật Snell ra cycloid</h3>
+<p>Theo hình, $\sin\theta$ là tỉ số giữa đoạn đi ngang và đoạn đi dọc đường: $\sin\theta=\dfrac{dx}{ds}=\dfrac{1}{\sqrt{1+y'^2}}$. Thay vào định luật Snell với $\cvel=\sqrt{2gy}$:</p>
+<div class="eq"><span class="tag">phương trình đường nhanh nhất</span>
+$$\frac{1}{\sqrt{1+y'^2}\,\sqrt{2gy}}=k\quad\Longrightarrow\quad y\,\big(1+y'^2\big)=\frac{1}{2gk^2}=:2\rr$$
+</div>
+<p>Đây là một phương trình vi phân. Thử lại với cycloid (trục $y$ hướng xuống) $x=\rr(\pt-\sin\pt)$, $y=\rr(1-\cos\pt)=2\rr\sin^2\frac{\pt}{2}$. Từ mục 3 ta có $y'=\cot\frac{\pt}{2}$, nên $1+y'^2=\dfrac{1}{\sin^2(\pt/2)}$ và</p>
+<div class="eq">
+$$y\,(1+y'^2)=2\rr\sin^2\frac{\pt}{2}\cdot\frac{1}{\sin^2\frac{\pt}{2}}=2\rr\qquad\checkmark$$
+</div>
+<p>Vậy đường nhanh nhất là một cycloid úp ngược, xuất phát với tiếp tuyến dựng đứng tại $A$. Hằng số $\rr$ được chọn sao cho đường đi qua $B$. Bernoulli viết rằng ông đã "giải một bài toán cơ học bằng quang học", và điều này mở đường cho mối liên hệ sâu xa giữa hai ngành sau này được Hamilton phát triển.</p>
+
+<details class="proof"><summary>Cách của Jakob Bernoulli, Euler, Lagrange: phương trình Euler–Lagrange</summary>
+<p>Với tích phân dạng $\int F(y,y')\,dx$ mà $F$ không chứa $x$, phương trình Euler–Lagrange có tích phân đầu (đồng nhất thức Beltrami):</p>
+$$F-y'\,\frac{\partial F}{\partial y'}=\text{hằng số}.$$
+<p>Với $F=\dfrac{\sqrt{1+y'^2}}{\sqrt{y}}$ ta có $\dfrac{\partial F}{\partial y'}=\dfrac{y'}{\sqrt y\sqrt{1+y'^2}}$, nên</p>
+$$F-y'\frac{\partial F}{\partial y'}=\frac{1+y'^2-y'^2}{\sqrt y\sqrt{1+y'^2}}=\frac{1}{\sqrt{y\,(1+y'^2)}}=\text{hằng số},$$
+<p>tức lại được $y(1+y'^2)=\text{hằng số}$. Hai con đường, quang học và biến phân, dẫn tới cùng một phương trình.</p>
+</details>
+
+<h3 id="s5-4">5.4 Thời gian trên cycloid</h3>
+<p>Trên cycloid, cả quãng đường lẫn vận tốc đều tỉ lệ với $\sin\frac{\pt}{2}$: $ds=2\rr\sin\frac{\pt}{2}\,d\pt$ và $\cvel=\sqrt{2g\cdot2\rr\sin^2\frac{\pt}{2}}=2\sqrt{g\rr}\,\sin\frac{\pt}{2}$. Thương của chúng là một hằng số:</p>
+<div class="eq"><span class="tag">thời gian</span>
+$$d\cT=\frac{ds}{\cvel}=\sqrt{\frac{\rr}{g}}\;d\pt\qquad\Longrightarrow\qquad \cT(\pt)=\pt\,\sqrt{\frac{\rr}{g}}$$
+</div>
+<p>Từ điểm xuất phát tới đáy ($\pt=\pi$) mất $\pi\sqrt{\rr/g}$. Với $\rr=1$ m, con số này là $\pi/\sqrt{9{,}8}\approx1{,}003$ giây, gần như đúng một giây.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Tính đẳng thời: mọi viên bi chạm đáy cùng lúc</h2>
+
+<p>Lật ngược vòm cycloid thành một chiếc máng. Thả một viên bi ở gần đáy, nó chỉ cần đi một đoạn ngắn nhưng đi chậm. Thả ở trên cao, nó phải đi xa nhưng lấy được nhiều đà. Huygens phát hiện ra rằng với cycloid, hai yếu tố này bù trừ nhau <b>hoàn hảo</b>: thả ở đâu thì viên bi cũng xuống tới đáy sau đúng</p>
+<div class="eq"><span class="tag">đẳng thời (Huygens, 1659)</span>
+$$\cT=\pi\sqrt{\frac{\rr}{g}}$$
+</div>
+
+<div class="widget" id="w-iso">
+  <div class="widget-head"><span class="widget-title">Bốn viên bi, một khoảnh khắc</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Bốn viên bi được thả cùng lúc ở bốn độ cao khác nhau. Với <b>máng cycloid</b> ($r = 0{,}5$ m), chúng chạm đáy cùng một lúc, và mãi mãi dao động đồng bộ. Đổi sang <b>máng tròn</b> có cùng độ cong ở đáy: viên thả cao hơn tới muộn hơn, và chúng nhanh chóng lệch nhịp nhau.</p>
+  <canvas id="iso-cv" style="height:330px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-iso="cyc">Máng cycloid</button>
+    <button class="btn" data-iso="circ">Máng tròn</button>
+    <span class="sep"></span>
+    <button class="btn primary" id="w5-go">↺ Thả lại</button>
+  </div>
+  <div class="readout" id="w5-read"></div>
+</div>
+
+<h3 id="s6-1">6.1 Vì sao lại đẳng thời?</h3>
+<p>Gọi $s$ là độ dài cung tính từ đáy máng. Với cycloid, độ dài cung từ điểm tham số $\pt$ tới đáy là $s=4\rr\cos\frac{\pt}{2}$, còn độ cao so với đáy là $h=2\rr\cos^2\frac{\pt}{2}$. Khử $\pt$:</p>
+<div class="eq"><span class="tag">độ cao theo cung</span>
+$$h=\frac{s^2}{8\rr}$$
+</div>
+<p>Thành phần trọng lực dọc theo máng là $-g\,\dfrac{dh}{ds}=-\dfrac{g}{4\rr}\,s$, <b>tỉ lệ đúng với khoảng cách tới đáy</b>, giống hệt một lò xo. Định luật Newton cho</p>
+<div class="eq"><span class="tag">dao động điều hoà</span>
+$$\ddot s=-\frac{g}{4\rr}\,s\qquad\Longrightarrow\qquad s(\cT)=s_0\cos\Big(\sqrt{\tfrac{g}{4\rr}}\;\cT\Big)$$
+</div>
+<p>Viên bi tới đáy ($s=0$) khi đối số của cos bằng $\frac{\pi}{2}$, tức sau $\cT=\frac{\pi}{2}\sqrt{\frac{4\rr}{g}}=\pi\sqrt{\frac{\rr}{g}}$, <b>không phụ thuộc $s_0$</b>. Chu kỳ dao động đầy đủ là $4\pi\sqrt{\rr/g}$ với mọi biên độ.</p>
+<p>Con lắc thường (vật nặng chạy trên cung tròn) chỉ <i>gần đúng</i> đẳng thời khi dao động nhỏ, vì với cung tròn thì $h$ không tỉ lệ đúng với $s^2$. Biên độ càng lớn, chu kỳ càng dài. Đồng hồ quả lắc vì vậy chạy sai khi biên độ thay đổi.</p>
+
+<h3 id="s6-2">6.2 Con lắc của Huygens</h3>
+<p>Muốn quả lắc chạy trên cycloid, Huygens treo nó bằng sợi dây mềm và đặt hai "má" kim loại uốn cong ở hai bên điểm treo. Khi quả lắc đung đưa, sợi dây quấn dần vào má, làm quả lắc đi theo một đường khác cung tròn. Huygens chứng minh được rằng nếu hai má có dạng cycloid thì quả lắc cũng vạch ra một cycloid y hệt. Nói theo ngôn ngữ sau này: <b>đường túc bế (evolute) của một cycloid là một cycloid bằng nó</b>.</p>
+<p>Trong thực tế, ma sát giữa dây và hai má gây ra sai số mới, nên đồng hồ cycloid không phổ biến. Nhưng các khái niệm Huygens đưa ra để giải bài toán này, như độ cong, đường túc bế và đường thân khai, đã trở thành một phần cơ bản của hình học vi phân.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Cycloid quanh ta</h2>
+<ul>
+<li><b>Bánh răng cycloid:</b> mặt răng của nhiều bánh răng đồng hồ cơ có dạng cycloid (đường do một vòng tròn lăn trên hoặc trong vòng tròn khác vạch ra), giúp các răng ăn khớp trơn tru với ma sát nhỏ.</li>
+<li><b>Hộp giảm tốc cycloid:</b> một đĩa có biên dạng cycloid lăn bên trong một vòng chốt, cho tỉ số giảm tốc lớn trong một khối nhỏ gọn. Loại hộp số này hay gặp trong khớp robot công nghiệp.</li>
+<li><b>Kiến trúc:</b> mái của Bảo tàng nghệ thuật Kimbell (Texas, Mỹ), do kiến trúc sư Louis Kahn thiết kế, là dãy vòm có mặt cắt hình cycloid. Ánh sáng tự nhiên lọt qua khe ở đỉnh vòm rồi trải đều trên mặt cong.</li>
+<li><b>Đường trượt và đường đua:</b> máng trượt, đường trượt ván hay đường đua bi thường được uốn gần với cycloid để tối đa hoá tốc độ. Trong thực tế còn có ma sát và vật lăn chứ không trượt, nên đường tối ưu lệch đi một chút.</li>
+<li><b>Lịch sử của tối ưu:</b> bài toán brachistochrone là bài toán đầu tiên của phép tính biến phân. Từ đó dẫn tới nguyên lý tác dụng tối thiểu trong vật lý, và lý thuyết điều khiển tối ưu dùng để lái tên lửa và robot ngày nay.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>Một chiếc xe đạp chạy 20 km/h. Điểm cao nhất và điểm thấp nhất của vành bánh xe đang chạy nhanh bao nhiêu?</summary>
+<p>Điểm thấp nhất (đang chạm đất) đứng yên: 0 km/h. Điểm cao nhất có vận tốc $2\rr|\sin\frac{\pi}{2}|=2\rr$, gấp đôi tâm bánh: 40 km/h. Vì thế khi chụp ảnh xe đang chạy, nan hoa phía trên thường bị nhoè, còn phía dưới thì rõ.</p></details>
+
+<details><summary>Vì sao đường thẳng là đường ngắn nhất từ A tới B mà không phải đường nhanh nhất?</summary>
+<p>Vì vận tốc không cố định mà phụ thuộc độ sâu: $\cvel=\sqrt{2gy}$. Trên đường thẳng, hạt tăng tốc chậm ở đoạn đầu và mất nhiều thời gian ở đó. Cycloid đổ dốc đứng ngay từ đầu để lấy đà, chấp nhận đi dài hơn một chút nhưng tổng thời gian ít hơn. Giống như ánh sáng đi vòng qua lớp không khí loãng (nhanh) để tới đích sớm hơn.</p></details>
+
+<details><summary>Một vòm cycloid có bán kính bánh xe 1 m. Nó dài bao nhiêu, và hạt trượt từ đỉnh xuống đáy mất bao lâu?</summary>
+<p>Cả vòm dài $8\rr=8$ m, từ mũi nhọn tới đáy là 4 m. Thời gian từ mũi nhọn (đứng yên) tới đáy: $\pi\sqrt{1/9{,}8}\approx1{,}003$ s. Thả ở bất cứ đâu trên máng, thời gian tới đáy vẫn là 1,003 s.</p></details>
+
+<details><summary>Tính diện tích dưới vòm bằng cách khác: chứng minh $\int_0^{2\pi}\cos^2\pt\,d\pt=\pi$.</summary>
+<p>Dùng $\cos^2\pt=\frac{1+\cos2\pt}{2}$: tích phân bằng $\frac12\cdot2\pi+\frac12\big[\frac{\sin2\pt}{2}\big]_0^{2\pi}=\pi$. Đây cũng là ý "trung bình của $\cos^2$ trên một chu kỳ là $\frac12$", gặp lại ở <a href="../fourier-series/index.html">bài Chuỗi Fourier</a> khi tính năng lượng của sóng.</p></details>
+
+<details><summary>Nếu điểm B nằm ngay dưới A thì đường nhanh nhất là gì?</summary>
+<p>Đường thẳng đứng: rơi tự do. Trong họ cycloid, đây là trường hợp giới hạn khi $\rr\to\infty$ và cung cycloid chỉ còn đoạn đầu dựng đứng. Đề bài của Bernoulli loại trường hợp này đi vì nó tầm thường.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Điểm trên vành bánh xe lăn vạch ra cycloid: $x=\rr(\pt-\sin\pt)$, $y=\rr(1-\cos\pt)$.</li>
+<li>Đạo hàm: tiếp tuyến có hệ số góc $\cot\frac{\pt}{2}$ và luôn đi qua đỉnh bánh. Điểm cao nhất chạy nhanh gấp đôi xe.</li>
+<li>Tích phân: một vòm dài $8\rr$ và có diện tích $3\pi\rr^2$.</li>
+<li>Đường trượt nhanh nhất là cycloid. Bernoulli tìm ra bằng định luật khúc xạ $\sin\theta/\cvel=$ hằng số, dẫn tới $y(1+y'^2)=2\rr$.</li>
+<li>Trên máng cycloid, mọi vật thả từ đứng yên đều tới đáy sau $\pi\sqrt{\rr/g}$: dao động đẳng thời đúng tuyệt đối, cơ sở cho con lắc Huygens.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../index.html"><small>← Về</small>Trang chủ</a>
+  <a href="../fourier-series/index.html" style="text-align:right"><small>Đọc thêm →</small>Chuỗi Fourier</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>C. Huygens, <em>Horologium Oscillatorium</em>, Paris, 1673. Bản dịch tiếng Anh: R. J. Blackwell, <em>The Pendulum Clock</em>, Iowa State University Press, 1986. (Tính đẳng thời, con lắc cycloid, đường túc bế; mục 6.)</li>
+<li>Johann Bernoulli, “Problema novum ad cujus solutionem Mathematici invitantur”, <em>Acta Eruditorum</em>, tháng 6/1696. (Đề bài brachistochrone.)</li>
+<li>Johann Bernoulli, “Curvatura radii in diaphanis non uniformibus…”, <em>Acta Eruditorum</em>, tháng 5/1697. (Lời giải bằng khúc xạ ánh sáng; mục 5.)</li>
+<li>Galileo Galilei, <em>Discorsi e dimostrazioni matematiche intorno a due nuove scienze</em>, Leiden, 1638. (Cung tròn nhanh hơn dây cung.)</li>
+<li>E. A. Whitman, “Some historical notes on the cycloid”, <em>American Mathematical Monthly</em> 50(5) (1943), 309–315. (Lịch sử; mục 2.)</li>
+<li>H. Erlichson, “Johann Bernoulli's brachistochrone solution using Fermat's principle of least time”, <em>European Journal of Physics</em> 20 (1999), 299–304.</li>
+<li>H. J. Sussmann, J. C. Willems, “300 years of optimal control: from the brachistochrone to the maximum principle”, <em>IEEE Control Systems Magazine</em> 17(3) (1997), 32–44.</li>
+<li>P. J. Nahin, <em>When Least Is Best</em>, Princeton University Press, 2004. (Brachistochrone, nguyên lý Fermat, phép tính biến phân.)</li>
+<li>G. F. Simmons, <em>Calculus with Analytic Geometry</em>, 2nd ed., McGraw-Hill, 1996. (Cycloid, brachistochrone, tautochrone.)</li>
+<li>J. Stillwell, <em>Mathematics and Its History</em>, 3rd ed., Springer, 2010. (Bối cảnh lịch sử của giải tích thế kỷ 17.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng đều bỏ qua ma sát và sức cản không khí, coi vật là một hạt trượt (không lăn). Thời gian trên các đường cong được tính bằng tích phân số, còn trên cycloid thì dùng công thức chính xác.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
