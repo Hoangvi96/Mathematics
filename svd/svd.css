@@ -1,0 +1,22 @@
+/* ==========================================================
+   SVD — style riêng của bài (bổ sung cho mml.css + fourier.css)
+   Quy ước màu: U xanh dương · Σ / σᵢ cam · Vᵀ xanh lá · A_k tím
+   ========================================================== */
+.sym-u   { color: var(--c1); }
+.sym-sig { color: var(--c2); }
+.sym-v   { color: var(--c3); }
+.sym-ak  { color: var(--c4); }
+
+/* ma trận nhỏ hiển thị số */
+.mats { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-family: var(--mono); font-size: 13px; }
+.mat { display: inline-grid; grid-template-columns: auto auto; gap: 0 12px; padding: 4px 10px; border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 4px; }
+.mat span { text-align: right; min-width: 44px; color: var(--ink); }
+.mats .lbl { font-family: var(--font); font-weight: 700; }
+
+/* ảnh + các lớp hạng 1 */
+.img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.img-row .cap, .layers .cap { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; }
+.img-row canvas { aspect-ratio: 4 / 3; image-rendering: auto; }
+.layers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.layers canvas { aspect-ratio: 4 / 3; }
+@media (max-width: 760px) { .img-row { grid-template-columns: 1fr; } .layers { grid-template-columns: repeat(3, 1fr); } }

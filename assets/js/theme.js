@@ -1,0 +1,95 @@
+/* ==========================================================
+   Chọn theme + watermark toán học
+   - 3 theme: light (sách) · dark (navy) · academia (dark academia)
+   - nhớ lựa chọn bằng localStorage, phát sự kiện "themechange"
+   - nạp file này trong <head>, KHÔNG defer, để tránh nháy màu
+   ========================================================== */
+(() => {
+  const THEMES = [["light", "☀", "Sáng"], ["dark", "☾", "Tối"], ["academia", "✒", "Học thuật"]];
+  const KEY = "mml-theme", root = document.documentElement;
+  let cur = root.dataset.theme || "dark";
+  try { const s = localStorage.getItem(KEY); if (s && THEMES.some(t => t[0] === s)) cur = s; } catch (e) {}
+  root.dataset.theme = cur;
+
+  function set(name) {
+    cur = name; root.dataset.theme = name;
+    try { localStorage.setItem(KEY, name); } catch (e) {}
+    document.querySelectorAll(".theme-switch button").forEach(b => b.classList.toggle("on", b.dataset.t === name));
+    dispatchEvent(new CustomEvent("themechange", { detail: name }));
+  }
+
+  /* ---------- watermark: công thức + hình vẽ toán học ---------- */
+  function wave(x0, y0, len, amp, k, f) {
+    let d = ""; for (let i = 0; i <= 160; i++) { const x = i / 160, y = f ? f(x * k * 2 * Math.PI) : Math.sin(x * k * 2 * Math.PI);
+      d += (i ? "L" : "M") + (x0 + x * len).toFixed(1) + "," + (y0 - y * amp).toFixed(1); } return d;
+  }
+  const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
+  const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|home">
+  const FORMULAS = {
+    fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
+      "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
+    ns: ["ρ (∂u/∂t + (u·∇)u) = −∇p + μ∇²u + ρf", "∇·u = 0", "ω = ∇ × u", "Du/Dt = ∂u/∂t + (u·∇)u",
+      "p + ½ρv² + ρgh = const", "∂ρ/∂t + ∇·(ρu) = 0", "Re = ρUL/μ", "τ = μ ∂u/∂y", "F = m·a", "∮ u·dl = ∬ ω·dS"],
+    quat: ["q = w + xi + yj + zk", "i² = j² = k² = ijk = −1", "v′ = q v q*", "|q|² = w² + x² + y² + z²",
+      "q = cos(θ/2) + u sin(θ/2)", "slerp(q₀, q₁; t)", "q̇ = ½ ω q", "e^{θu} = cos θ + u sin θ", "ℍ ≅ ℝ⁴", "SU(2) → SO(3)"],
+    svd: ["A = U Σ Vᵀ", "A = Σ σᵢ uᵢ vᵢᵀ", "AᵀA = V Σ² Vᵀ", "‖A − Aₖ‖₂ = σₖ₊₁",
+      "A⁺ = V Σ⁺ Uᵀ", "κ(A) = σ₁ / σₙ", "‖A‖²_F = Σ σᵢ²", "A vᵢ = σᵢ uᵢ", "|det A| = Π σᵢ", "UᵀU = I"],
+    home: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "i² = j² = k² = ijk = −1", "∇·u = 0", "∂u/∂t = κ ∂²u/∂x²",
+      "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Re = ρUL/μ", "v′ = q v q*", "e^{iπ} + 1 = 0", "ω = ∇ × u"],
+  };
+  const SLOTS = [[110, 150, -6, 36], [1080, 120, 4, 44], [960, 430, -3, 32], [150, 640, 3, 34], [1080, 790, -5, 34],
+    [520, 945, 2, 30], [640, 260, -2, 30], [60, 900, -2, 26], [1330, 560, 8, 28], [700, 560, -4, 26]];
+  function watermark() {
+    const T = (x, y, r, s, body) => `<text x="${x}" y="${y}" font-size="${s}" transform="rotate(${r} ${x} ${y})">${body}</text>`;
+    const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const sup = s => `<tspan dy="-0.45em" font-size="0.68em">${s}</tspan><tspan dy="0.45em"></tspan>`;
+    const th = 35 * Math.PI / 180, cx = 430, cy = 430, R = 92;
+    return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="wm-pencil" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="gr"/>
+        <feColorMatrix in="gr" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 1.75" result="mask"/>
+        <feComposite in="wob" in2="mask" operator="in"/>
+      </filter></defs>
+      <g class="wm-ink">
+      <g fill="currentColor" font-family="'Cormorant Garamond','Crimson Pro',Georgia,'Times New Roman',serif" font-style="italic">
+        ${(FORMULAS[root.dataset.wm] || FORMULAS.fourier).map((f, i) => T(...SLOTS[i], esc(f).replace(/\^\{([^}]*)\}/g, (_, x) => sup(x)))).join("\n        ")}
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="${cx}" cy="${cy}" r="${R}"/><path d="M${cx - 130},${cy}H${cx + 130}M${cx},${cy - 130}V${cy + 130}"/>
+        <path d="M${cx},${cy}L${cx + R * Math.cos(th)},${cy - R * Math.sin(th)}"/>
+        <path d="M${cx + R * Math.cos(th)},${cy - R * Math.sin(th)}V${cy}" stroke-dasharray="5 5"/>
+        <path d="M${cx + 30},${cy} A30,30 0 0 0 ${cx + 30 * Math.cos(th)},${cy - 30 * Math.sin(th)}"/>
+        <path d="${wave(560, 700, 480, 48, 2)}"/>
+        <path d="${wave(1050, 300, 400, 42, 2, sq5)}"/>
+        <path d="M1050,300H1450" stroke-dasharray="3 6"/>
+        <path d="${bell(1180, 980, 300, 120)}"/><path d="M1170,980H1490"/>
+        <circle cx="1440" cy="880" r="62"/><circle cx="1491" cy="844" r="24"/><circle cx="1510" cy="826" r="11"/>
+        <path d="M1440,880L1491,844L1510,826L1517,817"/>
+        <path d="M60,300H330M80,320V120" /><path d="${wave(80, 230, 240, 60, 1.5, t => Math.exp(-t / 6) * Math.cos(t))}"/>
+      </g></g></svg>`;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const wm = document.createElement("div"); wm.className = "math-wm"; wm.setAttribute("aria-hidden", "true"); wm.innerHTML = watermark();
+    document.body.prepend(wm);
+    const sw = document.createElement("div"); sw.className = "theme-switch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Chọn giao diện");
+    sw.innerHTML = THEMES.map(([k, ic, nm]) => `<button type="button" data-t="${k}" title="Giao diện ${nm}"><span class="ic">${ic}</span> ${nm}</button>`).join("");
+    sw.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.t); });
+    // ưu tiên: thanh trên cùng (bài Quaternion) → mục lục bên trái (màn hình rộng) → nổi ở góc dưới phải
+    const mq = matchMedia("(min-width: 981px)");
+    const place = () => {
+      const bar = document.querySelector(".topbar"), toc = document.querySelector(".toc");
+      sw.classList.remove("in-toc", "in-bar");
+      if (bar) { bar.appendChild(sw); sw.classList.add("in-bar"); }
+      else if (toc && mq.matches) { toc.insertBefore(sw, toc.querySelector("h4") || toc.firstChild); sw.classList.add("in-toc"); }
+      else document.body.appendChild(sw);
+    };
+    // chờ các script của trang dựng xong thanh trên cùng / mục lục rồi mới gắn nút
+    setTimeout(() => { place(); set(cur); }, 0);
+    mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place);
+  });
+  window.MMLTheme = { set, get: () => cur };
+})();

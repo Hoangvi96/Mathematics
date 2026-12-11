@@ -1,0 +1,47 @@
+# Toán ứng dụng · giải thích trực quan
+
+Các bài viết tiếng Việt giải thích phương trình toán học bằng hình vẽ và mô phỏng tương tác, chạy hoàn toàn trong trình duyệt (HTML + CSS + JavaScript tĩnh, không cần build).
+
+| Bài | Thư mục |
+|---|---|
+| Chuỗi Fourier | [`fourier-series/`](fourier-series/index.html) |
+| Biến đổi Fourier | [`fourier-transform/`](fourier-transform/index.html) |
+| Phương trình Navier–Stokes | [`navier-stokes/`](navier-stokes/index.html) |
+| Phân rã giá trị kỳ dị (SVD) | [`svd/`](svd/index.html) |
+| Quaternion | [`quaternion/`](quaternion/index.html) |
+
+## Cấu trúc
+
+```
+index.html              trang chủ
+assets/
+  css/mml.css           style nền (layout sách: mục lục trái, callout, widget…)
+  css/fourier.css       style riêng hai bài Fourier
+  css/themes.css        3 giao diện: Sáng · Tối · Học thuật (dùng chung cho mọi trang)
+  js/mml.js             KaTeX, mục lục tự sinh, tô sáng ký hiệu
+  js/theme.js           nút chọn giao diện + watermark toán học
+                        (mỗi trang chọn bộ công thức bằng <html data-wm="fourier|ns|quat|svd|home">)
+  js/fourier-common.js  canvas, hệ trục, FFT dùng chung
+  vendor/katex/         KaTeX (offline)
+<bài>/index.html        nội dung bài
+<bài>/*.js, *.css       mô phỏng / style riêng của bài
+                        (quaternion/ có bộ style riêng gth.css + q.css, và theme-canvas.js
+                         đổi màu hình 3D theo giao diện)
+_drafts/                bản nháp, không đưa lên git (.gitignore)
+```
+
+## Giao diện
+
+Mỗi trang có nút chọn ☀ Sáng · ☾ Tối · ✒ Học thuật (trong mục lục, hoặc trên thanh trên cùng ở bài Quaternion). Lựa chọn được nhớ chung cho cả site. Giao diện mặc định cho người mới vào là Tối: đổi ở thuộc tính `data-theme` của thẻ `<html>`.
+
+## Xem trên máy
+
+Mở thẳng `index.html` bằng trình duyệt là được. Font Google (giao diện Học thuật) cần có mạng; khi offline sẽ dùng Georgia.
+
+## Đưa lên GitHub Pages
+
+1. Tạo repo và push toàn bộ thư mục này (file `.nojekyll` đã có sẵn để bỏ qua bước build Jekyll).
+2. Vào **Settings → Pages**, chọn *Deploy from a branch*, nhánh `main`, thư mục `/ (root)`.
+3. Sau vài phút, trang có ở `https://<username>.github.io/<tên-repo>/`.
+
+Lưu ý: máy chủ GitHub phân biệt chữ hoa/thường trong đường dẫn (macOS thì không), nên khi thêm bài mới hãy đặt tên thư mục và file bằng chữ thường, không dấu cách.

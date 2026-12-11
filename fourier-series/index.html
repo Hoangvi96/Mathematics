@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-wm="fourier" data-page="fourier-series">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<title>Chuỗi Fourier · giải thích trực quan</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="fourier-series.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../fourier-transform/index.html">Bài 2: Biến đổi Fourier →</a>
+  <a class="back" href="../navier-stokes/index.html">← Navier–Stokes</a>
+  <h4>Chuỗi Fourier</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích Fourier · Bài 1/2</p>
+  <h1>Chuỗi Fourier</h1>
+  <p class="lead">Mọi dao động lặp đi lặp lại, dù méo mó, gồ ghề hay có góc nhọn, đều ghép được từ những sóng sin đơn giản. Bài này cho bạn tự tay ghép sóng, tách sóng, nghe chúng, và vẽ cả một bức hình chỉ bằng những vòng tròn quay.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Sóng sin = viên gạch</span><span class="arr">→</span>
+    <span class="box">Cộng nhiều sóng với <span class="sym sym-a">aₙ</span>, <span class="sym sym-b">bₙ</span> khác nhau</span><span class="arr">→</span>
+    <span class="box">Tích phân "đo độ giống" để tìm hệ số</span><span class="arr">→</span>
+    <span class="box">Càng nhiều sóng, <span class="sym sym-S">S<sub>N</sub></span> càng giống</span><span class="arr">→</span>
+    <span class="box">Phổ: nhìn tín hiệu theo tần số</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-a">aₙ (hệ số của cos)</span> ·
+<span class="sym sym-b">bₙ (hệ số của sin)</span> ·
+<span class="sym sym-n">n (tần số)</span> ·
+<span class="sym sym-S">S<sub>N</sub> (tổng N số hạng đầu)</span>.
+Hàm gốc <i>f</i> luôn vẽ màu trung tính (không tô màu). Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> hàm $\sin$, $\cos$ trông thế nào, và tích phân $\int$ là "diện tích có dấu dưới đường cong" (phần trên trục tính dương, phần dưới trục tính âm). Thế là đủ.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Viên gạch: sóng sin</h2>
+
+<p>Lấy một điểm chạy đều trên một vòng tròn rồi nhìn <b>độ cao</b> của nó theo thời gian: bạn được một <b>sóng sin</b>. Một sóng sin được mô tả trọn vẹn bằng ba con số:</p>
+<div class="eq"><span class="tag">sóng sin</span>
+$$y = A\,\sin(\cn\,x + \varphi)$$
+</div>
+<ul>
+<li><b>Biên độ</b> $A$: sóng cao bao nhiêu (bán kính vòng tròn).</li>
+<li><b>Tần số</b> $\cn$: trong một đoạn dài $2\pi$, sóng lặp lại bao nhiêu lần (vòng tròn quay mấy vòng).</li>
+<li><b>Pha</b> $\varphi$: sóng bắt đầu sớm hay muộn (điểm xuất phát trên vòng tròn).</li>
+</ul>
+
+<div class="widget" id="w-sine">
+  <div class="widget-head"><span class="widget-title">Một sóng sin</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Bên trái: điểm quay trên vòng tròn. Bên phải: độ cao của điểm đó vẽ theo thời gian. Kéo thanh trượt để đổi biên độ, tần số và pha.</p>
+  <canvas id="sine-cv" style="height:240px"></canvas>
+  <div class="controls">
+    <label class="lab">Biên độ A <input type="range" id="w1-A" min="0.1" max="1.2" step="0.01" value="1"><output id="w1-A-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">Tần số <span class="sym sym-n">n</span> <input type="range" id="w1-n" min="1" max="6" step="1" value="1"><output id="w1-n-out"></output></label>
+    <label class="lab">Pha φ <input type="range" id="w1-p" min="-3.14" max="3.14" step="0.01" value="0"><output id="w1-p-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Ghép sóng: từ sóng sin ra sóng vuông</h2>
+
+<p>Năm 1807, Joseph Fourier đưa ra một khẳng định táo bạo: <b>hàm tuần hoàn nào cũng viết được thành tổng các sóng sin và cos</b>, với tần số là 1, 2, 3, … lần tần số gốc. Hồi đó nhiều nhà toán học không tin, vì làm sao các đường cong mềm mại lại cộng ra được một <b>góc vuông sắc lẹm</b>? Bạn hãy tự thử.</p>
+
+<div class="widget" id="w-mix">
+  <div class="widget-head"><span class="widget-title">Bàn trộn sóng</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi thanh trượt là biên độ <span class="sym sym-b">bₙ</span> của sóng $\sin(nx)$. Các đường mờ là từng sóng thành phần, đường đậm là tổng của chúng. Bấm một mẫu có sẵn, rồi bấm <b>🔊 Nghe thử</b> để nghe tổng đó phát ở 220 Hz.</p>
+  <canvas id="mix-cv" style="height:260px"></canvas>
+  <div class="ctrl-grid four" id="mix-sliders"></div>
+  <div class="controls">
+    <button class="btn" data-preset="square">Sóng vuông</button>
+    <button class="btn" data-preset="saw">Răng cưa</button>
+    <button class="btn" data-preset="tri" title="Sóng tam giác dịch đi π/2 để thành hàm lẻ, nên chỉ cần các số hạng sin">Tam giác (dạng sin)</button>
+    <button class="btn" data-preset="one">Chỉ sin x</button>
+    <button class="btn" data-preset="zero">Xoá hết</button>
+    <span class="sep"></span>
+    <button class="btn primary" id="mix-play">🔊 Nghe thử</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">🎻</div><div>
+<b>Âm sắc chính là công thức Fourier.</b> Đàn piano và đàn violin cùng chơi nốt La (440 Hz) nghe vẫn khác nhau, vì ngoài sóng 440 Hz chúng còn chứa các <b>hoạ âm</b> 880, 1320, 1760 Hz… với tỉ lệ khác nhau. Thử nghe "Chỉ sin x" (trong, tròn như tiếng sáo) rồi so với "Sóng vuông" (rè, giống tiếng máy chơi game cổ).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Công thức chuỗi Fourier</h2>
+
+<p>Viết gọn lại, một hàm $f$ tuần hoàn chu kỳ $2\pi$ được phân tích thành:</p>
+<div class="eq"><span class="tag">chuỗi Fourier</span>
+$$f(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{\infty}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\cn x)\Big)$$
+</div>
+<p>Phần còn lại chỉ là tìm các con số $\ca{n}$, $\cb{n}$. Fourier đưa ra hai công thức:</p>
+<div class="eq"><span class="tag">hệ số Fourier</span>
+$$\ca{n}=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos(\cn x)\,dx,\qquad \cb{n}=\frac1\pi\int_{-\pi}^{\pi} f(x)\sin(\cn x)\,dx$$
+</div>
+
+<h3 id="s3-1" data-toc="3.1 Tích phân đo độ giống">3.1 Vì sao tích phân lại tìm được hệ số?</h3>
+<p>Nhân $f(x)$ với $\sin(nx)$ rồi lấy diện tích có dấu. Nếu $f$ "đồng điệu" với $\sin(nx)$, tức chỗ nào sin dương thì $f$ cũng dương và ngược lại, thì tích luôn dương và diện tích lớn. Nếu chúng không liên quan, phần dương và phần âm <b>triệt tiêu nhau</b>, diện tích về 0. Tích phân này vì thế là một <b>máy đo độ giống</b>.</p>
+
+<p>Bí mật nằm ở chỗ các sóng sin, cos khác tần số <b>hoàn toàn không giống nhau</b>, người ta gọi là <b>trực giao</b>:</p>
+<table class="t">
+<tr><th>Tích phân trên $[-\pi,\pi]$</th><th>khi $m\neq n$</th><th>khi $m=n\ge1$</th></tr>
+<tr><td>$\int\sin(mx)\sin(nx)\,dx$</td><td>0</td><td>$\pi$</td></tr>
+<tr><td>$\int\cos(mx)\cos(nx)\,dx$</td><td>0</td><td>$\pi$</td></tr>
+<tr><td>$\int\sin(mx)\cos(nx)\,dx$</td><td colspan="2">luôn bằng 0</td></tr>
+</table>
+<p>Nên khi "đo" $f$ bằng $\sin(3x)$, mọi số hạng khác trong chuỗi đều cho kết quả 0, chỉ còn lại $\cb{3}\cdot\pi$. Chia cho $\pi$ là ra đúng $\cb{3}$.</p>
+
+<div class="callout key"><div class="icon">🧭</div><div>
+<b>Hình dung bằng vector:</b> trong không gian 3 chiều, muốn biết vector $\mathbf v$ đi về phía trục $x$ bao nhiêu, ta lấy tích vô hướng $\mathbf v\cdot\mathbf e_x$. Chuỗi Fourier làm y hệt, chỉ khác là có vô số "trục" $\sin(nx)$, $\cos(nx)$ vuông góc với nhau, và tích phân đóng vai tích vô hướng.
+</div></div>
+
+<div class="widget" id="w-detect">
+  <div class="widget-head"><span class="widget-title">Máy đo độ giống</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Trên: hàm $f$ (xám) và sóng dùng để đo (màu). Dưới: tích của chúng. Diện tích <b style="color:var(--c3)">xanh</b> tính dương, <b style="color:var(--red)">đỏ</b> tính âm, tổng lại chia cho π chính là hệ số. Thử đổi <span class="sym sym-n">n</span> và để ý khi nào diện tích triệt tiêu về 0.</p>
+  <canvas id="det-cv" style="height:330px"></canvas>
+  <div class="controls">
+    <span class="muted">Hàm f:</span>
+    <button class="btn on" data-tg="square">Vuông</button>
+    <button class="btn" data-tg="saw">Răng cưa</button>
+    <button class="btn" data-tg="tri">Tam giác</button>
+    <button class="btn" data-tg="pulse">Xung</button>
+  </div>
+  <div class="controls">
+    <span class="muted">Đo bằng:</span>
+    <button class="btn on" data-bs="sin">sin(nx)</button>
+    <button class="btn" data-bs="cos">cos(nx)</button>
+    <label class="lab" style="--c:var(--c3)"><span class="sym sym-n">n</span> <input type="range" id="w3-n" min="0" max="9" step="1" value="1"><output id="w3-n-out"></output></label>
+  </div>
+  <div class="readout" id="w3-read"></div>
+</div>
+
+<h3 id="s3-2" data-toc="3.2 Hàm chẵn, hàm lẻ">3.2 Mẹo nhỏ: hàm chẵn chỉ cần cos, hàm lẻ chỉ cần sin</h3>
+<p>$\cos$ đối xứng qua trục tung (hàm <b>chẵn</b>), còn $\sin$ đối xứng qua gốc toạ độ (hàm <b>lẻ</b>). Sóng vuông và răng cưa là hàm lẻ nên mọi $\ca{n}=0$. Sóng tam giác là hàm chẵn nên mọi $\cb{n}=0$. Bạn có thể kiểm tra ngay trên máy đo ở trên.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Xấp xỉ từng bước và hiện tượng Gibbs</h2>
+
+<p>Trong thực tế ta chỉ cộng được hữu hạn số hạng. Tổng $N$ số hạng đầu gọi là <b>tổng riêng</b>:</p>
+<div class="eq"><span class="tag">tổng riêng</span>
+$$\cS{N}(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{N}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\cn x)\Big)$$
+</div>
+
+<div class="widget" id="w-partial">
+  <div class="widget-head"><span class="widget-title">Tổng riêng và phổ</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Kéo <b>N</b> để thêm dần số hạng. Biểu đồ cột phía dưới là <b>phổ</b>: độ lớn $\sqrt{a_n^2+b_n^2}$ của từng tần số, cột đậm là những tần số đang được dùng. Chọn <b>✏️ Tự vẽ</b> rồi kéo chuột trên đồ thị phía trên để vẽ hàm của riêng bạn.</p>
+  <canvas id="par-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-pt="square">Vuông</button>
+    <button class="btn" data-pt="saw">Răng cưa</button>
+    <button class="btn" data-pt="tri">Tam giác</button>
+    <button class="btn" data-pt="pulse">Xung</button>
+    <button class="btn" data-pt="draw">✏️ Tự vẽ</button>
+    <span class="sep"></span>
+    <label class="lab" style="--c:var(--c4)"><b class="sym-S">N</b> <input type="range" id="w4-N" min="1" max="60" step="1" value="5"><output id="w4-N-out"></output></label>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Hiện tượng Gibbs.</b> Ở chỗ sóng vuông nhảy bậc, tổng riêng luôn <b>vọt lố khoảng 9%</b> chiều cao bước nhảy, dù bạn cộng bao nhiêu số hạng đi nữa. Thêm số hạng chỉ làm phần vọt lố hẹp lại chứ không thấp xuống. Trong âm thanh và hình ảnh, hiện tượng này gây ra những "gợn" (ringing) quanh các cạnh sắc.
+</div></div>
+
+<p><b>Càng trơn thì hệ số càng giảm nhanh.</b> Hãy so phổ của ba hàm: sóng vuông có bước nhảy, hệ số giảm như $1/n$. Sóng tam giác liền mạch nhưng có góc gãy, hệ số giảm như $1/n^2$, nhanh hơn hẳn, nên chỉ vài số hạng đã rất giống. Đây là nguyên lý đằng sau nén dữ liệu: tín hiệu trơn chỉ cần ít hệ số.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Vòng tròn chồng vòng tròn</h2>
+
+<p>Gộp hai số hạng cùng tần số thành một sóng $A_n\sin(nx+\varphi_n)$ với $A_n=\sqrt{a_n^2+b_n^2}$: đó là bóng của một điểm quay trên vòng tròn bán kính $A_n$, quay $n$ vòng mỗi chu kỳ, xuất phát lệch một góc $\varphi_n$. Đặt vòng tròn thứ hai lên đầu kim của vòng thứ nhất, vòng thứ ba lên đầu kim vòng thứ hai… Độ cao của đầu kim cuối cùng chính là tổng chuỗi Fourier.</p>
+
+<div class="widget" id="w-epi">
+  <div class="widget-head"><span class="widget-title">Bánh răng Fourier</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Mỗi vòng tròn là một số hạng. Tăng số vòng tròn để thấy đầu kim vẽ ra sóng ngày càng giống hàm gốc.</p>
+  <canvas id="epi-cv" style="height:280px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-et="square">Vuông</button>
+    <button class="btn" data-et="saw">Răng cưa</button>
+    <button class="btn" data-et="tri">Tam giác</button>
+    <span class="sep"></span>
+    <label class="lab" style="--c:var(--c4)">Số vòng tròn <input type="range" id="w5-K" min="1" max="20" step="1" value="4"><output id="w5-K-out"></output></label>
+  </div>
+</div>
+
+<h3 id="s5-1" data-toc="5.1 Dạng phức và hình vẽ 2D">5.1 Dạng phức: vẽ cả một bức hình</h3>
+<p>Công thức Euler $e^{i\theta}=\cos\theta+i\sin\theta$ cho phép gộp sin và cos thành <b>một</b> vòng tròn quay trong mặt phẳng phức:</p>
+<div class="eq"><span class="tag">dạng phức</span>
+$$f(x)=\sum_{\cn=-\infty}^{\infty} c_{\cn}\,e^{i\cn x},\qquad c_{\cn}=\frac1{2\pi}\int_{-\pi}^{\pi} f(x)\,e^{-i\cn x}\,dx$$
+</div>
+<p>Mỗi $c_n e^{inx}$ là một kim quay dài $|c_n|$, quay $n$ vòng (ngược chiều kim đồng hồ nếu $n&gt;0$, cùng chiều nếu $n&lt;0$). Khi $f$ nhận giá trị phức, tức là một <b>đường cong khép kín trên mặt phẳng</b>, chuỗi Fourier vẽ lại được cả đường cong đó.</p>
+
+<div class="widget" id="w-draw">
+  <div class="widget-head"><span class="widget-title">Vẽ bằng vòng tròn</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint"><b>Kéo chuột vẽ một đường khép kín</b> bất kỳ (hoặc chọn hình có sẵn). Máy tính tính các hệ số $c_n$, xếp kim từ dài đến ngắn và cho chúng quay. Giảm số kim để thấy hình bị "làm mềm" thế nào.</p>
+  <canvas id="draw-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-dp="heart">Trái tim</button>
+    <button class="btn" data-dp="star">Ngôi sao</button>
+    <button class="btn" data-dp="square">Hình vuông</button>
+    <span class="muted small">hoặc kéo chuột để tự vẽ</span>
+    <span class="sep"></span>
+    <label class="lab" style="--c:var(--c4)">Số kim <input type="range" id="w6-K" min="1" max="120" step="1" value="40"><output id="w6-K-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w6-circ" checked> Vòng tròn</label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Fourier và phương trình nhiệt</h2>
+
+<p>Fourier không phát minh chuỗi của mình để chơi nhạc. Ông nghiên cứu <b>nhiệt lan truyền</b> trong một thanh kim loại, và công trình lớn của ông năm 1822 có tên <i>Lý thuyết giải tích về nhiệt</i>. Phương trình nhiệt là:</p>
+<div class="eq"><span class="tag">phương trình nhiệt</span>
+$$\frac{\partial u}{\partial t}=\kappa\,\frac{\partial^2 u}{\partial x^2}$$
+</div>
+<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin. Mỗi sóng $\sin(\cn x)$ khi đưa vào phương trình chỉ đơn giản <b>tắt dần</b> theo thời gian với tốc độ $e^{-\kappa \cn^2 t}$, không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy mọi chỗ gồ ghề bị san phẳng trước, và hình dạng tổng thể biến mất sau cùng.</p>
+<div class="eq"><span class="tag">lời giải</span>
+$$u(x,t)=\sum_{\cn=1}^{\infty}\cb{n}\,e^{-\kappa \cn^2 t}\,\sin(\cn x)$$
+</div>
+
+<div class="widget" id="w-heat">
+  <div class="widget-head"><span class="widget-title">Thanh kim loại nguội dần</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Hai đầu thanh giữ ở 0°. Trên: nhiệt độ dọc thanh. Dưới: biên độ từng sóng $\sin(nx)$. Bấm ▶ và để ý các cột bên phải (tần số cao) biến mất trước tiên.</p>
+  <canvas id="heat-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-hp="pulse">Nung nóng giữa thanh</button>
+    <button class="btn" data-hp="step">Nửa trái nóng</button>
+    <button class="btn" data-hp="rough">Gồ ghề</button>
+    <span class="sep"></span>
+    <button class="btn primary" id="heat-play">▶ Chạy</button>
+    <button class="btn" id="heat-reset">Về lúc đầu</button>
+  </div>
+</div>
+
+<div class="callout ok"><div class="icon">🌊</div><div>
+<b>Liên hệ với Navier–Stokes.</b> Toán tử $\partial^2/\partial x^2$ ở đây chính là Laplacian $\nabla^2$ trong số hạng nhớt $\mu\nabla^2\mathbf u$ của <a href="../navier-stokes/index.html#s4-4">phương trình Navier–Stokes</a>. Vì vậy độ nhớt làm tắt các xoáy nhỏ (tần số cao) trước, đúng như nhiệt san phẳng các chỗ gồ ghề. Các siêu máy tính mô phỏng chảy rối thường giải Navier–Stokes trực tiếp trong "không gian Fourier" vì lý do này.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Chuỗi Fourier dùng để làm gì?</h2>
+<ul>
+<li><b>Âm thanh và âm nhạc:</b> phân tích âm sắc, tổng hợp âm thanh trong đàn điện tử (additive synthesis).</li>
+<li><b>Điện và điện tử:</b> phân tích mạch với nguồn xoay chiều không hình sin, đo "méo hài" của bộ khuếch đại.</li>
+<li><b>Cơ khí và xây dựng:</b> phân tích dao động của cầu, động cơ, cánh tuabin để tránh cộng hưởng.</li>
+<li><b>Giải phương trình đạo hàm riêng:</b> nhiệt, sóng, rung của dây đàn và mặt trống.</li>
+<li><b>Nén dữ liệu:</b> chỉ giữ những hệ số lớn, bỏ những hệ số nhỏ.</li>
+</ul>
+<p>Chuỗi Fourier chỉ áp dụng cho tín hiệu <b>lặp lại</b>. Với tín hiệu bất kỳ, như một tiếng vỗ tay hay một bức ảnh, ta cần <a href="../fourier-transform/index.html">biến đổi Fourier</a>, chủ đề của bài 2.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>Sóng vuông chỉ chứa những tần số nào?</summary>
+<p>Chỉ các tần số <b>lẻ</b> 1, 3, 5, 7…, với biên độ $\frac{4}{\pi n}$. Các tần số chẵn có hệ số bằng 0 vì sóng vuông có thêm tính đối xứng nửa chu kỳ.</p></details>
+<details><summary>Vì sao tích phân $\int_{-\pi}^{\pi}\sin(2x)\sin(3x)\,dx$ bằng 0?</summary>
+<p>Hai sóng khác tần số nên lúc đồng pha, lúc ngược pha. Tích của chúng có phần dương và phần âm bằng nhau, triệt tiêu hoàn toàn. Đây là tính trực giao.</p></details>
+<details><summary>Hàm $f(x)=x^2$ trên $[-\pi,\pi]$ có hệ số $b_n$ nào khác 0 không?</summary>
+<p>Không. $x^2$ là hàm chẵn, còn $\sin(nx)$ là hàm lẻ, nên tích của chúng là hàm lẻ và tích phân trên đoạn đối xứng bằng 0. Chuỗi của $x^2$ chỉ có cos.</p></details>
+<details><summary>Cộng thật nhiều số hạng thì có hết vọt lố ở chỗ nhảy bậc không?</summary>
+<p>Không. Đó là hiện tượng Gibbs: đỉnh vọt lố luôn cao khoảng 9% bước nhảy, chỉ ngày càng hẹp lại. Tuy vậy, sai số tính theo "năng lượng" (bình phương trung bình) vẫn tiến về 0.</p></details>
+<details><summary>Trong phương trình nhiệt, sóng $\sin(10x)$ tắt nhanh gấp bao nhiêu lần sóng $\sin(x)$?</summary>
+<p>Tốc độ tắt tỉ lệ với $n^2$, nên nhanh gấp $10^2=100$ lần.</p></details>
+<details><summary>Vì sao sóng tam giác chỉ cần ít số hạng đã rất giống, còn sóng vuông thì không?</summary>
+<p>Sóng tam giác liền mạch, hệ số giảm như $1/n^2$. Sóng vuông có bước nhảy, hệ số chỉ giảm như $1/n$. Hàm càng trơn thì năng lượng càng dồn vào tần số thấp.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Hàm tuần hoàn (đủ "tử tế") nào cũng là tổng các sóng sin và cos có tần số 1, 2, 3, …</li>
+<li>Hệ số <span class="sym sym-a">aₙ</span>, <span class="sym sym-b">bₙ</span> tìm bằng tích phân "đo độ giống", nhờ tính trực giao của sin và cos.</li>
+<li>Hàm càng trơn thì hệ số càng giảm nhanh. Bước nhảy gây ra hiện tượng Gibbs.</li>
+<li>Mỗi số hạng là một vòng tròn quay. Dạng phức $c_n e^{inx}$ vẽ được cả đường cong 2D.</li>
+<li>Fourier sinh ra để giải phương trình nhiệt: tần số cao tắt nhanh theo $e^{-\kappa n^2 t}$.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../navier-stokes/index.html"><small>← Bài trước</small>Phương trình Navier–Stokes</a>
+  <a href="../fourier-transform/index.html" style="text-align:right"><small>Bài tiếp →</small>Biến đổi Fourier</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>J. Fourier, <em>Théorie analytique de la chaleur</em>, Firmin Didot, Paris, 1822. (Chuỗi Fourier và phương trình nhiệt, mục 2 và 6.)</li>
+<li>J. W. Gibbs, “Fourier's series”, <em>Nature</em> 59 (1898), tr. 200 và 59 (1899), tr. 606. (Hiện tượng Gibbs, mục 4.)</li>
+<li>E. Hewitt, R. E. Hewitt, “The Gibbs–Wilbraham phenomenon: an episode in Fourier analysis”, <em>Archive for History of Exact Sciences</em> 21 (1979), 129–160. (Độ vọt lố ≈ 9%.)</li>
+<li>E. M. Stein, R. Shakarchi, <em>Fourier Analysis: An Introduction</em>, Princeton University Press, 2003. (Công thức hệ số, tính trực giao, hội tụ, phương trình nhiệt.)</li>
+<li>T. W. Körner, <em>Fourier Analysis</em>, Cambridge University Press, 1988. (Lịch sử và ứng dụng.)</li>
+<li>G. Strang, <em>Introduction to Applied Mathematics</em>, Wellesley-Cambridge Press, 1986, chương 4. (Chuỗi Fourier trong kỹ thuật.)</li>
+</ol>
+
+<footer class="page">
+Các hệ số trong widget được tính số bằng 1024 điểm mẫu. Ứng dụng "vẽ bằng vòng tròn" dùng biến đổi Fourier rời rạc của 256 điểm lấy đều theo chiều dài đường cong.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

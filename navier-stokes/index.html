@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-wm="ns" data-page="navier-stokes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<title>Phương trình Navier–Stokes · giải thích trực quan</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="ns.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="ns.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="#top">↑ Đầu trang</a>
+  <h4>Navier–Stokes</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content" id="top">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Cơ học chất lưu · Phương trình đạo hàm riêng</p>
+  <h1>Phương trình Navier–Stokes</h1>
+  <p class="lead">Định luật Newton dành cho mọi thứ biết chảy, từ ly cà phê, dòng máu đến cơn bão. Trang này tháo rời phương trình ra từng mảnh và giải thích mỗi mảnh bằng hình vẽ và chuyển động. Bạn không cần biết trước vật lý.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<div class="hero-flow"><canvas id="hero-cv"></canvas></div>
+<p class="hero-cap">Mỗi vệt là đường đi của một hạt bụi bị dòng chảy cuốn theo. Xanh là chậm, đỏ là nhanh.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Chất lưu = một trường mũi tên vận tốc</span><span class="arr">→</span>
+    <span class="box">F = m·a cho từng giọt nhỏ</span><span class="arr">→</span>
+    <span class="box">Gia tốc = <span class="sym sym-dt">tại chỗ</span> + <span class="sym sym-conv">đối lưu</span></span><span class="arr">→</span>
+    <span class="box">Lực = <span class="sym sym-p">áp suất</span> + <span class="sym sym-visc">nhớt</span> + <span class="sym sym-f">ngoài</span></span><span class="arr">→</span>
+    <span class="box">Số Reynolds quyết định êm hay rối</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu xuyên suốt trang:</b>
+<span class="sym sym-rho">ρ (khối lượng)</span> ·
+<span class="sym sym-dt">∂u/∂t (gia tốc tại chỗ)</span> ·
+<span class="sym sym-conv">(u·∇)u (gia tốc đối lưu)</span> ·
+<span class="sym sym-p">−∇p (áp suất)</span> ·
+<span class="sym sym-visc">μ∇²u (nhớt)</span> ·
+<span class="sym sym-f">ρf (lực ngoài)</span> ·
+<span class="sym sym-div">∇·u (không nén)</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở những chỗ nào khác trên trang.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> định luật Newton $F = m\,a$, và ý tưởng đạo hàm là "tốc độ thay đổi". Mọi thứ còn lại đều được giải thích trên trang.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Chất lưu chảy như thế nào? Bắt đầu từ những mũi tên</h2>
+
+<p><b>Chất lưu</b> là tên gọi chung cho chất lỏng và chất khí, tức những thứ không giữ được hình dạng mà sẽ <i>chảy</i>: nước, không khí, dầu, máu… Một cốc nước chứa khoảng $10^{25}$ phân tử, nên không ai theo dõi được từng phân tử. Thay vào đó, tại <b>mỗi điểm</b> trong không gian, ta gắn một <b>mũi tên</b>:</p>
+<ul>
+<li><b>hướng</b> của mũi tên cho biết chất lưu ở điểm đó chảy về phía nào;</li>
+<li><b>độ dài và màu</b> cho biết nó chảy nhanh hay chậm.</li>
+</ul>
+<p>Toàn bộ các mũi tên đó gọi là <b>trường vector vận tốc</b> $\mathbf u(x,y,z,t)$, tức "ảnh chụp" dòng chảy tại thời điểm $t$. <b>Navier–Stokes trả lời đúng một câu hỏi: bức ảnh này sẽ thay đổi thế nào ở khoảnh khắc tiếp theo?</b></p>
+
+<div class="widget" id="w-field">
+  <div class="widget-head"><span class="widget-title">Sáu kiểu trường vận tốc</span></div>
+  <p class="widget-hint">Chọn một kiểu dòng chảy. Di chuột lên hình để đọc vector vận tốc tại từng điểm. Các vệt xám là "hạt bụi" thả vào dòng: chúng không tự đi đâu, chỉ bị mũi tên ở chỗ chúng đứng cuốn đi. Đường hạt vạch ra gọi là <b>đường dòng</b>.</p>
+  <canvas id="vf-cv" style="height:400px"></canvas>
+  <div class="controls" id="vf-bar">
+    <button class="btn" data-f="uniform">Dòng đều</button>
+    <button class="btn on" data-f="vortex">Xoáy</button>
+    <button class="btn" data-f="source">Nguồn phun</button>
+    <button class="btn" data-f="sink">Hố hút</button>
+    <button class="btn" data-f="shear">Dòng trượt</button>
+    <button class="btn" data-f="cylinder">Quanh vật cản</button>
+  </div>
+  <div class="controls">
+    <label class="ck"><input type="checkbox" id="vf-arrows" checked> Mũi tên</label>
+    <label class="ck"><input type="checkbox" id="vf-parts" checked> Hạt trôi</label>
+  </div>
+  <div class="readout" id="vf-desc"></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Ý tưởng cốt lõi: F = m·a cho một giọt nước</h2>
+
+<p>Navier–Stokes không phải một định luật mới. Nó là <b>định luật II Newton</b> áp dụng cho từng mẩu chất lưu tí hon. Hãy tưởng tượng cắt ra một <b>khối nước nhỏ xíu</b> ở giữa dòng sông và hỏi: những lực nào đang tác dụng lên nó?</p>
+
+<figure>
+<svg viewBox="0 0 640 300" aria-label="Các lực tác dụng lên một khối chất lưu nhỏ">
+  <defs>
+    <marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d64545"/></marker>
+    <marker id="ah-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8b5cf6"/></marker>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2fa36b"/></marker>
+  </defs>
+  <polygon points="270,110 370,110 410,80 310,80" fill="#cfe0f6" stroke="#2a78d6" stroke-width="1.5"/>
+  <polygon points="370,110 410,80 410,180 370,210" fill="#b3cdef" stroke="#2a78d6" stroke-width="1.5"/>
+  <rect x="270" y="110" width="100" height="100" fill="#e6effb" stroke="#2a78d6" stroke-width="1.5"/>
+  <line x1="180" y1="160" x2="262" y2="160" stroke="#d64545" stroke-width="6" marker-end="url(#ah-p)"/>
+  <line x1="480" y1="150" x2="420" y2="150" stroke="#d64545" stroke-width="3" marker-end="url(#ah-p)"/>
+  <text x="150" y="190" fill="#d64545" font-size="14">áp suất lớn</text>
+  <text x="440" y="180" fill="#d64545" font-size="14">áp suất nhỏ</text>
+  <line x1="290" y1="55" x2="380" y2="55" stroke="#8b5cf6" stroke-width="3.5" marker-end="url(#ah-v)"/>
+  <text x="270" y="40" fill="#8b5cf6" font-size="14">lớp trên chảy nhanh, kéo theo</text>
+  <line x1="350" y1="238" x2="285" y2="238" stroke="#8b5cf6" stroke-width="3" marker-end="url(#ah-v)"/>
+  <text x="255" y="262" fill="#8b5cf6" font-size="14">lớp dưới chậm, níu lại</text>
+  <line x1="320" y1="160" x2="320" y2="285" stroke="#2fa36b" stroke-width="3.5" marker-end="url(#ah-g)"/>
+  <circle cx="320" cy="160" r="4" fill="#2fa36b"/>
+  <text x="330" y="290" fill="#2fa36b" font-size="14">trọng lực</text>
+</svg>
+<figcaption>Ba nhóm lực tác dụng lên một khối chất lưu nhỏ. Hợp lực của chúng làm khối nước tăng tốc theo F = m·a.</figcaption>
+</figure>
+
+<ol class="steps">
+<li><span class="sym sym-p">Áp suất.</span> Nước xung quanh ép vào cả sáu mặt. Nếu một bên ép mạnh hơn bên kia, khối nước bị đẩy về phía ép yếu hơn.</li>
+<li><span class="sym sym-visc">Ma sát trong (độ nhớt).</span> Lớp nước phía trên chảy nhanh hơn thì kéo mặt trên đi theo, lớp phía dưới chảy chậm hơn thì níu mặt dưới lại.</li>
+<li><span class="sym sym-f">Lực bên ngoài.</span> Chủ yếu là trọng lực, ngoài ra có thể có lực Coriolis hay lực điện từ.</li>
+</ol>
+<p>Cộng các lực lại, đặt bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén:</p>
+
+<div class="eq big" id="eq-main"><span class="tag">Navier–Stokes</span>
+$$\crho\Big(\cdt+\cconv\Big)=\cp+\cvisc+\cf$$
+$$\cdiv=0$$
+</div>
+<div class="readout" id="eq-read"><span class="muted">Rê chuột lên từng phần có màu trong phương trình để xem ý nghĩa. Vế trái là <b>khối lượng × gia tốc</b>, vế phải là <b>tổng các lực</b>.</span></div>
+
+<div class="callout key"><div class="icon">🗣️</div><div>
+<b>Đọc thành lời:</b> (<span class="sym sym-rho">khối lượng</span>) × (<span class="sym sym-dt">vận tốc đổi theo thời gian</span> + <span class="sym sym-conv">vận tốc đổi vì bị cuốn sang chỗ khác</span>)
+= <span class="sym sym-p">lực đẩy từ áp cao sang áp thấp</span> + <span class="sym sym-visc">ma sát giữa các lớp</span> + <span class="sym sym-f">lực từ bên ngoài</span>. Ngoài ra, <span class="sym sym-div">chất lưu không bị nén lại cũng không tự phình ra</span>.
+</div></div>
+
+<p>Dòng đầu là phương trình vector, thực chất gồm ba phương trình cho ba hướng $x, y, z$. Cộng thêm điều kiện $\nabla\cdot\mathbf u=0$, ta có <b>4 phương trình cho 4 ẩn</b>: ba thành phần vận tốc và áp suất $p$.</p>
+
+<table class="t">
+<tr><th>Ký hiệu</th><th>Tên gọi</th><th>Hiểu nôm na</th></tr>
+<tr><td>$\mathbf u$</td><td>Vận tốc (vector)</td><td>Mũi tên ở mỗi điểm: chảy về đâu, nhanh cỡ nào. Đây là <b>ẩn số chính</b>.</td></tr>
+<tr><td>$p$</td><td>Áp suất</td><td>Chất lưu ở một điểm đang "ép" mạnh tới mức nào (Pa). Đây cũng là ẩn số.</td></tr>
+<tr><td>$\rho$</td><td>Khối lượng riêng</td><td>Số kg trong 1 m³. Nước khoảng 1000, không khí khoảng 1,2.</td></tr>
+<tr><td>$\mu$</td><td>Độ nhớt động lực</td><td>Chất lưu "sệt" cỡ nào. Mật ong có μ lớn hơn nước hàng nghìn lần.</td></tr>
+<tr><td>$\nu=\mu/\rho$</td><td>Độ nhớt động học</td><td>Hay dùng khi chia cả phương trình cho $\rho$.</td></tr>
+<tr><td>$\mathbf f$</td><td>Lực khối</td><td>Lực tác dụng lên mỗi kg chất lưu từ bên ngoài, ví dụ trọng lực $\mathbf g$.</td></tr>
+<tr><td>$\nabla$</td><td>"nabla"</td><td>Toán tử đo mọi thứ thay đổi thế nào trong không gian. Mục 3 giải thích kỹ.</td></tr>
+</table>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Hộp đồ nghề: ba cách dùng ký hiệu ∇</h2>
+
+<p>Ký hiệu $\nabla$ trông đáng sợ nhưng chỉ có ba công dụng, và mỗi công dụng đều có một hình ảnh đời thường đi kèm.</p>
+
+<div class="trio">
+<figure>
+  <svg viewBox="0 0 220 150">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#b8890b"/></marker>
+    <marker id="a1p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#d64545"/></marker></defs>
+    <ellipse cx="110" cy="75" rx="95" ry="62" fill="none" stroke="#e4e0d8"/>
+    <ellipse cx="110" cy="75" rx="70" ry="45" fill="none" stroke="#d2cdc3"/>
+    <ellipse cx="110" cy="75" rx="45" ry="29" fill="none" stroke="#b7b0a4"/>
+    <ellipse cx="110" cy="75" rx="20" ry="13" fill="rgba(214,69,69,.18)" stroke="#d64545"/>
+    <text x="99" y="80" fill="#1f2328" font-size="12">cao</text>
+    <line x1="190" y1="112" x2="150" y2="92" stroke="#b8890b" stroke-width="3" marker-end="url(#a1)"/>
+    <line x1="176" y1="64" x2="210" y2="50" stroke="#d64545" stroke-width="3" marker-end="url(#a1p)"/>
+    <text x="146" y="132" fill="#b8890b" font-size="11">∇p: lên dốc</text>
+    <text x="146" y="42" fill="#d64545" font-size="11">−∇p: xuống dốc</text>
+  </svg>
+  <figcaption><b>$\nabla p$: gradient (độ dốc).</b> Coi áp suất như độ cao của một ngọn đồi. $\nabla p$ chỉ hướng <b>leo dốc nhanh nhất</b>. Chất lưu đi ngược lại, theo <span class="sym sym-p">−∇p</span>, tức "lăn xuống dốc".</figcaption>
+</figure>
+<figure>
+  <svg viewBox="0 0 220 150">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0f9b8e"/></marker></defs>
+    <g transform="translate(40,66)"><circle r="22" fill="none" stroke="#b7b0a4" stroke-dasharray="3 3"/>
+      <g stroke="#0f9b8e" stroke-width="2.2" marker-end="url(#a2)"><line x1="6" y1="0" x2="30" y2="0"/><line x1="-6" y1="0" x2="-30" y2="0"/><line x1="0" y1="6" x2="0" y2="30"/><line x1="0" y1="-6" x2="0" y2="-30"/></g>
+      <text x="-22" y="62" fill="#5d6670" font-size="12">∇·u &gt; 0</text></g>
+    <g transform="translate(110,66)"><circle r="22" fill="none" stroke="#b7b0a4" stroke-dasharray="3 3"/>
+      <g stroke="#0f9b8e" stroke-width="2.2" marker-end="url(#a2)"><line x1="34" y1="0" x2="8" y2="0"/><line x1="-34" y1="0" x2="-8" y2="0"/><line x1="0" y1="34" x2="0" y2="8"/><line x1="0" y1="-34" x2="0" y2="-8"/></g>
+      <text x="-22" y="62" fill="#5d6670" font-size="12">∇·u &lt; 0</text></g>
+    <g transform="translate(180,66)"><circle r="22" fill="none" stroke="#b7b0a4" stroke-dasharray="3 3"/>
+      <g stroke="#0f9b8e" stroke-width="2.2" marker-end="url(#a2)"><line x1="-14" y1="-22" x2="14" y2="-22"/><line x1="14" y1="22" x2="-14" y2="22"/><line x1="22" y1="-12" x2="22" y2="14"/><line x1="-22" y1="12" x2="-22" y2="-14"/></g>
+      <text x="-22" y="62" fill="#5d6670" font-size="12">∇·u = 0</text></g>
+  </svg>
+  <figcaption><b>$\nabla\cdot\mathbf u$: divergence.</b> Vẽ một vòng nhỏ quanh một điểm rồi đếm: <b>ra nhiều hơn vào</b> thì dương (nguồn phun), <b>vào nhiều hơn ra</b> thì âm (hố hút), vào bao nhiêu ra bấy nhiêu thì bằng 0.</figcaption>
+</figure>
+<figure>
+  <svg viewBox="0 0 220 150">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8b5cf6"/></marker></defs>
+    <line x1="20" y1="120" x2="200" y2="120" stroke="#b7b0a4"/>
+    <rect x="35" y="40" width="40" height="80" rx="4" fill="#e4e0d8"/>
+    <rect x="90" y="85" width="40" height="35" rx="4" fill="#8b5cf6"/>
+    <rect x="145" y="50" width="40" height="70" rx="4" fill="#e4e0d8"/>
+    <line x1="90" y1="62" x2="130" y2="62" stroke="#8b5cf6" stroke-dasharray="4 3"/>
+    <line x1="110" y1="82" x2="110" y2="58" stroke="#8b5cf6" stroke-width="3" marker-end="url(#a3)"/>
+    <text x="38" y="34" fill="#5d6670" font-size="11">hàng xóm</text>
+    <text x="146" y="44" fill="#5d6670" font-size="11">hàng xóm</text>
+    <text x="84" y="138" fill="#8b5cf6" font-size="11">bị kéo lên</text>
+  </svg>
+  <figcaption><b>$\nabla^2\mathbf u$: Laplacian.</b> Đo xem giá trị tại một điểm <b>khác trung bình hàng xóm bao nhiêu</b>. Điểm thấp hơn hàng xóm bị kéo lên, cao hơn thì bị kéo xuống, giống như nhiệt lan đều ra.</figcaption>
+</figure>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Mổ xẻ từng thành phần</h2>
+
+<p>Mỗi số hạng là một "nhân vật" có tính cách riêng. Mỗi nhân vật dưới đây có một mô phỏng nhỏ để bạn quan sát.</p>
+
+<h3 id="s4-0" data-toc="4.0 Gia tốc của chất lưu">4.0 Trước tiên: "gia tốc" của chất lưu là gì?</h3>
+
+<figure>
+<svg viewBox="0 0 640 230">
+  <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e0782b"/></marker></defs>
+  <path d="M0,130 C120,120 200,155 320,145 C440,135 520,160 640,150 L640,230 L0,230 Z" fill="#d6e5f8"/>
+  <g stroke="#2a78d6" stroke-width="1.4" opacity=".45" fill="none">
+    <path d="M20,175 q20,-6 40,0 t40,0"><animate attributeName="d" dur="2s" repeatCount="indefinite" values="M20,175 q20,-6 40,0 t40,0;M45,175 q20,-6 40,0 t40,0;M20,175 q20,-6 40,0 t40,0"/></path>
+    <path d="M230,200 q20,-6 40,0 t40,0"><animate attributeName="d" dur="2.4s" repeatCount="indefinite" values="M230,200 q20,-6 40,0 t40,0;M255,200 q20,-6 40,0 t40,0;M230,200 q20,-6 40,0 t40,0"/></path>
+    <path d="M450,190 q20,-6 40,0 t40,0"><animate attributeName="d" dur="1.8s" repeatCount="indefinite" values="M450,190 q20,-6 40,0 t40,0;M475,190 q20,-6 40,0 t40,0;M450,190 q20,-6 40,0 t40,0"/></path>
+  </g>
+  <rect x="80" y="84" width="170" height="10" fill="#9aa1a9"/>
+  <rect x="92" y="94" width="8" height="50" fill="#b7b0a4"/><rect x="228" y="94" width="8" height="50" fill="#b7b0a4"/>
+  <circle cx="160" cy="56" r="8" fill="#2a78d6"/><line x1="160" y1="64" x2="160" y2="83" stroke="#2a78d6" stroke-width="3"/>
+  <circle cx="170" cy="180" r="7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="164" y1="86" x2="170" y2="172" stroke="#2a78d6" stroke-dasharray="2 4"/>
+  <text x="70" y="30" fill="#2a78d6" font-size="14" font-weight="600">Đứng trên cầu, nhìn 1 điểm: ∂u/∂t</text>
+  <g><animateTransform attributeName="transform" type="translate" values="0,0;90,5;0,0" dur="6s" repeatCount="indefinite"/>
+    <path d="M400,162 L450,162 L441,175 L409,175 Z" fill="#e0782b"/>
+    <line x1="425" y1="162" x2="425" y2="140" stroke="#e0782b" stroke-width="2"/>
+    <path d="M425,140 L442,153 L425,153 Z" fill="#f6c9a5"/>
+    <line x1="456" y1="168" x2="495" y2="168" stroke="#e0782b" stroke-width="3" marker-end="url(#a4)"/>
+  </g>
+  <text x="390" y="110" fill="#e0782b" font-size="14" font-weight="600">Ngồi thuyền trôi theo dòng: Du/Dt</text>
+</svg>
+<figcaption>Hai cách quan sát một dòng sông: đứng yên một chỗ, hoặc trôi theo dòng.</figcaption>
+</figure>
+
+<ul>
+<li><span class="sym sym-dt">Đứng trên cầu</span> và nhìn đúng một điểm dưới nước. Nếu vận tốc ở điểm đó thay đổi (ví dụ nước lũ đang dâng), đó là $\cdt$.</li>
+<li><span class="sym sym-conv">Ngồi trên thuyền giấy</span> trôi theo dòng. Dù dòng sông không đổi theo thời gian, thuyền vẫn tăng tốc khi trôi vào khúc hẹp. Phần đó là $\cconv$.</li>
+</ul>
+<p>Gia tốc thật mà giọt nước cảm nhận là tổng của cả hai, gọi là <b>đạo hàm vật chất</b>:</p>
+<div class="eq"><span class="tag">đạo hàm vật chất</span>
+$$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
+</div>
+
+<!-- 4.1 -->
+<h3 id="s4-1" data-toc="4.1 Gia tốc tại chỗ ∂u/∂t">4.1 Gia tốc tại chỗ $\cdt$</h3>
+<p>Đứng yên một chỗ và đo: vận tốc <b>ngay tại điểm đó</b> thay đổi nhanh cỡ nào theo thời gian? Nếu dòng chảy "đứng yên" theo thời gian (gọi là dòng <b>dừng</b>), số hạng này bằng 0.</p>
+<ul class="ex">
+<li>Tim bơm máu theo nhịp, nên vận tốc máu tại một điểm trong động mạch lúc nhanh lúc chậm.</li>
+<li>Vặn vòi nước to dần, nước tại miệng vòi chảy nhanh dần lên.</li>
+</ul>
+<div class="widget" id="w-acc">
+  <div class="widget-head"><span class="widget-title">Dòng chảy bơm theo nhịp</span></div>
+  <p class="widget-hint">Mọi nơi trong ống có cùng vận tốc, nhưng vận tốc đó <b>thay đổi theo thời gian</b>. Đồ thị bên phải ghi lại tốc độ tại điểm quan sát cố định.</p>
+  <canvas id="acc-cv" style="height:220px"></canvas>
+</div>
+
+<!-- 4.2 -->
+<h3 id="s4-2" data-toc="4.2 Gia tốc đối lưu (u·∇)u">4.2 Gia tốc đối lưu $\cconv$</h3>
+<p>Đây là phần gia tốc sinh ra vì giọt nước <b>bị cuốn tới chỗ có vận tốc khác</b>. Trong ống bên dưới, dòng chảy hoàn toàn dừng: ở mỗi điểm cố định, vận tốc không bao giờ đổi. Vậy mà giọt màu cam vẫn tăng tốc khi vào đoạn hẹp, vì cùng một lượng nước phải lọt qua khe nhỏ hơn.</p>
+<ul class="ex">
+<li>Bóp đầu vòi tưới cây thì nước phụt ra xa hơn.</li>
+<li>Gió rít mạnh hơn khi lùa qua khe giữa hai toà nhà.</li>
+</ul>
+<div class="widget" id="w-conv">
+  <div class="widget-head"><span class="widget-title">Dòng dừng qua ống thu hẹp</span></div>
+  <p class="widget-hint">Ở đây <span class="sym sym-dt">∂u/∂t = 0</span> nhưng giọt cam vẫn có gia tốc, nhờ <span class="sym sym-conv">(u·∇)u ≠ 0</span>. Đồ thị bên phải là tốc độ <b>của chính giọt đó</b> trên đường đi.</p>
+  <canvas id="conv-cv" style="height:230px"></canvas>
+</div>
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Vì sao số hạng này đáng sợ?</b> Trong $\cconv$, vận tốc $\mathbf u$ xuất hiện hai lần và nhân với chính nó. Phương trình vì thế là <b>phi tuyến</b>: nhân đôi nguyên nhân không có nghĩa là nhân đôi kết quả. Dòng chảy tự cuốn lấy chính mình, xoáy lớn đẻ ra xoáy nhỏ, xoáy nhỏ đẻ ra xoáy nhỏ hơn nữa. Đó là nguồn gốc của <b>chảy rối (turbulence)</b> và là lý do không ai giải được phương trình này bằng một công thức gọn.
+</div></div>
+
+<!-- 4.3 -->
+<h3 id="s4-3" data-toc="4.3 Lực áp suất −∇p">4.3 Lực áp suất $\cp$</h3>
+<p>Chất lưu bị đẩy <b>từ nơi áp suất cao về nơi áp suất thấp</b>. Áp suất đều nhau thì các lực ép cân bằng và không sinh lực gì. Lực chỉ xuất hiện khi áp suất <b>chênh lệch</b>, và dốc áp suất càng đứng thì lực càng mạnh.</p>
+<ul class="ex">
+<li>Bản tin thời tiết nói "vùng áp thấp": gió từ khắp nơi thổi dồn về đó, tạo thành bão.</li>
+<li>Hút nước bằng ống hút: bạn giảm áp suất trong miệng, và áp suất khí quyển đẩy nước lên.</li>
+</ul>
+<div class="widget" id="w-pres">
+  <div class="widget-head"><span class="widget-title">Kéo thả vùng áp suất</span></div>
+  <p class="widget-hint"><b>Kéo thả</b> hai vùng "CAO" và "THẤP". Nền đỏ là áp suất cao, nền xanh là áp suất thấp. Mũi tên là lực <span class="sym sym-p">−∇p</span>, luôn chỉ "xuống dốc" áp suất.</p>
+  <canvas id="pres-cv" style="height:280px"></canvas>
+</div>
+<p>Áp suất còn đóng một vai đặc biệt: nó <b>điều phối</b> dòng chảy để $\cdiv=0$ luôn được giữ. Khi bạn đẩy nước ở một chỗ, áp suất phía trước tăng lên ngay và lan đi, báo cho phần nước xung quanh phải dạt ra. Bạn sẽ thấy điều này ở mục 6.</p>
+
+<!-- 4.4 -->
+<h3 id="s4-4" data-toc="4.4 Lực nhớt μ∇²u">4.4 Lực nhớt $\cvisc$</h3>
+<p>Mỗi lớp chất lưu <b>níu kéo các lớp bên cạnh</b>: lớp nhanh kéo lớp chậm đi theo, lớp chậm ghì lớp nhanh lại. Nhờ vậy vận tốc dần "đều ra". Toán tử $\nabla^2$ làm đúng việc so mỗi lớp với hàng xóm của nó, còn hệ số $\mu$ quyết định quá trình này nhanh hay chậm.</p>
+<ul class="ex">
+<li>Khuấy mật ong thì nó gần như dừng ngay khi bạn ngừng tay. Khuấy nước thì nó còn xoáy rất lâu.</li>
+<li>Chất lưu luôn <b>dính vào thành</b> (điều kiện không trượt). Nước sát đáy sông đứng yên, càng lên cao càng chảy nhanh.</li>
+</ul>
+<div class="widget" id="w-visc">
+  <div class="widget-head"><span class="widget-title">Độ nhớt "là phẳng" biên dạng vận tốc</span></div>
+  <p class="widget-hint">Bên trái là <b>biên dạng vận tốc</b>: mỗi mũi tên là tốc độ của một lớp. Bên phải là chuyển động thật của các lớp. Hai thành trên và dưới đứng yên. Kéo thanh trượt để đổi chất lưu.</p>
+  <canvas id="visc-cv" style="height:260px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-vm="jet">Tia nước</button>
+    <button class="btn" data-vm="shear">Hai lớp ngược chiều</button>
+    <button class="btn" data-vm="wavy">Lộn xộn</button>
+    <span class="sep"></span>
+    <label class="lab" style="--c:var(--c4)">Độ nhớt <input type="range" id="visc-sl" min="0" max="100" value="45"><output id="visc-out"></output></label>
+  </div>
+</div>
+
+<!-- 4.5 -->
+<h3 id="s4-5" data-toc="4.5 Lực ngoài ρf">4.5 Lực bên ngoài $\cf$</h3>
+<p>Đây là mọi lực tác dụng lên <b>toàn bộ khối</b> chất lưu từ bên ngoài, khác với áp suất và nhớt vốn tác dụng qua bề mặt. Phổ biến nhất là <b>trọng lực</b>. Ở quy mô Trái Đất còn có <b>lực Coriolis</b> do hành tinh tự quay: chính lực này làm bão xoáy ngược chiều kim đồng hồ ở Bắc bán cầu. Với kim loại lỏng hay plasma thì có thêm <b>lực điện từ</b>.</p>
+<div class="widget" id="w-force">
+  <div class="widget-head"><span class="widget-title">Đài phun nước</span></div>
+  <p class="widget-hint">Trọng lực bẻ cong tia nước thành vòng cung, gió ngang đẩy nó lệch sang bên. Bỏ trọng lực đi thì nước bay thẳng mãi.</p>
+  <canvas id="force-cv" style="height:250px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">Trọng lực <input type="range" id="g-sl" min="0" max="100" value="50"><output id="g-out"></output></label>
+    <label class="lab">Gió ngang <input type="range" id="wind-sl" min="-100" max="100" value="0"><output id="wind-out"></output></label>
+  </div>
+</div>
+
+<!-- 4.6 -->
+<h3 id="s4-6" data-toc="4.6 Không nén ∇·u = 0">4.6 Điều kiện không nén $\cdiv=0$</h3>
+<p>Nước hầu như <b>không thể nén</b>: không ai ép được một lít nước thành nửa lít. Vì vậy chảy vào một vùng bao nhiêu thì phải chảy ra bấy nhiêu, không có chỗ nào tự sinh hay tự nuốt chất lưu. Không khí ở tốc độ thấp (dưới khoảng 1/3 tốc độ âm thanh) cũng cư xử gần như vậy.</p>
+<div class="widget" id="w-div">
+  <div class="widget-head"><span class="widget-title">Đếm vào – ra qua ô vuông</span></div>
+  <p class="widget-hint">Ô vuông đứt nét là vùng ta "kiểm toán". Hãy so lượng hạt đi vào với lượng hạt đi ra.</p>
+  <div class="trio" style="margin:0">
+    <div class="cv"><canvas id="div1"></canvas><div class="cap"><b class="sym-p">Nguồn phun · ∇·u &gt; 0</b><br>Chất lưu "mọc ra từ hư không". Nước thật không được phép như thế.</div></div>
+    <div class="cv"><canvas id="div2"></canvas><div class="cap"><b class="sym-div">Xoáy · ∇·u = 0</b><br>Vào bao nhiêu, ra bấy nhiêu. Hợp lệ.</div></div>
+    <div class="cv"><canvas id="div3"></canvas><div class="cap"><b class="sym-p">Hố hút · ∇·u &lt; 0</b><br>Chất lưu biến mất. Không hợp lệ.</div></div>
+  </div>
+</div>
+<p class="small muted">Lỗ thoát bồn rửa trông giống "hố hút", nhưng nước không biến mất mà chảy xuống ống theo chiều thứ ba. Nhìn trong không gian ba chiều, $\nabla\cdot\mathbf u$ vẫn bằng 0.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Cuộc giằng co: quán tính hay độ nhớt? Số Reynolds</h2>
+
+<p>Trong phương trình có hai phe kéo ngược nhau. <span class="sym sym-conv">Quán tính</span> (số hạng đối lưu) muốn giữ chuyển động và cuộn nó thành xoáy. <span class="sym sym-visc">Độ nhớt</span> muốn hãm mọi thứ lại cho êm. Phe nào thắng được đo bằng một con số duy nhất:</p>
+<div class="eq"><span class="tag">số Reynolds</span>
+$$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\text{quán tính}}}{\htmlClass{sym sym-visc}{\text{độ nhớt}}}$$
+</div>
+<p>$U$ là tốc độ dòng chảy, $L$ là kích thước vật. <b>Re nhỏ</b> thì nhớt thắng, dòng chảy êm và có trật tự (<b>chảy tầng</b>). <b>Re lớn</b> thì quán tính thắng, xoáy cuộn và rối loạn (<b>chảy rối</b>). Với nước chảy trong ống, ranh giới nằm quanh Re ≈ 2300.</p>
+
+<table class="t">
+<tr><th>Tình huống</th><th>Re (cỡ)</th><th>Cảm giác</th></tr>
+<tr><td>Vi khuẩn bơi</td><td class="re">10⁻⁵</td><td>Với nó, nước đặc như hắc ín: ngừng quẫy là dừng ngay.</td></tr>
+<tr><td>Mật ong chảy khỏi thìa</td><td class="re">10⁻²</td><td>Chảy tầng, êm, chậm.</td></tr>
+<tr><td>Muỗi bay, cá nhỏ bơi</td><td class="re">10²</td><td>Bắt đầu có xoáy phía sau.</td></tr>
+<tr><td>Máu trong động mạch chủ</td><td class="re">10³</td><td>Gần ranh giới tầng – rối.</td></tr>
+<tr><td>Người bơi, ô tô chạy</td><td class="re">10⁶</td><td>Chảy rối.</td></tr>
+<tr><td>Máy bay chở khách</td><td class="re">10⁸</td><td>Rối mạnh.</td></tr>
+<tr><td>Khí quyển, bão</td><td class="re">&gt; 10¹⁰</td><td>Hỗn loạn ở mọi kích cỡ.</td></tr>
+</table>
+
+<div class="widget" id="w-lbm">
+  <div class="widget-head"><span class="widget-title">Đường hầm gió mini</span><span class="stat" id="re-stat"></span></div>
+  <p class="widget-hint">Đây là mô phỏng thật một dòng chảy 2D qua vật cản, giải gần đúng Navier–Stokes bằng phương pháp Lattice Boltzmann. Kéo thanh <b>Re</b> để xem dòng chảy đổi tính cách. <b>Kéo chuột trên hình</b> để vẽ thêm vật cản. Dòng chảy cần vài giây để ổn định.</p>
+  <canvas id="lbm-cv" style="aspect-ratio:260/90"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)"><b class="sym-conv">Re</b> <input type="range" id="re-sl" min="0" max="100" value="78"><output id="re-out"></output></label>
+    <span class="sep"></span>
+    <button class="btn on" data-shape="circle">Trụ tròn</button>
+    <button class="btn" data-shape="plate">Tấm chắn</button>
+    <button class="btn" data-shape="wing">Cánh nghiêng</button>
+    <button class="btn" data-shape="none">Trống (tự vẽ)</button>
+  </div>
+  <div class="controls">
+    <span class="muted">Hiển thị:</span>
+    <button class="btn on" data-lm="curl">Độ xoáy</button>
+    <button class="btn" data-lm="speed">Tốc độ</button>
+    <button class="btn" data-lm="press">Áp suất</button>
+    <label class="ck"><input type="checkbox" id="lbm-tr" checked> Hạt đánh dấu</label>
+    <span class="sep"></span>
+    <button class="btn" id="lbm-reset">Khởi động lại</button>
+  </div>
+  <div class="readout" id="regime"></div>
+</div>
+<p>Ở chế độ "Độ xoáy", <b style="color:var(--red)">đỏ</b> là chỗ chất lưu quay ngược chiều kim đồng hồ, <b style="color:var(--c1)">xanh</b> là quay cùng chiều. Từ Re khoảng 50, các xoáy bong ra luân phiên hai bên vật và tạo thành <b>dãy xoáy Kármán</b>. Bạn có thể thấy hiện tượng này ở mây sau một hòn đảo, ở lá cờ phấp phới, hay ở tiếng gió "hú" qua dây điện.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Sân chơi: tự tay khuấy chất lưu</h2>
+
+<p><b>Kéo chuột</b> (hoặc vuốt ngón tay) để nhỏ mực và khuấy một bể nước. Máy tính đang giải Navier–Stokes cho chất lưu không nén theo thời gian thực.</p>
+
+<div class="widget" id="w-fluid">
+  <div class="widget-head"><span class="widget-title">Bể mực</span></div>
+  <p class="widget-hint">Mỗi khung hình, máy tính lần lượt cho vận tốc khuếch tán (<span class="sym sym-visc">nhớt</span>), cuốn theo dòng (<span class="sym sym-conv">đối lưu</span>), rồi giải áp suất (<span class="sym sym-p">−∇p</span>) để ép <span class="sym sym-div">∇·u = 0</span>. Mỗi bước ứng với một số hạng của phương trình.</p>
+  <canvas id="fl-cv" style="aspect-ratio:160/90"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)"><b class="sym-visc">Độ nhớt</b> <input type="range" id="fl-visc" min="0" max="100" value="10"><output id="fl-visc-out"></output></label>
+    <label class="ck"><input type="checkbox" id="fl-proj" checked> Áp suất giữ <b class="sym-div">∇·u = 0</b></label>
+  </div>
+  <div class="controls">
+    <label class="ck"><input type="checkbox" id="fl-auto" checked> Vòi phun tự động</label>
+    <label class="ck"><input type="checkbox" id="fl-arrows"> Mũi tên vận tốc</label>
+    <span class="sep"></span>
+    <span class="muted">Hiển thị:</span>
+    <button class="btn on" data-fm="dye">Mực</button>
+    <button class="btn" data-fm="press">Áp suất</button>
+    <button class="btn" data-fm="curl">Độ xoáy</button>
+    <button class="btn" id="fl-clear">Làm sạch</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">🧪</div><div>
+<p><b>Thử 1: tắt "Áp suất giữ ∇·u = 0" rồi khuấy.</b> Lúc này chất lưu được phép nén lại, nên mực dồn cục ở phía trước nét khuấy và để lại khoảng trống phía sau, trông như cát chứ không như nước. Bật lại thì áp suất buộc nước phía trước dạt sang hai bên và cuộn thành <b>cặp xoáy</b>. Đây chính là việc của <span class="sym sym-p">−∇p</span>.</p>
+<p><b>Thử 2: chuyển sang chế độ "Áp suất" rồi khuấy mạnh.</b> <b style="color:var(--red)">Đỏ</b> là vùng bị dồn ép phía trước tay khuấy, <b style="color:var(--c1)">xanh</b> là vùng áp thấp phía sau và ở tâm các xoáy. Kéo độ nhớt lên cao thì xoáy tắt rất nhanh, như khuấy mật ong.</p>
+</div></div>
+<p class="small muted">Mô phỏng dùng phương pháp "Stable Fluids" của Jos Stam (1999), phương pháp kinh điển trong đồ hoạ máy tính, trên lưới 160×90 ô. Có thêm một lượng nhỏ "vorticity confinement", một kỹ thuật bù lại phần xoáy bị lưới thô làm mờ đi.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Phương trình này đang ở quanh bạn</h2>
+
+<p>Rất hiếm khi giải được Navier–Stokes bằng giấy bút. Siêu máy tính chia không gian thành hàng triệu tới hàng tỷ ô nhỏ rồi giải gần đúng từng bước thời gian, giống hai mô phỏng ở trên. Lĩnh vực này gọi là <b>CFD</b> (Computational Fluid Dynamics).</p>
+
+<div class="apps">
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M14 30a8 8 0 1 1 3-15 10 10 0 0 1 19 3 7 7 0 0 1-1 13H14z" fill="none" stroke="#2a78d6" stroke-width="2.5"/><path d="M18 36l-2 6M26 36l-2 6M34 36l-2 6" stroke="#2a78d6" stroke-width="2.5"/></svg><div><b>Thời tiết và khí hậu</b><p>Mô hình khí quyển giải các phương trình dựa trên Navier–Stokes, thêm lực Coriolis, nhiệt độ và độ ẩm.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M4 26l40-8-6 6-30 6z" fill="none" stroke="#e0782b" stroke-width="2.5"/><path d="M20 22l6-12h4l-2 10M22 28l2 10h4l2-10" fill="none" stroke="#e0782b" stroke-width="2.5"/></svg><div><b>Máy bay, ô tô, xe đua</b><p>Thiết kế cánh tạo lực nâng, giảm lực cản để tiết kiệm nhiên liệu, tinh chỉnh khí động học xe F1.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M24 42s-16-9-16-21a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 12-16 21-16 21z" fill="none" stroke="#d64545" stroke-width="2.5"/><path d="M12 24h7l3-6 4 12 3-6h7" fill="none" stroke="#d64545" stroke-width="2.2"/></svg><div><b>Y học</b><p>Dòng máu qua chỗ hẹp động mạch, thiết kế van tim nhân tạo và stent, luồng khí trong phổi.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M4 30c5-5 9-5 14 0s9 5 14 0 9-5 12-2M4 38c5-5 9-5 14 0s9 5 14 0 9-5 12-2" fill="none" stroke="#0f9b8e" stroke-width="2.5"/><circle cx="34" cy="14" r="6" fill="none" stroke="#0f9b8e" stroke-width="2.5"/></svg><div><b>Đại dương và môi trường</b><p>Hải lưu, sóng thần, sự lan toả của dầu tràn hay bụi ô nhiễm trong thành phố.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="3" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><path d="M16 40h16M24 34v6" stroke="#8b5cf6" stroke-width="2.5"/><path d="M14 26c4-8 8 4 12-4s6 2 8-2" fill="none" stroke="#8b5cf6" stroke-width="2"/></svg><div><b>Phim ảnh và trò chơi</b><p>Khói, lửa, sóng biển trong kỹ xảo được tạo bằng bộ giải Navier–Stokes, nhiều bộ dựa trên chính phương pháp ở mục 6.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="3" fill="none" stroke="#2fa36b" stroke-width="2.5"/><path d="M24 15V4M26.6 19.5l9.5 5.5M21.4 19.5l-9.5 5.5M24 21v23" fill="none" stroke="#2fa36b" stroke-width="2.5"/></svg><div><b>Năng lượng</b><p>Tuabin gió, tuabin thuỷ điện, buồng đốt động cơ, hệ thống làm mát lò phản ứng và trung tâm dữ liệu.</p></div></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Câu hỏi trị giá 1 triệu đô la</h2>
+
+<p>Kỹ sư dùng Navier–Stokes hằng ngày, vậy mà các nhà toán học suốt gần một thế kỷ vẫn chưa chắc phương trình này luôn "cư xử tử tế".</p>
+<p>Câu hỏi được phát biểu như sau. Cho chất lưu ba chiều, không nén, bắt đầu từ một trạng thái <b>trơn tru</b>. Liệu lời giải có <b>trơn tru mãi mãi</b>, hay sẽ có lúc vận tốc ở một điểm nào đó vọt lên <b>vô cùng</b> sau một khoảng thời gian hữu hạn (hiện tượng <b>"nổ"</b>, hay điểm kỳ dị)?</p>
+<p>Thủ phạm chính là $\cconv$: nó có thể dồn năng lượng vào những xoáy ngày càng nhỏ và quay ngày càng nhanh. $\cvisc$ thì cố dập tắt chúng. Câu hỏi đặt ra là phe nào luôn thắng. Trong <b>hai chiều</b>, câu trả lời đã có từ những năm 1960: lời giải luôn trơn tru. Khó khăn nằm ở <b>ba chiều</b>, khi xoáy có thể bị kéo giãn và xoắn lại, điều không xảy ra được trên mặt phẳng.</p>
+
+<div class="timeline">
+  <div><b>1822–1845</b>: Navier, rồi Stokes, xây dựng phương trình.</div>
+  <div><b>1934</b>: Jean Leray chứng minh lời giải luôn tồn tại theo nghĩa "yếu" (tổng quát hoá), nhưng không biết chúng có luôn trơn hay không.</div>
+  <div><b>2000</b>: Viện Toán học Clay đưa bài toán vào danh sách 7 Bài toán Thiên niên kỷ, mỗi bài thưởng 1 triệu USD.</div>
+</div>
+
+<p>Đến nay, Viện Clay vẫn chưa công nhận lời giải nào cho bài toán này, và giải thưởng 1 triệu USD vẫn chưa được trao.</p>
+<p class="small muted">Dù cuối cùng câu trả lời là gì, việc dùng Navier–Stokes để thiết kế máy bay hay dự báo thời tiết vẫn không thay đổi. Các điểm kỳ dị kiểu này, nếu có, xảy ra ở những cấu hình cực kỳ đặc biệt, nhỏ hơn nhiều so với kích thước kỹ sư quan tâm.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>
+
+<details><summary>Dòng chảy trong ống thu hẹp không đổi theo thời gian. Giọt nước trong ống có gia tốc không?</summary>
+<p>Có. $\partial\mathbf u/\partial t=0$ (dòng dừng), nhưng giọt nước di chuyển tới chỗ hẹp, nơi vận tốc lớn hơn, nên $(\mathbf u\cdot\nabla)\mathbf u\neq0$. Gia tốc thật là tổng của cả hai.</p></details>
+<details><summary>Áp suất ở mọi nơi đều bằng 1000 Pa. Lực áp suất bằng bao nhiêu?</summary>
+<p>Bằng 0. Lực đến từ $-\nabla p$, tức <b>sự chênh lệch</b> áp suất giữa các nơi, chứ không đến từ độ lớn của áp suất.</p></details>
+<details><summary>Vì sao số hạng đối lưu làm phương trình khó giải?</summary>
+<p>Vì nó chứa $\mathbf u$ nhân với đạo hàm của chính $\mathbf u$, khiến phương trình phi tuyến. Không thể chồng các lời giải đơn giản lên nhau, và dòng chảy có thể tự sinh ra xoáy ở mọi kích cỡ (chảy rối).</p></details>
+<details><summary>Tăng độ nhớt thì số Reynolds tăng hay giảm? Dòng chảy êm hơn hay rối hơn?</summary>
+<p>Re $=\rho UL/\mu$ nên μ tăng thì Re giảm. Nhớt thắng thế, dòng chảy êm hơn (chảy tầng). Thử ngay trên đường hầm gió ở mục 5.</p></details>
+<details><summary>Nếu bỏ điều kiện ∇·u = 0, điều gì xảy ra trong sân chơi ở mục 6?</summary>
+<p>Chất lưu được phép nén hoặc phình ra: mực dồn cục ở chỗ bị đẩy tới và loãng đi ở chỗ khác, không còn cuộn thành xoáy. Áp suất chính là "người giữ luật" cho điều kiện này.</p></details>
+<details><summary>Vì sao vi khuẩn không thể "lướt" trong nước như cá?</summary>
+<p>Với vi khuẩn, Re ~ 10⁻⁵: lực nhớt áp đảo hoàn toàn quán tính. Ngừng quẫy là nó dừng ngay lập tức, không có chuyện trôi theo đà.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Chất lưu được mô tả bằng một <b>trường vector vận tốc</b>: mỗi điểm một mũi tên.</li>
+<li>Navier–Stokes là <b>F = m·a</b> cho từng giọt: <span class="sym sym-rho">ρ</span>(<span class="sym sym-dt">∂u/∂t</span> + <span class="sym sym-conv">(u·∇)u</span>) = <span class="sym sym-p">−∇p</span> + <span class="sym sym-visc">μ∇²u</span> + <span class="sym sym-f">ρf</span>.</li>
+<li><span class="sym sym-conv">(u·∇)u</span> làm phương trình <b>phi tuyến</b>, là gốc rễ của chảy rối.</li>
+<li><span class="sym sym-div">∇·u = 0</span>: vào bao nhiêu ra bấy nhiêu. Áp suất là thứ giữ cho điều này luôn đúng.</li>
+<li><b>Số Reynolds</b> = quán tính / nhớt quyết định dòng chảy êm hay rối.</li>
+</ol>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>C.-L. Navier, “Mémoire sur les lois du mouvement des fluides”, <em>Mémoires de l'Académie Royale des Sciences de l'Institut de France</em> 6 (1827), 389–440 (đọc năm 1822).</li>
+<li>G. G. Stokes, “On the theories of the internal friction of fluids in motion…”, <em>Transactions of the Cambridge Philosophical Society</em> 8 (1845), 287–319.</li>
+<li>G. K. Batchelor, <em>An Introduction to Fluid Dynamics</em>, Cambridge University Press, 1967. (Dẫn xuất phương trình, áp suất, độ nhớt, mục 2–4.)</li>
+<li>O. Reynolds, “An experimental investigation of the circumstances which determine whether the motion of water shall be direct or sinuous…”, <em>Philosophical Transactions of the Royal Society</em> 174 (1883), 935–982. <a href="https://doi.org/10.1098/rstl.1883.0029">doi:10.1098/rstl.1883.0029</a> (Số Reynolds, mục 5.)</li>
+<li>S. Chen, G. D. Doolen, “Lattice Boltzmann method for fluid flows”, <em>Annual Review of Fluid Mechanics</em> 30 (1998), 329–364. <a href="https://doi.org/10.1146/annurev.fluid.30.1.329">doi:10.1146/annurev.fluid.30.1.329</a> (Đường hầm gió ở mục 5.)</li>
+<li>J. Stam, “Stable fluids”, <em>Proceedings of SIGGRAPH 99</em>, 121–128. <a href="https://doi.org/10.1145/311535.311548">doi:10.1145/311535.311548</a> (Sân chơi ở mục 6.)</li>
+<li>J. Leray, “Sur le mouvement d'un liquide visqueux emplissant l'espace”, <em>Acta Mathematica</em> 63 (1934), 193–248. <a href="https://doi.org/10.1007/BF02547354">doi:10.1007/BF02547354</a> (Nghiệm yếu, mục 8.)</li>
+<li>O. A. Ladyzhenskaya, <em>The Mathematical Theory of Viscous Incompressible Flow</em>, 2nd ed., Gordon and Breach, 1969. (Tính trơn trong hai chiều.)</li>
+<li>C. L. Fefferman, “Existence and smoothness of the Navier–Stokes equation”, mô tả bài toán chính thức của <a href="https://www.claymath.org/millennium/navier-stokes-equation/">Clay Mathematics Institute</a>, 2000.</li>
+</ol>
+
+<footer class="page">
+Các mô phỏng trên trang là mô hình hai chiều đơn giản hoá để minh hoạ ý tưởng. Tỷ lệ độ nhớt và số Reynolds ở các thanh trượt chỉ mang tính minh hoạ.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

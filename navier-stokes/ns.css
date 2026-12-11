@@ -1,0 +1,71 @@
+/* ==========================================================
+   Navier–Stokes — style riêng của trang (bổ sung cho mml.css)
+   Quy ước màu các số hạng:
+   ρ vàng đậm · ∂u/∂t xanh dương · (u·∇)u cam · −∇p đỏ
+   μ∇²u tím · ρf xanh lá · ∇·u xanh ngọc
+   ========================================================== */
+:root { --c5: #0f9b8e; --gold2: #b8890b; }
+
+.sym-rho  { color: var(--gold2); }
+.sym-dt   { color: var(--c1); }
+.sym-conv { color: var(--c2); }
+.sym-p    { color: var(--red); }
+.sym-visc { color: var(--c4); }
+.sym-f    { color: var(--c3); }
+.sym-div  { color: var(--c5); }
+span.sym { font-weight: 600; }
+
+/* banner dòng chảy ở đầu trang */
+.hero-flow { margin: 0 0 8px; height: 190px; border-radius: 16px; overflow: hidden; border: 1px solid var(--faint); background: #fff; box-shadow: var(--shadow); }
+.hero-flow canvas { display: block; width: 100%; height: 100%; }
+.hero-cap { font-size: 13px; color: var(--muted); margin: 0 0 30px; }
+
+/* canvas trong widget */
+.widget canvas { display: block; width: 100%; background: #fff; border: 1px solid var(--faint); border-radius: 10px; }
+/* chỉ canvas nhận thao tác vẽ/kéo mới chặn cuộn trang trên màn hình cảm ứng */
+.widget canvas.touch-draw { touch-action: none; }
+.btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.lab { display: inline-flex; align-items: center; gap: 8px; }
+.lab input[type=range] { width: 150px; }
+.lab output { font-family: var(--mono); font-size: 13px; min-width: 70px; }
+label.ck { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.sep { flex: 1; }
+
+/* phương trình chính */
+.eq.big .katex { font-size: 1.45em; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin: 4px 0 2px; }
+.legend .sym { padding: 1px 6px; }
+
+/* ba hình nhỏ cạnh nhau */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+.trio figure { margin: 0; background: var(--paper); border: 1px solid var(--faint); border-radius: var(--radius); padding: 10px 12px; box-shadow: var(--shadow); }
+.trio figure svg { background: transparent; }
+.trio figcaption { margin-top: 6px; font-size: 13.5px; line-height: 1.5; }
+.trio .cv { margin: 0; }
+.trio .cv canvas { height: 170px; }
+.trio .cv .cap { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+@media (max-width: 760px) { .trio { grid-template-columns: 1fr; } }
+
+/* ví dụ đời thường */
+ul.ex { margin: 6px 0 16px; padding-left: 20px; }
+ul.ex li { margin: 2px 0; }
+ul.ex li::marker { color: var(--accent); }
+
+/* bảng số Reynolds */
+table.t td.re { white-space: nowrap; color: var(--c2); font-weight: 700; }
+
+/* ứng dụng */
+.apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0; }
+.app { background: var(--paper); border: 1px solid var(--faint); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; }
+.app svg { width: 40px; height: 40px; }
+.app b { display: block; margin-bottom: 2px; }
+.app p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.55; }
+@media (max-width: 760px) { .apps { grid-template-columns: 1fr; } }
+
+/* dòng thời gian */
+.timeline { border-left: 2px solid var(--line); margin: 14px 0 20px 8px; padding-left: 22px; }
+.timeline div { position: relative; margin: 0 0 12px; }
+.timeline div::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c4); box-shadow: 0 0 0 4px var(--bg); }
+.timeline b { color: var(--c4); }

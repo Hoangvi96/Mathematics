@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-wm="fourier" data-page="fourier-transform">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<title>Biến đổi Fourier · giải thích trực quan</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="fourier-transform.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../fourier-series/index.html">← Bài 1: Chuỗi Fourier</a>
+  <a class="back" href="../navier-stokes/index.html">← Navier–Stokes</a>
+  <h4>Biến đổi Fourier</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích Fourier · Bài 2/2</p>
+  <h1>Biến đổi Fourier</h1>
+  <p class="lead">Chuỗi Fourier chỉ dùng được cho tín hiệu lặp lại. Biến đổi Fourier làm được với mọi tín hiệu: một tiếng vỗ tay, một đoạn nhạc, một bức ảnh. Nó trả lời câu hỏi: tín hiệu này chứa những tần số nào, và mỗi tần số mạnh bao nhiêu?</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Chuỗi Fourier (chu kỳ T)</span><span class="arr">→</span>
+    <span class="box">T → ∞: các tần số liền thành dải</span><span class="arr">→</span>
+    <span class="box"><span class="sym sym-fh">f̂(ξ)</span> = ∫ <span class="sym sym-ft">f(t)</span>·<span class="sym sym-ker">e<sup>−2πiξt</sup></span> dt</span><span class="arr">→</span>
+    <span class="box">Hai miền: thời gian ⇄ tần số</span><span class="arr">→</span>
+    <span class="box">FFT: lọc, nén, phân tích</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-ft">f(t) (tín hiệu theo thời gian)</span> ·
+<span class="sym sym-fh">f̂(ξ) (phổ theo tần số)</span> ·
+<span class="sym sym-xi">ξ (tần số, đơn vị Hz = số dao động mỗi giây)</span> ·
+<span class="sym sym-ker">e<sup>−2πiξt</sup> ("máy quấn")</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Nên đọc trước:</b> <a href="../fourier-series/index.html">Bài 1: Chuỗi Fourier</a>, đặc biệt mục 3 (tích phân "đo độ giống") và mục 5.1 (dạng phức $e^{inx}$, kim quay).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Từ chuỗi đến biến đổi</h2>
+
+<p>Một tín hiệu lặp lại với chu kỳ $T$ chỉ chứa các tần số $\frac1T, \frac2T, \frac3T,\dots$ Đó là các "vạch" cách đều nhau $\frac1T$. Bây giờ hãy kéo chu kỳ dài ra: các vạch <b>xích lại gần nhau</b>. Khi $T\to\infty$, tín hiệu không còn lặp lại nữa, chỉ còn <b>một</b> xung duy nhất, và các vạch dày đặc tới mức thành một <b>đường cong liền</b>. Đường cong đó chính là biến đổi Fourier.</p>
+
+<div class="widget" id="w-limit">
+  <div class="widget-head"><span class="widget-title">Kéo dài chu kỳ</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Trên: một chuỗi xung vuông rộng 1 giây, lặp lại mỗi $T$ giây. Dưới: phổ của nó (các vạch, đã nhân với $T$ để dễ so sánh). Đường đứt nét là biến đổi Fourier của <b>một</b> xung đơn lẻ. Kéo $T$ lên lớn và xem các vạch lấp đầy đường đứt nét.</p>
+  <canvas id="lim-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab">Chu kỳ T <input type="range" id="w1-T" min="0" max="100" value="20"><output id="w1-T-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Định nghĩa và trực giác "máy quấn"</h2>
+
+<div class="eq big"><span class="tag">biến đổi Fourier</span>
+$$\cfh{\cxi}=\int_{-\infty}^{\infty}\cft{t}\;\cker\,dt$$
+</div>
+<p>Đọc từng mảnh:</p>
+<ul>
+<li>$\cker$ là một điểm chạy trên vòng tròn đơn vị, quay $\cxi$ vòng mỗi giây (theo chiều kim đồng hồ, vì có dấu trừ).</li>
+<li>Nhân với $\cft{t}$: tại thời điểm $t$, kéo điểm đó ra xa tâm một đoạn bằng $\cft{t}$. Nói cách khác, ta <b>quấn đồ thị của tín hiệu quanh tâm</b> với tốc độ $\cxi$ vòng/giây.</li>
+<li>Lấy tích phân (trung bình): tìm <b>trọng tâm</b> của hình vừa quấn.</li>
+</ul>
+<p>Khi tốc độ quấn <b>trùng</b> một tần số có trong tín hiệu, các "múi" lớn của tín hiệu luôn rơi về cùng một phía, hình quấn bị lệch và trọng tâm dịch xa khỏi tâm. Khi không trùng, hình quấn đều quanh tâm và trọng tâm nằm gần 0.</p>
+
+<div class="widget" id="w-wind">
+  <div class="widget-head"><span class="widget-title">Máy quấn tần số</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Trên: tín hiệu $f(t)$. Trái: tín hiệu được quấn quanh tâm với tốc độ $\xi$ vòng/giây, chấm đỏ là trọng tâm. Phải: khoảng cách từ trọng tâm tới tâm, vẽ theo $\xi$. Bấm <b>▶ Quét</b> và để ý những lúc hình quấn đột nhiên lệch hẳn sang một bên.</p>
+  <canvas id="wind-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-ws="one">Một tần số (3 Hz)</button>
+    <button class="btn" data-ws="two">Hai tần số (2 Hz và 5 Hz)</button>
+    <span class="sep"></span>
+    <label class="lab" style="--c:var(--c3)"><b class="sym-xi">ξ</b> <input type="range" id="w2-xi" min="0" max="7" step="0.01" value="1.2"><output id="w2-xi-out"></output></label>
+    <button class="btn primary" id="w2-play">▶ Quét</button>
+  </div>
+</div>
+
+<p>Biến đổi Fourier <b>đảo ngược được</b>: biết phổ là dựng lại được tín hiệu, gần như cùng một công thức, chỉ đổi dấu trong số mũ:</p>
+<div class="eq"><span class="tag">biến đổi ngược</span>
+$$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
+</div>
+<p>Nghĩa là tín hiệu $f$ là "tổng" (tích phân) của vô số sóng $e^{2\pi i\xi t}$, mỗi sóng có biên độ $\hat f(\xi)$. Đây chính là chuỗi Fourier, chỉ khác là tổng giờ chạy trên mọi tần số thực.</p>
+
+<div class="callout warn"><div class="icon">📐</div><div>
+<b>Cẩn thận với quy ước.</b> Sách vật lý và kỹ thuật hay dùng tần số góc $\omega=2\pi\xi$ (rad/s) và viết $\hat f(\omega)=\int f(t)e^{-i\omega t}dt$, khi đó công thức ngược có thêm hệ số $\frac1{2\pi}$. Bản chất không đổi, chỉ khác chỗ đặt hằng số. Bài này dùng $\xi$ (Hz) vì công thức đối xứng và dễ đọc nhất.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Hai miền, một tín hiệu</h2>
+
+<p>$\cft{t}$ và $\cfh{\xi}$ là <b>hai cách nhìn cùng một thứ</b>. Miền thời gian cho biết "lúc nào có gì xảy ra", miền tần số cho biết "có những nhịp dao động nào". Một số cặp đáng nhớ:</p>
+
+<div class="widget" id="w-pairs">
+  <div class="widget-head"><span class="widget-title">Tín hiệu và phổ của nó</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Chọn một tín hiệu. Trái là $f(t)$, phải là độ lớn phổ $|\hat f(\xi)|$, tính bằng FFT 1024 điểm. Để ý cặp <b>vuông ⇄ sinc</b>: hai hàm hoán đổi vai trò cho nhau.</p>
+  <canvas id="pair-cv" style="height:250px"></canvas>
+  <div class="controls" id="pair-bar">
+    <button class="btn on" data-sg="gauss">Gauss</button>
+    <button class="btn" data-sg="rect">Xung vuông</button>
+    <button class="btn" data-sg="sinc">sinc</button>
+    <button class="btn" data-sg="cos">cos 3 Hz</button>
+    <button class="btn" data-sg="two">2 Hz + 5 Hz</button>
+    <button class="btn" data-sg="damp">Dao động tắt dần</button>
+    <button class="btn" data-sg="chirp">Tiếng "huýt" (chirp)</button>
+  </div>
+  <div class="readout" id="w3-read"></div>
+</div>
+
+<table class="t">
+<tr><th>Tín hiệu $f(t)$</th><th>Phổ $\hat f(\xi)$</th><th>Ý nghĩa</th></tr>
+<tr><td>Gauss $e^{-\pi t^2}$</td><td>Gauss $e^{-\pi\xi^2}$</td><td>Hàm Gauss là "điểm cố định" của biến đổi Fourier.</td></tr>
+<tr><td>Xung vuông rộng 1</td><td>$\mathrm{sinc}(\xi)=\frac{\sin\pi\xi}{\pi\xi}$</td><td>Cạnh sắc trong thời gian → gợn kéo dài trong tần số.</td></tr>
+<tr><td>$\cos(2\pi\xi_0 t)$</td><td>hai gai tại $\pm\xi_0$</td><td>Một nốt nhạc thuần tuý = một tần số.</td></tr>
+<tr><td>Hằng số 1</td><td>một gai tại $\xi=0$</td><td>Không dao động = tần số 0.</td></tr>
+<tr><td>Xung cực ngắn (tiếng "tách")</td><td>phẳng, mọi tần số như nhau</td><td>Tiếng vỗ tay chứa đủ mọi tần số.</td></tr>
+</table>
+
+<p class="small muted">Vì sao phổ có cả tần số âm? Một sóng $\cos$ thật là tổng của hai kim quay ngược chiều nhau, $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$. Với tín hiệu thực, phổ luôn đối xứng: nửa âm là "bóng gương" của nửa dương.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Nguyên lý bất định</h2>
+
+<p>Có một luật chơi không thể phá: <b>tín hiệu càng ngắn trong thời gian thì càng trải rộng trong tần số</b>, và ngược lại. Không tín hiệu nào vừa cực ngắn vừa có tần số cực kỳ chính xác.</p>
+
+<div class="widget" id="w-unc">
+  <div class="widget-head"><span class="widget-title">Bóp hẹp – giãn rộng</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Một "bó sóng": sóng cos tần số $\xi_0$ nằm trong một đường bao Gauss rộng $\sigma$. Bóp $\sigma$ nhỏ lại và xem phổ phình ra. Tích độ rộng hai bên luôn giữ nguyên.</p>
+  <canvas id="unc-cv" style="height:250px"></canvas>
+  <div class="controls">
+    <label class="lab">Độ rộng σ <input type="range" id="w4-s" min="0" max="100" value="55"><output id="w4-s-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">Tần số <b class="sym-xi">ξ₀</b> <input type="range" id="w4-f" min="0" max="6" step="0.1" value="3"><output id="w4-f-out"></output></label>
+  </div>
+</div>
+
+<div class="eq"><span class="tag">bất đẳng thức Heisenberg–Gabor</span>
+$$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
+</div>
+<ul class="ex">
+<li><b>Âm nhạc:</b> một nốt nhạc gõ cực nhanh ("tách") nghe không rõ cao độ. Muốn nghe rõ cao độ, nốt phải ngân đủ lâu.</li>
+<li><b>Radar và sonar:</b> xung càng ngắn thì đo khoảng cách càng chính xác, nhưng cần dải tần càng rộng.</li>
+<li><b>Cơ học lượng tử:</b> vị trí và động lượng của một hạt là cặp biến đổi Fourier của nhau. Đây chính là nguyên lý bất định Heisenberg nổi tiếng.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Những tính chất làm nên sức mạnh</h2>
+
+<table class="t">
+<tr><th>Trong miền thời gian</th><th>Trong miền tần số</th><th>Hệ quả</th></tr>
+<tr><td>$a\,f(t)+b\,g(t)$</td><td>$a\,\hat f(\xi)+b\,\hat g(\xi)$</td><td><b>Tuyến tính:</b> phổ của tổng = tổng các phổ.</td></tr>
+<tr><td>$f(t-t_0)$ (trễ đi $t_0$)</td><td>$e^{-2\pi i\xi t_0}\hat f(\xi)$</td><td>Dịch thời gian chỉ đổi <b>pha</b>, độ lớn phổ giữ nguyên.</td></tr>
+<tr><td>$f(at)$ (tua nhanh $a$ lần)</td><td>$\frac1{|a|}\hat f\!\left(\frac{\xi}{a}\right)$</td><td>Tua nhanh băng thì giọng cao lên.</td></tr>
+<tr><td>$f'(t)$ (đạo hàm)</td><td>$2\pi i\xi\,\hat f(\xi)$</td><td><b>Đạo hàm thành phép nhân</b>, nên phương trình vi phân biến thành phương trình đại số.</td></tr>
+<tr><td>$(f*g)(t)$ (tích chập)</td><td>$\hat f(\xi)\,\hat g(\xi)$</td><td>Làm mờ, vọng âm, bộ lọc… đều là tích chập, và trong miền tần số chúng chỉ là <b>phép nhân</b>.</td></tr>
+<tr><td>$\int|f(t)|^2dt$</td><td>$\int|\hat f(\xi)|^2d\xi$</td><td><b>Parseval:</b> năng lượng không đổi khi đổi miền.</td></tr>
+</table>
+
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Vì sao kỹ sư mê biến đổi Fourier?</b> Dòng "đạo hàm thành phép nhân". Phương trình nhiệt $\partial_t u=\kappa\,\partial_x^2 u$ trong miền tần số trở thành $\partial_t\hat u=-4\pi^2\kappa\xi^2\,\hat u$: mỗi tần số tự tắt dần, không dính dáng gì tới tần số khác. Đây chính là điều Fourier phát hiện với chuỗi ở <a href="../fourier-series/index.html#s6">bài 1</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Lọc tín hiệu</h2>
+
+<p>Muốn bỏ tiếng ồn khỏi một bản ghi? Chuyển sang miền tần số, <b>xoá các tần số không muốn</b>, rồi biến đổi ngược. Đó là ý tưởng của mọi bộ lọc âm thanh, từ nút chỉnh bass/treble đến tính năng khử ồn của tai nghe.</p>
+
+<div class="widget" id="w-filter">
+  <div class="widget-head"><span class="widget-title">Bộ lọc tần số</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Tín hiệu gồm một sóng chậm 1 Hz, một sóng 6 Hz và nhiễu ngẫu nhiên. Giữa: phổ, vùng tô xanh là các tần số được <b>giữ lại</b>. Dưới: tín hiệu sau khi lọc (xanh) so với tín hiệu gốc (xám). Kéo ngưỡng cắt hoặc đổi kiểu lọc.</p>
+  <canvas id="filt-cv" style="height:430px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-fk="low">Thông thấp (giữ tần số thấp)</button>
+    <button class="btn" data-fk="high">Thông cao (giữ tần số cao)</button>
+    <button class="btn" data-fk="band">Thông dải quanh 6 Hz</button>
+  </div>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">Ngưỡng cắt <input type="range" id="w5-fc" min="0.5" max="30" step="0.5" value="3"><output id="w5-fc-out"></output></label>
+    <label class="lab">Nhiễu <input type="range" id="w5-noise" min="0" max="1" step="0.05" value="0.5"><output id="w5-noise-out"></output></label>
+    <button class="btn" id="w5-new">Nhiễu mới</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>FFT: biến đổi Fourier trên máy tính</h2>
+
+<p>Máy tính chỉ làm việc với <b>N mẫu rời rạc</b> $f_0, f_1,\dots,f_{N-1}$, nên tích phân được thay bằng tổng, gọi là <b>biến đổi Fourier rời rạc (DFT)</b>:</p>
+<div class="eq"><span class="tag">DFT</span>
+$$F_k=\sum_{n=0}^{N-1} f_n\,e^{-2\pi i\,kn/N},\qquad k=0,1,\dots,N-1$$
+</div>
+<p>Tính thẳng theo công thức cần khoảng $N^2$ phép nhân. Năm 1965, Cooley và Tukey công bố thuật toán <b>FFT</b> (Fast Fourier Transform). Thuật toán này chia đôi bài toán liên tục và chỉ cần khoảng $N\log_2 N$ phép tính. (Về sau người ta phát hiện Gauss đã dùng ý tưởng tương tự từ khoảng năm 1805, nhưng không công bố.)</p>
+
+<table class="t">
+<tr><th>Số mẫu N</th><th>DFT trực tiếp (~N²)</th><th>FFT (~N log₂N)</th><th>Nhanh hơn</th></tr>
+<tr><td>1 024</td><td>~1 triệu</td><td>~10 nghìn</td><td>~100 lần</td></tr>
+<tr><td>1 048 576 (≈ 1 giây âm thanh 1 MHz)</td><td>~10¹²</td><td>~2·10⁷</td><td>~50 000 lần</td></tr>
+</table>
+<p>Nhờ FFT, biến đổi Fourier trở thành công cụ chạy trong mọi điện thoại, máy ảnh và bộ định tuyến Wi-Fi. Mọi widget trên trang này cũng chạy FFT trực tiếp trong trình duyệt của bạn.</p>
+
+<h3 id="s7-1" data-toc="7.1 Ảnh và nén ảnh">7.1 Biến đổi Fourier của một bức ảnh</h3>
+<p>Ảnh là tín hiệu <b>hai chiều</b>. Biến đổi Fourier 2D phân tích ảnh thành các "vân sóng" theo mọi hướng. Vân thưa (tần số thấp) tạo nên hình khối lớn, vân dày (tần số cao) tạo nên cạnh sắc và chi tiết nhỏ. Phần lớn năng lượng của ảnh tự nhiên dồn vào một số ít hệ số, nên ta có thể <b>vứt đi phần lớn hệ số</b> mà ảnh vẫn nhận ra được. Đó là ý tưởng của nén ảnh.</p>
+
+<div class="widget" id="w-img">
+  <div class="widget-head"><span class="widget-title">Nén ảnh bằng Fourier</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Trái: ảnh gốc 128×128. Giữa: độ lớn phổ 2D (tâm là tần số 0, càng ra xa càng cao; thang log). Phải: ảnh dựng lại chỉ từ một phần trăm nhỏ các hệ số <b>lớn nhất</b>. Kéo thanh trượt xuống thấp để thấy ảnh mờ dần và xuất hiện gợn quanh cạnh (hiện tượng Gibbs 2D).</p>
+  <div class="trio">
+    <div class="cv"><canvas id="img-a"></canvas><div class="cap">Ảnh gốc</div></div>
+    <div class="cv"><canvas id="img-b"></canvas><div class="cap">Phổ |F| (chấm cam: hệ số được giữ)</div></div>
+    <div class="cv"><canvas id="img-c"></canvas><div class="cap" id="img-c-cap">Ảnh dựng lại</div></div>
+  </div>
+  <div class="controls">
+    <button class="btn on" data-im="letter">Chữ và hình</button>
+    <button class="btn" data-im="stripes">Vân sọc</button>
+    <button class="btn" data-im="face">Mặt cười</button>
+    <span class="sep"></span>
+    <label class="lab">Giữ lại <input type="range" id="w6-k" min="0" max="100" value="45"><output id="w6-k-out"></output></label>
+  </div>
+</div>
+<p class="small muted">Chuẩn JPEG thực tế dùng một "người anh em" của biến đổi Fourier là biến đổi cosin rời rạc (DCT), áp dụng trên từng ô 8×8 điểm ảnh, nhưng ý tưởng giữ hệ số lớn và bỏ hệ số nhỏ thì y hệt.</p>
+
+<h3 id="s7-2" data-toc="7.2 Nghe và nhìn phổ">7.2 Nghe và nhìn phổ âm thanh</h3>
+<p>Ứng dụng chỉnh âm hay ứng dụng nhận diện bài hát đều liên tục chạy FFT trên âm thanh. Bấm một nút để phát âm thanh (nhớ chỉnh âm lượng vừa phải) và xem phổ được tính theo thời gian thực.</p>
+
+<div class="widget" id="w-audio">
+  <div class="widget-head"><span class="widget-title">Máy phân tích phổ</span><span class="stat" id="w7-stat">chưa phát</span></div>
+  <p class="widget-hint">Một nốt thuần (sin) cho đúng một vạch. Răng cưa cho cả dãy <b>hoạ âm</b> ở mọi bội của 220 Hz. Sóng vuông chỉ có các bội lẻ (220, 660, 1100 Hz…), nên các vạch cách nhau 440 Hz. Đúng như chuỗi Fourier đã dự đoán. Hợp âm Đô trưởng (Đô – Mi – Son) cho ba vạch riêng biệt.</p>
+  <canvas id="aud-cv" style="height:240px"></canvas>
+  <div class="controls">
+    <button class="btn" data-snd="sine">Nốt La 220 Hz (sin)</button>
+    <button class="btn" data-snd="square">Sóng vuông 220 Hz</button>
+    <button class="btn" data-snd="sawtooth">Răng cưa 220 Hz</button>
+    <button class="btn" data-snd="chord">Hợp âm Đô trưởng</button>
+    <button class="btn" data-snd="stop">⏹ Dừng</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Biến đổi Fourier ở khắp nơi</h2>
+
+<div class="apps">
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M6 24h4l3-10 4 20 4-26 4 30 4-22 4 14 3-6h6" fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-linejoin="round"/></svg><div><b>Âm thanh</b><p>Nén MP3/AAC (bỏ tần số tai không nghe thấy), bộ chỉnh âm, khử ồn, nhận diện bài hát.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="#e0782b" stroke-width="2.5"/><circle cx="17" cy="20" r="4" fill="none" stroke="#e0782b" stroke-width="2.2"/><path d="M8 34l10-9 7 6 6-5 9 8" fill="none" stroke="#e0782b" stroke-width="2.2"/></svg><div><b>Ảnh và video</b><p>Nén JPEG, MPEG; làm nét, khử mờ; nhận dạng hoa văn lặp lại.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" fill="none" stroke="#d64545" stroke-width="2.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#d64545" stroke-width="2"/><path d="M24 8v32M8 24h32" stroke="#d64545" stroke-width="1.5" opacity=".6"/></svg><div><b>Y học: chụp MRI</b><p>Máy MRI đo trực tiếp <i>phổ Fourier</i> của cơ thể, rồi máy tính chạy biến đổi ngược để ra ảnh.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M10 20a20 20 0 0 1 28 0M15 26a12 12 0 0 1 18 0M20 32a5 5 0 0 1 8 0" fill="none" stroke="#0f9b8e" stroke-width="2.5"/><circle cx="24" cy="37" r="2" fill="#0f9b8e"/></svg><div><b>Viễn thông</b><p>Wi-Fi, 4G, 5G dùng kỹ thuật OFDM: chia dữ liệu lên hàng trăm tần số con và ghép tách bằng FFT.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="5" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><g stroke="#8b5cf6" stroke-width="2"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/></g></svg><div><b>Khoa học</b><p>Tinh thể học tia X (nhìn ra cấu trúc ADN), quang phổ thiên văn, kính thiên văn vô tuyến.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M6 30c6-10 10-10 14 0s8 10 14 0 6-6 8-4" fill="none" stroke="#2fa36b" stroke-width="2.5"/><path d="M6 38h36" stroke="#2fa36b" stroke-width="2"/></svg><div><b>Giải phương trình</b><p>Phương pháp phổ giải phương trình nhiệt, sóng, và cả <a href="../navier-stokes/index.html">Navier–Stokes</a> trong mô phỏng chảy rối.</p></div></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>
+
+<details><summary>Biến đổi Fourier khác chuỗi Fourier ở điểm nào?</summary>
+<p>Chuỗi Fourier dành cho tín hiệu tuần hoàn và chỉ chứa các tần số rời rạc $n/T$. Biến đổi Fourier dành cho tín hiệu bất kỳ, và phổ là một hàm liên tục theo $\xi$. Có thể coi nó là giới hạn của chuỗi khi chu kỳ $T\to\infty$.</p></details>
+<details><summary>Trong "máy quấn", vì sao trọng tâm lệch xa khi ξ trùng tần số của tín hiệu?</summary>
+<p>Khi tốc độ quấn khớp với nhịp của tín hiệu, mỗi lần tín hiệu lên đỉnh thì điểm quấn lại ở cùng một hướng. Các đỉnh dồn về một phía nên trọng tâm lệch. Khi không khớp, các đỉnh rải đều quanh vòng tròn và triệt tiêu nhau.</p></details>
+<details><summary>Ghi âm một nốt nhạc dài 0,01 giây. Có đo được tần số chính xác tới 1 Hz không?</summary>
+<p>Không. Theo nguyên lý bất định, độ rộng phổ cỡ $1/\Delta t\approx100$ Hz. Muốn phân biệt chính xác tới 1 Hz, cần ghi khoảng 1 giây.</p></details>
+<details><summary>Trễ tín hiệu đi 2 giây thì độ lớn phổ $|\hat f(\xi)|$ thay đổi thế nào?</summary>
+<p>Không đổi. Phổ chỉ bị nhân thêm $e^{-2\pi i\xi\cdot2}$, một số phức có độ lớn 1, tức là chỉ thay đổi pha.</p></details>
+<details><summary>Vì sao làm mờ ảnh tương đương với một bộ lọc thông thấp?</summary>
+<p>Làm mờ là tích chập ảnh với một "vết nhoè" (thường là hàm Gauss). Trong miền tần số, tích chập thành phép nhân với phổ của vết nhoè, mà phổ này nhỏ dần ở tần số cao. Kết quả là chi tiết nhỏ (tần số cao) bị dập đi.</p></details>
+<details><summary>FFT nhanh hơn DFT trực tiếp khoảng bao nhiêu lần với N = 1024?</summary>
+<p>DFT cần khoảng $N^2\approx10^6$ phép tính, FFT cần khoảng $N\log_2N\approx10^4$. Nhanh hơn khoảng 100 lần, và khoảng cách càng lớn khi N tăng.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Biến đổi Fourier là chuỗi Fourier khi chu kỳ dài vô hạn: phổ trở thành hàm liên tục <span class="sym sym-fh">f̂(ξ)</span>.</li>
+<li><span class="sym sym-ker">e<sup>−2πiξt</sup></span> "quấn" tín hiệu quanh vòng tròn. Trọng tâm lệch nhiều khi <span class="sym sym-xi">ξ</span> trùng nhịp có trong tín hiệu.</li>
+<li>Ngắn trong thời gian ⇔ rộng trong tần số (nguyên lý bất định).</li>
+<li>Đạo hàm thành phép nhân, tích chập thành phép nhân: phương trình và bộ lọc trở nên đơn giản.</li>
+<li>FFT tính DFT trong ~N log N phép tính. Nó có mặt trong âm thanh, ảnh, MRI, Wi-Fi…</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../fourier-series/index.html"><small>← Bài trước</small>Chuỗi Fourier</a>
+  <a href="../navier-stokes/index.html" style="text-align:right"><small>Xem lại →</small>Phương trình Navier–Stokes</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>R. N. Bracewell, <em>The Fourier Transform and Its Applications</em>, 3rd ed., McGraw-Hill, 2000. (Định nghĩa, bảng cặp biến đổi, tính chất, mục 2–5.)</li>
+<li>E. M. Stein, R. Shakarchi, <em>Fourier Analysis: An Introduction</em>, Princeton University Press, 2003, chương 5. (Biến đổi Fourier trên ℝ, bất đẳng thức Heisenberg.)</li>
+<li>D. Gabor, “Theory of communication”, <em>Journal of the IEE</em> 93 (1946), 429–457. (Giới hạn Δt·Δξ ≥ 1/4π, mục 4.)</li>
+<li>J. W. Cooley, J. W. Tukey, “An algorithm for the machine calculation of complex Fourier series”, <em>Mathematics of Computation</em> 19 (1965), 297–301. <a href="https://doi.org/10.1090/S0025-5718-1965-0178586-1">doi:10.1090/S0025-5718-1965-0178586-1</a> (FFT, mục 7.)</li>
+<li>M. T. Heideman, D. H. Johnson, C. S. Burrus, “Gauss and the history of the fast Fourier transform”, <em>Archive for History of Exact Sciences</em> 34 (1985), 265–277. (Gauss và FFT khoảng năm 1805.)</li>
+<li>G. K. Wallace, “The JPEG still picture compression standard”, <em>IEEE Transactions on Consumer Electronics</em> 38(1) (1992), xviii–xxxiv. (DCT trên khối 8×8.)</li>
+<li>D. B. Twieg, “The k-trajectory formulation of the NMR imaging process…”, <em>Medical Physics</em> 10(5) (1983), 610–621. <a href="https://doi.org/10.1118/1.595331">doi:10.1118/1.595331</a> (MRI đo phổ Fourier, mục 8.)</li>
+</ol>
+
+<footer class="page">
+Phổ trong các widget được tính bằng FFT ngay trong trình duyệt. Widget âm thanh dùng Web Audio API (AnalyserNode, FFT 8192 điểm).
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

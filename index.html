@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark" data-wm="home" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<title>Toán ứng dụng · giải thích trực quan</title>
+<meta name="description" content="Các bài giải thích trực quan bằng tiếng Việt về chuỗi Fourier, biến đổi Fourier và phương trình Navier–Stokes, có mô phỏng tương tác.">
+<link rel="stylesheet" href="assets/css/mml.css">
+<style>
+  main { padding-top: 56px; }
+  .hero h1 { font-size: 44px; }
+  .cards { display: grid; gap: 16px; margin: 28px 0; }
+  .card { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; text-decoration: none; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--faint); border-radius: 16px; padding: 18px 22px; box-shadow: var(--shadow); transition: .15s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card svg { width: 120px; height: 84px; color: var(--ink); }
+  .card .k { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .card h3 { margin: 2px 0 4px; font-size: 22px; }
+  .card p { margin: 0; font-size: 15.5px; color: var(--muted); }
+  .card .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .card .tags span { font-size: 12.5px; background: #f1efe9; border-radius: 99px; padding: 2px 10px; color: var(--muted); }
+  @media (max-width: 600px) { .card { grid-template-columns: 1fr; } .card svg { width: 100%; height: 70px; } }
+</style>
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="assets/js/theme.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải thích trực quan</p>
+  <h1>Toán ứng dụng, nhìn bằng mắt</h1>
+  <p class="lead">Những bài viết tiếng Việt giải thích các phương trình nổi tiếng bằng hình vẽ và mô phỏng tương tác ngay trong trình duyệt. Bạn không cần biết trước nhiều vật lý hay giải tích.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<div class="callout tip"><div class="icon">🧭</div><div>
+<b>Gợi ý thứ tự đọc:</b> Chuỗi Fourier → Biến đổi Fourier → Navier–Stokes. Hai bài Fourier xây nền cho ý tưởng "tách thành các tần số", rồi bài Navier–Stokes dùng lại ý tưởng đó khi nói về độ nhớt và chảy rối. Hai bài SVD và Quaternion đứng riêng, đọc lúc nào cũng được (SVD trước thì vào Quaternion dễ hơn).
+</div></div>
+
+<div class="cards">
+  <a class="card" href="fourier-series/index.html">
+    <svg viewBox="0 0 120 84"><path d="M6 42 Q18 8 30 42 T54 42 T78 42 T102 42" fill="none" stroke="#2a78d6" stroke-width="2" opacity=".45"/>
+      <path d="M6 62V22H34V62H62V22H90V62H114" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <div><div class="k">Bài 1 · Giải tích Fourier</div><h3>Chuỗi Fourier</h3>
+      <p>Ghép sóng sin thành sóng vuông, tách hệ số bằng tích phân "đo độ giống", vẽ hình bằng vòng tròn quay, và cách Fourier giải phương trình nhiệt.</p>
+      <div class="tags"><span>7 mô phỏng</span><span>nghe được</span><span>3 giao diện</span></div></div>
+  </a>
+  <a class="card" href="fourier-transform/index.html">
+    <svg viewBox="0 0 120 84"><path d="M6 70H114" stroke="#b9b3a8"/><path d="M10 70 C30 70 34 66 40 50 S50 14 60 14 S74 34 80 50 S90 70 110 70" fill="rgba(224,120,43,.15)" stroke="#e0782b" stroke-width="2.4"/>
+      <circle cx="60" cy="14" r="3" fill="#e0782b"/></svg>
+    <div><div class="k">Bài 2 · Giải tích Fourier</div><h3>Biến đổi Fourier</h3>
+      <p>Từ chuỗi đến biến đổi, trực giác "máy quấn", hai miền thời gian ⇄ tần số, nguyên lý bất định, lọc tín hiệu, nén ảnh và phổ âm thanh thời gian thực.</p>
+      <div class="tags"><span>7 mô phỏng</span><span>FFT trong trình duyệt</span></div></div>
+  </a>
+  <a class="card" href="navier-stokes/index.html">
+    <svg viewBox="0 0 120 84"><g fill="none" stroke-width="2" stroke-linecap="round">
+      <path d="M4 30 C30 22 46 40 60 34 S94 22 116 30" stroke="#2a78d6"/><path d="M4 46 C28 40 48 56 62 50 S96 40 116 46" stroke="#8b5cf6"/>
+      <path d="M4 62 C30 56 46 72 62 66 S94 56 116 62" stroke="#e0782b"/><circle cx="34" cy="46" r="9" stroke="currentColor"/></g></svg>
+    <div><div class="k">Cơ học chất lưu</div><h3>Phương trình Navier–Stokes</h3>
+      <p>Định luật Newton cho mọi thứ biết chảy: trường vận tốc, từng số hạng của phương trình, số Reynolds, đường hầm gió và bể chất lưu tự khuấy.</p>
+      <div class="tags"><span>9 mô phỏng</span><span>Lattice Boltzmann</span><span>Stable Fluids</span></div></div>
+  </a>
+  <a class="card" href="svd/index.html">
+    <svg viewBox="0 0 120 84"><g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <circle cx="30" cy="42" r="18" stroke="#2fa36b"/><path d="M30 42l13 -12" stroke="#2fa36b"/>
+      <path d="M52 42h12" stroke="#b9b3a8"/><path d="M60 38l4 4-4 4" stroke="#b9b3a8"/>
+      <ellipse cx="92" cy="42" rx="24" ry="9" transform="rotate(-28 92 42)" stroke="#2a78d6"/><path d="M92 42l21 -11" stroke="#e0782b"/></g></svg>
+    <div><div class="k">Đại số tuyến tính</div><h3>Phân rã giá trị kỳ dị (SVD)</h3>
+      <p>Mọi ma trận là xoay · giãn · xoay. Từ hình tròn biến thành elip đến A = UΣVᵀ, xấp xỉ hạng thấp (Eckart–Young), nén và khử nhiễu ảnh, và PCA.</p>
+      <div class="tags"><span>5 mô phỏng</span><span>SVD chạy trong trình duyệt</span></div></div>
+  </a>
+  <a class="card" href="quaternion/index.html">
+    <svg viewBox="0 0 120 84"><g fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M60 46L104 58" stroke="#d64545"/><path d="M60 46L60 6" stroke="#2fa36b"/><path d="M60 46L24 70" stroke="#2a78d6"/>
+      <ellipse cx="60" cy="40" rx="34" ry="12" stroke="#8b5cf6" stroke-dasharray="4 4"/>
+      <path d="M90 34 l5 4 -6 2" stroke="#8b5cf6"/></g></svg>
+    <div><div class="k">Đại số · Giải tích</div><h3>Quaternion</h3>
+      <p>Từ số phức đến không gian ba chiều: đại số của ℍ, phép quay bằng quaternion, hàm mũ và đạo hàm trên mặt cầu S³, nội suy cầu, cùng các ứng dụng trong đồ hoạ, hàng không vũ trụ và robot.</p>
+      <div class="tags"><span>hình 3D kéo xoay được</span><span>định lý · chứng minh · bài tập</span></div></div>
+  </a>
+</div>
+
+<footer class="page">
+Mọi mô phỏng chạy trực tiếp trong trình duyệt, không cần cài đặt. Công thức hiển thị bằng KaTeX (kèm sẵn trong <code>assets/</code>, đọc được cả khi offline).
+</footer>
+
+</div></main>
+<script>
+  // thanh tiến độ cuộn trang (trang chủ không dùng mml.js)
+  const bar = document.querySelector(".progress");
+  addEventListener("scroll", () => { const m = document.documentElement.scrollHeight - innerHeight; bar.style.width = (100 * scrollY / Math.max(1, m)) + "%"; }, { passive: true });
+</script>
+</body>
+</html>
