@@ -25,7 +25,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -41,6 +41,8 @@
       "cubic-bezier(.25, .1, .25, 1)", "k = 4(√2 − 1)/3", "C⁰ · G¹ · C¹", "L = ∫ |B′(t)| dt", "M 10 80 C 40 10, 65 10, 95 80"],
     gamma: ["Γ(x) = ∫ tˣ⁻¹ e⁻ᵗ dt", "Γ(x+1) = x Γ(x)", "Γ(½) = √π", "Γ(x) Γ(1−x) = π / sin πx", "n! ≈ √(2πn) (n/e)ⁿ",
       "Γ′(1) = −γ", "B(a,b) = Γ(a)Γ(b)/Γ(a+b)", "Vₙ = π^{n/2} / Γ(n/2+1)", "∫ e^{−x²} dx = √π", "ψ(x+1) = ψ(x) + 1/x"],
+    fractional: ["Dᵅ xᵐ = Γ(m+1)/Γ(m+1−α) xᵐ⁻ᵅ", "Iᵅ f = 1/Γ(α) ∫ (x−t)ᵅ⁻¹ f(t) dt", "Iᵅ Iᵝ = Iᵅ⁺ᵝ", "D^½ 1 = 1/√(πx)",
+      "Dᵅ sin x = sin(x + απ/2)", "Eᵅ(z) = Σ zᵏ / Γ(αk+1)", "wₖ = (−1)ᵏ C(α, k)", "D^½ D^½ x = 1", "(iω)ᵅ F(ω)", "ᶜDᵅ y = −y"],
     home: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "i² = j² = k² = ijk = −1", "∇·u = 0", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Re = ρUL/μ", "v′ = q v q*", "e^{iπ} + 1 = 0", "ω = ∇ × u"],
   };

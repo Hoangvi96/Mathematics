@@ -12,6 +12,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Đường cycloid | [`cycloid/`](cycloid/index.html) |
 | Đường cong Bézier | [`bezier/`](bezier/index.html) |
 | Hàm Gamma | [`gamma/`](gamma/index.html) |
+| Giải tích cấp phân số | [`fractional/`](fractional/index.html) |
 
 ## Cấu trúc
 

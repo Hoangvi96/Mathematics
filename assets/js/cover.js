@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional">
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
    - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
    - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
@@ -320,6 +320,33 @@
         text(ctx, "∞", 14 + w1 + 1, 14, P.ink, { size: fs * 0.62, weight: 700, font: serif }); text(ctx, "0", 14 + w1 + 1, 27, P.ink, { size: fs * 0.62, weight: 700, font: serif });
         text(ctx, "tˣ⁻¹ e⁻ᵗ dt", 14 + w1 + fs * 0.75, 22, P.ink, { size: fs, weight: 700, font: serif }); }
       if (wide) text(ctx, "Γ(n+1) = n!   ·   Γ(½) = √π", w - 14, 22, P.muted, { size: 13, align: "right" });
+    },
+  };
+
+  /* ---------- Giải tích cấp phân số: Dᵅ sin trượt pha, mũi tên iᵅ quay ---------- */
+  SCENES.fractional = {
+    still: 2.3,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const per = 12, c = (t % per) / per, a = 2 * (c < 0.5 ? ease(c * 2) : ease(2 - c * 2));
+      const R = Math.min(h * 0.3, w * 0.12), cx = w - R - (wide ? 40 : 22), cy = h * 0.56;
+      const L = 16, Rr = cx - R - (wide ? 46 : 26), mid = h * 0.56, A = h * 0.3, x1 = 4 * PI;
+      const X = x => L + x / x1 * (Rr - L), Y = y => mid - y * A;
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, mid); ctx.lineTo(Rr, mid); ctx.stroke();
+      const wave = (ph, col, lw, dash) => { ctx.beginPath(); for (let i = 0; i <= 300; i++) { const x = x1 * i / 300, px = X(x), py = Y(Math.sin(x + ph)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+        ctx.setLineDash(dash || []); stroke(ctx, P, col, lw, !dash); ctx.setLineDash([]); };
+      wave(0, rgba(P.c1, 0.55), 1.4, [5, 4]); wave(PI / 2, rgba(P.muted, 0.4), 1.2, [5, 4]); wave(PI, rgba(P.muted, 0.4), 1.2, [5, 4]);
+      wave(a * PI / 2, P.c4, 2.8);
+      // vòng iᵅ
+      ctx.strokeStyle = P.grid; ctx.beginPath(); ctx.moveTo(cx - R - 10, cy); ctx.lineTo(cx + R + 10, cy); ctx.moveTo(cx, cy - R - 10); ctx.lineTo(cx, cy + R + 10); ctx.stroke();
+      ctx.strokeStyle = P.line || P.grid; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      const th = a * PI / 2;
+      ctx.strokeStyle = rgba(P.c4, 0.45); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, -th, true); ctx.stroke();
+      arrow(ctx, cx, cy, cx + R * Math.cos(th), cy - R * Math.sin(th), P.c4, 2.6);
+      [["f", R + 14, 4], ["f′", 0, -R - 14], ["f″", -R - 14, 4]].forEach(([s, dx, dy]) => text(ctx, s, cx + dx, cy + dy, P.muted, { size: 12, align: "center" }));
+      text(ctx, `α = ${a.toFixed(2)}`, cx, cy + R + 22, P.c4, { size: 13, weight: 700, align: "center" });
+      text(ctx, "Dᵅ sin x = sin(x + απ/2)", 14, 22, P.ink, { size: wide ? 16 : 13, weight: 700, font: serif });
+      if (w >= 900) text(ctx, "Iᵅf(x) = 1/Γ(α) ∫₀ˣ (x−t)ᵅ⁻¹ f(t) dt", Rr, 22, P.muted, { size: 13, align: "right" });
     },
   };
 

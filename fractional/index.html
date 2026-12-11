@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="fractional" data-page="fractional">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Giải tích cấp phân số · giải thích trực quan">
+<meta property="og:description" content="Đạo hàm &quot;nửa lần&quot; nghĩa là gì? Từ câu hỏi của L'Hôpital năm 1695 đến tích phân Riemann–Liouville, đạo hàm Caputo, bài toán Abel và hiện tượng trí nhớ dài, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/fractional/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/fractional.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giải tích cấp phân số · giải thích trực quan">
+<meta name="twitter:card" content="summary_large_image">
+<title>Giải tích cấp phân số · giải thích trực quan</title>
+<meta name="description" content="Giải tích cấp phân số: đạo hàm và tích phân cấp α bất kỳ, lịch sử từ Leibniz, công thức Cauchy, tích phân Riemann–Liouville, đạo hàm Caputo, Grünwald–Letnikov, bài toán Abel, hàm Mittag-Leffler và trí nhớ dài, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="fractional.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="fractional.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../gamma/index.html">Cần trước: Hàm Gamma →</a>
+  <h4>Giải tích cấp phân số</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Giải tích · Toán tử</p>
+  <h1>Giải tích cấp phân số</h1>
+  <p class="lead">Đạo hàm một lần, hai lần, ba lần thì ai cũng biết. Còn đạo hàm <i>nửa</i> lần thì sao? Năm 1695 L'Hôpital hỏi Leibniz đúng câu ấy, và Leibniz đoán rằng "một ngày kia nghịch lý này sẽ cho ra những hệ quả hữu ích". Ba thế kỷ sau, đạo hàm cấp phân số mô tả cao su, mô sinh học, khuếch tán dị thường và cả những hệ "có trí nhớ".</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="fractional" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Đạo hàm cấp α của sin x: khi α chạy liên tục từ 0 tới 2, đồ thị trượt êm từ sin sang cos rồi sang −sin, đúng như mũi tên iᵅ quay một góc α·90°.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Dxᵐ có Γ ⇒ thay n bằng α</span><span class="arr">→</span>
+    <span class="box">Tích phân lặp n lần = một tích phân có nhân (x−t)ⁿ⁻¹</span><span class="arr">→</span>
+    <span class="box">Thay n bằng α: tích phân Riemann–Liouville</span><span class="arr">→</span>
+    <span class="box">Đạo hàm = đạo hàm nguyên ∘ tích phân phân số</span><span class="arr">→</span>
+    <span class="box">Nhân dài ⇒ trí nhớ: Abel, Mittag-Leffler, vật liệu nhớt đàn hồi</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-al">cấp α</span> ·
+<span class="sym sym-dop">toán tử đạo hàm D</span> ·
+<span class="sym sym-iop">toán tử tích phân I</span> ·
+<span class="sym sym-ker">nhân trí nhớ (x−t)ᵅ⁻¹</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> đạo hàm, tích phân, đổi thứ tự tích phân hai lớp, và <b>hàm Gamma</b>: $\Gamma(n+1)=n!$, $\Gamma(\tfrac12)=\sqrt\pi$, $\Gamma(x+1)=x\Gamma(x)$. Nếu chưa quen, đọc <a href="../gamma/index.html">bài Hàm Gamma</a> trước. Mục 6.1 nhắc lại <a href="../cycloid/index.html">đường cycloid</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Đạo hàm "nửa lần" có nghĩa gì?</h2>
+
+<p>Một phép toán làm hai lần ra đạo hàm thì đáng gọi là "nửa đạo hàm": ta muốn một toán tử $\cD^{1/2}$ sao cho $\cD^{1/2}\cD^{1/2}f=f'$. Tổng quát hơn, ta muốn một họ toán tử $\cD^{\cA}$ với $\cA$ thực, khớp với đạo hàm thường khi $\cA$ nguyên và thoả <b>luật số mũ</b> $\cD^{\cA}\cD^{\beta}=\cD^{\cA+\beta}$ (ít nhất trong những trường hợp đẹp).</p>
+
+<h3 id="s1-1">1.1 Ba hàm dễ đoán</h3>
+<p><b>Luỹ thừa.</b> Đạo hàm $n$ lần của $x^m$ là $m(m-1)\cdots(m-n+1)\,x^{m-n}=\dfrac{m!}{(m-n)!}x^{m-n}$. Viết giai thừa bằng hàm Gamma thì công thức không còn đòi $n$ nguyên nữa:</p>
+<div class="eq"><span class="tag">luỹ thừa</span>
+$$\cD^{\cA}x^m=\frac{\Gamma(m+1)}{\Gamma(m+1-\cA)}\,x^{m-\cA}$$
+</div>
+<p>Đây chính là bước của Euler năm 1730 và Lacroix năm 1819. Lacroix tính ra $\cD^{1/2}x=\dfrac{\Gamma(2)}{\Gamma(3/2)}x^{1/2}=2\sqrt{x/\pi}$. Thử lại: $\cD^{1/2}\big(2\pi^{-1/2}x^{1/2}\big)=2\pi^{-1/2}\cdot\dfrac{\Gamma(3/2)}{\Gamma(1)}x^{0}=1=\cD x$. Hai lần "nửa đạo hàm" cho đúng một đạo hàm.</p>
+
+<p><b>Hàm mũ.</b> $\cD^n e^{kx}=k^ne^{kx}$, nên rất tự nhiên đặt $\cD^{\cA}e^{kx}=k^{\cA}e^{kx}$. Đây là con đường của Liouville năm 1832.</p>
+
+<p><b>Sin và cos.</b> Mỗi lần đạo hàm, $\sin x$ dịch sang trái một phần tư chu kỳ: $\cD\sin x=\cos x=\sin(x+\tfrac\pi2)$. Vậy đạo hàm cấp $\cA$ nên là dịch pha $\cA\cdot\tfrac\pi2$:</p>
+<div class="eq"><span class="tag">dịch pha</span>
+$$\cD^{\cA}\sin(\omega x)=\omega^{\cA}\sin\!\Big(\omega x+\cA\frac{\pi}{2}\Big)$$
+</div>
+<p>Lý do sâu xa nằm ở số phức: $\sin\omega x$ là phần ảo của $e^{i\omega x}$, và $\cD^{\cA}e^{i\omega x}=(i\omega)^{\cA}e^{i\omega x}$ với $i^{\cA}=e^{i\cA\pi/2}$ là phép quay một góc $\cA\cdot90^\circ$. Trong ngôn ngữ của <a href="../fourier-transform/index.html">biến đổi Fourier</a>: <b>đạo hàm cấp $\cA$ là nhân phổ với $(i\omega)^{\cA}$</b>. Fourier đề xuất đúng định nghĩa này năm 1822.</p>
+
+<div class="widget" id="w-phase">
+  <div class="widget-head"><span class="widget-title">Đạo hàm cấp α của sin: một phép quay</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Nét đậm là $\cD^{\alpha}\sin x$. Các nét mờ là $\sin$, $\cos$, $-\sin$, $-\cos$, tức các đạo hàm cấp 0, 1, 2, 3. Kéo $\alpha$: đồ thị trượt liên tục giữa chúng. Hình tròn bên phải là số phức $i^{\alpha}$: góc quay của nó đúng bằng độ dịch pha. Kéo $\omega$ để thấy biên độ $\omega^\alpha$ đổi theo: với $\alpha&gt;0$, tần số cao ($\omega&gt;1$) bị khuếch đại, tần số thấp bị nén.</p>
+  <canvas id="phase-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$\alpha$ <input type="range" id="w1-a" min="0" max="4" step="0.01" value="0.5"><output id="w1-a-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$\omega$ <input type="range" id="w1-w" min="0.5" max="2" step="0.01" value="1"><output id="w1-w-out"></output></label>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Ba công thức trên không cùng một "gốc".</b> Công thức luỹ thừa ngầm tính từ điểm $0$, còn công thức hàm mũ và sin ngầm tính từ $-\infty$. Với đạo hàm nguyên điều này không quan trọng, vì đạo hàm chỉ nhìn vào lân cận rất nhỏ của $x$. Với đạo hàm cấp phân số thì <b>có</b>: kết quả phụ thuộc vào cả quá khứ của hàm, kể từ một điểm gốc nào đó. Đó là đặc điểm quan trọng nhất của cả bài, và mục 3 sẽ giải thích vì sao.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Ba thế kỷ của một câu hỏi</h2>
+
+<div class="timeline">
+  <div><b>1695</b>: Leibniz vừa phát minh ký hiệu $d^ny/dx^n$. Guillaume de L'Hôpital viết thư hỏi: nếu $n=\tfrac12$ thì sao? Trong thư trả lời ngày 30/9/1695, Leibniz gọi đó là một nghịch lý, và đoán rằng một ngày nào đó người ta sẽ rút ra được những hệ quả hữu ích từ nó. Năm này thường được coi là ngày sinh của giải tích cấp phân số.</div>
+  <div><b>1730</b>: Euler, trong bài báo về nội suy giai thừa (chính là bài khai sinh <a href="../gamma/index.html">hàm Gamma</a>), nhận xét rằng công thức đạo hàm của $x^m$ có nghĩa cả khi số lần đạo hàm không nguyên.</div>
+  <div><b>1812 – 1819</b>: Laplace định nghĩa đạo hàm phân số qua tích phân. Sylvestre Lacroix viết hẳn một mục trong giáo trình, tính $\cD^{1/2}x=2\sqrt{x/\pi}$.</div>
+  <div><b>1822</b>: Joseph Fourier định nghĩa đạo hàm cấp bất kỳ qua tích phân Fourier: nhân với $(i\omega)^{\alpha}$.</div>
+  <div><b>1823</b>: Niels Henrik Abel, 21 tuổi, giải bài toán "đường đẳng thời tổng quát" bằng một phương trình tích phân mà ngày nay ta đọc là một <b>nửa tích phân</b>. Đây là ứng dụng thực sự đầu tiên (mục 6.1).</div>
+  <div><b>1832 – 1837</b>: Joseph Liouville viết một loạt bài báo lớn, định nghĩa $\cD^{\alpha}e^{ax}=a^\alpha e^{ax}$ và áp dụng cho các bài toán hình học, vật lý.</div>
+  <div><b>1847</b>: Bernhard Riemann, khi còn là sinh viên, viết ra dạng tích phân dùng đến ngày nay. Bản thảo chỉ được in năm 1876, sau khi ông mất. Cái tên <b>Riemann–Liouville</b> ra đời từ đó.</div>
+  <div><b>1867 – 1868</b>: Anton Grünwald (Praha) và Aleksey Letnikov (Moskva) độc lập định nghĩa đạo hàm phân số bằng giới hạn của tỉ sai phân (mục 5).</div>
+  <div><b>1890s</b>: Oliver Heaviside dùng "$\sqrt{p}$" (căn của toán tử đạo hàm) để tính đường dây điện báo, bị giới toán chê là thiếu chặt chẽ, nhưng cho đáp số đúng.</div>
+  <div><b>1903</b>: Gösta Mittag-Leffler định nghĩa hàm $E_\alpha$ mang tên ông. Nửa thế kỷ sau, người ta mới nhận ra nó là "hàm mũ" của giải tích cấp phân số (mục 6.2).</div>
+  <div><b>1967</b>: Michele Caputo, nhà địa vật lý, đề xuất một định nghĩa đạo hàm khác để mô hình sự tắt dần của sóng địa chấn. Định nghĩa của ông dùng được điều kiện ban đầu quen thuộc (mục 4.3).</div>
+  <div><b>1974 – nay</b>: Hội nghị đầu tiên về giải tích cấp phân số (New Haven, 1974) và cuốn sách của Oldham–Spanier. Từ thập niên 1990, chủ đề bùng nổ: khuếch tán dị thường, vật liệu nhớt đàn hồi, bộ điều khiển $PI^{\lambda}D^{\mu}$, mô hình tài chính.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Tích phân cấp phân số</h2>
+
+<p>Đi thẳng vào đạo hàm thì khó, vì đạo hàm là một phép toán <i>cục bộ</i> và không có công thức nào cho "nửa giới hạn". Con đường đúng là đi vòng qua <b>tích phân</b>, vốn đã là một phép toán nhìn vào cả quá khứ.</p>
+
+<h3 id="s3-1">3.1 Tích phân lặp n lần chỉ cần một dấu tích phân</h3>
+<p>Ký hiệu $\cI f(x)=\int_0^x f(t)\,dt$ là phép lấy nguyên hàm triệt tiêu tại 0. Lấy hai lần:</p>
+<div class="eq">
+$$\cI^2f(x)=\int_0^x\!\!\int_0^{s}f(t)\,dt\,ds=\int_0^x f(t)\Big(\int_t^x ds\Big)dt=\int_0^x (x-t)\,f(t)\,dt$$
+</div>
+<p>Bước giữa là đổi thứ tự tích phân trên tam giác $0\le t\le s\le x$. Lặp lại $n$ lần, ta được <b>công thức Cauchy</b>:</p>
+<div class="eq"><span class="tag">Cauchy, 1823</span>
+$$\cI^nf(x)=\frac{1}{(n-1)!}\int_0^x (x-t)^{n-1}f(t)\,dt$$
+</div>
+<details class="proof"><summary>Chứng minh bằng quy nạp</summary>
+<p>Giả sử công thức đúng với $n$. Khi đó $\cI^{n+1}f(x)=\int_0^x\cI^nf(s)\,ds=\dfrac{1}{(n-1)!}\int_0^x\!\!\int_0^s (s-t)^{n-1}f(t)\,dt\,ds$. Đổi thứ tự: $\int_t^x(s-t)^{n-1}ds=\dfrac{(x-t)^n}{n}$. Vậy $\cI^{n+1}f(x)=\dfrac{1}{n!}\int_0^x(x-t)^nf(t)\,dt$, đúng là công thức với $n+1$.</p>
+</details>
+<p>Điều đáng chú ý: $n$ chỉ còn xuất hiện ở số mũ $n-1$ và ở $(n-1)!$. Cả hai đều có nghĩa khi $n$ không nguyên.</p>
+
+<h3 id="s3-2">3.2 Tích phân Riemann–Liouville</h3>
+<p>Thay $n$ bằng số thực $\cA&gt;0$ và $(n-1)!$ bằng $\Gamma(\cA)$:</p>
+<div class="eq"><span class="tag">Riemann–Liouville</span>
+$$\cI^{\cA}f(x)=\frac{1}{\Gamma(\cA)}\int_0^x \cK\,f(t)\,dt$$
+</div>
+<p>Đọc công thức như một <b>trung bình có trọng số của quá khứ</b>: giá trị $f(t)$ tại mọi thời điểm $t$ từ $0$ đến $x$ đều góp vào, với trọng số $\cK/\Gamma(\cA)$. Với $\cA=1$ trọng số bằng 1: mọi quá khứ quan trọng như nhau. Với $\cA&gt;1$ trọng số tăng theo khoảng cách: quá khứ xa nặng hơn. Với $0&lt;\cA&lt;1$ trọng số vọt lên ở gần $t=x$ nhưng vẫn có đuôi dài về phía quá khứ. Đó là một hệ "nhớ dai nhưng nhớ gần rõ hơn". Khi $\cA\to0$, toàn bộ trọng số dồn vào $t=x$ và $\cI^{\cA}f\to f$.</p>
+<p>Thử với $f=1$: $\cI^{\cA}1=\dfrac{1}{\Gamma(\cA)}\int_0^x(x-t)^{\cA-1}dt=\dfrac{x^{\cA}}{\Gamma(\cA+1)}$. Khớp với công thức luỹ thừa ở mục 1 khi đặt "$\cD^{-\cA}=\cI^{\cA}$".</p>
+
+<div class="widget" id="w-kernel">
+  <div class="widget-head"><span class="widget-title">Tích phân cấp α là một phép lấy trung bình quá khứ</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Ô trên: trọng số $(x-t)^{\alpha-1}/\Gamma(\alpha)$ mà điểm $x$ dùng để "nhớ" quá khứ. Ô dưới: hàm $f$ (xanh dương) và $\cI^{\alpha}f$ (cam), tính bằng tích phân số. Kéo $x$ (hoặc chạm vào ô dưới) để dời điểm quan sát; kéo $\alpha$ về gần 0 để thấy $\cI^\alpha f$ dính sát vào $f$, về 1 để được nguyên hàm thường, lên 2 để được nguyên hàm hai lần.</p>
+  <canvas id="kernel-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$\alpha$ <input type="range" id="w2-a" min="0.05" max="2.5" step="0.01" value="0.5"><output id="w2-a-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$x$ <input type="range" id="w2-x" min="0.2" max="6" step="0.01" value="4"><output id="w2-x-out"></output></label>
+  </div>
+  <div class="controls">
+    <button class="btn on" data-kf="step">f = bậc thang</button>
+    <button class="btn" data-kf="one">f = 1</button>
+    <button class="btn" data-kf="cos">f = cos 2t</button>
+  </div>
+</div>
+
+<h3 id="s3-3">3.3 Luật số mũ và hàm Beta</h3>
+<p>Tích phân cấp phân số thoả <b>luật số mũ</b> một cách hoàn hảo:</p>
+<div class="eq"><span class="tag">nửa nhóm</span>
+$$\cI^{\cA}\cI^{\beta}f=\cI^{\cA+\beta}f\qquad(\cA,\beta&gt;0)$$
+</div>
+<details class="proof"><summary>Chứng minh: đổi thứ tự rồi gặp hàm Beta</summary>
+<p>$\cI^{\cA}\cI^{\beta}f(x)=\dfrac{1}{\Gamma(\cA)\Gamma(\beta)}\int_0^x f(t)\Big(\int_t^x (x-s)^{\cA-1}(s-t)^{\beta-1}ds\Big)dt$. Đổi biến $s=t+u(x-t)$, tích phân trong bằng $(x-t)^{\cA+\beta-1}\int_0^1(1-u)^{\cA-1}u^{\beta-1}du=(x-t)^{\cA+\beta-1}B(\cA,\beta)$. Với $B(\cA,\beta)=\dfrac{\Gamma(\cA)\Gamma(\beta)}{\Gamma(\cA+\beta)}$, các Gamma triệt tiêu và còn lại đúng $\cI^{\cA+\beta}f(x)$.</p>
+</details>
+<p>Đặc biệt $\cI^{1/2}\cI^{1/2}=\cI$: hai lần "nửa tích phân" là một tích phân. Phía tích phân mọi thứ đều đẹp. Phía đạo hàm thì không hẳn.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Đạo hàm cấp phân số: Riemann–Liouville và Caputo</h2>
+
+<h3 id="s4-1">4.1 Tích phân một chút, rồi đạo hàm nguyên</h3>
+<p>Muốn đạo hàm cấp $\tfrac12$: tích phân cấp $\tfrac12$ trước, rồi đạo hàm một lần. Tổng quát, với $n-1&lt;\cA\le n$, ($n$ nguyên):</p>
+<div class="eq"><span class="tag">Riemann–Liouville</span>
+$$\cD^{\cA}f=\cD^{n}\,\cI^{\,n-\cA}f=\frac{1}{\Gamma(n-\cA)}\frac{d^n}{dx^n}\int_0^x (x-t)^{n-\cA-1}f(t)\,dt$$
+</div>
+<p>Áp dụng cho $x^m$ ta lấy lại đúng công thức của Euler ở mục 1. Nhưng hãy thử với hằng số $f=1$:</p>
+<div class="eq">
+$$\cD^{1/2}\,1=\frac{d}{dx}\,\cI^{1/2}1=\frac{d}{dx}\frac{x^{1/2}}{\Gamma(3/2)}=\frac{1}{\sqrt{\pi x}}\;\ne\;0$$
+</div>
+<p><b>Đạo hàm cấp phân số của hằng số không bằng 0.</b> Lúc đầu điều này trông vô lý, nhưng nó là hệ quả tự nhiên của trí nhớ: tính từ gốc $0$, hàm "bằng 1" thực ra là một hàm <i>bật lên</i> từ 0 tại thời điểm 0 (bên trái gốc, nó không tồn tại). Toán tử nhớ cú bật ấy, và dấu vết $1/\sqrt{\pi x}$ phai dần theo thời gian nhưng không bao giờ mất hẳn.</p>
+
+<h3 id="s4-2">4.2 Những luật không còn đúng</h3>
+<p>Đạo hàm cấp phân số trả giá cho trí nhớ của nó:</p>
+<ul>
+  <li><b>Luật số mũ chỉ đúng có điều kiện.</b> $\cD^{\cA}\cD^{\beta}f=\cD^{\cA+\beta}f$ có thể sai khi $f$ "chạm" gốc theo kiểu không đủ trơn. Ví dụ $f=x^{-1/2}$: $\cD^{1/2}f=0$ (vì $\Gamma(0)$ ở mẫu), nên $\cD^{1/2}\cD^{1/2}f=0$, trong khi $\cD f=-\tfrac12x^{-3/2}$.</li>
+  <li><b>Quy tắc Leibniz</b> $(fg)'=f'g+fg'$ trở thành một chuỗi vô hạn.</li>
+  <li><b>Không cục bộ.</b> $\cD^{\cA}f(x)$ phụ thuộc vào $f$ trên cả đoạn $[0,x]$, không chỉ gần $x$.</li>
+</ul>
+
+<h3 id="s4-3">4.3 Đạo hàm Caputo: đổi thứ tự</h3>
+<p>Năm 1967, Caputo đổi thứ tự hai bước: đạo hàm nguyên <b>trước</b>, tích phân phân số <b>sau</b>:</p>
+<div class="eq"><span class="tag">Caputo</span>
+$${}^{C}\!\cD^{\cA}f=\cI^{\,n-\cA}\,\cD^{n}f=\frac{1}{\Gamma(n-\cA)}\int_0^x (x-t)^{n-\cA-1}f^{(n)}(t)\,dt$$
+</div>
+<p>Giờ hằng số có đạo hàm bằng 0, vì $f'=0$ ngay từ bước đầu. Hai định nghĩa chỉ lệch nhau ở các giá trị ban đầu. Với $0&lt;\cA&lt;1$:</p>
+<div class="eq"><span class="tag">liên hệ</span>
+$$\cD^{\cA}f(x)={}^{C}\!\cD^{\cA}f(x)+\frac{f(0)}{\Gamma(1-\cA)}\,x^{-\cA}$$
+</div>
+<p>Vì sao kỹ sư thích Caputo? Một phương trình vi phân cấp phân số với đạo hàm Riemann–Liouville cần điều kiện ban đầu dạng "$\cI^{1-\cA}y(0^+)=\dots$", rất khó đo. Với Caputo, điều kiện ban đầu là $y(0)$, $y'(0)$ như phương trình vi phân thường.</p>
+
+<div class="widget" id="w-rlc">
+  <div class="widget-head"><span class="widget-title">Riemann–Liouville và Caputo</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Hàm $f(x)=c+x$ (xanh dương, mờ). Đường cam là đạo hàm Riemann–Liouville, đường xanh lá là Caputo. Phần chênh lệch $c\,x^{-\alpha}/\Gamma(1-\alpha)$ (nét đứt) chỉ đến từ giá trị ban đầu $f(0)=c$. Kéo $c$ về 0: hai đường trùng nhau. Kéo $\alpha$ về 1: chênh lệch biến mất vì $1/\Gamma(0)=0$, cả hai đều thành $f'=1$.</p>
+  <canvas id="rlc-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$\alpha$ <input type="range" id="w3-a" min="0" max="1" step="0.01" value="0.5"><output id="w3-a-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$c=f(0)$ <input type="range" id="w3-c" min="-1" max="2" step="0.01" value="1"><output id="w3-c-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Grünwald–Letnikov: tỉ sai phân với trí nhớ vô hạn</h2>
+
+<p>Có một con đường thứ ba, rất gần với máy tính. Đạo hàm thường là giới hạn của tỉ sai phân. Lặp lại $n$ lần:</p>
+<div class="eq">
+$$f^{(n)}(x)=\lim_{h\to0}\frac{1}{h^n}\sum_{k=0}^{n}(-1)^k\binom{n}{k}f(x-kh)$$
+</div>
+<p>Ví dụ $f''(x)\approx\dfrac{f(x)-2f(x-h)+f(x-2h)}{h^2}$. Hệ số nhị thức $\binom{\cA}{k}=\dfrac{\cA(\cA-1)\cdots(\cA-k+1)}{k!}$ có nghĩa với mọi $\cA$ thực, nên Grünwald và Letnikov đặt:</p>
+<div class="eq"><span class="tag">Grünwald–Letnikov</span>
+$$\cD^{\cA}f(x)=\lim_{h\to0}\frac{1}{h^{\cA}}\sum_{k=0}^{\lfloor x/h\rfloor}w_k\,f(x-kh),\qquad w_k=(-1)^k\binom{\cA}{k}$$
+</div>
+<p>Khi $\cA$ nguyên, $w_k=0$ với mọi $k&gt;\cA$: chỉ cần vài điểm ngay sát $x$. Khi $\cA$ không nguyên, <b>không trọng số nào bằng 0</b>, và tổng chạy về tận gốc $0$. Các trọng số giảm như $k^{-\cA-1}/\Gamma(-\cA)$: chậm, theo luỹ thừa, không theo hàm mũ. Đây chính là trí nhớ dài, nhìn từ góc độ rời rạc. Với hàm đủ trơn, giới hạn này trùng với đạo hàm Riemann–Liouville.</p>
+<p>Tính các trọng số rất dễ bằng truy hồi: $w_0=1$, $w_k=w_{k-1}\Big(1-\dfrac{\cA+1}{k}\Big)$.</p>
+
+<div class="widget" id="w-gl">
+  <div class="widget-head"><span class="widget-title">Trọng số Grünwald–Letnikov</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Cột là trọng số $w_k$ (cam: dương, xanh: âm), chấm là đường tiệm cận $k^{-\alpha-1}/\Gamma(-\alpha)$. Thử $\alpha=1$, $\alpha=2$: chỉ còn vài cột. Thử $\alpha=0{,}5$: đuôi dài vô tận. Bên dưới, công thức được dùng để tính $\cD^{\alpha}x^2$ tại $x=1$ với $N$ bước, so với giá trị đúng $\Gamma(3)/\Gamma(3-\alpha)$. Sai số giảm tỉ lệ với $1/N$.</p>
+  <canvas id="gl-cv" style="height:280px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$\alpha$ <input type="range" id="w4-a" min="0" max="3" step="0.01" value="0.5"><output id="w4-a-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$N$ <input type="range" id="w4-n" min="4" max="400" step="1" value="20"><output id="w4-n-out"></output></label>
+  </div>
+  <div class="readout" id="w4-read"></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Ở đâu cần đến cấp phân số?</h2>
+
+<h3 id="s6-1">6.1 Abel và đường đẳng thời (1823)</h3>
+<p>Một hạt trượt không ma sát xuống một máng cong, xuất phát từ độ cao $y_0$ và đứng yên lúc đầu. Gọi $s(y)$ là độ dài cung tính từ đáy, và $\varphi(y)=s'(y)$. Bảo toàn năng lượng cho vận tốc $\sqrt{2g(y_0-y)}$ ở độ cao $y$, nên thời gian xuống tới đáy là:</p>
+<div class="eq"><span class="tag">phương trình Abel</span>
+$$T(y_0)=\int_0^{y_0}\frac{\varphi(y)\,dy}{\sqrt{2g\,(y_0-y)}}=\sqrt{\frac{\pi}{2g}}\;\cI^{1/2}\varphi\,(y_0)$$
+</div>
+<p>Dấu bằng thứ hai đến từ $\Gamma(\tfrac12)=\sqrt\pi$: nhân $(y_0-y)^{-1/2}$ chính là nhân của tích phân cấp $\tfrac12$. Abel hỏi ngược: biết trước $T$ như một hàm của độ cao, tìm hình dạng máng. Câu trả lời là "đạo hàm cấp $\tfrac12$ hai vế":</p>
+<div class="eq">
+$$\varphi=\sqrt{\frac{2g}{\pi}}\;\cD^{1/2}T$$
+</div>
+<p>Muốn <b>đẳng thời</b> ($T$ không phụ thuộc $y_0$, bằng hằng số $T_0$), ta cần nửa đạo hàm của một hằng số, mà mục 4.1 đã cho: $\cD^{1/2}T_0=T_0/\sqrt{\pi y}$. Vậy $\varphi(y)=\dfrac{T_0\sqrt{2g}}{\pi\sqrt{y}}$, tức $s=\text{const}\cdot\sqrt{y}$. Đó đúng là phương trình độ dài cung của <a href="../cycloid/index.html">đường cycloid</a>: $s=\sqrt{8ry}$, cho $T_0=\pi\sqrt{r/g}$, khớp với chu kỳ con lắc cycloid của Huygens. Cái "nghịch lý" $\cD^{1/2}1\ne0$ hoá ra lại chính là lời giải.</p>
+
+<h3 id="s6-2">6.2 Sự tắt dần có trí nhớ và hàm Mittag-Leffler</h3>
+<p>Phương trình $y'=-y$, $y(0)=1$ cho $y=e^{-t}$: tắt dần hàm mũ, quên quá khứ rất nhanh. Thay đạo hàm thường bằng đạo hàm Caputo cấp $\cA$:</p>
+<div class="eq"><span class="tag">phương trình tắt dần cấp α</span>
+$${}^{C}\!\cD^{\cA}y=-y,\quad y(0)=1\qquad\Longrightarrow\qquad y(t)=E_{\cA}(-t^{\cA}),\qquad E_{\cA}(z)=\sum_{k=0}^{\infty}\frac{z^k}{\Gamma(\cA k+1)}$$
+</div>
+<p>$E_{\cA}$ là <b>hàm Mittag-Leffler</b>. Với $\cA=1$ nó là $e^{z}$, với $\cA=2$ nó cho $E_2(-t^2)=\cos t$. Giữa hai giá trị ấy là cả một dải hành vi:</p>
+<ul>
+  <li>$0&lt;\cA&lt;1$: tắt dần rất nhanh lúc đầu, nhưng về sau chậm hẳn, có <b>đuôi luỹ thừa</b> $y\approx\dfrac{t^{-\cA}}{\Gamma(1-\cA)}$ thay vì đuôi hàm mũ. Đây là cách cao su, mô mềm, chất dẻo "hồi lại" sau khi bị nén.</li>
+  <li>$1&lt;\cA&lt;2$: dao động tắt dần. Một hệ duy nhất vừa có tính đàn hồi vừa có tính nhớt, không cần hai tham số riêng.</li>
+</ul>
+
+<div class="widget" id="w-ml">
+  <div class="widget-head"><span class="widget-title">Từ tắt dần sang dao động: hàm Mittag-Leffler</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Đường tím là nghiệm $y=E_\alpha(-t^\alpha)$ của ${}^{C}\cD^{\alpha}y=-y$, tính bằng chuỗi Mittag-Leffler. Nét đứt mờ là $e^{-t}$ ($\alpha=1$) và $\cos t$ ($\alpha=2$). Với $\alpha&lt;1$, nét chấm xanh là đuôi luỹ thừa $t^{-\alpha}/\Gamma(1-\alpha)$: về lâu dài nghiệm tiến sát dần nó, chứ không tắt nhanh như hàm mũ. Kéo $\alpha$ qua 1 để thấy tắt dần chuyển thành dao động.</p>
+  <canvas id="ml-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$\alpha$ <input type="range" id="w5-a" min="0.1" max="2" step="0.01" value="0.6"><output id="w5-a-out"></output></label>
+  </div>
+  <div class="readout" id="w5-read"></div>
+</div>
+
+<h3 id="s6-3">6.3 Những chỗ khác</h3>
+<ul>
+  <li><b>Vật liệu nhớt đàn hồi.</b> Lò xo cho ứng suất $\sigma=E\,\varepsilon$ (cấp 0), giảm chấn nhớt cho $\sigma=\eta\,\cD\varepsilon$ (cấp 1). Nhiều vật liệu thật (polyme, mô sinh học, nhựa đường) nằm giữa: $\sigma=\eta\,\cD^{\cA}\varepsilon$, gọi là "spring-pot". Chỉ hai tham số mà khớp dữ liệu đo trên nhiều bậc độ lớn tần số.</li>
+  <li><b>Khuếch tán dị thường.</b> Trong khuếch tán thường, bình phương quãng đường tăng như $t$. Trong gel, tế bào, đá xốp, người ta đo được $t^{\cA}$ với $\cA&lt;1$. Phương trình khuếch tán với đạo hàm thời gian cấp $\cA$ mô tả đúng điều đó: hạt bị "kẹt" trong các bẫy với thời gian chờ có đuôi dài.</li>
+  <li><b>Điện hoá và mạch điện.</b> Trở kháng Warburg của điện cực tỉ lệ với $(i\omega)^{-1/2}$: một "nửa tụ điện". Đường truyền dài không tổn hao điện cảm của Heaviside cũng cho ra $\sqrt{p}$.</li>
+  <li><b>Điều khiển.</b> Bộ điều khiển $PI^{\lambda}D^{\mu}$ (Podlubny, 1999) thêm hai bậc tự do vào bộ PID quen thuộc, giúp chỉnh độ dự trữ pha linh hoạt hơn.</li>
+  <li><b>Xử lý ảnh và tài chính.</b> Đạo hàm cấp phân số làm nét ảnh mà ít khuếch đại nhiễu hơn đạo hàm nguyên. Chuyển động Brown phân thứ, thực chất là tích phân cấp phân số của nhiễu trắng, là nền của các mô hình "biến động nhám" (rough volatility).</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Tự kiểm tra</h2>
+
+<details><summary>Tính $\cD^{1/2}x^2$ (Riemann–Liouville, gốc 0).</summary>
+<p>$\dfrac{\Gamma(3)}{\Gamma(5/2)}x^{3/2}=\dfrac{2}{\tfrac34\sqrt\pi}x^{3/2}=\dfrac{8}{3\sqrt\pi}x^{3/2}\approx1{,}5045\,x^{3/2}$. Đây là con số widget ở bài Hàm Gamma hiển thị với $\alpha=0{,}5$, $f=x^2$.</p></details>
+
+<details><summary>Tính $\cI^{1/2}\,1$ rồi kiểm tra $\cI^{1/2}\cI^{1/2}1=x$.</summary>
+<p>$\cI^{1/2}1=\dfrac{x^{1/2}}{\Gamma(3/2)}=2\sqrt{x/\pi}$. Áp lần nữa: $\dfrac{2}{\sqrt\pi}\cI^{1/2}x^{1/2}=\dfrac{2}{\sqrt\pi}\cdot\dfrac{\Gamma(3/2)}{\Gamma(2)}x=\dfrac{2}{\sqrt\pi}\cdot\dfrac{\sqrt\pi}{2}x=x=\cI1$.</p></details>
+
+<details><summary>Bốn trọng số Grünwald–Letnikov đầu tiên với $\alpha=\tfrac12$ là gì? Tổng tất cả các trọng số bằng bao nhiêu?</summary>
+<p>Theo truy hồi: $w_0=1$, $w_1=-\tfrac12$, $w_2=-\tfrac18$, $w_3=-\tfrac1{16}$. Tổng $\sum_k w_k=(1-1)^{1/2}=0$ (khai triển nhị thức của $(1-z)^\alpha$ tại $z=1$). Vì vậy đạo hàm Grünwald–Letnikov của hằng số trên cả trục số (gốc $-\infty$) bằng 0, còn với gốc 0 thì tổng bị cắt và cho ra $1/\Gamma(1-\alpha)\,x^{-\alpha}$.</p></details>
+
+<details><summary>Với gốc $-\infty$, $\cD^{1/2}e^{2x}$ bằng bao nhiêu? Vì sao không dùng được công thức luỹ thừa ở đây?</summary>
+<p>$\cD^{1/2}e^{2x}=\sqrt2\,e^{2x}$. Công thức luỹ thừa ngầm tính từ gốc 0; khai triển $e^{2x}$ thành chuỗi luỹ thừa rồi áp từng số hạng sẽ cho đạo hàm Riemann–Liouville gốc 0, một hàm khác (có thêm số hạng $x^{-1/2}/\sqrt\pi$ cùng nhiều số hạng khác). Hai câu trả lời khác nhau vì "quá khứ" khác nhau.</p></details>
+
+<details><summary>Vì sao $E_2(-t^2)=\cos t$?</summary>
+<p>$E_2(-t^2)=\sum_k\dfrac{(-1)^kt^{2k}}{\Gamma(2k+1)}=\sum_k\dfrac{(-1)^kt^{2k}}{(2k)!}=\cos t$, đúng là nghiệm của $y''=-y$, $y(0)=1$, $y'(0)=0$.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Công thức Cauchy biến tích phân lặp $n$ lần thành một tích phân với nhân $(x-t)^{n-1}/(n-1)!$. Thay $n$ bằng $\alpha$, $(n-1)!$ bằng $\Gamma(\alpha)$ là được tích phân Riemann–Liouville.</li>
+<li>$\cI^\alpha\cI^\beta=\cI^{\alpha+\beta}$ luôn đúng. Đạo hàm cấp phân số là "tích phân phân số rồi đạo hàm nguyên" (Riemann–Liouville) hoặc ngược lại (Caputo).</li>
+<li>$\cD^\alpha x^m=\dfrac{\Gamma(m+1)}{\Gamma(m+1-\alpha)}x^{m-\alpha}$, $\cD^{1/2}1=1/\sqrt{\pi x}$ theo Riemann–Liouville nhưng bằng 0 theo Caputo.</li>
+<li>Toán tử cấp phân số không cục bộ: kết quả phụ thuộc cả quá khứ kể từ điểm gốc. Trọng số Grünwald–Letnikov giảm theo luỹ thừa, đó là "trí nhớ dài".</li>
+<li>Abel giải bài toán đẳng thời bằng nửa đạo hàm. Hàm Mittag-Leffler $E_\alpha(-t^\alpha)$ thay cho $e^{-t}$ trong các hệ có trí nhớ: vật liệu nhớt đàn hồi, khuếch tán dị thường.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../gamma/index.html"><small>← Bài trước</small>Hàm Gamma</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>K. B. Oldham, J. Spanier, <em>The Fractional Calculus</em>, Academic Press, 1974. Tái bản Dover, 2006. (Sách giáo khoa đầu tiên; mục 3–5.)</li>
+<li>K. S. Miller, B. Ross, <em>An Introduction to the Fractional Calculus and Fractional Differential Equations</em>, Wiley, 1993. (Lịch sử và định nghĩa; mục 2–4.)</li>
+<li>B. Ross, “The development of fractional calculus 1695–1900”, <em>Historia Mathematica</em> 4(1) (1977), 75–89. (Lịch sử; mục 2.)</li>
+<li>I. Podlubny, <em>Fractional Differential Equations</em>, Academic Press, 1999. (Grünwald–Letnikov, Caputo, giải số; mục 4.3, 5, 6.2.)</li>
+<li>A. A. Kilbas, H. M. Srivastava, J. J. Trujillo, <em>Theory and Applications of Fractional Differential Equations</em>, Elsevier, 2006. (Các định lý chặt chẽ về luật số mũ.)</li>
+<li>N. H. Abel, “Solution de quelques problèmes à l'aide d'intégrales définies”, <em>Magazin for Naturvidenskaberne</em> 1 (1823). In lại trong <em>Œuvres complètes</em>, tập I, 1881. (Bài toán đẳng thời; mục 6.1.)</li>
+<li>M. Caputo, “Linear models of dissipation whose Q is almost frequency independent, II”, <em>Geophysical Journal of the Royal Astronomical Society</em> 13 (1967), 529–539. (Đạo hàm Caputo; mục 4.3.)</li>
+<li>R. Gorenflo, A. A. Kilbas, F. Mainardi, S. V. Rogosin, <em>Mittag-Leffler Functions, Related Topics and Applications</em>, Springer, 2014. (Mục 6.2.)</li>
+<li>F. Mainardi, <em>Fractional Calculus and Waves in Linear Viscoelasticity</em>, Imperial College Press, 2010. (Vật liệu nhớt đàn hồi; mục 6.3.)</li>
+<li>R. Metzler, J. Klafter, “The random walk's guide to anomalous diffusion: a fractional dynamics approach”, <em>Physics Reports</em> 339(1) (2000), 1–77. <a href="https://doi.org/10.1016/S0370-1573(00)00070-3">doi:10.1016/S0370-1573(00)00070-3</a> (Khuếch tán dị thường; mục 6.3.)</li>
+</ol>
+
+<footer class="page">
+Các widget tính Γ bằng xấp xỉ Lanczos. Tích phân Riemann–Liouville được tính số sau khi đổi biến u = (x − t)^α để khử kỳ dị; hàm Mittag-Leffler được tính trực tiếp bằng chuỗi luỹ thừa (với t ≤ 15, sai số cỡ 10⁻⁹).
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
