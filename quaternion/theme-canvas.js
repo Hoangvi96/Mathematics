@@ -2,7 +2,7 @@
    Quaternion — đổi màu nét vẽ canvas theo giao diện
    Các hình 3D (quat3d.js, widgets.js) vẽ bằng màu cố định của
    theme sáng. File này "dịch" những màu đó sang bảng màu của
-   theme Tối / Học thuật ngay lúc gán fillStyle / strokeStyle,
+   theme Tối / Elegant ngay lúc gán fillStyle / strokeStyle,
    nên không phải sửa code vẽ. Đổi theme thì vẽ lại toàn bộ.
    Nạp file này TRƯỚC quat3d.js và widgets.js.
    ========================================================= */

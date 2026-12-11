@@ -17,11 +17,12 @@ index.html              trang chủ
 assets/
   css/mml.css           style nền (layout sách: mục lục trái, callout, widget…)
   css/fourier.css       style riêng hai bài Fourier
-  css/themes.css        3 giao diện: Sáng · Tối · Học thuật (dùng chung cho mọi trang)
+  css/themes.css        3 giao diện: Sáng · Tối · Elegant (dùng chung cho mọi trang)
   js/mml.js             KaTeX, mục lục tự sinh, tô sáng ký hiệu
   js/theme.js           nút chọn giao diện + watermark toán học
                         (mỗi trang chọn bộ công thức bằng <html data-wm="fourier|ns|quat|svd|home">)
   js/fourier-common.js  canvas, hệ trục, FFT dùng chung
+  js/cover.js           hình cover động đầu mỗi bài (<figure class="cover" data-scene="…">)
   vendor/katex/         KaTeX (offline)
 <bài>/index.html        nội dung bài
 <bài>/*.js, *.css       mô phỏng / style riêng của bài
@@ -32,11 +33,11 @@ _drafts/                bản nháp, không đưa lên git (.gitignore)
 
 ## Giao diện
 
-Mỗi trang có nút chọn ☀ Sáng · ☾ Tối · ✒ Học thuật (trong mục lục, hoặc trên thanh trên cùng ở bài Quaternion). Lựa chọn được nhớ chung cho cả site. Giao diện mặc định cho người mới vào là Tối: đổi ở thuộc tính `data-theme` của thẻ `<html>`.
+Mỗi trang có nút chọn ☀ Sáng · ☾ Tối · ✒ Elegant (trong mục lục, hoặc trên thanh trên cùng ở bài Quaternion). Lựa chọn được nhớ chung cho cả site. Giao diện mặc định cho người mới vào là Elegant (tên nội bộ `academia`): đổi ở thuộc tính `data-theme` của thẻ `<html>`.
 
 ## Xem trên máy
 
-Mở thẳng `index.html` bằng trình duyệt là được. Font Google (giao diện Học thuật) cần có mạng; khi offline sẽ dùng Georgia.
+Mở thẳng `index.html` bằng trình duyệt là được. Font Google (giao diện Elegant) cần có mạng; khi offline sẽ dùng Georgia.
 
 ## Đưa lên GitHub Pages
 

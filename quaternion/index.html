@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark" data-wm="quat" data-page="quaternion">
+<html lang="vi" data-theme="academia" data-wm="quat" data-page="quaternion">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
 <script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/cover.js"></script>
 <script src="theme-canvas.js"></script>
 <script defer src="../assets/vendor/katex/katex.min.js"></script>
 <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
@@ -28,6 +29,9 @@
 <h1>Quaternion</h1>
 <p class="lead">Số phức $a+bi$ mô tả phép quay trong mặt phẳng. Quaternion $w+xi+yj+zk$ làm đúng việc đó cho không gian ba chiều. Bài này đi theo hai hướng: <em>đại số</em> (cấu trúc của $\HH$, liên hợp, chuẩn, dạng cực, biểu diễn ma trận) và <em>giải tích</em> (hàm mũ, đạo hàm trên mặt cầu $S^3$, vận tốc góc, tích phân số, nội suy cầu). Sau đó là các ứng dụng: đồ hoạ, hàng không vũ trụ, robot, vật lý và lý thuyết số.</p>
   <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+
+<figure class="cover" data-scene="quaternion" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Vật quay mượt giữa các hướng nhờ nội suy cầu (SLERP). Nét đứt tím là trục quay u, vệt tím là đường đầu trục x vạch trên mặt cầu, dòng dưới là quaternion q hiện tại.</p>
 
 <div class="callout intuition"><span class="extra-badge intuition-badge">Đọc thế nào</span>
 Mỗi khối màu ứng với một loại phát biểu. Chứng minh được thu gọn dưới mỗi khối, bấm để mở (hoặc dùng nút trên thanh trên cùng). Các hình 3D đều <strong>kéo chuột được</strong> để xoay góc nhìn. Quy ước màu trục: <span class="cx">x / i</span>, <span class="cy">y / j</span>, <span class="cz">z / k</span>.

@@ -1,0 +1,247 @@
+/* ==========================================================
+   Hình cover động ở đầu mỗi bài
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion">
+           <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
+   - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
+   - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
+   - không phụ thuộc file JS nào khác (bài Quaternion không nạp mml.js)
+   ========================================================== */
+(() => {
+  const PI = Math.PI, TAU = 2 * PI;
+  const PAL = {
+    light: { ink: "#1f2328", muted: "#5d6670", faint: "#d9d5cc", grid: "#ece8e0", glow: 0,
+      c1: "#2a78d6", c2: "#e0782b", c3: "#2fa36b", c4: "#8b5cf6", red: "#d64545", qx: "#d9483b", qy: "#2fa36b", qz: "#2a78d6" },
+    dark: { ink: "#e8edff", muted: "#9aa8cc", faint: "#2b3a66", grid: "#18223f", glow: 1,
+      c1: "#4cc9f0", c2: "#ffa94d", c3: "#5be37d", c4: "#b794ff", red: "#ff5d8f", qx: "#ff6b5e", qy: "#5be37d", qz: "#4cc9f0" },
+    academia: { ink: "#2e2418", muted: "#6b5a43", faint: "#cbb790", grid: "#e6d9bb", glow: 0,
+      c1: "#2f5d8a", c2: "#b25a1e", c3: "#4f7a3a", c4: "#6f4a8e", red: "#a3352b", qx: "#a3352b", qy: "#4f7a3a", qz: "#2f5d8a" },
+  };
+  const pal = () => PAL[document.documentElement.dataset.theme] || PAL.light;
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+  const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+
+  function stroke(ctx, P, color, lw, glow) {
+    ctx.strokeStyle = color; ctx.lineWidth = lw;
+    if (glow && P.glow) { ctx.shadowColor = color; ctx.shadowBlur = 10; ctx.stroke(); ctx.shadowBlur = 0; } else ctx.stroke();
+  }
+  function text(ctx, s, x, y, color, { size = 13, weight = 600, align = "left", font = FONT } = {}) {
+    ctx.font = `${weight} ${size}px ${font}`; ctx.textAlign = align; ctx.fillStyle = color; ctx.fillText(s, x, y); ctx.textAlign = "left";
+  }
+  function arrow(ctx, x0, y0, x1, y1, color, lw = 2) {
+    const a = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), hd = Math.min(10, L * 0.35);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - Math.cos(a) * hd * 0.6, y1 - Math.sin(a) * hd * 0.6); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - hd * Math.cos(a - 0.4), y1 - hd * Math.sin(a - 0.4)); ctx.lineTo(x1 - hd * Math.cos(a + 0.4), y1 - hd * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+  }
+
+  const SCENES = {};
+
+  /* ---------- Chuỗi Fourier: vòng tròn quay chồng nhau vẽ ra sóng vuông ---------- */
+  SCENES["fourier-series"] = {
+    still: 16,
+    init: () => ({ hist: [] }),
+    draw(ctx, w, h, t, P, st) {
+      // số vòng tăng dần 1 → 7 (mỗi 2.2 s), giữ 4 s rồi lặp lại
+      const CYC = 7 * 2.2 + 4, k = Math.min(7, 1 + Math.floor((t % CYC) / 2.2));
+      const cols = [P.c1, P.c2, P.c3, P.c4, P.red, P.c1, P.c2];
+      const A = h * 0.27, cy = h / 2, cx = Math.max(A * 1.45 + 16, Math.min(w * 0.2, h * 0.72));
+      const x0 = cx + A * 1.5, tau = t * 1.3, PX = Math.max(40, (w - x0 - 12) / (2.3 * PI));
+      // trục
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(w, cy); ctx.moveTo(x0, cy - A * 1.25); ctx.lineTo(x0, cy + A * 1.25); ctx.stroke();
+      // chuỗi vòng tròn
+      let px = cx, py = cy;
+      for (let i = 0; i < k; i++) {
+        const n = 2 * i + 1, r = A * 4 / (PI * n), a = n * tau;
+        ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.strokeStyle = rgba(cols[i], 0.38); ctx.lineWidth = 1.3; ctx.stroke();
+        const nx = px + r * Math.cos(a), ny = py - r * Math.sin(a);
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.strokeStyle = rgba(P.ink, 0.75); ctx.lineWidth = 1.6; ctx.stroke();
+        px = nx; py = ny;
+      }
+      // lịch sử độ cao đầu kim, vị trí theo thời gian (không theo số khung hình)
+      const H = st.hist; H.unshift([tau, py]);
+      const hx = s => x0 + (tau - s) * PX; while (H.length > 2 && hx(H[H.length - 2][0]) > w) H.pop();
+      // sóng vuông mục tiêu (mờ)
+      ctx.setLineDash([4, 5]); ctx.beginPath();
+      for (let x = x0; x <= w; x += 2) { const s = tau - (x - x0) / PX, y = cy - A * Math.sign(Math.sin(s)); x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.strokeStyle = rgba(P.muted, 0.45); ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+      // sóng do đầu kim vẽ
+      ctx.beginPath(); H.forEach(([s, y], i) => i ? ctx.lineTo(hx(s), y) : ctx.moveTo(hx(s), y)); ctx.lineJoin = "round"; stroke(ctx, P, P.c4, 2.6, true);
+      // nối đầu kim → đồ thị
+      ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x0, py); ctx.strokeStyle = rgba(P.red, 0.7); ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(px, py, 4, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(x0, py, 3.5, 0, TAU); ctx.fill();
+      text(ctx, `${k} vòng tròn · n = ${Array.from({ length: k }, (_, i) => 2 * i + 1).join(", ")}`, 14, 22, P.muted, { size: 12.5 });
+    },
+  };
+
+  /* ---------- Biến đổi Fourier: tín hiệu tách thành các tần số ---------- */
+  SCENES["fourier-transform"] = {
+    still: 3,
+    draw(ctx, w, h, t, P) {
+      const comps = [{ f: 1, a: 1, c: P.c1 }, { f: 2.5, a: 0.62, c: P.c2 }, { f: 4, a: 0.45, c: P.c3 }, { f: 6.5, a: 0.3, c: P.c4 }];
+      comps.forEach((q, i) => { q.a *= 0.86 + 0.14 * Math.sin(t * 0.8 + i * 1.7); });
+      const narrow = w < 560;
+      const L = w * 0.05, W = w * 0.6, DX = w * (narrow ? 0.25 : 0.24), DY = h * 0.36, base = h * 0.68, AMP = h * 0.085, SUM = 0.8; // SUM: thu nhỏ tín hiệu tổng để không tràn khung
+      const pt = (u, d, v) => [L + u * W + d * DX, base - d * DY - v * AMP];
+      const depth = i => 0.35 + 0.6 * i / (comps.length - 1);
+      const val = (q, u) => q.a * Math.sin(TAU * q.f * (2 * u - t * 0.22));
+      // trục thời gian (trước) và trục tần số (phải)
+      ctx.strokeStyle = P.faint; ctx.lineWidth = 1;
+      let [ax, ay] = pt(0, 0, 0), [bx, by] = pt(1, 0, 0), [cx2, cy2] = pt(1, 1.05, 0);
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx2, cy2); ctx.stroke();
+      // các làn thành phần, từ sau ra trước
+      for (let i = comps.length - 1; i >= 0; i--) {
+        const q = comps[i], d = depth(i);
+        const [l0x, l0y] = pt(0, d, 0), [l1x, l1y] = pt(1, d, 0);
+        ctx.beginPath(); ctx.moveTo(l0x, l0y); ctx.lineTo(l1x, l1y); ctx.strokeStyle = rgba(q.c, 0.18); ctx.lineWidth = 1; ctx.stroke();
+        ctx.beginPath(); for (let s = 0; s <= 240; s++) { const u = s / 240, [x, y] = pt(u, d, val(q, u)); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+        ctx.lineJoin = "round"; stroke(ctx, P, rgba(q.c, 0.85), 1.8, false);
+        // cột phổ ở mặt phẳng tần số
+        const [sx, sy] = pt(1, d, 0), top = sy - q.a * AMP * 2.1;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, top); stroke(ctx, P, q.c, 5, true);
+        ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(sx, top, 4, 0, TAU); ctx.fill();
+      }
+      // tín hiệu tổng ở phía trước
+      ctx.beginPath(); for (let s = 0; s <= 320; s++) { const u = s / 320, v = comps.reduce((acc, q) => acc + val(q, u), 0), [x, y] = pt(u, 0, v * SUM); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      stroke(ctx, P, P.ink, 2.4, true);
+      text(ctx, "f(t): tín hiệu theo thời gian →", ax, h - 10, P.muted, { size: 12 });
+      text(ctx, "f̂(ξ): độ mạnh từng tần số", w - 12, 20, P.muted, { size: 12, align: "right" });
+      text(ctx, "tần số ↗", (bx + cx2) / 2 + 10, (by + cy2) / 2 + 12, P.muted, { size: 11.5, weight: 500 });
+    },
+  };
+
+  /* ---------- SVD: đường tròn → elip qua xoay · giãn · xoay ---------- */
+  function svd2(a, b, c, d) {
+    const E = (a + d) / 2, F = (a - d) / 2, G = (c + b) / 2, H = (c - b) / 2;
+    const Q = Math.hypot(E, H), R = Math.hypot(F, G);
+    const a1 = Math.atan2(G, F), a2 = Math.atan2(H, E);
+    return { s1: Q + R, s2: Q - R, th: (a2 - a1) / 2, ph: (a2 + a1) / 2 };
+  }
+  const rot = a => [Math.cos(a), -Math.sin(a), Math.sin(a), Math.cos(a)];
+  const mul = (A, B) => [A[0] * B[0] + A[1] * B[2], A[0] * B[1] + A[1] * B[3], A[2] * B[0] + A[3] * B[2], A[2] * B[1] + A[3] * B[3]];
+  const app = (M, p) => [M[0] * p[0] + M[1] * p[1], M[2] * p[0] + M[3] * p[1]];
+  SCENES.svd = {
+    still: 8.2,
+    draw(ctx, w, h, t, P) {
+      const k = 1 / 3.2, S = svd2(3 * k, 0, 4 * k, 5 * k);         // ví dụ mục 4: A = [[3,0],[4,5]], thu nhỏ
+      // chu kỳ 11 s: chờ · Vᵀ · Σ · U · chờ · mờ dần
+      const CYC = 11, c = t % CYC, seg = [1, 1.9, 1.9, 1.9, 2.6, 0.7];
+      let p, i = 0, acc = 0; while (i < seg.length && c > acc + seg[i]) acc += seg[i++];
+      const u = ease((c - acc) / seg[i]);
+      p = i === 0 ? 0 : i <= 3 ? i - 1 + u : 3;
+      const alpha = i === 5 ? 1 - u : i === 0 ? ease((c - acc) / 0.5) : 1;
+      let T, col;
+      if (p <= 1) { T = rot(S.th * p); col = P.c3; }
+      else if (p <= 2) { const v = p - 1; T = mul([1 + (S.s1 - 1) * v, 0, 0, 1 + (S.s2 - 1) * v], rot(S.th)); col = P.c2; }
+      else { const v = p - 2; T = mul(rot(S.ph * v), mul([S.s1, 0, 0, S.s2], rot(S.th))); col = P.c1; }
+      const A = mul(rot(S.ph), mul([S.s1, 0, 0, S.s2], rot(S.th)));
+      const cx = w * (w < 560 ? 0.5 : 0.56), cy = h * 0.55, R = Math.min(h * 0.19, w * 0.1);
+      const X = q => cx + q[0] * R, Y = q => cy - q[1] * R;
+      const circ = Array.from({ length: 97 }, (_, j) => [Math.cos(j / 96 * TAU), Math.sin(j / 96 * TAU)]);
+      const poly = (pts, M) => { ctx.beginPath(); pts.forEach((q, j) => { const r = app(M, q); j ? ctx.lineTo(X(r), Y(r)) : ctx.moveTo(X(r), Y(r)); }); };
+      // trục cố định
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - R * 3.2, cy); ctx.lineTo(cx + R * 3.2, cy); ctx.moveTo(cx, cy - R * 2.6); ctx.lineTo(cx, cy + R * 2.6); ctx.stroke();
+      // elip đích (mờ, nét đứt)
+      ctx.setLineDash([5, 5]); poly(circ, A); ctx.strokeStyle = rgba(P.ink, 0.25); ctx.lineWidth = 1.3; ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha = alpha;
+      // lưới bị biến đổi
+      ctx.lineWidth = 1; ctx.strokeStyle = rgba(col, 0.22);
+      for (let g = -1; g <= 1.001; g += 0.5) { poly([[g, -1], [g, 1]], T); ctx.stroke(); poly([[-1, g], [1, g]], T); ctx.stroke(); }
+      // hình tròn → elip
+      poly(circ, T); ctx.fillStyle = rgba(col, 0.1); ctx.fill(); stroke(ctx, P, col, 2.4, true);
+      // v₁, v₂ → σ₁u₁, σ₂u₂
+      const v1 = [Math.cos(S.th), -Math.sin(S.th)], v2 = [Math.sin(S.th), Math.cos(S.th)];
+      const e1 = app(T, v1), e2 = app(T, v2), done = p >= 2.999;
+      arrow(ctx, cx, cy, X(e1), Y(e1), P.red, 2.4); arrow(ctx, cx, cy, X(e2), Y(e2), P.c4, 2.4);
+      text(ctx, done ? "σ₁u₁" : "v₁", X(e1) + 6, Y(e1) - 6, P.red, { size: 13 });
+      text(ctx, done ? "σ₂u₂" : "v₂", X(e2) + 6, Y(e2) - 6, P.c4, { size: 13 });
+      ctx.globalAlpha = 1;
+      // nhãn các bước
+      const steps = [["① Vᵀ: xoay", P.c3], ["② Σ: giãn", P.c2], ["③ U: xoay", P.c1]];
+      let x = 14; ctx.font = `700 13px ${FONT}`;
+      steps.forEach(([s, c2], j) => { const on = i === j + 1 || (j === 2 && i >= 4); text(ctx, s, x, 22, on ? c2 : rgba(P.muted, 0.55), { size: 13, weight: on ? 700 : 500 }); ctx.font = `700 13px ${FONT}`; x += ctx.measureText(s).width + 20; });
+      text(ctx, "A = U Σ Vᵀ", 14, h - 14, P.ink, { size: 15, weight: 700, font: "Georgia, 'Times New Roman', serif" });
+    },
+  };
+
+  /* ---------- Quaternion: vật quay mượt bằng SLERP trên mặt cầu ---------- */
+  const qmul = (a, b) => [a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+    a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]];
+  const qaa = (u, th) => { const n = Math.hypot(...u), s = Math.sin(th / 2) / n; return [Math.cos(th / 2), u[0] * s, u[1] * s, u[2] * s]; };
+  const qrot = (q, v) => { const r = qmul(qmul(q, [0, ...v]), [q[0], -q[1], -q[2], -q[3]]); return [r[1], r[2], r[3]]; };
+  function slerp(a, b, t) {
+    let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    if (d < 0) { b = b.map(x => -x); d = -d; }
+    if (d > 0.9995) { const r = a.map((x, i) => x + t * (b[i] - x)), n = Math.hypot(...r); return r.map(x => x / n); }
+    const O = Math.acos(d), s = Math.sin(O);
+    return a.map((x, i) => (Math.sin((1 - t) * O) * x + Math.sin(t * O) * b[i]) / s);
+  }
+  const KEYS = [qaa([0, 0, 1], 0), qaa([1, 1, 0], 2.1), qaa([0, 1, 1], -2.5), qaa([1, -0.4, 0.6], 2.8), qaa([-0.3, 1, 0.2], 1.4)];
+  const BOX = (() => { const v = [], e = []; for (let i = 0; i < 8; i++) v.push([i & 1 ? 0.62 : -0.62, i & 2 ? 0.3 : -0.3, i & 4 ? 0.16 : -0.16]);
+    for (let i = 0; i < 8; i++) for (const b of [1, 2, 4]) if (!(i & b)) e.push([i, i | b]); return { v, e }; })();
+  SCENES.quaternion = {
+    still: 2.6,
+    init: () => ({ trail: [] }),
+    draw(ctx, w, h, t, P, st) {
+      const SEG = 3.4, HOLD = 0.7, n = KEYS.length, c = t % (SEG * n), k = Math.floor(c / SEG), u = ease(clamp((c - k * SEG) / (SEG - HOLD), 0, 1));
+      const q = slerp(KEYS[k], KEYS[(k + 1) % n], u);
+      // camera: quay chậm quanh trục z, nhìn hơi từ trên xuống
+      const az = 0.6 + t * 0.12, el = 0.38, ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+      const cx = w * (w < 560 ? 0.5 : 0.42), cy = h * 0.52, R = h * 0.36;
+      const proj = p => { const x = ca * p[0] - sa * p[1], y = sa * p[0] + ca * p[1], z = p[2];
+        const yy = ce * y - se * z, zz = se * y + ce * z, f = 4 / (4 - yy); return [cx + x * R * f, cy - zz * R * f, yy]; };
+      const line = (a, b, color, lw, dash) => { const A = proj(a), B = proj(b); if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke(); if (dash) ctx.setLineDash([]); };
+      // mặt cầu lưới (vĩ tuyến + kinh tuyến)
+      ctx.lineWidth = 1;
+      for (let la = -60; la <= 60; la += 30) { const z = Math.sin(la * PI / 180), r = Math.cos(la * PI / 180); ctx.beginPath();
+        for (let j = 0; j <= 72; j++) { const a = j / 72 * TAU, p = proj([r * Math.cos(a), r * Math.sin(a), z]); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = P.grid; ctx.stroke(); }
+      for (let lo = 0; lo < 180; lo += 30) { const a0 = lo * PI / 180; ctx.beginPath();
+        for (let j = 0; j <= 72; j++) { const b = j / 72 * TAU, p = proj([Math.cos(b) * Math.cos(a0), Math.cos(b) * Math.sin(a0), Math.sin(b)]); j ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.strokeStyle = P.grid; ctx.stroke(); }
+      // trục quay của phép quay hiện tại (u trong q = cos θ/2 + u sin θ/2)
+      const vn = Math.hypot(q[1], q[2], q[3]);
+      if (vn > 1e-3) { const ax = [q[1] / vn, q[2] / vn, q[3] / vn]; line(ax.map(x => -x * 1.15), ax.map(x => x * 1.15), rgba(P.c4, 0.75), 1.6, [6, 5]);
+        const tip = proj(ax.map(x => x * 1.15)); text(ctx, "u", tip[0] + 6, tip[1] - 4, P.c4, { size: 13, weight: 700 }); }
+      // vệt đầu trục x trên mặt cầu
+      const xt = qrot(q, [1, 0, 0]); st.trail.push(xt); if (st.trail.length > 260) st.trail.shift();
+      ctx.lineJoin = "round"; for (let j = 1; j < st.trail.length; j++) { const A = proj(st.trail[j - 1]), B = proj(st.trail[j]);
+        ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.strokeStyle = rgba(P.c4, 0.08 + 0.6 * j / st.trail.length); ctx.lineWidth = 2.2; ctx.stroke(); }
+      // hộp (vật thể) + ba trục gắn với vật
+      const V = BOX.v.map(p => qrot(q, p));
+      BOX.e.forEach(([a, b]) => line(V[a], V[b], rgba(P.ink, 0.7), 1.5));
+      [[P.qx, [1, 0, 0], "x"], [P.qy, [0, 1, 0], "y"], [P.qz, [0, 0, 1], "z"]].forEach(([col, e, nm]) => {
+        const d = qrot(q, e), A = proj([0, 0, 0]), B = proj(d.map(x => x * 0.95)); arrow(ctx, A[0], A[1], B[0], B[1], col, 2.4); text(ctx, nm, B[0] + 5, B[1] - 4, col, { size: 13, weight: 700 }); });
+      const tipx = proj(xt); ctx.fillStyle = P.c4; ctx.beginPath(); ctx.arc(tipx[0], tipx[1], 4, 0, TAU); ctx.fill();
+      // giá trị q hiện tại
+      const f = x => (x < 0 ? "− " : "+ ") + Math.abs(x).toFixed(2);
+      const parts = [[q[0].toFixed(2), P.ink], [` ${f(q[1])}i`, P.qx], [` ${f(q[2])}j`, P.qy], [` ${f(q[3])}k`, P.qz]];
+      let x = 14; const y = h - 14; ctx.font = `600 13.5px ui-monospace, Menlo, Consolas, monospace`;
+      text(ctx, "q =", x, y, P.muted, { size: 13.5, font: "ui-monospace, Menlo, Consolas, monospace" }); x += ctx.measureText("q = ").width + 2;
+      parts.forEach(([s, col]) => { ctx.font = `600 13.5px ui-monospace, Menlo, Consolas, monospace`; text(ctx, s, x, y, col, { size: 13.5, font: "ui-monospace, Menlo, Consolas, monospace" }); ctx.font = `600 13.5px ui-monospace, Menlo, Consolas, monospace`; x += ctx.measureText(s).width; });
+      text(ctx, "SLERP: nội suy cầu giữa các hướng", 14, 22, P.muted, { size: 12.5 });
+    },
+  };
+
+  /* ---------- khung chạy chung ---------- */
+  function mount(fig) {
+    const S = SCENES[fig.dataset.scene], cv = fig.querySelector("canvas"); if (!S || !cv) return;
+    const ctx = cv.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let st = S.init ? S.init() : {}, w = 0, h = 0, vis = false, raf = 0, last = 0, t = 0;
+    const still = () => { st = S.init ? S.init() : {}; // khung tĩnh: chạy nhanh tới thời điểm đẹp để có vệt/lịch sử
+      for (let s = 0; s <= S.still; s += 1 / 30) { t = s; if (s + 1 / 30 <= S.still) { ctx.save(); S.draw(ctx, w, h, t, pal(), st); ctx.restore(); ctx.clearRect(0, 0, w, h); } } t = S.still; };
+    function draw() { if (!w || !h) return; ctx.clearRect(0, 0, w, h); ctx.save(); S.draw(ctx, w, h, t, pal(), st); ctx.restore(); }
+    function frame(now) { raf = 0; if (!vis || reduce.matches) return; const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt; draw(); raf = requestAnimationFrame(frame); }
+    function kick() { if (vis && !reduce.matches && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
+    function size() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (!r.width) return;
+      w = r.width; h = r.height; cv.width = Math.round(w * d); cv.height = Math.round(h * d); ctx.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0);
+      if (reduce.matches) still(); draw(); }
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(cv); else addEventListener("resize", size);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; kick(); }).observe(fig); else { vis = true; }
+    addEventListener("themechange", draw);
+    const onMotion = () => { if (reduce.matches) { still(); draw(); } else kick(); };
+    reduce.addEventListener ? reduce.addEventListener("change", onMotion) : reduce.addListener(onMotion);
+    size(); kick();
+  }
+  const start = () => document.querySelectorAll("figure.cover[data-scene]").forEach(mount);
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+})();

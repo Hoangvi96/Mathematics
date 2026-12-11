@@ -219,3 +219,12 @@ body { transition: background-color .3s, color .3s; }
 .byline .author { color: var(--accent); font-weight: 600; }
 [data-theme="academia"] .byline { font-style: italic; }
 [data-theme="academia"] .byline .author { font-style: normal; font-variant: small-caps; letter-spacing: .06em; }
+
+/* ---------- hình cover động đầu bài (assets/js/cover.js) ---------- */
+.cover { margin: 0 0 8px; height: 230px; border-radius: 16px; overflow: hidden; position: relative; z-index: 1;
+  border: 1px solid var(--faint, var(--border, #e8e5de)); background: #fff; box-shadow: var(--shadow, 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05)); }
+.cover canvas { display: block; width: 100%; height: 100%; }
+.cover-cap { font-size: 13px; color: var(--muted); margin: 0 0 30px; }
+@media (max-width: 600px) { .cover { height: 190px; } }
+[data-theme="dark"] .cover { background: var(--canvas-bg); border-color: var(--faint); }
+[data-theme="academia"] .cover { background: linear-gradient(rgba(252,248,238,.55), rgba(252,248,238,.55)), var(--grain), #fcf8ee; background-size: auto, 260px 260px; border-color: var(--line); }

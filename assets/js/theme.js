@@ -5,9 +5,9 @@
    - nạp file này trong <head>, KHÔNG defer, để tránh nháy màu
    ========================================================== */
 (() => {
-  const THEMES = [["light", "☀", "Sáng"], ["dark", "☾", "Tối"], ["academia", "✒", "Học thuật"]];
+  const THEMES = [["light", "☀", "Sáng"], ["dark", "☾", "Tối"], ["academia", "✒", "Elegant"]];
   const KEY = "mml-theme", root = document.documentElement;
-  let cur = root.dataset.theme || "dark";
+  let cur = root.dataset.theme || "academia";
   try { const s = localStorage.getItem(KEY); if (s && THEMES.some(t => t[0] === s)) cur = s; } catch (e) {}
   root.dataset.theme = cur;
 
