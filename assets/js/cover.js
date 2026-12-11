@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism">
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
    - màu theo giao diện (Sáng · Tối · Elegant), vẽ lại khi đổi giao diện
    - chỉ chạy khi nhìn thấy trên màn hình; prefers-reduced-motion → một khung tĩnh
@@ -347,6 +347,39 @@
       text(ctx, `α = ${a.toFixed(2)}`, cx, cy + R + 22, P.c4, { size: 13, weight: 700, align: "center" });
       text(ctx, "Dᵅ sin x = sin(x + απ/2)", 14, 22, P.ink, { size: wide ? 16 : 13, weight: 700, font: serif });
       if (w >= 900) text(ctx, "Iᵅf(x) = 1/Γ(α) ∫₀ˣ (x−t)ᵅ⁻¹ f(t) dt", Rr, 22, P.muted, { size: 13, align: "right" });
+    },
+  };
+
+  SCENES.isomorphism = {
+    still: 3.8,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, dark = document.documentElement.dataset.theme === "dark";
+      const col = k => `hsl(${(18 + 60 * k) % 360}, ${dark ? 72 : 58}%, ${dark ? 64 : 47}%)`;
+      const per = 1.4, n = Math.floor(t / per), pos = n + ease(Math.min(1, (t % per) / per * 2.2)), cur = ((Math.round(pos) % 6) + 6) % 6;
+      const R = Math.min(h * 0.26, w * 0.11), cy = h * 0.6, xs = [w * 0.2, w * 0.5, w * 0.8];
+      // đồng hồ ℤ₆
+      let cx = xs[0];
+      ctx.strokeStyle = P.line || P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      for (let k = 0; k < 6; k++) { const a = -PI / 2 + k * TAU / 6, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        ctx.fillStyle = col(k); ctx.beginPath(); ctx.arc(x, y, 9, 0, TAU); ctx.fill(); text(ctx, String(k), x, y + 4, "#fff", { size: 11, weight: 700, align: "center" }); }
+      const ha = -PI / 2 + pos * TAU / 6; ctx.strokeStyle = P.ink; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 0.62 * R * Math.cos(ha), cy + 0.62 * R * Math.sin(ha)); ctx.stroke(); ctx.lineCap = "butt";
+      // lục giác quay
+      cx = xs[1]; const rot = pos * TAU / 6, V = j => [cx + 0.86 * R * Math.cos(-PI / 2 - rot + j * TAU / 6), cy + 0.86 * R * Math.sin(-PI / 2 - rot + j * TAU / 6)];
+      ctx.beginPath(); for (let j = 0; j <= 6; j++) { const [x, y] = V(j); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.fillStyle = rgba(P.c4, 0.08); ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.stroke();
+      for (let k = 0; k < 6; k++) { const a = -PI / 2 - k * TAU / 6; ctx.fillStyle = col(k); ctx.beginPath(); ctx.arc(cx + (R + 6) * Math.cos(a), cy + (R + 6) * Math.sin(a), 5, 0, TAU); ctx.fill(); }
+      const [vx, vy] = V(0); arrow(ctx, cx, cy, vx, vy, col(cur), 2.4);
+      // căn bậc 6 của 1
+      cx = xs[2]; ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - R - 10, cy); ctx.lineTo(cx + R + 10, cy); ctx.moveTo(cx, cy - R - 10); ctx.lineTo(cx, cy + R + 10); ctx.stroke();
+      ctx.strokeStyle = P.line || P.grid; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+      for (let k = 0; k < 6; k++) { ctx.fillStyle = col(k); ctx.beginPath(); ctx.arc(cx + R * Math.cos(-k * TAU / 6), cy + R * Math.sin(-k * TAU / 6), 5, 0, TAU); ctx.fill(); }
+      const ca = -pos * TAU / 6; arrow(ctx, cx, cy, cx + R * Math.cos(ca), cy + R * Math.sin(ca), col(cur), 2.4);
+      for (let i = 0; i < 2; i++) text(ctx, "≅", (xs[i] + xs[i + 1]) / 2, cy + 10, P.c4, { size: 32, weight: 400, align: "center" });
+      const caps = ["k mod 6", `quay ${60 * cur}°`, cur ? `ω${"¹²³⁴⁵"[cur - 1]}` : "1"];
+      xs.forEach((x, i) => text(ctx, caps[i], x, cy + R + 24, col(cur), { size: 13, weight: 700, align: "center" }));
+      text(ctx, "φ(a + b) = φ(a) · φ(b)", 14, 26, P.ink, { size: wide ? 17 : 14, weight: 700, font: serif });
+      if (wide) text(ctx, "ba thế giới, một cấu trúc", 14, 48, P.muted, { size: 13 });
     },
   };
 

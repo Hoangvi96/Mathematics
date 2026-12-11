@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Toán học, một miền thơ">
-<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, giải tích cấp phân số.">
+<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, giải tích cấp phân số, đẳng cấu.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Toán học, một miền thơ">
 <meta name="twitter:card" content="summary_large_image">
 <title>Toán ứng dụng · giải thích trực quan</title>
-<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, giải tích cấp phân số.">
+<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, giải tích cấp phân số, đẳng cấu.">
 <link rel="stylesheet" href="assets/css/mml.css">
 <style>
   main { padding-top: 56px; }
@@ -51,7 +51,7 @@
 </header>
 
 <div class="callout tip"><div class="icon">🧭</div><div>
-<b>Gợi ý thứ tự đọc:</b> Chuỗi Fourier → Biến đổi Fourier → Navier–Stokes. Hai bài Fourier xây nền cho ý tưởng "tách thành các tần số", rồi bài Navier–Stokes dùng lại ý tưởng đó khi nói về độ nhớt và chảy rối. Các bài SVD, Quaternion, Đường cycloid, Đường cong Bézier và Hàm Gamma đứng riêng, đọc lúc nào cũng được (SVD trước thì vào Quaternion dễ hơn). Bài Giải tích cấp phân số nên đọc sau bài Hàm Gamma.
+<b>Gợi ý thứ tự đọc:</b> Chuỗi Fourier → Biến đổi Fourier → Navier–Stokes. Hai bài Fourier xây nền cho ý tưởng "tách thành các tần số", rồi bài Navier–Stokes dùng lại ý tưởng đó khi nói về độ nhớt và chảy rối. Các bài SVD, Quaternion, Đường cycloid, Đường cong Bézier và Hàm Gamma đứng riêng, đọc lúc nào cũng được (SVD trước thì vào Quaternion dễ hơn). Bài Giải tích cấp phân số nên đọc sau bài Hàm Gamma. Bài Đẳng cấu không cần nền gì đặc biệt, và nhắc lại nhiều ý của các bài khác dưới một góc nhìn chung.
 </div></div>
 
 <div class="cards">
@@ -138,6 +138,19 @@
     <div><div class="k">Giải tích · Toán tử</div><h3>Giải tích cấp phân số</h3>
       <p>Đạo hàm cấp ½ nghĩa là gì? Câu hỏi của L'Hôpital năm 1695, tích phân Riemann–Liouville, đạo hàm Caputo, Grünwald–Letnikov, bài toán đẳng thời của Abel và những hệ có trí nhớ dài.</p>
       <div class="tags"><span>5 mô phỏng</span><span>Dᵅ sin như một phép quay</span><span>hàm Mittag-Leffler</span></div></div>
+  </a>
+  <a class="card" href="isomorphism/index.html">
+    <svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round">
+      <circle cx="26" cy="42" r="18" stroke="#b9b3a8" stroke-width="1"/>
+      <circle cx="26" cy="24" r="3.4" fill="#d9632b" stroke="none"/><circle cx="41.6" cy="33" r="3.4" fill="#a8a221" stroke="none"/><circle cx="41.6" cy="51" r="3.4" fill="#2fa36b" stroke="none"/>
+      <circle cx="26" cy="60" r="3.4" fill="#2a9fc0" stroke="none"/><circle cx="10.4" cy="51" r="3.4" fill="#5b5fd6" stroke="none"/><circle cx="10.4" cy="33" r="3.4" fill="#c04fa8" stroke="none"/>
+      <path d="M26 42L37 35.6" stroke="#1f2328" stroke-width="2.2"/>
+      <text x="60" y="47" font-size="16" fill="#8b5cf6" text-anchor="middle" stroke="none">≅</text>
+      <path d="M94 24L109.6 33V51L94 60L78.4 51V33Z" stroke="#1f2328" stroke-width="1.8" fill="rgba(217,99,43,.12)"/>
+      <circle cx="109.6" cy="33" r="3.4" fill="#a8a221" stroke="none"/><path d="M94 42L109.6 33" stroke="#a8a221" stroke-width="2"/></g></svg>
+    <div><div class="k">Đại số · Cấu trúc</div><h3>Đẳng cấu</h3>
+      <p>Khi hai thứ trông khác hẳn nhau lại là một. Đồng hồ, hình lục giác và căn của đơn vị, bảng Cayley, định lý phần dư Trung Hoa, thước loga, đồ thị Petersen và mật mã Diffie–Hellman.</p>
+      <div class="tags"><span>7 mô phỏng</span><span>tự tìm đẳng cấu</span><span>logarit rời rạc</span></div></div>
   </a>
 </div>
 

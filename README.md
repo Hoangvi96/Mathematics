@@ -13,6 +13,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Đường cong Bézier | [`bezier/`](bezier/index.html) |
 | Hàm Gamma | [`gamma/`](gamma/index.html) |
 | Giải tích cấp phân số | [`fractional/`](fractional/index.html) |
+| Đẳng cấu | [`isomorphism/`](isomorphism/index.html) |
 
 ## Cấu trúc
 

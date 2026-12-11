@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="isomorphism" data-page="isomorphism">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đẳng cấu · giải thích trực quan">
+<meta property="og:description" content="Khi hai thứ trông khác hẳn nhau lại thật ra là một: đồng hồ, hình lục giác và căn của đơn vị, thước loga, đồ thị Petersen và mật mã Diffie–Hellman, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/isomorphism/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/isomorphism.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Đẳng cấu · giải thích trực quan">
+<meta name="twitter:card" content="summary_large_image">
+<title>Đẳng cấu · giải thích trực quan</title>
+<meta name="description" content="Đẳng cấu: ý tưởng &quot;cùng một cấu trúc&quot; trong toán học. Lịch sử từ Cayley, Jordan, Klein đến Noether và Babai; đẳng cấu nhóm và bảng Cayley, định lý phần dư Trung Hoa, logarit và thước loga, không gian vectơ, đẳng cấu đồ thị, logarit rời rạc trong mật mã, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="isomorphism.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="isomorphism.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../quaternion/index.html">Bài liên quan: Quaternion →</a>
+  <h4>Đẳng cấu</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Đại số · Cấu trúc</p>
+  <h1>Đẳng cấu</h1>
+  <p class="lead">Một chiếc đồng hồ, một hình lục giác đang quay và sáu điểm trên đường tròn phức trông chẳng liên quan gì đến nhau. Vậy mà với nhà toán học, chúng là <i>cùng một thứ</i>. Đẳng cấu là cách nói chính xác điều đó: hai đối tượng khác nhau về vẻ ngoài nhưng giống hệt nhau về cấu trúc. Ý tưởng đơn giản ấy là xương sống của đại số hiện đại, và nằm ngay trong thước loga, phân tử hoá học lẫn mật mã trên điện thoại của bạn.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="isomorphism" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Ba thế giới chạy cùng nhịp: kim đồng hồ 6 giờ, hình lục giác quay từng bước 60°, và điểm e^(2πik/6) trên đường tròn đơn vị. Mỗi bước ở thế giới này ứng đúng một bước ở thế giới kia.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Ba thế giới, một bảng phép toán</span><span class="arr">→</span>
+    <span class="box">Đẳng cấu = song ánh giữ phép toán</span><span class="arr">→</span>
+    <span class="box">Bất biến phân biệt được các cấu trúc</span><span class="arr">→</span>
+    <span class="box">Logarit, không gian vectơ, đồ thị</span><span class="arr">→</span>
+    <span class="box">Mật mã: dễ đi, khó về</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-g">cấu trúc thứ nhất G</span> ·
+<span class="sym sym-h">cấu trúc thứ hai H</span> ·
+<span class="sym sym-phi">ánh xạ đẳng cấu φ</span>.
+Trong các mô phỏng, mỗi phần tử có một màu riêng, và hai phần tử tương ứng qua φ luôn cùng màu.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> phép chia lấy dư (đồng dư), hàm mũ và logarit, vectơ và đa thức. Không cần biết trước lý thuyết nhóm: mọi khái niệm sẽ được giới thiệu khi cần.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Ba thế giới, một cấu trúc</h2>
+
+<p>Hãy nhìn ba "trò chơi" sau:</p>
+<ul>
+  <li><b>Đồng hồ 6 giờ.</b> Các số $0,1,\dots,5$ với phép cộng rồi lấy dư cho 6: $4+3=7\equiv1$. Ta ký hiệu là $\mathbb Z_6$.</li>
+  <li><b>Hình lục giác đều.</b> Các phép quay $0^\circ,60^\circ,\dots,300^\circ$, với phép "quay cái này rồi quay cái kia": $240^\circ$ rồi $180^\circ$ là $420^\circ$, tức $60^\circ$.</li>
+  <li><b>Căn bậc 6 của 1.</b> Sáu số phức $\omega^k=e^{2\pi ik/6}$ trên đường tròn đơn vị, với phép nhân: $\omega^4\cdot\omega^3=\omega^7=\omega$.</li>
+</ul>
+<p>Đổi tên "$k$" thành "quay $60k^\circ$" hay "$\omega^k$" thì mọi phép tính trong thế giới này đều chuyển nguyên vẹn sang thế giới kia. Bảng cộng của đồng hồ, bảng hợp các phép quay và bảng nhân các căn của 1 là <b>cùng một bảng</b>, chỉ khác tên gọi các ô. Đó chính là ý nghĩa của "đẳng cấu": <i>iso</i> (bằng nhau) + <i>morphē</i> (hình dạng).</p>
+
+<div class="widget" id="w-three">
+  <div class="widget-head"><span class="widget-title">Ba thế giới chạy song song</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Chọn hai phần tử $a$ và $b$ bằng các nút. Ba hình cùng thực hiện "phép toán" của mình: cộng mod 6, quay lục giác, nhân số phức. Kết quả luôn là cùng một màu ở cả ba nơi. Bấm "Chạy" để thấy phần tử $a$ được lặp lại: $a, a+a, a+a+a,\dots$</p>
+  <canvas id="three-cv" style="height:280px"></canvas>
+  <div class="controls">
+    <span class="muted small">a =</span> <span class="pick" data-pick="a"></span>
+  </div>
+  <div class="controls">
+    <span class="muted small">b =</span> <span class="pick" data-pick="b"></span>
+    <button class="btn" id="w1-run">▶ Chạy a, 2a, 3a, …</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Từ "thay thế" đến "cùng hình dạng"</h2>
+
+<div class="timeline">
+  <div><b>1830 – 1832</b>: Évariste Galois nghiên cứu các nhóm hoán vị nghiệm của phương trình đa thức. Ông là người đầu tiên dùng chữ "nhóm" theo nghĩa hiện đại, nhưng mọi nhóm của ông đều cụ thể, là các phép đổi chỗ.</div>
+  <div><b>1854</b>: Arthur Cayley định nghĩa <b>nhóm trừu tượng</b>: chỉ cần một tập với một phép toán thoả vài luật, không cần biết phần tử "là gì". Ông viết ra các <b>bảng nhân</b> và nhận xét rằng nhóm chỉ phụ thuộc vào bảng, không phụ thuộc vào ký hiệu.</div>
+  <div><b>1870</b>: Camille Jordan, trong <i>Traité des substitutions</i>, dùng chữ <b>"isomorphisme"</b> cho hai nhóm có bảng nhân tương ứng với nhau. Ông phân biệt isomorphisme "holoédrique" (một–một, chính là đẳng cấu ngày nay) với "mériédrique" (nhiều–một, nay gọi là đồng cấu).</div>
+  <div><b>1872</b>: Felix Klein công bố <b>chương trình Erlangen</b>: mỗi loại hình học được xác định bởi nhóm các phép biến đổi mà nó coi là "không làm thay đổi gì". Hình học Euclid, hình học affine, hình học xạ ảnh khác nhau chính ở nhóm ấy.</div>
+  <div><b>1888</b>: Richard Dedekind chứng minh mọi "hệ vô hạn đơn giản" (mô hình của số tự nhiên) đều đẳng cấu với nhau. Số tự nhiên là duy nhất, <i>sai khác một đẳng cấu</i>.</div>
+  <div><b>1898</b>: Julius Petersen công bố đồ thị 10 đỉnh mang tên ông, về sau thành "phản ví dụ vạn năng" của lý thuyết đồ thị và là ví dụ kinh điển của bài toán đẳng cấu đồ thị (mục 6).</div>
+  <div><b>1889 – 1927</b>: Otto Hölder chứng minh các định lý đẳng cấu cho nhóm. Emmy Noether phát biểu chúng ở dạng tổng quát cho mọi cấu trúc đại số, và cùng các học trò biến "cấu trúc và đẳng cấu" thành ngôn ngữ chung của đại số.</div>
+  <div><b>1945</b>: Samuel Eilenberg và Saunders Mac Lane viết bài báo khai sinh <b>lý thuyết phạm trù</b>, với mục đích ban đầu là định nghĩa chính xác khái niệm <b>"đẳng cấu tự nhiên"</b>: đẳng cấu không phụ thuộc vào một lựa chọn tuỳ ý nào.</div>
+  <div><b>1976</b>: Whitfield Diffie và Martin Hellman dựng giao thức trao đổi khoá trên một đẳng cấu "dễ đi, khó về" (mục 7).</div>
+  <div><b>2015</b>: László Babai công bố thuật toán gần đa thức cho bài toán đẳng cấu đồ thị, kết quả được coi là lớn nhất của khoa học máy tính lý thuyết trong nhiều năm.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Đẳng cấu là gì, và làm sao biết hai thứ không đẳng cấu</h2>
+
+<h3 id="s3-1">3.1 Định nghĩa</h3>
+<p>Một <b>nhóm</b> là một tập với một phép toán $\ast$ có tính kết hợp, có phần tử trung hoà $e$ ($e\ast a=a\ast e=a$) và mọi phần tử đều có nghịch đảo. Cho hai nhóm $(\cG,\ast)$ và $(\cH,\star)$. Một <b>đẳng cấu</b> là một song ánh (tương ứng một–một) $\cphi:\cG\to\cH$ sao cho</p>
+<div class="eq"><span class="tag">định nghĩa</span>
+$$\cphi(a\ast b)=\cphi(a)\star\cphi(b)\qquad\text{với mọi }a,b\in\cG$$
+</div>
+<p>Đọc thành lời: "tính trước rồi đổi tên" cho cùng kết quả với "đổi tên trước rồi tính". Nếu có một đẳng cấu như vậy, ta viết $\cG\cong\cH$. Ở mục 1, $\cphi(k)=\omega^k$ là một đẳng cấu từ $(\mathbb Z_6,+)$ sang các căn bậc 6 của 1 với phép nhân, vì $\omega^{a+b}=\omega^a\omega^b$.</p>
+<p>Cùng một định nghĩa dùng được cho mọi loại cấu trúc: thay "giữ phép toán" bằng "giữ phép cộng và phép nhân vô hướng" là có đẳng cấu không gian vectơ, bằng "giữ quan hệ kề nhau" là có đẳng cấu đồ thị.</p>
+
+<h3 id="s3-2">3.2 Đẳng cấu mang theo mọi tính chất</h3>
+<p>Vì $\cphi$ giữ phép toán, mọi tính chất phát biểu được chỉ bằng phép toán đều được giữ:</p>
+<ul>
+  <li>$\cphi$ biến phần tử trung hoà thành phần tử trung hoà, nghịch đảo thành nghịch đảo.</li>
+  <li><b>Cấp của phần tử</b> (số lần lặp ít nhất để về $e$) được giữ nguyên.</li>
+  <li>$\cG$ giao hoán khi và chỉ khi $\cH$ giao hoán. Số nghiệm của $x\ast x=e$ trong hai nhóm bằng nhau.</li>
+</ul>
+<p>Những đại lượng như vậy gọi là <b>bất biến</b>. Chúng là công cụ để chứng minh hai thứ <i>không</i> đẳng cấu: chỉ cần tìm một bất biến khác nhau.</p>
+
+<h3 id="s3-3">3.3 Hai nhóm bốn phần tử khác nhau</h3>
+<p>Xét $\mathbb Z_4$ (đồng hồ 4 giờ) và <b>nhóm Klein</b> $V=\mathbb Z_2\times\mathbb Z_2$, các cặp $(a,b)$ với $a,b\in\{0,1\}$ cộng từng toạ độ mod 2. $V$ cũng là nhóm đối xứng của một hình chữ nhật: giữ nguyên, lật ngang, lật dọc, quay $180^\circ$. Cả hai đều có 4 phần tử, đều giao hoán. Nhưng trong $\mathbb Z_4$, phần tử $1$ có cấp 4 ($1,2,3,0$), còn trong $V$ mọi phần tử đều có $x+x=0$. Bất biến "có phần tử cấp 4" khác nhau, nên $\mathbb Z_4\not\cong V$.</p>
+
+<div class="widget" id="w-cayley">
+  <div class="widget-head"><span class="widget-title">Tìm đẳng cấu bằng bảng Cayley</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Bên trái là bảng phép toán của $\mathbb Z_4$, mỗi ô tô màu theo kết quả. Bên phải là bảng của nhóm thứ hai, đã "dịch" qua ánh xạ $\varphi$ đang chọn: ô nào khớp màu với bảng trái được đánh dấu ✓. Bấm hai nhãn ở hàng tiêu đề bên phải để đổi chỗ chúng (tức là thử một $\varphi$ khác). Khi cả 16 ô khớp, $\varphi$ là một đẳng cấu. Bấm "Thử hết 24 cách" để máy kiểm tra mọi song ánh.</p>
+  <canvas id="cayley-cv" class="touch-draw" style="height:300px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-grp="rot">H = các phép quay hình vuông</button>
+    <button class="btn" data-grp="klein">H = nhóm Klein (hình chữ nhật)</button>
+    <button class="btn" id="w2-all">Thử hết 24 cách</button>
+  </div>
+  <div class="readout" id="w2-read"></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Khi nào ghép hai đồng hồ thành một?</h2>
+
+<p>$\mathbb Z_2\times\mathbb Z_3$ gồm các cặp $(a,b)$, cộng từng toạ độ: toạ độ đầu mod 2, toạ độ sau mod 3. Nó có 6 phần tử, như $\mathbb Z_6$. Có đẳng cấu không? Thử ánh xạ</p>
+<div class="eq">
+$$\cphi:\ \mathbb Z_6\to\mathbb Z_2\times\mathbb Z_3,\qquad \cphi(k)=(k\bmod2,\ k\bmod3)$$
+</div>
+<p>Ánh xạ này giữ phép cộng (lấy dư rồi cộng hay cộng rồi lấy dư đều như nhau). Câu hỏi còn lại là nó có phải song ánh không, tức là sáu số $0,\dots,5$ có cho sáu cặp khác nhau không. Liệt kê: $(0,0),(1,1),(0,2),(1,0),(0,1),(1,2)$. Đủ cả sáu. Vậy $\mathbb Z_6\cong\mathbb Z_2\times\mathbb Z_3$.</p>
+<p>Còn $\mathbb Z_2\times\mathbb Z_2$ thì không thể là $\mathbb Z_4$, như mục 3.3 đã thấy. Điều kiện chung là:</p>
+<div class="eq"><span class="tag">định lý phần dư Trung Hoa</span>
+$$\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}\iff\gcd(m,n)=1$$
+</div>
+<p>Hình dung: đi trên một lưới $m\times n$ quấn thành hình xuyến (đi quá mép phải thì xuất hiện ở mép trái, quá mép trên thì về mép dưới), mỗi bước tiến một ô theo cả hai chiều. Đường đi phủ kín cả $mn$ ô trước khi về lại điểm đầu khi và chỉ khi $m$ và $n$ nguyên tố cùng nhau. Nếu không, nó quay về sau $\operatorname{lcm}(m,n)&lt;mn$ bước. Phát biểu "tìm $x$ chia 3 dư 2, chia 5 dư 3, chia 7 dư 2" đã có trong sách <i>Tôn Tử toán kinh</i> khoảng thế kỷ 3–5, nên định lý mang tên Trung Hoa.</p>
+
+<div class="widget" id="w-torus">
+  <div class="widget-head"><span class="widget-title">Đi bộ trên hình xuyến ℤₘ × ℤₙ</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mỗi bước đi từ ô $(a,b)$ sang ô $(a+1\bmod m,\ b+1\bmod n)$, tức là cộng phần tử $(1,1)$. Số trên mỗi ô là bước thứ mấy thì tới ô đó. Chọn $m,n$ nguyên tố cùng nhau (như 4 và 5): mọi ô đều được ghé, và số trên ô chính là phần tử tương ứng của $\mathbb Z_{mn}$. Chọn $m,n$ có ước chung (như 4 và 6): đường đi khép lại sớm, nhiều ô bỏ trống.</p>
+  <canvas id="torus-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$m$ <input type="range" id="w3-m" min="2" max="9" step="1" value="4"><output id="w3-m-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$n$ <input type="range" id="w3-n" min="2" max="9" step="1" value="5"><output id="w3-n-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Logarit: biến phép nhân thành phép cộng</h2>
+
+<p>Hai nhóm vô hạn rất quen thuộc: các số thực dương với phép nhân $(\mathbb R_{&gt;0},\times)$, và các số thực với phép cộng $(\mathbb R,+)$. Hàm logarit là một đẳng cấu giữa chúng:</p>
+<div class="eq"><span class="tag">đẳng cấu logarit</span>
+$$\log(a\cdot b)=\log a+\log b,\qquad \cphi=\log:\ (\mathbb R_{&gt;0},\times)\ \xrightarrow{\ \cong\ }\ (\mathbb R,+)$$
+</div>
+<p>Nghịch đảo của nó là hàm mũ: $e^{x+y}=e^xe^y$. Đây không chỉ là một đẳng thức đẹp mà là một <b>công cụ tính toán</b>: muốn nhân hai số lớn, chuyển chúng sang thế giới cộng, cộng ở đó (dễ hơn nhiều), rồi chuyển về. John Napier công bố bảng logarit năm 1614. Chưa đầy mười năm sau, William Oughtred làm ra <b>thước loga</b>: hai thước có vạch chia theo $\log$, trượt lên nhau để cộng hai độ dài. Kỹ sư dùng nó để tính toán suốt hơn 300 năm, đến tận khi có máy tính bỏ túi, kể cả cho chương trình Apollo.</p>
+
+<div class="widget" id="w-slide">
+  <div class="widget-head"><span class="widget-title">Thước loga: nhân bằng cách cộng độ dài</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Hai thước có vạch tại vị trí $\log_{10}x$. Kéo thước dưới (hoặc thanh $a$) để đặt vạch "1" của nó thẳng hàng với $a$ trên thước trên. Khi đó vạch $b$ của thước dưới chỉ đúng vào $a\cdot b$ trên thước trên, vì độ dài cộng lại: $\log a+\log b=\log(ab)$. Chấm cam là $a$, chấm xanh là $b$, chấm tím là kết quả.</p>
+  <canvas id="slide-cv" class="touch-draw" style="height:230px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$a$ <input type="range" id="w4-a" min="1" max="10" step="0.01" value="2"><output id="w4-a-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$b$ <input type="range" id="w4-b" min="1" max="10" step="0.01" value="3.5"><output id="w4-b-out"></output></label>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Đẳng cấu cũng chuyển các bài toán.</b> Một phương trình khó ở thế giới này có thể dễ ở thế giới kia. Giải $2^x=3^{x-1}$: lấy log hai vế, phương trình mũ thành phương trình bậc nhất $x\log2=(x-1)\log3$. Biến đổi Fourier làm điều tương tự cho phương trình vi phân (xem <a href="../fourier-transform/index.html">bài Biến đổi Fourier</a>): đạo hàm thành phép nhân với $i\omega$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Không gian vectơ và đồ thị</h2>
+
+<h3 id="s6-1">6.1 Mọi không gian n chiều đều "là" ℝⁿ</h3>
+<p>Đa thức bậc không quá 2, $p(x)=a+bx+cx^2$, cộng với nhau và nhân với số như vectơ. Ánh xạ</p>
+<div class="eq">
+$$\cphi:\ a+bx+cx^2\ \longmapsto\ (a,b,c)\in\mathbb R^3$$
+</div>
+<p>là một đẳng cấu không gian vectơ: $\cphi(p+q)=\cphi(p)+\cphi(q)$ và $\cphi(\lambda p)=\lambda\cphi(p)$. Tổng quát, <b>hai không gian vectơ hữu hạn chiều (trên cùng một trường) đẳng cấu khi và chỉ khi chúng cùng số chiều</b>. Số chiều là bất biến <i>duy nhất</i>. Nhờ vậy mọi bài toán tuyến tính trên đa thức, trên hàm, trên tín hiệu đều quy được về ma trận. Ví dụ phép lấy đạo hàm $p\mapsto p'$ trở thành phép nhân với ma trận $\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{pmatrix}$ trên các vectơ $(a,b,c)$.</p>
+
+<div class="widget" id="w-poly">
+  <div class="widget-head"><span class="widget-title">Đa thức ↔ mũi tên trong ℝ³</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Bên trái là đồ thị đa thức, bên phải là mũi tên $(a,b,c)$ (kéo để xoay). Kéo các hệ số của $p$ (xanh dương). Đa thức $q=1-x+\tfrac12x^2$ cố định (cam). Bật "cộng" để thấy tổng $p+q$ (tím): cộng hai đồ thị theo từng điểm cho đúng đa thức ứng với mũi tên tổng theo quy tắc hình bình hành.</p>
+  <canvas id="poly-cv" class="touch-draw" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$a$ <input type="range" id="w5-a" min="-2" max="2" step="0.01" value="0.5"><output id="w5-a-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$b$ <input type="range" id="w5-b" min="-2" max="2" step="0.01" value="1"><output id="w5-b-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$c$ <input type="range" id="w5-c" min="-2" max="2" step="0.01" value="0.8"><output id="w5-c-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w5-sum" checked> cộng q</label>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Đẳng cấu không có nghĩa là "y hệt".</b> Đẳng cấu $\mathbb R^3\cong$ đa thức bậc ≤ 2 phụ thuộc vào việc chọn cơ sở $1,x,x^2$. Chọn cơ sở khác, ví dụ $1,\,x-1,\,(x-1)^2$, sẽ cho một đẳng cấu khác. Không có đẳng cấu nào "tự nhiên" hơn đẳng cấu nào. Eilenberg và Mac Lane dựng hẳn lý thuyết phạm trù để phân biệt điều này với những đẳng cấu không cần lựa chọn gì, như $V\cong V^{**}$ (không gian đối ngẫu của đối ngẫu).
+</div></div>
+
+<h3 id="s6-2">6.2 Hai bức vẽ, một đồ thị</h3>
+<p>Một <b>đồ thị</b> gồm các đỉnh và các cạnh nối chúng. Hai đồ thị đẳng cấu nếu có cách đánh số lại các đỉnh sao cho hai đỉnh kề nhau ở đồ thị này khi và chỉ khi ảnh của chúng kề nhau ở đồ thị kia. Cách vẽ (đỉnh đặt ở đâu, cạnh cong hay thẳng) không quan trọng.</p>
+<p>Ví dụ nổi tiếng: <b>đồ thị Petersen</b>, thường vẽ thành một ngũ giác ngoài và một ngôi sao trong. Nhưng nó cũng là đồ thị có đỉnh là 10 cặp số $\{i,j\}\subset\{1,\dots,5\}$, hai cặp kề nhau khi rời nhau. Hai mô tả trông khác hẳn nhau, nhưng là cùng một đồ thị.</p>
+<p>Còn để chứng minh <i>không</i> đẳng cấu, lại dùng bất biến: số đỉnh, số cạnh, bậc các đỉnh, số tam giác, tính liên thông… Một hình lục giác và hai tam giác rời nhau đều có 6 đỉnh, 6 cạnh, mọi đỉnh bậc 2, nhưng hình đầu liên thông còn hình sau thì không.</p>
+
+<div class="widget" id="w-graph">
+  <div class="widget-head"><span class="widget-title">Kéo đỉnh: hai bức vẽ có phải một đồ thị?</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Bên trái là bức vẽ quen thuộc, bên phải là bức vẽ thứ hai (kéo các đỉnh tuỳ ý). Đỉnh cùng màu là cặp tương ứng qua $\varphi$, và một cạnh được tô đậm khi cạnh ứng với nó cũng có ở bên kia. Bấm "Biến hình" để các đỉnh bên phải tự trượt về đúng vị trí bên trái. Với cặp không đẳng cấu, bảng bất biến bên dưới chỉ ra chỗ khác nhau.</p>
+  <canvas id="graph-cv" class="touch-draw" style="height:330px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-gp="petersen">Petersen: ngũ giác–sao ↔ cặp số rời nhau</button>
+    <button class="btn" data-gp="cube">Lập phương ↔ 8 đỉnh trên vòng tròn</button>
+    <button class="btn" data-gp="hex">Lục giác ↔ hai tam giác</button>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="w6-morph">Biến hình</button>
+    <button class="btn" id="w6-shuffle">Xáo trộn</button>
+  </div>
+  <div class="readout" id="w6-read"></div>
+</div>
+
+<p>Kiểm tra hai đồ thị có đẳng cấu không nghe đơn giản, nhưng với $n$ đỉnh có tới $n!$ cách đánh số lại. Đây là một trong rất ít bài toán tự nhiên mà người ta chưa biết là "dễ" (giải được trong thời gian đa thức) hay "khó" (NP-đầy đủ). Năm 2015, Babai đưa ra thuật toán chạy trong thời gian $\exp\big((\log n)^{O(1)}\big)$, chỉ nhỉnh hơn đa thức một chút. Trong thực tế, các chương trình như <i>nauty</i> giải được hầu hết đồ thị gặp phải rất nhanh.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Ứng dụng</h2>
+
+<h3 id="s7-1">7.1 Mật mã: một đẳng cấu dễ đi, khó về</h3>
+<p>Lấy số nguyên tố $p=53$ và $g=2$. Các luỹ thừa $2^0,2^1,\dots,2^{51}$ lấy dư cho 53 đi qua <b>tất cả</b> 52 số $1,\dots,52$, mỗi số đúng một lần ($g$ là một <i>căn nguyên thuỷ</i>). Vì $g^{a+b}=g^ag^b$, ánh xạ</p>
+<div class="eq"><span class="tag">luỹ thừa rời rạc</span>
+$$\cphi(k)=g^k\bmod p:\quad(\mathbb Z_{p-1},+)\ \xrightarrow{\ \cong\ }\ (\mathbb Z_p^{\ast},\times)$$
+</div>
+<p>là một đẳng cấu, giống hệt logarit ở mục 5. Điểm khác: chiều đi rất dễ (tính $g^k$ chỉ cần khoảng $2\log_2k$ phép nhân nhờ bình phương liên tiếp), nhưng chiều về, <b>logarit rời rạc</b>, thì không ai biết cách tính nhanh khi $p$ có hàng trăm chữ số. Giao thức Diffie–Hellman dùng đúng điều này: Alice gửi $g^a$, Bob gửi $g^b$, cả hai tính được $g^{ab}$, còn kẻ nghe lén chỉ thấy $g^a$, $g^b$ và phải giải logarit rời rạc.</p>
+
+<div class="widget" id="w-dlog">
+  <div class="widget-head"><span class="widget-title">Logarit rời rạc: thẳng hàng bên này, hỗn loạn bên kia</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Bên trái: các số $k=0,1,\dots,51$ xếp quanh vòng tròn, mỗi bước $k\to k+1$ là một bước nhỏ đều đặn. Bên phải: các số $1,\dots,52$ xếp quanh vòng tròn, và đường nối $2^0\to2^1\to2^2\to\cdots$ (mod 53) nhảy loạn xạ. Kéo $k$: chiều thuận ($k\mapsto2^k$) tính ngay. Chiều ngược (cho $y$, tìm $k$) thì không có lối tắt nào rõ ràng ngoài dò từng bước.</p>
+  <canvas id="dlog-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$k$ <input type="range" id="w7-k" min="0" max="51" step="1" value="10"><output id="w7-k-out"></output></label>
+    <label class="ck"><input type="checkbox" id="w7-path" checked> vẽ đường đi 2⁰ → 2¹ → …</label>
+  </div>
+</div>
+
+<h3 id="s7-2">7.2 Những chỗ khác</h3>
+<ul>
+  <li><b>Hoá học.</b> Một phân tử là một đồ thị có nhãn (nguyên tử là đỉnh, liên kết là cạnh). Tra cứu xem một chất đã có trong cơ sở dữ liệu chưa là bài toán đẳng cấu đồ thị, giải bằng cách đưa mỗi đồ thị về một "dạng chuẩn" (canonical labeling), như trong mã InChI. Lưu ý: "đồng phân" (isomer) trong hoá học lại là các phân tử cùng công thức nhưng <i>khác</i> cấu trúc, ngược hẳn nghĩa toán học.</li>
+  <li><b>Thiết kế vi mạch.</b> Bước "layout versus schematic" kiểm tra mạch vẽ trên silicon có đẳng cấu với sơ đồ thiết kế không, với hàng tỉ linh kiện.</li>
+  <li><b>Vật lý và phép quay.</b> Nhóm các quaternion đơn vị, chia cho $\pm1$, đẳng cấu với nhóm quay $\mathrm{SO}(3)$ (xem <a href="../quaternion/index.html">bài Quaternion</a>). Đó là lý do quaternion dùng được để điều khiển tàu vũ trụ.</li>
+  <li><b>Xử lý tín hiệu.</b> Biến đổi Fourier là một đẳng cấu giữa "tín hiệu theo thời gian" và "phổ tần số", lại còn bảo toàn năng lượng (định lý Plancherel). Mọi bộ lọc âm thanh, nén ảnh JPEG đều làm việc ở thế giới bên kia rồi chuyển về.</li>
+  <li><b>Học máy trên đồ thị.</b> Mạng nơ-ron đồ thị phải cho cùng kết quả trên hai đồ thị đẳng cấu. Khả năng phân biệt của chúng bị giới hạn đúng bằng một phép thử đẳng cấu cổ điển (Weisfeiler–Leman, 1968).</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>$\mathbb Z_8$ có đẳng cấu với $\mathbb Z_2\times\mathbb Z_4$ không?</summary>
+<p>Không. $\mathbb Z_8$ có phần tử cấp 8 (số 1). Trong $\mathbb Z_2\times\mathbb Z_4$, mọi phần tử $x$ đều có $4x=0$, nên không có phần tử nào cấp 8. Bất biến "cấp lớn nhất của phần tử" khác nhau.</p></details>
+
+<details><summary>Có bao nhiêu đẳng cấu từ $\mathbb Z_6$ vào chính nó?</summary>
+<p>Một đẳng cấu được xác định bởi ảnh của 1, và ảnh ấy phải có cấp 6, tức là 1 hoặc 5. Vậy có 2 đẳng cấu: $k\mapsto k$ và $k\mapsto5k\equiv-k$. Hình học: giữ nguyên chiều quay hoặc đảo chiều quay của lục giác.</p></details>
+
+<details><summary>$\mathbb Z_2\times\mathbb Z_3\times\mathbb Z_5$ có đẳng cấu với $\mathbb Z_{30}$ không? Còn $\mathbb Z_2\times\mathbb Z_6$ với $\mathbb Z_{12}$?</summary>
+<p>Có, vì 2, 3, 5 đôi một nguyên tố cùng nhau, áp dụng định lý phần dư Trung Hoa hai lần. Không, vì $\gcd(2,6)=2$: mọi phần tử của $\mathbb Z_2\times\mathbb Z_6$ đều có $6x=0$, không có phần tử cấp 12.</p></details>
+
+<details><summary>$(\mathbb Z,+)$ có đẳng cấu với $(\mathbb Q,+)$ không?</summary>
+<p>Không. Mọi phần tử của $\mathbb Z$ đều là bội của 1 (nhóm <i>cyclic</i>). Trong $\mathbb Q$, không có số $r$ nào mà mọi số hữu tỉ đều là bội nguyên của $r$, vì $r/2$ không phải bội nguyên của $r$. "Được sinh bởi một phần tử" là một bất biến.</p></details>
+
+<details><summary>Với $p=53$, $g=2$: biết $2^{10}\equiv17\pmod{53}$, hãy tính $2^{20}\bmod53$ mà không lặp lại 20 phép nhân.</summary>
+<p>$2^{20}=(2^{10})^2\equiv17^2=289=5\cdot53+24\equiv24$. Đây chính là bước "bình phương" giúp chiều thuận nhanh. Muốn đi ngược (biết 24, tìm số mũ 20) thì không có mẹo tương tự.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Đẳng cấu là song ánh giữ cấu trúc: $\varphi(a\ast b)=\varphi(a)\star\varphi(b)$. Hai thứ đẳng cấu thì "giống hệt nhau, chỉ khác tên gọi".</li>
+<li>Mọi tính chất phát biểu bằng cấu trúc đều được giữ. Để chứng minh hai thứ <i>không</i> đẳng cấu, tìm một bất biến khác nhau: cấp của phần tử, số chiều, số tam giác, tính liên thông…</li>
+<li>$\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}$ khi và chỉ khi $\gcd(m,n)=1$ (định lý phần dư Trung Hoa). $\mathbb Z_4\not\cong\mathbb Z_2\times\mathbb Z_2$.</li>
+<li>Logarit đẳng cấu $(\mathbb R_{&gt;0},\times)$ với $(\mathbb R,+)$; mọi không gian vectơ $n$ chiều đẳng cấu với $\mathbb R^n$. Đẳng cấu chuyển bài toán sang nơi dễ giải hơn.</li>
+<li>Một đẳng cấu có thể dễ tính một chiều mà rất khó tính chiều ngược (logarit rời rạc), và đó là nền tảng của mật mã khoá công khai.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../fractional/index.html"><small>← Bài trước</small>Giải tích cấp phân số</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>A. Cayley, “On the theory of groups, as depending on the symbolic equation θⁿ = 1”, <em>Philosophical Magazine</em> 7 (1854), 40–47. (Nhóm trừu tượng, bảng nhân; mục 2, 3.)</li>
+<li>C. Jordan, <em>Traité des substitutions et des équations algébriques</em>, Gauthier-Villars, Paris, 1870. (Chữ "isomorphisme"; mục 2.)</li>
+<li>F. Klein, <em>Vergleichende Betrachtungen über neuere geometrische Forschungen</em> (chương trình Erlangen), Erlangen, 1872.</li>
+<li>H. Wussing, <em>The Genesis of the Abstract Group Concept</em>, MIT Press, 1984. (Lịch sử khái niệm nhóm và đẳng cấu.)</li>
+<li>S. Eilenberg, S. Mac Lane, “General theory of natural equivalences”, <em>Transactions of the AMS</em> 58 (1945), 231–294. (Đẳng cấu tự nhiên; mục 6.1.)</li>
+<li>J. A. Gallian, <em>Contemporary Abstract Algebra</em>, 9th ed., Cengage, 2017, chương 6 và 8. (Đẳng cấu nhóm, tích trực tiếp.)</li>
+<li>D. A. Holton, J. Sheehan, <em>The Petersen Graph</em>, Cambridge University Press, 1993. (Mục 6.2.)</li>
+<li>L. Babai, “Graph isomorphism in quasipolynomial time”, <em>Proceedings of STOC 2016</em>, 684–697. arXiv:1512.03547. (Mục 6.2.)</li>
+<li>W. Diffie, M. E. Hellman, “New directions in cryptography”, <em>IEEE Transactions on Information Theory</em> 22(6) (1976), 644–654. (Mục 7.1.)</li>
+<li>B. Weisfeiler, A. Leman, “The reduction of a graph to canonical form and the algebra which appears therein”, <em>Nauchno-Technicheskaya Informatsia</em> 2(9) (1968), 12–16. (Mục 7.2.)</li>
+</ol>
+
+<footer class="page">
+Mọi phép tính trong các mô phỏng là chính xác (số nguyên, mod). Bức vẽ thứ hai của mỗi đồ thị được sinh từ một hoán vị đỉnh cố định; nút "Biến hình" dùng đúng hoán vị ấy làm đẳng cấu φ.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
