@@ -167,7 +167,7 @@ body { transition: background-color .3s, color .3s; }
 
 
 /* ==========================================================
-   Bài Quaternion (gth.css dùng bộ biến riêng: --surface, --text, --border…)
+   Bài Quaternion (q.css giữ thêm vài biến riêng: --surface, --text, --border, màu hộp…)
    ========================================================== */
 [data-theme="dark"] {
   --surface: #101831; --text: #e8edff; --border: #2b3a66; --accent-soft: rgba(76,201,240,.12);
@@ -184,11 +184,8 @@ body { transition: background-color .3s, color .3s; }
   --qw: #6b5a43; --qx: #a3352b; --qy: #4f7a3a; --qz: #2f5d8a;
   --font-body: "Crimson Pro", Georgia, "Times New Roman", serif;
 }
-[data-theme="dark"] .topbar { background: rgba(13,20,40,.92); backdrop-filter: blur(8px); }
-[data-theme="academia"] .topbar { background: rgba(246,238,217,.94); backdrop-filter: blur(6px); }
 [data-theme="dark"] pre.code { background: var(--panel2); color: var(--text); }
 [data-theme="academia"] pre.code { background: rgba(203,183,144,.2); }
-[data-theme="academia"] .chapter-kicker { font-variant: small-caps; text-transform: none; letter-spacing: .12em; font-size: 15.5px; color: var(--accent); }
 [data-theme="academia"] .toc a.active { background: rgba(123,45,38,.08); border-left-color: var(--accent); color: #2a1d10; }
 /* .eq của Quaternion là một dòng công thức có đánh số, không phải khung như layout sách */
 [data-page="quaternion"] .eq { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }

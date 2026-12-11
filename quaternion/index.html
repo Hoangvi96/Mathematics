@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Quaternion — đại số, phép quay và giải tích</title>
 <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
-<link rel="stylesheet" href="gth.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
 <link rel="stylesheet" href="q.css">
 <link rel="stylesheet" href="../assets/css/themes.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,31 +29,59 @@
 <script src="theme-canvas.js"></script>
 <script defer src="../assets/vendor/katex/katex.min.js"></script>
 <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
 <script defer src="q.js"></script>
 <script defer src="quat3d.js"></script>
 <script defer src="widgets.js"></script>
 </head>
 <body id="top">
-<header class="topbar"></header>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
 <div class="layout">
-<aside class="toc"></aside>
-<main>
-<div class="chapter-kicker">Ghi chú tự học · Giải tích &amp; Đại số</div>
-<h1>Quaternion</h1>
-<p class="lead">Số phức $a+bi$ mô tả phép quay trong mặt phẳng. Quaternion $w+xi+yj+zk$ làm đúng việc đó cho không gian ba chiều. Bài này đi theo hai hướng: <em>đại số</em> (cấu trúc của $\HH$, liên hợp, chuẩn, dạng cực, biểu diễn ma trận) và <em>giải tích</em> (hàm mũ, đạo hàm trên mặt cầu $S^3$, vận tốc góc, tích phân số, nội suy cầu). Sau đó là các ứng dụng: đồ hoạ, hàng không vũ trụ, robot, vật lý và lý thuyết số.</p>
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../svd/index.html">Bài liên quan: SVD →</a>
+  <h4>Quaternion</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Đại số · Hình học không gian</p>
+  <h1>Quaternion</h1>
+  <p class="lead">Số phức $a+bi$ mô tả phép quay trong mặt phẳng. Quaternion $w+xi+yj+zk$ làm đúng việc đó cho không gian ba chiều. Bài này đi theo hai hướng: <em>đại số</em> (cấu trúc của $\HH$, liên hợp, chuẩn, dạng cực, biểu diễn ma trận) và <em>giải tích</em> (hàm mũ, đạo hàm trên mặt cầu $S^3$, vận tốc góc, tích phân số, nội suy cầu). Sau đó là các ứng dụng: đồ hoạ, hàng không vũ trụ, robot, vật lý và lý thuyết số.</p>
   <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
 
 <figure class="cover" data-scene="quaternion" aria-hidden="true"><canvas></canvas></figure>
 <p class="cover-cap">Vật quay mượt giữa các hướng nhờ nội suy cầu (SLERP). Nét đứt tím là trục quay u, vệt tím là đường đầu trục x vạch trên mặt cầu, dòng dưới là quaternion q hiện tại.</p>
 
-<div class="callout intuition"><span class="extra-badge intuition-badge">Đọc thế nào</span>
-Mỗi khối màu ứng với một loại phát biểu. Chứng minh được thu gọn dưới mỗi khối, bấm để mở (hoặc dùng nút trên thanh trên cùng). Các hình 3D đều <strong>kéo chuột được</strong> để xoay góc nhìn. Quy ước màu trục: <span class="cx">x / i</span>, <span class="cy">y / j</span>, <span class="cz">z / k</span>.
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Số phức = phép quay phẳng</span><span class="arr">→</span>
+    <span class="box">Thêm i, j, k với i² = j² = k² = ijk = −1</span><span class="arr">→</span>
+    <span class="box">q v q̄ quay vectơ v trong không gian</span><span class="arr">→</span>
+    <span class="box">exp, vận tốc góc, SLERP trên mặt cầu S³</span><span class="arr">→</span>
+    <span class="box">Đồ hoạ, tàu vũ trụ, robot, spin</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">📖</div><div>
+<b>Đọc thế nào:</b> mỗi khối màu ứng với một loại phát biểu. Chứng minh được thu gọn dưới mỗi khối, bấm để mở. Các hình 3D đều <strong>kéo chuột được</strong> để xoay góc nhìn. Quy ước màu trục: <span class="cx">x / i</span>, <span class="cy">y / j</span>, <span class="cz">z / k</span>.
 <div class="legend-boxes" style="margin-top:8px">
 <span class="def">Định nghĩa</span><span class="thm">Định lý · Mệnh đề · Hệ quả</span><span class="ex">Ví dụ</span><span class="rem">Nhận xét</span><span class="exo">Bài tập</span>
+</div>
+<p style="margin:10px 0 0"><button type="button" class="btn" id="toggle-proofs">Mở tất cả chứng minh</button></p>
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> số phức và dạng $e^{i\theta}$, vectơ trong $\R^3$ với tích vô hướng và tích có hướng, ma trận và định thức, đạo hàm cơ bản. Đọc <a href="../svd/index.html">bài SVD</a> trước sẽ giúp phần ma trận quay dễ hơn.
 </div></div>
 
 <!-- ===================================================== -->
-<h2 id="s1">1. Mở đầu: từ số phức đến quaternion</h2>
+<h2 id="s1"><span class="num">1</span>Mở đầu: từ số phức đến quaternion</h2>
 
 <h3 id="s1-1">1.1 Số phức là phép quay phẳng</h3>
 <p>Nhân một số phức $z$ với $e^{i\theta}=\cos\theta+i\sin\theta$ là quay $z$ một góc $\theta$ quanh gốc. Hợp hai phép quay ứng với tích: $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$. Toàn bộ nhóm quay phẳng $\mathrm{SO}(2)$ chính là đường tròn đơn vị $S^1=\{z\in\C:\abs{z}=1\}$ với phép nhân. Cách mô tả này gọn đến mức tự nhiên ta hỏi: có "số ba chiều" $a+bi+cj$ nào làm được việc tương tự cho $\R^3$ không?</p>
@@ -73,7 +101,7 @@ $$i^2=j^2=k^2=ijk=-1.$$
 Toàn bộ phần đại số dưới đây đều suy ra từ đúng một dòng này.</p>
 
 <!-- ===================================================== -->
-<h2 id="s2">2. Đại số quaternion</h2>
+<h2 id="s2"><span class="num">2</span>Đại số quaternion</h2>
 
 <h3 id="s2-1">2.1 Định nghĩa và bảng nhân</h3>
 <div class="box def" id="dn-H"><div class="box-title">Định nghĩa 2.1 <span class="name">(Quaternion)</span></div>
@@ -186,7 +214,7 @@ trong đó $c_1=a_1b_1-a_2b_2-a_3b_3-a_4b_4$, $c_2=a_1b_2+a_2b_1+a_3b_4-a_4b_3$,
 <div class="box rem"><div class="box-title">Nhận xét 2.8</div>
 <p>Phép chia không giao hoán nên "$p/q$" mơ hồ: $pq^{-1}$ và $q^{-1}p$ nói chung khác nhau. Phương trình $ax=b$ có nghiệm duy nhất $x=a^{-1}b$, còn $xa=b$ có nghiệm $x=ba^{-1}$.</p></div>
 
-<h3 id="s2-4">2.4 Căn bậc hai của $-1$</h3>
+<h3 id="s2-4" data-toc="2.4 Căn bậc hai của −1">2.4 Căn bậc hai của $-1$</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 2.9</div>
 <p>$q^2=-1$ khi và chỉ khi $q$ là quaternion thuần ảo đơn vị: $q=\vv u$ với $\abs{\vv u}=1$. Vậy phương trình $x^2+1=0$ có <strong>vô số</strong> nghiệm trong $\HH$, lấp đầy mặt cầu $S^2\subset\Im\HH$.</p></div>
 <details class="proof"><summary>Chứng minh</summary>
@@ -198,7 +226,7 @@ trong đó $c_1=a_1b_1-a_2b_2-a_3b_3-a_4b_4$, $c_2=a_1b_2+a_2b_1+a_3b_4-a_4b_3$,
 <details class="proof"><summary>Chứng minh</summary>
 <p>Nếu $q=(w,\vv v)$ giao hoán với $i,j,k$ thì theo Hệ quả 2.4, $\vv v$ song song với cả ba vectơ $(1,0,0),(0,1,0),(0,0,1)$, nên $\vv v=\vv 0$. <span class="qed">∎</span></p></details>
 
-<h3 id="s2-5">2.5 Dạng cực và nhóm $S^3$</h3>
+<h3 id="s2-5" data-toc="2.5 Dạng cực và nhóm S³">2.5 Dạng cực và nhóm $S^3$</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 2.11 <span class="name">(Dạng cực)</span></div>
 <p>Mọi $q\in\HH\setminus\R$ viết được duy nhất dưới dạng
 $$q=\abs q\,(\cos\varphi+\vv u\sin\varphi),\qquad \varphi\in(0,\pi),\ \vv u\in S^2.$$
@@ -234,12 +262,12 @@ Khi $\abs p=1$, $L_p$ là ma trận trực giao (do $\abs{pq}=\abs q$). Cách vi
 <p>Nếu bỏ tính kết hợp còn có thêm octonion $\mathbb O$ (8 chiều), và định lý Hurwitz nói $\R,\C,\HH,\mathbb O$ là các đại số chuẩn hoá duy nhất. Mỗi bước nhân đôi số chiều mất một tính chất: $\R\to\C$ mất thứ tự, $\C\to\HH$ mất tính giao hoán, $\HH\to\mathbb O$ mất tính kết hợp. Vậy $\HH$ là nơi cuối cùng còn có "đại số thông thường" (kết hợp, chia được).</p>
 
 <!-- ===================================================== -->
-<h2 id="s3">3. Quaternion và phép quay trong $\R^3$</h2>
+<h2 id="s3" data-toc="3. Quaternion và phép quay trong ℝ³"><span class="num">3</span>Quaternion và phép quay trong $\R^3$</h2>
 
-<h3 id="s3-1">3.1 Nhóm quay $\SO$</h3>
+<h3 id="s3-1" data-toc="3.1 Nhóm quay SO(3)">3.1 Nhóm quay $\SO$</h3>
 <p>Một <strong>phép quay</strong> của $\R^3$ là một ánh xạ tuyến tính $R$ bảo toàn tích vô hướng ($R^\top R=I$) và hướng ($\det R=1$). Tập chúng là nhóm $\SO$. Định lý quay của Euler khẳng định: mọi $R\in\SO$ là phép quay một góc $\theta$ quanh một trục $\vv u\in S^2$ (vì $R$ luôn có giá trị riêng $1$). Như vậy một phép quay được xác định bởi <em>trục và góc</em>, tổng cộng 3 tham số.</p>
 
-<h3 id="s3-2">3.2 Phép liên hợp $\vv v\mapsto q\vv v\qc q$</h3>
+<h3 id="s3-2" data-toc="3.2 Phép liên hợp v ↦ q v q̄">3.2 Phép liên hợp $\vv v\mapsto q\vv v\qc q$</h3>
 <p>Với $q\in S^3$, xét ánh xạ $R_q:\Im\HH\to\Im\HH$, $R_q(\vv v)=q\,\vv v\,\qc q$. Nó thực sự biến vectơ thuần ảo thành vectơ thuần ảo: $\overline{q\vv v\qc q}=q\,\qc{\vv v}\,\qc q=-q\vv v\qc q$, nên phần thực bằng $0$. Hơn nữa $\abs{R_q(\vv v)}=\abs{\vv v}$. Định lý sau nói chính xác $R_q$ là phép quay nào.</p>
 
 <div class="box thm" id="dl-quay"><div class="box-title">Định lý 3.1 <span class="name">(Quaternion biểu diễn phép quay)</span></div>
@@ -308,7 +336,7 @@ $$R(q)=\begin{pmatrix}1-2(y^2+z^2)&2(xy-wz)&2(xz+wy)\\2(xy+wz)&1-2(x^2+z^2)&2(yz
 <span class="readout block" data-out></span>
 </div>
 
-<h3 id="s3-4">3.4 Phủ kép $S^3\to\SO$ và "phép quay $720^\circ$"</h3>
+<h3 id="s3-4" data-toc="3.4 Phủ kép S³ → SO(3) và “phép quay 720°”">3.4 Phủ kép $S^3\to\SO$ và "phép quay $720^\circ$"</h3>
 <div class="box thm" id="dl-phukep"><div class="box-title">Định lý 3.5</div>
 <p>Ánh xạ $R:S^3\to\SO$, $q\mapsto R_q$ là đồng cấu nhóm toàn ánh, liên tục, có hạt nhân $\{1,-1\}$. Do đó
 $$\SO\cong S^3/\{\pm1\}\cong\SU/\{\pm I\}\cong\R P^3,$$
@@ -384,7 +412,7 @@ Do đó $R=R_z(\psi)R_z(-\varphi)R_y(\frac\pi2)=R_z(\psi-\varphi)R_y(\frac\pi2)$
 </table>
 
 <!-- ===================================================== -->
-<h2 id="s4">4. Giải tích trên quaternion</h2>
+<h2 id="s4"><span class="num">4</span>Giải tích trên quaternion</h2>
 
 <h3 id="s4-1">4.1 Hàm mũ và logarit</h3>
 <div class="box def"><div class="box-title">Định nghĩa 4.1</div>
@@ -412,7 +440,7 @@ không bằng $k$. Phần chênh lệch được mô tả bởi công thức Bak
 $$\log q=\ln\abs q+\vv u\,\varphi,\qquad q^t=\exp(t\log q)=\abs q^t(\cos t\varphi+\vv u\sin t\varphi),\ t\in\R.$$
 (Tại $q$ thực âm, $\varphi=\pi$ và $\vv u$ không xác định duy nhất.) Với $q\in S^3$ là phép quay góc $\theta$ quanh $\vv u$, $\log q=\frac\theta2\vv u$, và $q^t$ là phép quay góc $t\theta$ quanh <em>cùng</em> trục $\vv u$.</p></div>
 
-<h3 id="s4-2">4.2 Đường cong trên $S^3$ và vận tốc góc</h3>
+<h3 id="s4-2" data-toc="4.2 Đường cong trên S³ và vận tốc góc">4.2 Đường cong trên $S^3$ và vận tốc góc</h3>
 <p>Một vật rắn chuyển động quay được mô tả bởi đường cong khả vi $q:\R\to S^3$: tại thời điểm $t$, điểm $\vv v_0$ của vật (trong hệ toạ độ gắn với vật) nằm ở $\vv v(t)=q(t)\vv v_0\qc q(t)$.</p>
 
 <div class="box prop"><div class="box-title">Mệnh đề 4.5</div>
@@ -434,7 +462,7 @@ Theo Hệ quả 2.4, $\boldsymbol\omega\vv v-\vv v\boldsymbol\omega=2\,\boldsymb
 $$\dot\varphi=\omega_x+(\omega_y\sin\varphi+\omega_z\cos\varphi)\tan\theta,\quad\dots$$
 (với $\omega_x,\omega_y,\omega_z$ đo trong hệ thân; phương trình chứa $\tan\theta$, nổ tung tại $\theta=\pm90^\circ$, đúng là khoá gimbal ở mức đạo hàm).</p>
 
-<h3 id="s4-3">4.3 Tích phân số: giữ $q$ trên mặt cầu</h3>
+<h3 id="s4-3" data-toc="4.3 Tích phân số: giữ q trên mặt cầu">4.3 Tích phân số: giữ $q$ trên mặt cầu</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 4.7</div>
 <p>(a) Nếu $\boldsymbol\omega$ là hằng thì nghiệm chính xác là $q(t)=\exp\!\big(\tfrac t2\boldsymbol\omega\big)q(0)$, một phép quay đều quanh trục $\boldsymbol\omega/\abs{\boldsymbol\omega}$ với tốc độ $\abs{\boldsymbol\omega}$.</p>
 <p>(b) Phương pháp Euler hiển $q_{n+1}=q_n+\frac{\Delta t}2\boldsymbol\omega q_n$ làm chuẩn tăng đúng theo
@@ -510,7 +538,7 @@ $$\frac{\mathrm d}{\mathrm dt}e^{q(t)}=\int_0^1e^{sq}\,\dot q\,e^{(1-s)q}\,\math
 $$\frac{\partial f}{\partial w}+i\frac{\partial f}{\partial x}+j\frac{\partial f}{\partial y}+k\frac{\partial f}{\partial z}=0.$$
 Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển chuỗi luỹ thừa riêng, và mỗi thành phần đều điều hoà. Một hướng khác gần đây là lý thuyết hàm <em>chính quy lát cắt</em> (slice regular, Gentili–Struppa 2006): chỉ đòi hỏi $f$ chỉnh hình trên từng mặt phẳng phức $\C_{\vv u}$; lớp này chứa mọi chuỗi luỹ thừa $\sum q^na_n$.</p>
 
-<h3 id="s4-7">4.7 Hình học của $S^3$: phân thớ Hopf</h3>
+<h3 id="s4-7" data-toc="4.7 Hình học của S³: phân thớ Hopf">4.7 Hình học của $S^3$: phân thớ Hopf</h3>
 <p>Ánh xạ $h:S^3\to S^2$, $h(q)=q\,i\,\qc q$ (lấy ảnh của trục $x$ qua phép quay $q$) có thớ là các đường tròn: $h(q)=h(q')$ khi và chỉ khi $q'=q\,e^{it}$ với $t\in\R$ nào đó (vì $e^{it}$ giao hoán với $i$, và chỉ các phần tử dạng này giữ $i$ cố định). Như vậy $S^3$ là hợp rời của các đường tròn, mỗi đường tròn ứng với một điểm của $S^2$. Hai thớ bất kỳ <em>móc xích</em> với nhau đúng một lần.</p>
 
 <div class="widget" id="w-hopf">
@@ -526,7 +554,7 @@ Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển 
 </div>
 
 <!-- ===================================================== -->
-<h2 id="s5">5. Ứng dụng</h2>
+<h2 id="s5"><span class="num">5</span>Ứng dụng</h2>
 
 <h3 id="s5-1">5.1 Đồ hoạ máy tính, game và hoạt hình</h3>
 <p>Mọi game engine lớn (Unity, Unreal, Godot) và các phần mềm 3D (Blender, Maya) đều lưu hướng của đối tượng, camera và khớp xương dưới dạng quaternion. Lý do:</p>
@@ -549,7 +577,7 @@ Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển 
 <h3 id="s5-3">5.3 Robot và thị giác máy tính</h3>
 <p>Một chuyển động rắn (quay rồi tịnh tiến) được biểu diễn gọn bằng <strong>quaternion kép</strong> $\sigma=q+\varepsilon\,\frac12\vv t\,q$ với $\varepsilon^2=0$. Hợp các chuyển động trở thành tích quaternion kép, và có cả phiên bản SLERP cho chuyển động rắn (ScLERP), dùng trong động học robot, hiệu chuẩn tay–mắt, và "dual quaternion skinning" giúp khớp xương không bị "xẹp" như kỹ thuật pha trộn ma trận tuyến tính. Trong SLAM và hiệu chỉnh chùm tia (bundle adjustment), tư thế camera được tham số hoá bằng quaternion và tối ưu trên đa tạp $S^3$ qua ánh xạ mũ.</p>
 
-<h3 id="s5-4">5.4 Vật lý: spin và $\SU$</h3>
+<h3 id="s5-4" data-toc="5.4 Vật lý: spin và SU(2)">5.4 Vật lý: spin và $\SU$</h3>
 <p>Theo §2.6, $S^3\cong\SU$, và các phần tử $i,j,k$ ứng với $i_\C\sigma_3$, $i_\C\sigma_2$, $i_\C\sigma_1$ (theo biểu diễn $\rho$ ở trên), với $\sigma_1,\sigma_2,\sigma_3$ là các ma trận Pauli. Hạt có spin $\frac12$ (electron, proton) biến đổi theo $\SU$ chứ không theo $\SO$: quay electron $360^\circ$ làm hàm sóng đổi dấu, đúng như hiện tượng $q\to-q$ ở §3.4. Thí nghiệm giao thoa neutron những năm 1970 đã đo được trực tiếp dấu trừ này. Về lịch sử, Maxwell trình bày một phần lý thuyết điện từ bằng ký hiệu quaternion, trước khi Gibbs và Heaviside rút gọn thành giải tích vectơ hiện đại.</p>
 
 <h3 id="s5-5">5.5 Lý thuyết số: định lý bốn bình phương của Lagrange</h3>
@@ -609,7 +637,7 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 </table>
 
 <!-- ===================================================== -->
-<h2 id="s6">6. Bài tập</h2>
+<h2 id="s6"><span class="num">6</span>Bài tập</h2>
 
 <div class="box exo"><div class="box-title">Bài 1</div>
 <p>Tính $(1+i)(1+j)$ và $(1+j)(1+i)$. Kiểm tra rằng hiệu của chúng bằng $2\,(i\times j)$ (đồng nhất vectơ với quaternion thuần ảo).</p></div>
@@ -641,8 +669,25 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 <details class="solution"><summary>Lời giải</summary>
 <p>Ánh xạ $\vv v\mapsto p\vv vq^{-1}$ bảo toàn chuẩn, tuyến tính, và có định thức $+1$ (theo cùng lý luận liên thông như Bài 3). Toàn ánh: cho $A\in\mathrm{SO}(4)$, đặt $a=A(1)\in S^3$ và $B(\vv v)=\qc aA(\vv v)$. Khi đó $B\in\mathrm{SO}(4)$, $B(1)=1$, nên $B$ giữ phần bù trực giao $\Im\HH$ và hạn chế lên đó thuộc $\SO$. Theo Định lý 3.5, $B(\vv v)=q\vv v\qc q$ với $q\in S^3$ nào đó (đẳng thức cũng đúng với $\vv v=1$). Vậy $A(\vv v)=aq\vv v\qc q=p\vv vq^{-1}$ với $p=aq$. Hạt nhân: $p\vv vq^{-1}=\vv v$ với mọi $\vv v$; lấy $\vv v=1$ được $p=q$, rồi $q$ thuộc tâm nên $q=\pm1$. Do đó $\mathrm{SO}(4)\cong(S^3\times S^3)/\{\pm(1,1)\}$. <span class="qed">∎</span></p></details>
 
-<h3 id="tailieu">Tài liệu tham khảo</h3>
-<ul class="small">
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>$\HH$ có cơ sở $1,i,j,k$ với $i^2=j^2=k^2=ijk=-1$. Phép nhân kết hợp nhưng <b>không giao hoán</b>; mọi phần tử khác 0 đều có nghịch đảo $q^{-1}=\qc q/\abs{q}^2$.</li>
+<li>Quaternion đơn vị $q=\cos\frac\theta2+\vv u\sin\frac\theta2$ quay vectơ $\vv v$ một góc $\theta$ quanh trục $\vv u$ bằng công thức $\vv v\mapsto q\vv v\qc q$. Hợp hai phép quay là tích hai quaternion.</li>
+<li>$q$ và $-q$ cho cùng một phép quay: $S^3$ phủ kép $\SO$, và phải quay $720^\circ$ mới về đúng $q=1$.</li>
+<li>Giải tích: $\exp(\theta\vv u)=\cos\theta+\vv u\sin\theta$, phương trình $\dot q=\frac12\boldsymbol\omega q$ nối quaternion với vận tốc góc, và SLERP nội suy đều trên mặt cầu.</li>
+<li>Quaternion tránh khoá gimbal, gọn hơn ma trận, nên có mặt trong đồ hoạ, game, tàu vũ trụ, robot và vật lý spin.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../svd/index.html"><small>← Bài trước</small>Phân rã giá trị kỳ dị (SVD)</a>
+  <a href="../cycloid/index.html" style="text-align:right"><small>Đọc tiếp →</small>Đường cycloid</a>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
 <li>W. R. Hamilton, <em>Lectures on Quaternions</em>, 1853.</li>
 <li>J. H. Conway, D. A. Smith, <em>On Quaternions and Octonions</em>, A K Peters, 2003. (Số nguyên Hurwitz, Frobenius, Hurwitz.)</li>
 <li>K. Shoemake, “Animating rotation with quaternion curves”, SIGGRAPH 1985. (SLERP, SQUAD.)</li>
@@ -650,9 +695,13 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 <li>J. Solà, “Quaternion kinematics for the error-state Kalman filter”, arXiv:1711.02508, 2017.</li>
 <li>A. Sudbery, “Quaternionic analysis”, <em>Math. Proc. Cambridge Philos. Soc.</em> 85 (1979).</li>
 <li>G. Gentili, D. C. Struppa, “A new approach to Cullen-regular functions of a quaternionic variable”, <em>C. R. Acad. Sci. Paris</em>, 2006.</li>
-</ul>
+</ol>
 
-</main>
+<footer class="page">
+Các hình 3D vẽ bằng canvas 2D với phép chiếu phối cảnh tự viết (quat3d.js), kéo chuột để xoay góc nhìn. Mọi phép tính quaternion trong các mô phỏng dùng đúng các công thức trong bài.
+</footer>
+
+</div></main>
 </div>
 </body>
 </html>

@@ -1,7 +1,8 @@
 /* =========================================================
    Quaternion — script khung trang
-   - KaTeX (offline, ../assets/vendor/katex)
-   - Thanh trên + mục lục tự sinh + mở/đóng chứng minh
+   - Macro KaTeX riêng của bài, gộp vào MML.MACROS rồi gọi MML.init()
+     (mục lục, thanh tiến độ, render công thức dùng chung với các bài khác)
+   - Nút mở/đóng tất cả chứng minh
    - GTH.Plot: vẽ đồ thị 2D trên canvas (giống bộ Giải tích hàm)
    ========================================================= */
 (function () {
@@ -24,70 +25,16 @@
     "\\tr": "\\operatorname{tr}"
   };
 
-  var SECTIONS = [
-    ["#s1", "Mở đầu"], ["#s2", "Đại số"], ["#s3", "Phép quay"], ["#s4", "Giải tích"],
-    ["#s5", "Ứng dụng"], ["#s6", "Bài tập"]
-  ];
-
-  function renderMath(root) {
-    if (!window.renderMathInElement) return;
-    window.renderMathInElement(root || document.body, {
-      delimiters: [
-        { left: "$$", right: "$$", display: true },
-        { left: "\\[", right: "\\]", display: true },
-        { left: "$", right: "$", display: false },
-        { left: "\\(", right: "\\)", display: false }
-      ],
-      macros: MACROS, throwOnError: false, strict: false,
-      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
-      ignoredClasses: ["no-math"]
-    });
-  }
-
-  function buildTopbar() {
-    var bar = document.querySelector(".topbar");
-    if (!bar) return;
-    var html = '<a class="home" href="../index.html" title="Về trang chủ">← Trang chủ</a><a class="brand" href="#top">Quaternion</a><nav>';
-    SECTIONS.forEach(function (s) { html += '<a href="' + s[0] + '">' + s[1] + "</a>"; });
-    html += '</nav><span class="spacer"></span>';
-    if (document.querySelector("details.proof, details.solution")) {
-      html += '<button type="button" id="toggle-proofs">Mở tất cả chứng minh</button>';
-    }
-    bar.innerHTML = html;
+  /* Mở / đóng tất cả chứng minh (nút nằm trong khung "Đọc thế nào") */
+  function proofToggle() {
     var btn = document.getElementById("toggle-proofs");
-    if (btn) {
-      var open = false;
-      btn.addEventListener("click", function () {
-        open = !open;
-        document.querySelectorAll("details.proof, details.solution").forEach(function (d) { d.open = open; });
-        btn.textContent = open ? "Đóng tất cả chứng minh" : "Mở tất cả chứng minh";
-      });
-    }
-  }
-
-  function buildToc() {
-    var toc = document.querySelector(".toc"), main = document.querySelector("main");
-    if (!toc || !main) return;
-    var heads = main.querySelectorAll("h2, h3");
-    var ul = document.createElement("ul"), n = 0;
-    heads.forEach(function (h) {
-      if (!h.id) h.id = "h-" + (++n);
-      var li = document.createElement("li");
-      li.className = h.tagName === "H2" ? "l2" : "l3";
-      var a = document.createElement("a");
-      a.href = "#" + h.id;
-      a.textContent = (h.dataset.toc || h.textContent).replace(/\s+/g, " ").trim();
-      li.appendChild(a); ul.appendChild(li);
+    if (!btn) return;
+    var open = false;
+    btn.addEventListener("click", function () {
+      open = !open;
+      document.querySelectorAll("details.proof, details.solution").forEach(function (d) { d.open = open; });
+      btn.textContent = open ? "Đóng tất cả chứng minh" : "Mở tất cả chứng minh";
     });
-    toc.innerHTML = '<div class="toc-title">Nội dung</div>';
-    toc.appendChild(ul);
-    var links = Array.prototype.slice.call(toc.querySelectorAll("a"));
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id); });
-      });
-    }, { rootMargin: "-60px 0px -75% 0px" });
-    heads.forEach(function (h) { obs.observe(h); });
   }
 
   function openFromHash() {
@@ -179,10 +126,10 @@
   }
   function fmt(v) { return Math.abs(v) < 1e-9 ? "0" : (+v.toFixed(3)).toString(); }
 
-  window.GTH = { Plot: Plot, renderMath: renderMath, palette: ["#2a78d6", "#e0782b", "#2fa36b", "#8b5cf6", "#c0392b", "#0f766e"] };
+  window.GTH = { Plot: Plot, renderMath: function (root) { MML.renderMath(root); }, palette: ["#2a78d6", "#e0782b", "#2fa36b", "#8b5cf6", "#c0392b", "#0f766e"] };
 
   document.addEventListener("DOMContentLoaded", function () {
-    buildTopbar(); buildToc(); renderMath(document.body); openFromHash();
+    Object.assign(MML.MACROS, MACROS); MML.init(); proofToggle(); openFromHash();
   });
   window.addEventListener("hashchange", openFromHash);
 })();

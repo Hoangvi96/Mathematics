@@ -143,7 +143,7 @@
 
 <footer class="page">
 Mọi mô phỏng chạy trực tiếp trong trình duyệt, không cần cài đặt. Công thức hiển thị bằng KaTeX (kèm sẵn trong <code>assets/</code>, đọc được cả khi offline).
-Trang dùng Google Analytics để đếm lượt đọc, không có quảng cáo. <a href="#" onclick="window.MMLConsent ? MMLConsent.ask() : 0; return false">Thay đổi lựa chọn cookie</a>.
+Trang dùng Google Analytics để đếm lượt đọc, không có quảng cáo. <a href="#" id="ga-optout" onclick="if (window.MMLConsent) { MMLConsent.optOut(); this.textContent = 'Đã tắt, trình duyệt này sẽ không được đếm nữa'; } return false">Không muốn được đếm</a>.
 </footer>
 
 </div></main>

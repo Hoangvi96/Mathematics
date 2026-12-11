@@ -1,56 +1,129 @@
 /* =========================================================
-   Quaternion — bổ sung cho gth.css (theme sáng)
+   Quaternion — style riêng của bài (bổ sung cho mml.css)
+   Khung trang (mục lục, tiêu đề, callout, widget) dùng chung mml.css.
+   File này chỉ giữ các thành phần riêng: hộp Định nghĩa / Định lý /
+   Ví dụ / Nhận xét / Bài tập, chứng minh thu gọn, bảng nhân,
+   các chi tiết của hình 3D.
    ========================================================= */
 :root {
+  /* tên biến cũ mà quat3d.js / widgets.js / GTH.Plot còn dùng → trỏ về biến chung */
+  --surface: var(--paper);
+  --text: var(--ink);
+  --border: #e3e0d8;
+  --accent-soft: #e8f1fc;
+  --font-ui: var(--font);
+  --font-mono: var(--mono);
+
+  /* màu từng loại hộp (theme Tối / Elegant ghi đè trong themes.css) */
+  --def: #2a78d6;  --def-bg: #eef5fd;   /* Định nghĩa */
+  --thm: #8b5cf6;  --thm-bg: #f4f0fe;   /* Định lý, Mệnh đề, Bổ đề, Hệ quả */
+  --ex:  #2fa36b;  --ex-bg:  #edf8f2;   /* Ví dụ */
+  --rem: #e0782b;  --rem-bg: #fdf3ea;   /* Nhận xét */
+  --extra: #c0392b; --extra-bg: #fdf0ee;
+  --exo: #0f766e;  --exo-bg: #ecf7f6;   /* Bài tập */
+
   --qw: #5b6470;   /* thành phần w (vô hướng) */
   --qx: #d9483b;   /* trục x / thành phần i */
   --qy: #2fa36b;   /* trục y / thành phần j */
   --qz: #2a78d6;   /* trục z / thành phần k */
 }
 
-.topbar nav a { color: var(--muted); }
-.topbar nav a:hover { color: var(--accent); }
+h2, h3, .box, details { scroll-margin-top: 24px; }
 
-/* Hai canvas cạnh nhau */
+/* ---------- hộp định nghĩa / định lý / ... ---------- */
+.box {
+  margin: 20px 0; padding: 14px 18px; border-radius: 8px;
+  border-left: 4px solid var(--c); background: var(--bg-c);
+}
+.box > .box-title { font-weight: 700; color: var(--c); font-size: 15px; margin-bottom: 4px; }
+.box > .box-title .name { font-weight: 600; color: var(--ink); }
+.box > p:first-of-type { margin-top: 4px; }
+.box > p:last-child { margin-bottom: 4px; }
+.def  { --c: var(--def); --bg-c: var(--def-bg); }
+.thm, .prop, .lem, .cor { --c: var(--thm); --bg-c: var(--thm-bg); }
+.ex   { --c: var(--ex);  --bg-c: var(--ex-bg); }
+.rem  { --c: var(--rem); --bg-c: var(--rem-bg); }
+.exo  { --c: var(--exo); --bg-c: var(--exo-bg); }
+
+.legend-boxes { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.legend-boxes span { padding: 2px 10px; border-radius: 4px; border-left: 3px solid var(--c); background: var(--bg-c); }
+
+/* ---------- chứng minh / lời giải thu gọn, gắn ngay dưới hộp ---------- */
+details.proof, details.solution {
+  margin: -8px 0 20px; padding: 0 18px; border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 8px 8px; background: var(--paper);
+}
+details.proof > summary, details.solution > summary { padding: 8px 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+details.proof[open] > summary, details.solution[open] > summary { border-bottom: 1px dashed var(--border); margin-bottom: 8px; }
+details.proof[open], details.solution[open] { padding-bottom: 2px; }
+details.solution { border-color: var(--exo); border-top: 1px solid var(--exo); margin-top: 0; border-radius: 8px; }
+.qed { float: right; color: var(--muted); }
+.step { font-weight: 600; font-size: 14.5px; color: var(--accent); }
+
+/* khung "Trực giác" trong bài */
+.callout.intuition { display: block; border: 0; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 4px 8px 8px 4px; }
+.intuition-badge { background: var(--accent); color: #fff; }
+
+/* ---------- bảng ---------- */
+main table:not(.t) { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15.5px; }
+main table:not(.t) th, main table:not(.t) td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+main table:not(.t) th { background: var(--paper); font-size: 14px; }
+table.mul { width: auto !important; margin: 16px auto !important; text-align: center; }
+table.mul th, table.mul td { text-align: center !important; min-width: 56px; padding: 6px 12px; }
+table.mul td.neg { color: var(--extra); }
+table.mul th.corner { background: var(--accent-soft); }
+
+/* ---------- widget: giữ bố cục cũ của các hình 3D ---------- */
+.widget { font-size: 14px; }
+.widget .w-title { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.widget .w-title::before { content: "▶ "; color: var(--accent); font-size: 12px; vertical-align: 2px; }
+.widget .w-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 10px; }
+.widget canvas { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--bg); }
+.widget .controls { gap: 14px 22px; margin-top: 10px; }
+.widget label { display: flex; align-items: center; gap: 8px; }
+.widget label input[type=range] { width: 170px; }
+.widget .readout { display: inline-block; min-height: 0; margin: 0; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--ink); background: var(--bg); padding: 2px 8px; border-radius: 4px; }
+.widget .readout.block { display: block; white-space: pre; overflow-x: auto; padding: 8px 10px; line-height: 1.55; margin-top: 10px; font-family: var(--mono); font-size: 12.5px; }
+.widget .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; color: var(--muted); }
+.widget .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 5px; vertical-align: 3px; background: var(--sw); }
+.widget canvas.drag { cursor: grab; touch-action: pan-y; user-select: none; }
+.widget canvas.drag:active { cursor: grabbing; }
+.widget button {
+  font: inherit; font-size: 13.5px; border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+  border-radius: 6px; padding: 4px 12px; cursor: pointer;
+}
+.widget button:hover { border-color: var(--accent); color: var(--accent); }
+.widget button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.widget .warn { color: var(--extra); font-weight: 700; }
+.widget .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.widget select { font: inherit; font-size: 13.5px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); }
+.widget .qin { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.widget .qin input { width: 58px; font: inherit; font-size: 13.5px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--ink); font-variant-numeric: tabular-nums; }
+.widget .qin .lab { width: 18px; font-weight: 700; }
+
+/* hai canvas cạnh nhau */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .split > div { min-width: 0; }
 .split .cap { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; }
 @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
 
-.widget canvas.drag { cursor: grab; touch-action: pan-y; user-select: none; }
-.widget canvas.drag:active { cursor: grabbing; }
-.widget button {
-  font: inherit; font-size: 13.5px; border: 1px solid var(--border); background: var(--bg); color: var(--text);
-  border-radius: 6px; padding: 4px 12px; cursor: pointer;
-}
-.widget button:hover { border-color: var(--accent); color: var(--accent); }
-.widget button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.widget .readout.block { display: block; white-space: pre; overflow-x: auto; padding: 8px 10px; line-height: 1.55; margin-top: 10px; font-family: var(--font-mono); font-size: 12.5px; }
-.widget .warn { color: var(--extra); font-weight: 700; }
-.widget .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-.widget select { font: inherit; font-size: 13.5px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
-.widget .qin { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.widget .qin input { width: 58px; font: inherit; font-size: 13.5px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 5px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
-.widget .qin .lab { width: 18px; font-weight: 700; }
-
-/* Bảng nhân */
-table.mul { width: auto; margin: 16px auto; font-family: var(--font-ui); text-align: center; }
-table.mul th, table.mul td { text-align: center; min-width: 56px; padding: 6px 12px; }
-table.mul td.neg { color: var(--extra); }
-table.mul th.corner { background: var(--accent-soft); }
-
-/* Mã nguồn */
-pre.code {
-  background: #f6f5f1; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px;
-  overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.55;
-}
+/* ---------- mã nguồn sáng (khác khối code tối của mml.css) ---------- */
+pre.code { background: #f6f5f1; color: var(--ink); border: 1px solid var(--border); font-size: 13px; line-height: 1.55; }
 pre.code .c { color: #8a8f98; font-style: italic; }
 pre.code .k { color: #8b5cf6; }
 
-/* Hình SVG tĩnh */
+/* ---------- hình SVG tĩnh ---------- */
 figure.fig { margin: 22px 0; text-align: center; }
 figure.fig svg { max-width: 100%; height: auto; }
-figure.fig figcaption { font-family: var(--font-ui); font-size: 13px; color: var(--muted); margin-top: 6px; }
+figure.fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
 .cx { color: var(--qx); font-weight: 600; } .cy { color: var(--qy); font-weight: 600; } .cz { color: var(--qz); font-weight: 600; }
-.small { font-size: 14.5px; }
+
+@media print { details.proof, details.solution { display: block; } }
+
+/* ---------- link bài trước / đọc tiếp (giống fourier.css) ---------- */
+.next { display: flex; gap: 12px; margin: 40px 0 0; flex-wrap: wrap; }
+.next a { flex: 1 1 240px; border: 1px solid var(--faint); border-radius: 12px; padding: 12px 16px; background: var(--paper);
+  text-decoration: none; color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
+.next a small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+.next a:hover { border-color: var(--accent); }
