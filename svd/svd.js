@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bindRange("w4-k", v => v, v => { K = v; render(); });
     btnGroup("#w-img [data-im]", "im", v => { kind = v; compute(); });
     $("#w4-noise").addEventListener("change", e => { noisy = e.target.checked; compute(); });
-    addEventListener("resize", () => { [cO, cR, ...layerC].forEach(c => c.resize()); render(); });
+    let rW = innerWidth; addEventListener("resize", e => { if (e.isTrusted && innerWidth === rW) return; rW = innerWidth; [cO, cR, ...layerC].forEach(c => c.resize()); render(); });
     compute();
     // đồ thị giá trị kỳ dị (thang log)
     const sv = $("#sv-cv"), SC = makeCanvas(sv);
@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const pts = () => { const c = Math.cos(ang * PI / 180), s = Math.sin(ang * PI / 180), sx = 1.25, sy = 1.25 * flat;
       return Z.map(([a, b]) => [0.4 + c * a * sx - s * b * sy, -0.2 + s * a * sx + c * b * sy]).concat(extra); };
     cv.style.cursor = "crosshair";
-    cv.addEventListener("pointerdown", e => { const r = cv.getBoundingClientRect(), pl = plane(C, { x: 0, y: 0, w: C.w, h: C.h }, R());
+    MML.onTap(cv, e => { const r = cv.getBoundingClientRect(), pl = plane(C, { x: 0, y: 0, w: C.w, h: C.h }, R());
       extra.push([(e.clientX - r.left - pl.cx) / pl.s, -(e.clientY - r.top - pl.cy) / pl.s]); });
     register(cv, { resize() { C.resize(); }, step(dt) {
       pf += ((proj ? 1 : 0) - pf) * Math.min(1, dt * 5);

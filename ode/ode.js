@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     btnGroup("#w-field [data-ode]", "ode", setKey);
     $("w1-clear").addEventListener("click", () => { sols = []; last = null; draw(); });
-    cv.addEventListener("pointerdown", e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    MML.onTap(cv, e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
       if (px < A.L || px > A.L + A.W || py < A.T || py > A.T + A.H) return;
       last = [A.invX(px), A.invY(py)]; sols.push(solve(...last)); if (sols.length > 14) sols.shift(); draw(); });
     register(cv, { resize: () => { C.resize(); draw(); }, step() {} });

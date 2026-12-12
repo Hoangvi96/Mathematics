@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const approach = (cur, goal, dt, k = 7) => cur + (goal - cur) * (1 - Math.exp(-k * dt));
   // kéo thả bằng pointer events, toạ độ theo CSS px của canvas
   function drag(cv, { down, move, up }) {
-    let on = false;
+    let on = false; MML.grabTouch(cv);
     const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     cv.addEventListener("pointerdown", e => { const [x, y] = xy(e); if (down(x, y) !== false) { on = true; cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
     cv.addEventListener("pointermove", e => { if (on) { const [x, y] = xy(e); move(x, y); } });

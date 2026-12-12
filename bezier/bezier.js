@@ -49,9 +49,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   // kéo điểm: getPts() trả về [{p, map}] ; onDrag(index, [x, y])
   function draggable(cv, getPts, onDrag, onEnd) {
-    cv.classList.add("touch-draw"); let idx = -1;
+    MML.grabTouch(cv); let idx = -1;
     const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.addEventListener("pointerdown", e => { const [px, py] = pos(e), list = getPts(); let best = 22;
+    cv.addEventListener("pointerdown", e => { const [px, py] = pos(e), list = getPts(); let best = e.pointerType === "touch" ? 34 : 22;
       idx = -1; list.forEach((it, i) => { const d = Math.hypot(it.map.X(it.p[0]) - px, it.map.Y(it.p[1]) - py); if (d < best) { best = d; idx = i; } });
       if (idx >= 0) { cv.setPointerCapture(e.pointerId); e.preventDefault(); } });
     cv.addEventListener("pointermove", e => { const [px, py] = pos(e);

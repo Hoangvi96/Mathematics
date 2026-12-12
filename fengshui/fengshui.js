@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let k = 0, rel = "both", sel = 0, kt = 0; const nodes = [];
     bindRange("w3-k", v => v < 0.01 ? "h ↦ h" : v > 0.99 ? "h ↦ 2h" : v.toFixed(2).replace(".", ","), v => { kt = v; });
     btnGroup("#w-wuxing [data-rel]", "rel", v => { rel = v; });
-    cv.addEventListener("pointerdown", e => { const [x, y] = pos(cv, e); nodes.forEach((n, i) => { if (Math.hypot(n[0] - x, n[1] - y) < 30) sel = i; }); });
+    MML.onTap(cv, e => { const [x, y] = pos(cv, e); nodes.forEach((n, i) => { if (Math.hypot(n[0] - x, n[1] - y) < 30) sel = i; }); });
     function draw() {
       const { w, h } = C; ctx.clearRect(0, 0, w, h);
       const nar = w < 560, cx = nar ? w / 2 : w * 0.36, cy = h / 2 + 6, R = Math.min(h * 0.38, nar ? w * 0.36 : w * 0.26), HC = hanhCol();
@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let sub = "4", sel = 6; const P = [];
     btnGroup("#w-z12 [data-sub]", "sub", v => { sub = v; draw(); });
     const TAMHOP = ["Thuỷ", "Kim", "Hoả", "Mộc"];
-    cv.addEventListener("pointerdown", e => { const [x, y] = pos(cv, e); P.forEach((q, i) => { if (Math.hypot(q[0] - x, q[1] - y) < 24) { sel = i; draw(); } }); });
+    MML.onTap(cv, e => { const [x, y] = pos(cv, e); P.forEach((q, i) => { if (Math.hypot(q[0] - x, q[1] - y) < 24) { sel = i; draw(); } }); });
     function draw() {
       const { w, h } = C; ctx.clearRect(0, 0, w, h);
       const nar = w < 560, R = nar ? Math.min(w * 0.38, 135) : Math.min(h * 0.4, w * 0.24), cx = nar ? w / 2 : w * 0.3, cy = nar ? R + 34 : h / 2;
@@ -347,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("w7-hu").addEventListener("click", () => set([v[1], v[2], v[3], v[2], v[3], v[4]], "hỗ quái: (v₂, v₃, v₄, v₃, v₄, v₅)"));
     $("w7-pair").addEventListener("click", () => { const n = hexInfo(v).n, m = n % 2 ? n + 1 : n - 1; set([...byKW[m]], `quẻ cặp với số ${n} trong thứ tự Văn Vương`); });
     $("w7-rand").addEventListener("click", () => set(v.map(() => Math.random() < 0.5 ? 1 : 0), "quẻ ngẫu nhiên"));
-    cv.addEventListener("pointerdown", e => { const [x, y] = pos(cv, e);
+    MML.onTap(cv, e => { const [x, y] = pos(cv, e);
       hitL.forEach(([x0, y0, x1, y1], i) => { if (x >= x0 && x <= x1 && y >= y0 && y <= y1) { const nv = [...v]; nv[i] ^= 1; set(nv, `hào ${i + 1} động: cộng e${"₁₂₃₄₅₆"[i]}`); } });
       hitN.forEach(([x0, y0, x1, y1, i]) => { if (x >= x0 && x <= x1 && y >= y0 && y <= y1) { const nv = [...v]; nv[i] ^= 1; set(nv, `chuyển sang quẻ hàng xóm: hào ${i + 1} động`); } }); });
     function update() {

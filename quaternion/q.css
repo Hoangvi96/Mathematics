@@ -127,3 +127,8 @@ figure.fig figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
   text-decoration: none; color: var(--ink); box-shadow: var(--shadow); font-weight: 600; }
 .next a small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
 .next a:hover { border-color: var(--accent); }
+@media (max-width: 560px) {
+  main table:not(.t):not(.mul) { font-size: 14px; }
+  main table:not(.t):not(.mul) th, main table:not(.t):not(.mul) td { padding: 5px 7px; }
+  main table:not(.t) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

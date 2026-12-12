@@ -42,7 +42,7 @@ const FX = (() => {
     if (!started) { started = true; requestAnimationFrame(loop); }
     return d;
   }
-  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => demos.forEach(d => d.resize && d.resize()), 120); });
+  let rT, rW = innerWidth; addEventListener("resize", e => { if (e.isTrusted && innerWidth === rW) return; rW = innerWidth; clearTimeout(rT); rT = setTimeout(() => demos.forEach(d => d.resize && d.resize()), 120); });
 
   /* ---------- vẽ ---------- */
   function arrow(ctx, x, y, dx, dy, col, lw = 1.5, head = 6) {

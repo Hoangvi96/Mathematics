@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function bindInputs(root, fn) {
     root.querySelectorAll("input, select").forEach(function (el) { el.addEventListener("input", fn); el.addEventListener("change", fn); });
   }
-  function onResize(fn) { var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fn, 80); }); }
+  function onResize(fn) { var t, w = innerWidth; window.addEventListener("resize", function (e) { if (e.isTrusted && innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(fn, 80); }); }
   function matStr(M) {
     return M.map(function (r, i) {
       return (i === 0 ? "⎡" : i === 2 ? "⎣" : "⎢") + r.map(function (x) { return f3(x); }).join("  ") + (i === 0 ? " ⎤" : i === 2 ? " ⎦" : " ⎥");

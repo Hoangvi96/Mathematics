@@ -33,7 +33,7 @@ body {
 /* ---------- layout ---------- */
 .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
 .toc {
-  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
   padding: 28px 18px 28px 24px; border-right: 1px solid var(--faint); font-size: 14px;
 }
 .toc .back { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 18px; font-size: 13px; }
@@ -53,9 +53,31 @@ main { padding: 40px 56px 120px; min-width: 0; }
 
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; }
-  .toc { display: none; }
-  main { padding: 24px 18px 80px; }
+  main { padding: 24px 18px 96px; }
 }
+
+/* ---------- mục lục dạng ngăn kéo trên iPad dọc và điện thoại (nút do mml.js tạo) ---------- */
+.toc-fab, .toc-scrim { display: none; }
+@media (max-width: 980px) {
+  .toc { position: fixed; top: 0; bottom: 0; left: 0; z-index: 70; height: auto; width: min(330px, 86vw);
+    background: var(--bg); border-right: 1px solid var(--line); box-shadow: 0 0 40px rgba(0,0,0,.18);
+    padding: 22px 16px calc(28px + env(safe-area-inset-bottom)) 20px; font-size: 15px;
+    transform: translateX(-104%); visibility: hidden; transition: transform .26s ease, visibility 0s linear .26s; }
+  body.toc-open .toc { transform: none; visibility: visible; transition: transform .26s ease; }
+  .toc li a { padding: 8px 10px; }
+  .toc li.sub a { font-size: 14px; }
+  .toc .back { padding: 4px 0; }
+  .toc-scrim { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(0,0,0,.3);
+    opacity: 0; pointer-events: none; transition: opacity .26s; }
+  body.toc-open .toc-scrim { opacity: 1; pointer-events: auto; }
+  body.toc-open { overflow: hidden; }
+  .toc-fab { display: inline-flex; align-items: center; gap: 7px; position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 40;
+    max-width: calc(100vw - 28px); padding: 9px 16px; border-radius: 99px; font: 600 14px var(--font); cursor: pointer;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .toc-fab .cur { font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+  body.has-toc-fab .home-fab { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .toc, .toc-scrim { transition: none !important; } }
 
 /* ---------- typography ---------- */
 .hero { margin-bottom: 36px; }
@@ -145,7 +167,9 @@ input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 
 .stat { font-family: var(--mono); font-size: 13.5px; }
 .readout { font-size: 14px; background: #f8f7f3; border-radius: 10px; padding: 10px 14px; margin-top: 10px; min-height: 44px; }
 .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: start; }
-@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } .widget { margin: 24px 0; } .ctrl-grid { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .widget { margin: 24px -8px; } }
+@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } .ctrl-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .widget { padding: 14px 12px 16px; } }
 
 /* ---------- figure ---------- */
 figure { margin: 24px 0; }
@@ -223,7 +247,7 @@ ol.refs a { word-break: break-word; }
 .rail { display: none; }
 @media (min-width: 1480px) {
   .layout.has-rail { grid-template-columns: 260px minmax(0, 1fr) 236px; max-width: 1560px; }
-  .rail { display: block; position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: thin;
+  .rail { display: block; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; scrollbar-width: thin;
     padding: 28px 18px 28px 16px; border-left: 1px solid var(--faint); font-size: 13px;
     opacity: .85; transition: opacity .25s; }
   .rail:hover, .rail:focus-within { opacity: 1; }
@@ -241,3 +265,18 @@ ol.refs a { word-break: break-word; }
   .rail-home:hover { color: var(--accent); }
 }
 @media print { .rail { display: none !important; } }
+
+/* ---------- màn hình cảm ứng: chạm nhanh, mục tiêu chạm lớn hơn ---------- */
+button, .btn, a, select, summary, label, input, canvas { -webkit-tap-highlight-color: transparent; }
+button, .btn, select, summary, input[type=range], canvas { touch-action: manipulation; }
+.btn:active, .theme-switch button:active, .toc-fab:active { transform: scale(.97); }
+canvas.tap { cursor: pointer; }
+@media (pointer: coarse) {
+  input[type=range] { height: 34px; }
+  input[type=range]::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -11px; }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; }
+  .btn { min-height: 40px; padding: 8px 14px; }
+  select { min-height: 40px; }
+  .theme-switch button { padding: 8px 12px; }
+  .theme-switch.in-toc button { padding: 7px 10px; font-size: 13px; }
+}

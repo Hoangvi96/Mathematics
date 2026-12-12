@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     d.visible = false; demos.push(d);
     new IntersectionObserver(es => es.forEach(e => d.visible = e.isIntersecting), { rootMargin: "120px" }).observe(el);
   }
-  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => demos.forEach(d => d.resize && d.resize()), 120); });
+  let rT, rW = innerWidth; addEventListener("resize", e => { if (e.isTrusted && innerWidth === rW) return; rW = innerWidth; clearTimeout(rT); rT = setTimeout(() => demos.forEach(d => d.resize && d.resize()), 120); });
   function arrow(ctx, x, y, dx, dy, col, lw = 1.5, head = 5) {
     const L = Math.hypot(dx, dy); if (L < 0.8) return;
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw;
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
         d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = 255; }
       octx.putImageData(img, 0, 0); dirty = false; }
     const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    cv.classList.add("touch-draw");
+    MML.grabTouch(cv);
     cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); let bd = 60; drag = null;
       for (const b of B) { const d = Math.hypot(x - b.x * C.w, y - b.y * C.h); if (d < bd) { bd = d; drag = b; } } if (drag) cv.setPointerCapture(e.pointerId); });
     cv.addEventListener("pointermove", e => { const [x, y] = pos(e); cv.style.cursor = B.some(b => Math.hypot(x - b.x * C.w, y - b.y * C.h) < 40) ? "grab" : "default";

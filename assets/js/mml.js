@@ -51,18 +51,51 @@ const MML = (() => {
       `<li class="${h.tagName === "H3" ? "sub" : ""}"><a href="#${h.id}">${h.dataset.toc || label(h)}</a></li>`).join("");
     const links = [...nav.querySelectorAll("a")];
     const bar = document.querySelector(".progress");
+    // màn hình hẹp: mục lục thành ngăn kéo, mở bằng nút nổi ở góc dưới trái
+    const toc = nav.closest(".toc"), fab = document.createElement("button"), scrim = document.createElement("div");
+    fab.type = "button"; fab.className = "toc-fab"; fab.setAttribute("aria-expanded", "false");
+    fab.innerHTML = '<span aria-hidden="true">☰</span> Mục lục<span class="cur"></span>';
+    scrim.className = "toc-scrim"; document.body.append(fab, scrim); document.body.classList.add("has-toc-fab");
+    const curEl = fab.querySelector(".cur");
+    const open = v => { document.body.classList.toggle("toc-open", v); fab.setAttribute("aria-expanded", v);
+      if (v) { const a = nav.querySelector("a.active"); if (a) toc.scrollTop = a.offsetTop - toc.clientHeight / 3; } };
+    fab.addEventListener("click", () => open(!document.body.classList.contains("toc-open")));
+    scrim.addEventListener("click", () => open(false));
+    toc.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
+    addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
+    let lastCur = null, lastReached = null, ticking = false;
     const onScroll = () => {
+      ticking = false;
       let cur = heads[0];
       for (const h of heads) if (h.getBoundingClientRect().top < 120) cur = h;
-      links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
+      const reached = cur.getBoundingClientRect().top < 120;
+      if (cur !== lastCur || reached !== lastReached) { lastCur = cur; lastReached = reached;
+        links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
+        const h2 = cur.tagName === "H2" ? cur : heads.slice(0, heads.indexOf(cur) + 1).reverse().find(h => h.tagName === "H2");
+        const num = h2 && h2.querySelector(".num"); curEl.textContent = num && reached ? " · " + num.textContent.replace(/\.$/, "") : ""; }
       if (bar) {
         const max = document.documentElement.scrollHeight - innerHeight;
         bar.style.width = (100 * scrollY / Math.max(1, max)) + "%";
       }
     };
-    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     onScroll();
   }
+
+  /* ---------- canvas kéo-thả trên màn hình cảm ứng ----------
+     Vuốt trên canvas vẫn cuộn trang; chỉ khi ngón tay chạm trúng một điểm kéo được
+     (widget gọi setPointerCapture trong pointerdown) thì mới chặn cuộn để kéo. */
+  function grabTouch(cv) {
+    cv.classList.remove("touch-draw"); let grab = false;
+    const cap = cv.setPointerCapture.bind(cv);
+    cv.setPointerCapture = id => { grab = true; try { cap(id); } catch (e) {} };
+    const end = () => { grab = false; };
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    const stop = e => { if (grab && e.cancelable) e.preventDefault(); };
+    cv.addEventListener("touchstart", stop, { passive: false }); cv.addEventListener("touchmove", stop, { passive: false });
+  }
+  /* chạm để chọn: dùng "click" để một cú vuốt cuộn trang không bị tính là chạm */
+  function onTap(cv, fn) { cv.classList.remove("touch-draw"); cv.classList.add("tap"); cv.addEventListener("click", fn); }
 
   /* ---------- liên kết ký hiệu ---------- */
   function linkSymbols() {
@@ -194,5 +227,5 @@ const MML = (() => {
   }
 
   function init() { renderMath(); buildTOC(); linkSymbols(); copyButtons(); }
-  return { COLORS, MACROS, renderMath, tex, init, Plot, npdf, npdf2, randn, seeded, linspace, fmt, mix };
+  return { COLORS, MACROS, renderMath, tex, init, grabTouch, onTap, Plot, npdf, npdf2, randn, seeded, linspace, fmt, mix };
 })();
