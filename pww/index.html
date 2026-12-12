@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="pww" data-page="pww">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Chứng minh không dùng lời: hãy nhìn!">
+<meta property="og:description" content="Tổng các số lẻ, số tam giác, định lý Pythagoras, bất đẳng thức Cauchy, chuỗi vô hạn, tổng lập phương, diện tích hình tròn và arctan 1/2 + arctan 1/3 = π/4, mỗi định lý một hình động. Và một hình vẽ nói dối: tam giác bị mất một ô.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/pww/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/pww.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chứng minh không dùng lời: hãy nhìn!">
+<meta name="twitter:card" content="summary_large_image">
+<title>Chứng minh không dùng lời: hãy nhìn!</title>
+<meta name="description" content="Chứng minh không dùng lời (proofs without words) bằng hình động: tổng các số lẻ bằng n², số tam giác, định lý Pythagoras bằng cách ghép hình, bất đẳng thức AM–GM, chuỗi 1/4 + 1/16 + … = 1/3, định lý Nicomachus về tổng lập phương, diện tích hình tròn, arctan 1/2 + arctan 1/3 = π/4, và nghịch lý tam giác bị mất một ô.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="pww.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="pww.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../diffgeo/index.html">Bài liên quan: Hình học vi phân →</a>
+  <h4>Chứng minh không dùng lời</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán học · Hình học · Số học</p>
+  <h1>Chứng minh không dùng lời: hãy nhìn!</h1>
+  <p class="lead">Khoảng năm 1150, nhà toán học Ấn Độ Bhāskara II vẽ một hình vuông chia thành bốn tam giác và một hình vuông nhỏ, rồi bên dưới chỉ viết đúng một chữ: "Hãy nhìn!". Đó là toàn bộ chứng minh định lý Pythagoras của ông. Bài này gom lại những chứng minh như thế, nơi một hình vẽ khéo léo thay cho cả trang biến đổi đại số. Mỗi hình đều chuyển động được, để bạn thấy các mảnh ghép di chuyển ra sao. Và ở cuối bài là một hình vẽ nói dối, để nhớ rằng mắt cũng có thể bị lừa.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="pww" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Bốn tam giác vuông trượt trong một hình vuông cạnh a + b. Phần còn trống lúc là hình vuông c², lúc là hai hình vuông a² và b². Diện tích trống không đổi, nên c² = a² + b².</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Đếm một thứ theo hai cách</span><span class="arr">→</span>
+    <span class="box">Cắt và ghép lại, diện tích không đổi</span><span class="arr">→</span>
+    <span class="box">Hình vẽ cho một trường hợp, quy luật cho mọi n</span><span class="arr">→</span>
+    <span class="box">Nhưng mắt có thể bị lừa: hình phải đúng tuyệt đối</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-a">cạnh a</span> ·
+<span class="sym sym-b">cạnh b</span> ·
+<span class="sym sym-c">cạnh c</span> ·
+<span class="sym sym-n">số n</span>.
+Mỗi hình có nút <b>Phát</b> và thanh <b>tua</b>: kéo thanh tua để dừng ở bất kỳ bước nào.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> diện tích hình chữ nhật và tam giác, định nghĩa tổng $1+2+\cdots+\cn$. Mục 8 cần biết hàm $\arctan$. Không cần gì hơn: đó chính là điểm hay của những chứng minh này.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Tổng các số lẻ</h2>
+
+<p>Cộng các số lẻ liên tiếp từ 1: $1$, $1+3=4$, $1+3+5=9$, $1+3+5+7=16$. Kết quả luôn là một số chính phương. Bằng đại số, ta chứng minh bằng quy nạp:</p>
+<div class="eq"><span class="tag">tổng các số lẻ</span>
+$$1+3+5+\cdots+(2\cn-1)=\cn^2.$$
+</div>
+<p>Bằng hình, chỉ cần nhìn một hình vuông $\cn\times\cn$ ô và chia nó thành các lớp hình chữ L. Lớp thứ $k$ bao quanh hình vuông $(k-1)\times(k-1)$ để thành hình vuông $k\times k$, nên nó có $k^2-(k-1)^2=2k-1$ ô: đúng số lẻ thứ $k$.</p>
+
+<div class="widget" id="w-odd">
+  <div class="widget-head"><span class="widget-title">Các lớp chữ L</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Mỗi màu là một lớp chữ L. Các lớp lần lượt được thêm vào, và sau mỗi lớp hình vẫn là một hình vuông. Đổi $\cn$ để thấy quy luật không phụ thuộc vào kích thước.</p>
+  <canvas id="odd-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w1-n" min="1" max="12" step="1" value="6"><output id="w1-n-out"></output></label>
+    <label class="lab">tua <input type="range" id="w1-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w1-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Số tam giác và cậu bé Gauss</h2>
+
+<p>Chuyện kể rằng khi Gauss còn học tiểu học, thầy giáo bắt cả lớp cộng các số từ 1 đến 100 để có thời gian nghỉ. Gauss viết ngay kết quả 5050. Câu chuyện có lẽ đã được thêm thắt qua nhiều đời kể lại, nhưng ý tưởng của cậu bé thì có thật và rất đẹp: viết tổng hai lần, một lần xuôi và một lần ngược, rồi cộng từng cặp. Mỗi cặp đều bằng $101$, có $100$ cặp, nên tổng gấp đôi là $100\times101$.</p>
+<p>Hình vẽ của ý tưởng đó: xếp $1,2,\ldots,\cn$ ô thành một bậc thang. Lấy một bậc thang thứ hai, xoay ngược và ghép vào. Hai bậc thang lấp kín hình chữ nhật $\cn\times(\cn+1)$:</p>
+<div class="eq"><span class="tag">số tam giác</span>
+$$1+2+\cdots+\cn=\frac{\cn(\cn+1)}{2}.$$
+</div>
+
+<div class="widget" id="w-tri">
+  <div class="widget-head"><span class="widget-title">Hai bậc thang thành một hình chữ nhật</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Bậc thang thứ hai xoay nửa vòng rồi trượt vào chỗ trống của bậc thang thứ nhất.</p>
+  <canvas id="tri-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w2-n" min="1" max="12" step="1" value="6"><output id="w2-n-out"></output></label>
+    <label class="lab">tua <input type="range" id="w2-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w2-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Định lý Pythagoras</h2>
+
+<p>Định lý Pythagoras có lẽ là định lý có nhiều cách chứng minh nhất: cuốn sách của Elisha Loomis, trong lần tái bản năm 1940, gom được 367 cách. Cách dưới đây có lẽ là ngắn nhất.</p>
+<p>Lấy một hình vuông cạnh $\ca+\cb$ và bốn tam giác vuông có hai cạnh góc vuông $\ca,\cb$, cạnh huyền $\cc$. Xếp bốn tam giác vào bốn góc theo kiểu thứ nhất, phần còn trống là một hình vuông nghiêng cạnh $\cc$. Xếp lại theo kiểu thứ hai, phần còn trống là hai hình vuông cạnh $\ca$ và $\cb$. Hình vuông lớn và bốn tam giác không đổi, nên phần trống cũng không đổi:</p>
+<div class="eq"><span class="tag">Pythagoras</span>
+$$\cc^2=\ca^2+\cb^2.$$
+</div>
+<p>Hình của Bhāskara thì khác một chút: ông xếp bốn tam giác bên trong hình vuông cạnh $\cc$, để lại ở giữa một hình vuông nhỏ cạnh $\cb-\ca$, và đọc ra $\cc^2=4\cdot\tfrac12\ca\cb+(\cb-\ca)^2=\ca^2+\cb^2$.</p>
+
+<div class="widget" id="w-pyth">
+  <div class="widget-head"><span class="widget-title">Bốn tam giác, hai cách xếp</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mỗi tam giác chỉ trượt, không xoay, không lật. Kéo thanh tỉ lệ để đổi hình dạng tam giác: chứng minh vẫn đúng với mọi tam giác vuông.</p>
+  <canvas id="pyth-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">a : b <input type="range" id="w3-r" min="0.2" max="1" step="0.01" value="0.55"><output id="w3-r-out"></output></label>
+    <label class="lab">tua <input type="range" id="w3-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w3-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Bất đẳng thức giữa trung bình cộng và trung bình nhân</h2>
+
+<p>Với hai số dương $\ca,\cb$, trung bình cộng không nhỏ hơn trung bình nhân. Bình phương lên, điều đó tương đương với</p>
+<div class="eq"><span class="tag">AM–GM</span>
+$$(\ca+\cb)^2\ \ge\ 4\ca\cb,\qquad\text{tức}\qquad \frac{\ca+\cb}2\ \ge\ \sqrt{\ca\cb}.$$
+</div>
+<p>Hình vẽ: xếp bốn hình chữ nhật $\ca\times\cb$ quanh một tâm, xoay nhau một phần tư vòng, như cánh chong chóng. Chúng nằm gọn trong hình vuông cạnh $\ca+\cb$, và ở giữa còn thừa một lỗ vuông cạnh $|\ca-\cb|$. Vậy $(\ca+\cb)^2=4\ca\cb+(\ca-\cb)^2\ge4\ca\cb$, và dấu bằng xảy ra khi lỗ biến mất, tức là khi $\ca=\cb$.</p>
+
+<div class="widget" id="w-amgm">
+  <div class="widget-head"><span class="widget-title">Chong chóng bốn hình chữ nhật</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Kéo hai thanh trượt. Lỗ vuông ở giữa có diện tích $(\ca-\cb)^2$ và chỉ biến mất khi $\ca=\cb$.</p>
+  <canvas id="amgm-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">a <input type="range" id="w4-a" min="0.5" max="5" step="0.05" value="3"><output id="w4-a-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">b <input type="range" id="w4-b" min="0.5" max="5" step="0.05" value="1.5"><output id="w4-b-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Một chuỗi vô hạn</h2>
+
+<p>Chuỗi $\tfrac14+\tfrac1{16}+\tfrac1{64}+\cdots$ có vô hạn số hạng nhưng tổng hữu hạn. Công thức chuỗi hình học cho $\tfrac{1/4}{1-1/4}=\tfrac13$. Hình vẽ cho cùng kết quả mà không cần công thức: chia hình vuông đơn vị thành bốn phần, tô một phần, rồi lặp lại với hình vuông nhỏ ở góc. Mỗi bước tạo ra một hình chữ L gồm ba ô bằng nhau, tô một ô màu cam, một ô màu xanh, một ô màu tím. Ba màu chiếm ba phần bằng nhau của hình vuông, nên mỗi màu chiếm đúng một phần ba:</p>
+<div class="eq"><span class="tag">chuỗi hình học</span>
+$$\frac14+\frac1{4^2}+\frac1{4^3}+\cdots=\frac13.$$
+</div>
+
+<div class="widget" id="w-geo">
+  <div class="widget-head"><span class="widget-title">Ba màu chia đều hình vuông</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Mỗi bước thêm một hình chữ L nhỏ hơn bốn lần. Tổng phần màu cam tiến dần về $1/3$.</p>
+  <canvas id="geo-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab">tua <input type="range" id="w5-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w5-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Tổng các lập phương</h2>
+
+<p>Đây là một trùng hợp nhìn qua rất khó tin: tổng các lập phương bằng bình phương của tổng.</p>
+<div class="eq"><span class="tag">Nicomachus</span>
+$$1^3+2^3+\cdots+\cn^3=(1+2+\cdots+\cn)^2.$$
+</div>
+<p>Chẳng hạn $1+8+27+64=100=10^2$. Định lý mang tên Nicomachus xứ Gerasa, người viết về nó vào khoảng năm 100. Hình vẽ: lấy hình vuông cạnh $1+2+\cdots+\cn$, chia thành các lớp chữ L như ở mục 1, nhưng lớp thứ $k$ dày $k$ đơn vị. Mỗi cánh của lớp đó dài $1+2+\cdots+k=\tfrac{k(k+1)}2$, nên lớp đó có diện tích $2\cdot k\cdot\tfrac{k(k+1)}2-k^2=k^3$. Nói cách khác, lớp thứ $k$ chứa đúng $k$ hình vuông $k\times k$ (với $k$ chẵn, hình vuông ở góc bị hai cánh chia đôi).</p>
+
+<div class="widget" id="w-cube">
+  <div class="widget-head"><span class="widget-title">Lớp thứ k chứa k hình vuông k × k</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Từng lớp được thêm vào. Các đường mảnh chia mỗi lớp thành các hình vuông $k\times k$.</p>
+  <canvas id="cube-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w6-n" min="1" max="7" step="1" value="5"><output id="w6-n-out"></output></label>
+    <label class="lab">tua <input type="range" id="w6-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w6-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Diện tích hình tròn</h2>
+
+<p>Chu vi hình tròn bán kính $r$ là $2\pi r$, đó là định nghĩa của số $\pi$. Diện tích thì sao? Cắt hình tròn thành nhiều hình quạt mảnh rồi xếp chúng xen kẽ, một cái úp một cái ngửa. Ta được một hình gần như hình bình hành, cao $r$, đáy bằng nửa chu vi, tức là $\pi r$. Cắt càng mảnh, hình càng giống hình chữ nhật:</p>
+<div class="eq"><span class="tag">diện tích hình tròn</span>
+$$S=\pi r\cdot r=\pi r^2.$$
+</div>
+<p>Hình này có trong sách của Kepler năm 1615, và ý tưởng gốc thì đã có từ Archimedes. Đây là một chứng minh không dùng lời có chứa một giới hạn: hình vẽ với bất kỳ số hình quạt nào cũng chỉ gần đúng, và chính bước "cắt càng mảnh càng đúng" mới là chỗ cần đến giải tích.</p>
+
+<div class="widget" id="w-circ">
+  <div class="widget-head"><span class="widget-title">Trải hình tròn thành hình chữ nhật</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Tăng số hình quạt để thấy mép trên và mép dưới thẳng dần.</p>
+  <canvas id="circ-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">số hình quạt <input type="range" id="w7-n" min="4" max="64" step="2" value="12"><output id="w7-n-out"></output></label>
+    <label class="lab">tua <input type="range" id="w7-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w7-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Hai góc nhỏ thành 45°</h2>
+
+<p>Một đẳng thức lượng giác không dễ đoán:</p>
+<div class="eq"><span class="tag">hai góc</span>
+$$\arctan\frac12+\arctan\frac13=\frac\pi4.$$
+</div>
+<p>Cách đại số là dùng công thức cộng $\tan(x+y)=\dfrac{\tan x+\tan y}{1-\tan x\tan y}=\dfrac{1/2+1/3}{1-1/6}=1$. Cách nhìn: trên giấy kẻ ô, đi từ gốc $O$ tới điểm $A=(2,1)$ rồi tới $B=(1,3)$. Đoạn $OA$ và $AB$ đều dài $\sqrt5$ và vuông góc với nhau, nên tam giác $OAB$ vuông cân và góc tại $O$ là $45^\circ$. Góc giữa trục hoành và $OA$ là $\arctan\tfrac12$, góc giữa $OB$ và trục tung là $\arctan\tfrac13$. Ba góc lấp đầy một góc vuông, nên hai góc nhỏ cộng lại bằng $90^\circ-45^\circ=45^\circ$.</p>
+
+<div class="widget" id="w-atan">
+  <div class="widget-head"><span class="widget-title">Trên giấy kẻ ô</span><span class="stat" id="w8-stat"></span></div>
+  <p class="widget-hint">Các bước hiện lần lượt: góc $\arctan\tfrac12$, tam giác vuông cân, góc $\arctan\tfrac13$.</p>
+  <canvas id="atan-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab">tua <input type="range" id="w8-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w8-play">Đang phát</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Khi hình vẽ nói dối</h2>
+
+<p>Bây giờ đến hình vẽ nổi tiếng của nhà ảo thuật nghiệp dư Paul Curry, được Martin Gardner phổ biến năm 1956. Bốn mảnh ghép (hai tam giác và hai hình chữ L) xếp thành một tam giác vuông $13\times5$. Đổi chỗ các mảnh, chúng lại xếp thành một tam giác $13\times5$ y hệt, nhưng lần này bị thiếu một ô. Ô ấy từ đâu ra?</p>
+
+<p>Câu trả lời: cả hai hình đều <b>không phải tam giác</b>. Cạnh huyền của tam giác đỏ có độ dốc $3/8=0{,}375$, của tam giác xanh là $2/5=0{,}4$. Hai độ dốc rất gần nhau nên mắt không phân biệt được, nhưng chúng khác nhau. Trong cách xếp thứ nhất, "cạnh huyền" hơi lõm vào; trong cách xếp thứ hai, nó hơi phồng ra. Chênh lệch diện tích giữa hai hình đúng bằng một ô, nằm trong một hình bình hành rất mảnh dọc theo đường chéo. Tổng diện tích các mảnh là $12+5+7+8=32$, trong khi tam giác thật $13\times5$ có diện tích $32{,}5$.</p>
+
+<div class="widget" id="w-curry">
+  <div class="widget-head"><span class="widget-title">Tam giác bị mất một ô</span><span class="stat" id="w9-stat"></span></div>
+  <p class="widget-hint">Các mảnh trượt từ cách xếp thứ nhất sang cách xếp thứ hai. Bật "phóng đại độ lệch" để thấy hai cạnh huyền không thẳng hàng.</p>
+  <canvas id="curry-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab">tua <input type="range" id="w9-t" min="0" max="1" step="0.001" value="0"></label>
+    <button class="btn on" id="w9-play">Đang phát</button>
+    <button class="btn" id="w9-ex">Phóng đại độ lệch: tắt</button>
+  </div>
+</div>
+
+<p>Đáng chú ý là các con số 2, 3, 5, 8, 13 đều là số Fibonacci, và đó không phải tình cờ. Hai độ dốc $3/8$ và $2/5$ là hai tỉ số Fibonacci liên tiếp, mà hiệu của chúng luôn nhỏ (theo đẳng thức Cassini, $F_{n-1}F_{n+1}-F_n^2=\pm1$). Dùng các số Fibonacci lớn hơn, chẳng hạn 21 và 34, mảnh hình bình hành còn mảnh hơn nữa, nhưng ô bị mất vẫn là đúng một ô.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Một hình vẽ có phải là một chứng minh?</h2>
+
+<p>Tam giác của Curry cho thấy vì sao các nhà toán học vẫn dè dặt với chứng minh bằng hình. Có hai mối lo chính:</p>
+<ul>
+<li><b>Hình vẽ chỉ là một trường hợp.</b> Hình ở mục 1 vẽ với $\cn=6$, nhưng định lý nói về mọi $\cn$. Người xem phải tự thấy quy luật lặp lại. Điều đó đúng, nhưng khi viết ra cho chặt chẽ, nó chính là một phép quy nạp: "thêm một lớp chữ L gồm $2\cn+1$ ô thì hình vuông $\cn\times\cn$ thành $(\cn+1)\times(\cn+1)$".</li>
+<li><b>Hình vẽ phải đúng tuyệt đối.</b> Trong chứng minh Pythagoras, ta mặc nhiên cho rằng phần trống ở giữa đúng là một hình vuông, các cạnh khớp nhau không hở. Mỗi điều đó đều cần một lý do (các góc nhọn của tam giác vuông cộng lại bằng $90^\circ$), và tam giác của Curry cho thấy chuyện gì xảy ra khi bỏ qua.</li>
+</ul>
+<p>Vì thế, cách nhìn phổ biến hiện nay là: một chứng minh không dùng lời tốt là một chứng minh mà người đọc có thể tự viết ra thành lời, đầy đủ và chặt chẽ, chỉ nhờ nhìn hình. Hình không thay thế lập luận, nhưng nó cho ta thấy lập luận ấy trong một cái nhìn, và giải thích vì sao định lý đúng chứ không chỉ khẳng định rằng nó đúng. Từ những năm 1970, tạp chí <em>Mathematics Magazine</em> của Hội Toán học Hoa Kỳ (MAA) có hẳn một mục "Proof Without Words", và Roger Nelsen đã gom các bài trong đó thành ba cuốn sách.</p>
+
+<!-- ======================================================= -->
+<h2 id="s11"><span class="num">11</span>Tự kiểm tra</h2>
+
+<details><summary>Dùng hình ở mục 2, giải thích vì sao tổng các số chẵn $2+4+\cdots+2\cn$ bằng $\cn(\cn+1)$.</summary>
+<p>Tổng các số chẵn gấp đôi tổng $1+2+\cdots+\cn$, tức là đúng bằng hai bậc thang, và hai bậc thang ghép thành hình chữ nhật $\cn\times(\cn+1)$.</p></details>
+
+<details><summary>Với $\ca=3,\ \cb=4$, hình ở mục 3 cho các diện tích nào?</summary>
+<p>Hình vuông lớn $7^2=49$, bốn tam giác $4\cdot6=24$, phần trống $25=5^2=3^2+4^2$.</p></details>
+
+<details><summary>Theo cách của mục 5, chuỗi $\tfrac12+\tfrac14+\tfrac18+\cdots$ bằng bao nhiêu, và hình vẽ nào cho thấy điều đó?</summary>
+<p>Bằng 1. Lấy hình vuông đơn vị, tô một nửa, rồi tô một nửa phần còn lại, cứ thế mãi: phần chưa tô nhỏ dần về 0.</p></details>
+
+<details><summary>Kiểm tra định lý Nicomachus với $\cn=5$.</summary>
+<p>$1+8+27+64+125=225$ và $(1+2+3+4+5)^2=15^2=225$.</p></details>
+
+<details><summary>Làm tam giác của Curry lớn hơn: "tam giác" $21\times8$ ghép từ hai tam giác $13\times5$ và $8\times3$. Hai độ dốc là bao nhiêu, và lệch nhau bao nhiêu so với hình $13\times5$?</summary>
+<p>$5/13\approx0{,}385$ và $3/8=0{,}375$, lệch khoảng $0{,}01$. Ở hình $13\times5$, hai độ dốc $2/5$ và $3/8$ lệch $0{,}025$. Hình lớn hơn càng khó phát hiện bằng mắt, nhưng phần chênh vẫn là đúng một ô.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Mẹo thứ nhất: đếm một thứ theo hai cách. Hình vuông $\cn\times\cn$ là $\cn^2$ ô, và cũng là tổng các lớp chữ L $1+3+\cdots+(2\cn-1)$.</li>
+<li>Mẹo thứ hai: cắt và ghép lại, diện tích không đổi. Bốn tam giác trong hình vuông cạnh $\ca+\cb$ cho $\cc^2=\ca^2+\cb^2$; trải hình tròn ra cho $\pi r^2$.</li>
+<li>Mẹo thứ ba: phần còn thừa cho một bất đẳng thức. Lỗ vuông $(\ca-\cb)^2\ge0$ cho $(\ca+\cb)^2\ge4\ca\cb$.</li>
+<li>Hình vẽ cho một trường hợp; người đọc phải thấy quy luật đúng cho mọi trường hợp, và viết ra được thì đó là một phép quy nạp.</li>
+<li>Hình vẽ phải đúng tuyệt đối. Tam giác $13\times5$ của Curry "mất một ô" chỉ vì hai độ dốc $3/8$ và $2/5$ trông như nhau.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../diffgeo/index.html"><small>← Bài trước</small>Hình học vi phân</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>R. B. Nelsen, <em>Proofs Without Words: Exercises in Visual Thinking</em>, Mathematical Association of America, 1993. (Mục 1–8.)</li>
+<li>R. B. Nelsen, <em>Proofs Without Words II: More Exercises in Visual Thinking</em>, Mathematical Association of America, 2000. (Mục 1–8.)</li>
+<li>R. B. Nelsen, <em>Proofs Without Words III: Further Exercises in Visual Thinking</em>, Mathematical Association of America, 2015. (Mục 10.)</li>
+<li>E. S. Loomis, <em>The Pythagorean Proposition</em>, 2nd ed., 1940; tái bản bởi National Council of Teachers of Mathematics, 1968. (Mục 3.)</li>
+<li>M. Gardner, <em>Mathematics, Magic and Mystery</em>, Dover, 1956. (Tam giác của Curry; mục 9.)</li>
+<li>J. R. Brown, <em>Philosophy of Mathematics: A Contemporary Introduction to the World of Proofs and Pictures</em>, 2nd ed., Routledge, 2008. (Hình vẽ có phải chứng minh; mục 10.)</li>
+<li>B. Hayes, “Gauss's day of reckoning”, <em>American Scientist</em> 94 (2006), 200–205. (Các phiên bản của câu chuyện về Gauss; mục 2.)</li>
+</ol>
+
+<footer class="page">
+Các đẳng thức trong bài được kiểm tra lại bằng máy tính với nhiều giá trị của n. Các hình động chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -472,6 +472,34 @@
         text(ctx, "w(θ) ≡ a", tx, h / 2 - (wide ? 26 : 14), P.ink, { size: sz, weight: 700, font: serif });
         text(ctx, "chu vi = πa", tx, h / 2 + (wide ? 14 : 10), P.c1, { size: wide ? 19 : 13, weight: 700, font: serif });
         text(ctx, "khoét được 98,77% hình vuông", tx, h / 2 + (wide ? 44 : 30), P.muted, { size: wide ? 14 : 11 });
+      }
+    },
+  };
+
+  /* ---------- Chứng minh không dùng lời: bốn tam giác trượt trong hình vuông cạnh a + b ---------- */
+  SCENES.pww = {
+    still: 0,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const c = (t % 8) / 8, raw = c < 0.15 ? 0 : c < 0.5 ? (c - 0.15) / 0.35 : c < 0.65 ? 1 : 1 - (c - 0.65) / 0.35, e = raw * raw * (3 - 2 * raw);
+      const S = Math.min(h - 36, wide ? w * 0.34 : w - 40), x0 = (wide ? w * 0.3 : w / 2) - S / 2, y0 = (h - S) / 2, a = 0.38, b = 0.62;
+      const X = x => x0 + x * S, Y = y => y0 + (1 - y) * S;
+      const fill = (pts, col, al, line, lw) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.closePath();
+        if (col) { ctx.globalAlpha = al; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1; } if (line) { ctx.strokeStyle = line; ctx.lineWidth = lw; ctx.stroke(); } };
+      if (1 - e > 0.02) fill([[a, 0], [1, a], [b, 1], [0, b]], P.c2, 0.25 * (1 - e), null);
+      if (e > 0.02) { fill([[0, 0], [a, 0], [a, a], [0, a]], P.c1, 0.25 * e, null); fill([[a, a], [1, a], [1, 1], [a, 1]], P.c3, 0.25 * e, null); }
+      const sh = (pts, d) => pts.map(p => [p[0] + d[0] * e, p[1] + d[1] * e]);
+      [sh([[0, 0], [a, 0], [0, b]], [0, a]), [[a, 0], [1, 0], [1, a]], sh([[1, a], [1, 1], [b, 1]], [-b, 0]), sh([[b, 1], [0, 1], [0, b]], [a, -b])]
+        .forEach(tr => fill(tr, P.muted, 0.35, P.ink, 1.4));
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.strokeRect(X(0), Y(1), S, S);
+      ctx.globalAlpha = 1 - e; text(ctx, "c²", X(0.5), Y(0.5) + 8, P.c2, { size: 24, weight: 700, align: "center", font: serif });
+      ctx.globalAlpha = e; text(ctx, "a²", X(a / 2), Y(a / 2) + 7, P.c1, { size: 18, weight: 700, align: "center", font: serif });
+      text(ctx, "b²", X(a + b / 2), Y(a + b / 2) + 8, P.c3, { size: 24, weight: 700, align: "center", font: serif }); ctx.globalAlpha = 1;
+      if (wide) {
+        const x1 = w * 0.58;
+        text(ctx, "Hãy nhìn!", x1, h * 0.36, P.ink, { size: 30, weight: 700, font: serif });
+        text(ctx, "c² = a² + b²", x1, h * 0.36 + 40, P.c2, { size: 22, weight: 700, font: serif });
+        text(ctx, "Bhāskara II, khoảng năm 1150", x1, h * 0.36 + 72, P.muted, { size: 14, weight: 600 });
       }
     },
   };

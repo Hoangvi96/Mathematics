@@ -20,6 +20,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Bộ điều khiển PID | [`pid/`](pid/index.html) |
 | Khoá thuỷ triều | [`tidal-lock/`](tidal-lock/index.html) |
 | Hình học vi phân | [`diffgeo/`](diffgeo/index.html) |
+| Chứng minh không dùng lời | [`pww/`](pww/index.html) |
 
 ## Cấu trúc
 

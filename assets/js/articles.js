@@ -100,6 +100,12 @@
     "k": "Hình học · Giải tích",
     "t": "Hình học vi phân",
     "svg": "<svg viewBox=\"0 0 120 84\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"60\" cy=\"44\" r=\"34\" stroke=\"#b9b3a8\" stroke-width=\"1.2\"/><ellipse cx=\"60\" cy=\"44\" rx=\"34\" ry=\"10\" stroke=\"#b9b3a8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M60 14Q46 34 33 49Q60 60 86 49Q74 34 60 14Z\" fill=\"#e0782b\" fill-opacity=\".18\" stroke=\"#e0782b\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"14\" r=\"2.6\" fill=\"#2fa36b\" stroke=\"none\"/><circle cx=\"33\" cy=\"49\" r=\"2.6\" fill=\"#2fa36b\" stroke=\"none\"/><circle cx=\"86\" cy=\"49\" r=\"2.6\" fill=\"#2fa36b\" stroke=\"none\"/><path d=\"M8 78Q30 78 40 68\" stroke=\"#2a78d6\" stroke-width=\"1.6\"/></g></svg>"
+  },
+  {
+    "slug": "pww",
+    "k": "Hình học · Số học",
+    "t": "Chứng minh không dùng lời",
+    "svg": "<svg viewBox=\"0 0 120 84\"><g stroke-linejoin=\"round\"><rect x=\"32\" y=\"12\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M32 72L53 72L32 33Z M53 72L92 72L92 51Z M92 51L92 12L71 12Z M71 12L32 12L32 33Z\" fill=\"#b9b3a8\" fill-opacity=\".5\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M53 72L92 51L71 12L32 33Z\" fill=\"#e0782b\" fill-opacity=\".22\" stroke=\"#e0782b\" stroke-width=\"1.8\"/><text x=\"62\" y=\"47\" font-size=\"13\" font-weight=\"700\" fill=\"#e0782b\" text-anchor=\"middle\" font-family=\"Georgia,serif\">c²</text></g></svg>"
   }
 ];
   window.MMLArticles = ARTICLES;

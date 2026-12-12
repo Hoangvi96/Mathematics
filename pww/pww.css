@@ -1,0 +1,8 @@
+/* ==========================================================
+   Chứng minh không dùng lời — style riêng của bài
+   Quy ước màu: a xanh dương · b xanh lá · c cam · n tím
+   ========================================================== */
+.sym-a { color: var(--c1); }
+.sym-b { color: var(--c3); }
+.sym-c { color: var(--c2); }
+.sym-n { color: var(--c4); }
