@@ -244,3 +244,16 @@ body { transition: background-color .3s, color .3s; }
   [data-theme="academia"] .toc { background: #efe4c9; }
   [data-theme="dark"] .toc { background: #0b1124; }
 }
+
+/* nút giao diện nổi ở góc dưới phải: tránh thanh Home của iPhone; màn hẹp chỉ hiện biểu tượng để không đè nút "Mục lục" */
+.theme-switch:not(.in-toc):not(.in-bar) { bottom: calc(14px + env(safe-area-inset-bottom)); }
+@media (max-width: 980px) {
+  .theme-switch:not(.in-toc):not(.in-bar) { height: 44px; align-items: stretch; }
+  .theme-switch:not(.in-toc):not(.in-bar) button { display: inline-flex; align-items: center; padding: 0 12px; }
+  .toc-fab { height: 44px; }
+}
+@media (max-width: 560px) {
+  .theme-switch:not(.in-toc):not(.in-bar) .nm { display: none; }
+  .theme-switch:not(.in-toc):not(.in-bar) button { min-width: 40px; justify-content: center; padding: 0 10px; }
+  .theme-switch:not(.in-toc):not(.in-bar) .ic { font-size: 15px; }
+}

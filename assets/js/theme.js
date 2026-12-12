@@ -90,15 +90,15 @@
     const wm = document.createElement("div"); wm.className = "math-wm"; wm.setAttribute("aria-hidden", "true"); wm.innerHTML = watermark();
     document.body.prepend(wm);
     const sw = document.createElement("div"); sw.className = "theme-switch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Chọn giao diện");
-    sw.innerHTML = THEMES.map(([k, ic, nm]) => `<button type="button" data-t="${k}" title="Giao diện ${nm}"><span class="ic">${ic}</span> ${nm}</button>`).join("");
+    sw.innerHTML = THEMES.map(([k, ic, nm]) => `<button type="button" data-t="${k}" title="Giao diện ${nm}" aria-label="Giao diện ${nm}"><span class="ic" aria-hidden="true">${ic}</span><span class="nm"> ${nm}</span></button>`).join("");
     sw.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.t); });
-    // ưu tiên: thanh trên cùng → mục lục (bên trái, hoặc trong ngăn kéo trên màn hẹp) → nổi ở góc dưới phải
+    // ưu tiên: thanh trên cùng → mục lục bên trái (màn hình rộng) → nổi ở góc dưới phải (iPad dọc, điện thoại)
     const mq = matchMedia("(min-width: 981px)");
     const place = () => {
       const bar = document.querySelector(".topbar"), toc = document.querySelector(".toc");
       sw.classList.remove("in-toc", "in-bar");
       if (bar) { bar.appendChild(sw); sw.classList.add("in-bar"); }
-      else if (toc) { toc.insertBefore(sw, toc.querySelector("h4") || toc.firstChild); sw.classList.add("in-toc"); }
+      else if (toc && mq.matches) { toc.insertBefore(sw, toc.querySelector("h4") || toc.firstChild); sw.classList.add("in-toc"); }
       else document.body.appendChild(sw);
     };
     // chờ các script của trang dựng xong thanh trên cùng / mục lục rồi mới gắn nút
