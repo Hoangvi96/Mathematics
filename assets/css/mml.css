@@ -280,3 +280,7 @@ canvas.tap { cursor: pointer; }
   .theme-switch button { padding: 8px 12px; }
   .theme-switch.in-toc button { padding: 7px 10px; font-size: 13px; }
 }
+
+/* công thức vẫn quá rộng sau khi đã xuống dòng và thu nhỏ (mml.js: fitMath) → mép phải mờ báo còn phần khuất */
+.katex-display.kd-scroll { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.katex-display.kd-scroll.kd-end { -webkit-mask-image: none; mask-image: none; }

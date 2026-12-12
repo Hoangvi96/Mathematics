@@ -94,6 +94,105 @@ const MML = (() => {
     const stop = e => { if (grab && e.cancelable) e.preventDefault(); };
     cv.addEventListener("touchstart", stop, { passive: false }); cv.addEventListener("touchmove", stop, { passive: false });
   }
+  /* ---------- công thức dài trên màn hình hẹp ----------
+     Không bắt người đọc vuốt ngang trong khung: nếu công thức tràn thì
+       1. tràn ít (≤ 12%) → thu nhỏ vừa khung;
+       2. có chuỗi "a = b = c" ở tầng ngoài cùng → xuống dòng trước mỗi dấu quan hệ, căn theo dấu "=";
+       3. vẫn rộng → thu nhỏ tới 78%; quá nữa mới cho cuộn ngang, kèm mép mờ báo còn phần bị khuất. */
+  const REL = new Set(["approx", "equiv", "le", "leq", "ge", "geq", "cong", "Rightarrow", "iff", "sim", "propto", "mapsto"]);
+  // điểm ngắt ở tầng ngoài cùng: quan hệ (=, ≈, ≤ …), dấu +/− giữa các số hạng, khoảng cách \qquad / \quad
+  function scan(tex) {
+    const rel = [], op = [], sep = []; let d = 0, prev = "^";
+    for (let i = 0; i < tex.length; i++) {
+      const c = tex[i];
+      if (c === "\\") {
+        const m = /^\\([a-zA-Z]+|.)/.exec(tex.slice(i)), nm = m ? m[1] : "", L = m ? m[0].length : 1;
+        if (nm === "left" || nm === "begin") d++;
+        else if (nm === "right" || nm === "end") d--;
+        else if (nm === "\\" && d === 0) return null;                        // đã tự xuống dòng
+        else if (d === 0 && /[a-zA-Z]/.test(nm) && !/[a-zA-Z]/.test(tex[i + L] || " ")) {
+          if (REL.has(nm)) { rel.push([i, i + L]); prev = "rel"; i += L - 1; continue; }
+          if (nm === "qquad" || nm === "quad") { sep.push([i, i + L]); prev = "^"; i += L - 1; continue; }
+          if (nm === "pm" || nm === "mp") { if (prev === "x") op.push(i); prev = "^"; i += L - 1; continue; }
+        }
+        if (nm !== "," && nm !== ";" && nm !== "!" && nm !== " ") prev = "x";
+        i += L - 1; continue;
+      }
+      if (c === "{" || c === "(" || c === "[") d++;
+      else if (c === "}" || c === ")" || c === "]") { d--; prev = "x"; }
+      else if (d === 0 && (c === "=" || c === "<" || c === ">")) { const s0 = tex[i - 1] === ":" ? i - 1 : i; rel.push([s0, i + 1]); prev = "rel"; }
+      else if (d === 0 && (c === "+" || c === "-")) { if (prev === "x") op.push(i); prev = "^"; }
+      else if (c === "^" || c === "_") prev = "^";
+      else if (!/\s/.test(c)) prev = "x";
+    }
+    return { rel, op, sep };
+  }
+  const AL = (lines) => "\\begin{aligned}" + lines.join("\\\\") + "\\end{aligned}";
+  // các cách xếp lại, từ tự nhiên nhất tới kém tự nhiên nhất
+  function layouts(tex) {
+    if (/\\tag\b/.test(tex)) return [];
+    const S = scan(tex); if (!S) return [];
+    const out = [];
+    // 1) hai công thức đứng cạnh nhau cách bằng \qquad → mỗi cái một dòng
+    if (S.sep.length) {
+      const parts = []; let last = 0; S.sep.forEach(([a, b]) => { parts.push(tex.slice(last, a)); last = b; }); parts.push(tex.slice(last));
+      const ps = parts.map(x => x.trim()).filter(Boolean);
+      if (ps.length > 1) out.push("\\begin{gathered}" + ps.join("\\\\") + "\\end{gathered}");
+    }
+    // 2) chuỗi quan hệ a = b = c → mỗi dấu "=" một dòng, căn theo dấu "="
+    if (S.rel.length >= 2 && tex.slice(0, S.rel[0][0]).trim()) {
+      const seg = S.rel.map(([a], k) => tex.slice(a, k + 1 < S.rel.length ? S.rel[k + 1][0] : tex.length));
+      out.push(AL([tex.slice(0, S.rel[0][0]) + "&" + seg[0], ...seg.slice(1).map(x => "&" + x)]));
+    }
+    // 3) vế phải dài nhiều số hạng → ngắt trước dấu +/−, dòng sau thụt vào
+    const r0 = S.rel.length ? S.rel[S.rel.length - 1][1] : 0, ops = S.op.filter(i => i > r0 + 1);
+    if (ops.length) {
+      const head = S.rel.length ? tex.slice(0, S.rel[S.rel.length - 1][0]) : "", rel = S.rel.length ? tex.slice(S.rel[S.rel.length - 1][0], r0) : "";
+      const terms = []; let last = r0; ops.forEach(i => { terms.push(tex.slice(last, i)); last = i; }); terms.push(tex.slice(last));
+      const total = terms.reduce((n, t) => n + t.length, 0);
+      for (let k = 2; k <= Math.min(4, terms.length); k++) {
+        const lines = [[]]; let len = 0;
+        terms.forEach(t => { if (len > 0 && len + t.length / 2 > total / k && lines.length < k) { lines.push([]); len = 0; } lines[lines.length - 1].push(t); len += t.length; });
+        if (lines.length < 2) continue;
+        out.push(AL(lines.map((ts, j) => (j ? "&\\quad " : head + "&" + rel) + ts.join(""))));
+      }
+    }
+    return out;
+  }
+  const over = el => el.scrollWidth / Math.max(1, el.clientWidth);
+  function fitDisplay(el) {
+    if (!el._orig) {
+      const ann = el.querySelector('annotation[encoding="application/x-tex"]');
+      if (!ann) return; el._orig = el.innerHTML; el._tex = ann.textContent;
+    } else if (el._state) { el.innerHTML = el._orig; el.classList.remove("kd-scroll", "kd-end"); }
+    el._state = 0;
+    if (!el.clientWidth) return;
+    let r = over(el); if (r <= 1.01) return;
+    const scale = k => { const kx = el.querySelector(".katex"); if (kx) kx.style.fontSize = (1.08 * k) + "em"; };
+    el._state = 1;
+    if (r > 1.12) {                              // thử từng cách xếp lại, giữ cách vừa nhất
+      const render = t => { try { el.innerHTML = katex.renderToString(t, { macros: MACROS, trust: true, strict: false, throwOnError: false, displayMode: true }); return !el.querySelector(".katex-error"); } catch (e) { return false; } };
+      let best = null, bestR = r;
+      for (const t of layouts(el._tex)) { if (!render(t)) continue; const rr = over(el); if (rr <= 1.01) return; if (rr < bestR - 0.04) { best = t; bestR = rr; } }
+      if (best) render(best); else el.innerHTML = el._orig;
+      r = over(el);
+    }
+    scale(Math.max(0.78, 1 / r) * 0.995);
+    if (over(el) > 1.01) {                       // vẫn rộng: cho cuộn, mép phải mờ cho tới khi cuộn hết
+      el.classList.add("kd-scroll");
+      if (!el._sl) { el._sl = true; el.addEventListener("scroll", () => el.classList.toggle("kd-end", el.scrollLeft + el.clientWidth >= el.scrollWidth - 2), { passive: true }); }
+    }
+  }
+  function fitMath(root = document) { root.querySelectorAll(".katex-display").forEach(fitDisplay); }
+  function autoFitMath() {
+    let w = innerWidth, t;
+    const run = () => fitMath();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run); else run();
+    addEventListener("resize", () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(run, 150); });
+    // công thức trong khối <details> chỉ đo được khi mở
+    document.addEventListener("toggle", e => { if (e.target.open) fitMath(e.target); }, true);
+  }
+
   /* chạm để chọn: dùng "click" để một cú vuốt cuộn trang không bị tính là chạm */
   function onTap(cv, fn) { cv.classList.remove("touch-draw"); cv.classList.add("tap"); cv.addEventListener("click", fn); }
 
@@ -226,6 +325,6 @@ const MML = (() => {
     return `rgb(${r | 0},${g | 0},${b | 0})`;
   }
 
-  function init() { renderMath(); buildTOC(); linkSymbols(); copyButtons(); }
-  return { COLORS, MACROS, renderMath, tex, init, grabTouch, onTap, Plot, npdf, npdf2, randn, seeded, linspace, fmt, mix };
+  function init() { renderMath(); buildTOC(); linkSymbols(); copyButtons(); autoFitMath(); }
+  return { COLORS, MACROS, renderMath, tex, init, grabTouch, onTap, fitMath, Plot, npdf, npdf2, randn, seeded, linspace, fmt, mix };
 })();
