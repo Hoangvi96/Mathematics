@@ -82,13 +82,57 @@ const MML = (() => {
     onScroll();
   }
 
+  /* ---------- rung nhẹ (haptic) khi chạm, kéo, chọn trên điện thoại ----------
+     Android: navigator.vibrate. iPhone: Safari không có API rung; từ iOS 18, bật/tắt một
+     <input type="checkbox" switch> sẽ rung một nhịp, nên dùng một công tắc ẩn để "bấm hộ".
+     Chỉ chạy với màn hình cảm ứng, tối đa ~1 nhịp / 45 ms để không rè rè. */
+  const haptic = (() => {
+    const coarse = matchMedia("(pointer: coarse)");
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const PAT = { tick: 6, select: 12, grab: 10, done: [10, 50, 14] };
+    let sw = null, last = 0, busy = false;
+    function fire(kind = "tick") {
+      if (busy || !coarse.matches) return;
+      const now = performance.now(); if (now - last < 45) return; last = now;
+      if (typeof navigator.vibrate === "function") { try { navigator.vibrate(PAT[kind] || 8); } catch (e) {} return; }
+      if (!ios) return;
+      if (!sw) {
+        sw = document.createElement("label"); sw.setAttribute("aria-hidden", "true"); sw.style.display = "none";
+        sw.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+        ["click", "input", "change"].forEach(t => sw.addEventListener(t, e => e.stopPropagation()));
+        document.body.appendChild(sw);
+      }
+      busy = true; try { sw.click(); } finally { busy = false; }
+    }
+    return fire;
+  })();
+  function autoHaptics() {
+    // bấm nút, chọn trong danh sách, mở/đóng khối chứng minh
+    document.addEventListener("click", e => {
+      if (e.target.closest("button, .btn, summary, label.ck")) haptic("select");
+    }, true);
+    document.addEventListener("change", e => { if (e.target.matches("select, input[type=checkbox], input[type=radio]")) haptic("select"); }, true);
+    // thanh trượt: rung theo từng nấc (≤ 40 nấc) hoặc mỗi 10% hành trình, chạm hai đầu thì rung đậm hơn
+    const notch = new WeakMap();
+    document.addEventListener("input", e => {
+      const el = e.target; if (!el.matches || !el.matches("input[type=range]")) return;
+      const min = +el.min || 0, max = el.max === "" ? 100 : +el.max, st = el.step === "any" ? 0 : (+el.step || 1), v = +el.value;
+      const steps = st ? (max - min) / st : Infinity;
+      const n = steps <= 40 ? Math.round((v - min) / st) : Math.floor((v - min) / (max - min) * 10 + 1e-9);
+      if (notch.get(el) === n) return; const had = notch.has(el); notch.set(el, n);
+      if (had) haptic(v <= min || v >= max ? "select" : "tick");
+    }, true);
+    // chạm xuống một canvas vẽ / kéo cả vùng
+    document.addEventListener("pointerdown", e => { if (e.pointerType === "touch" && e.target.matches && e.target.matches("canvas.touch-draw")) haptic("grab"); }, true);
+  }
+
   /* ---------- canvas kéo-thả trên màn hình cảm ứng ----------
      Vuốt trên canvas vẫn cuộn trang; chỉ khi ngón tay chạm trúng một điểm kéo được
      (widget gọi setPointerCapture trong pointerdown) thì mới chặn cuộn để kéo. */
   function grabTouch(cv) {
     cv.classList.remove("touch-draw"); let grab = false;
     const cap = cv.setPointerCapture.bind(cv);
-    cv.setPointerCapture = id => { grab = true; try { cap(id); } catch (e) {} };
+    cv.setPointerCapture = id => { grab = true; haptic("grab"); try { cap(id); } catch (e) {} };
     const end = () => { grab = false; };
     cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
     const stop = e => { if (grab && e.cancelable) e.preventDefault(); };
@@ -194,7 +238,7 @@ const MML = (() => {
   }
 
   /* chạm để chọn: dùng "click" để một cú vuốt cuộn trang không bị tính là chạm */
-  function onTap(cv, fn) { cv.classList.remove("touch-draw"); cv.classList.add("tap"); cv.addEventListener("click", fn); }
+  function onTap(cv, fn) { cv.classList.remove("touch-draw"); cv.classList.add("tap"); cv.addEventListener("click", e => { haptic("tick"); fn(e); }); }
 
   /* ---------- liên kết ký hiệu ---------- */
   function linkSymbols() {
@@ -325,6 +369,6 @@ const MML = (() => {
     return `rgb(${r | 0},${g | 0},${b | 0})`;
   }
 
-  function init() { renderMath(); buildTOC(); linkSymbols(); copyButtons(); autoFitMath(); }
-  return { COLORS, MACROS, renderMath, tex, init, grabTouch, onTap, fitMath, Plot, npdf, npdf2, randn, seeded, linspace, fmt, mix };
+  function init() { renderMath(); buildTOC(); linkSymbols(); copyButtons(); autoFitMath(); autoHaptics(); }
+  return { COLORS, MACROS, renderMath, tex, init, grabTouch, onTap, fitMath, haptic, Plot, npdf, npdf2, randn, seeded, linspace, fmt, mix };
 })();
