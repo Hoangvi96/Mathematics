@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -472,6 +472,59 @@
         text(ctx, "w(θ) ≡ a", tx, h / 2 - (wide ? 26 : 14), P.ink, { size: sz, weight: 700, font: serif });
         text(ctx, "chu vi = πa", tx, h / 2 + (wide ? 14 : 10), P.c1, { size: wide ? 19 : 13, weight: 700, font: serif });
         text(ctx, "khoét được 98,77% hình vuông", tx, h / 2 + (wide ? 44 : 30), P.muted, { size: wide ? 14 : 11 });
+      }
+    },
+  };
+
+  /* ---------- Xác suất: bảng Galton ---------- */
+  const hash01 = (i, j) => { const x = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return x - Math.floor(x); };
+  SCENES.probability = {
+    still: 34,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, R = 10, T = t % 48, GAP = 0.09, FALL = R + 1, SPD = 6;
+      const cx = wide ? w * 0.32 : w / 2, dx = Math.min(wide ? w * 0.034 : w / (R + 3), 30), y0 = 16, dy = Math.min(dx * 0.8, h * 0.042), yB = h - 14, Hb = h - (y0 + R * dy) - 24;
+      for (let j = 0; j < R; j++) for (let i = 0; i <= j; i++) { ctx.beginPath(); ctx.arc(cx + (i - j / 2) * dx, y0 + j * dy, 2.2, 0, Math.PI * 2); ctx.fillStyle = P.muted; ctx.fill(); }
+      const nb = Math.floor(T / GAP), cnt = new Array(R + 1).fill(0), fly = [];
+      for (let b = 0; b <= nb; b++) { const u = (T - b * GAP) * SPD; let r = 0; const bits = []; for (let j = 0; j < R; j++) { const v = hash01(b, j) < 0.5 ? 1 : 0; bits.push(v); r += v; }
+        if (u >= FALL) cnt[r]++; else if (u >= 0) fly.push([u, bits]); }
+      const N = cnt.reduce((a, c) => a + c, 0), sd = Math.sqrt(R / 4), sc = Hb / Math.max(1, ...cnt, N * 0.4 / sd);
+      for (let k = 0; k <= R; k++) { const x = cx + (k - R / 2) * dx, hh = cnt[k] * sc; ctx.fillStyle = P.c1; ctx.globalAlpha = 0.5; ctx.fillRect(x - dx * 0.42, yB - hh, dx * 0.84, hh); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx - (R / 2 + 0.6) * dx, yB); ctx.lineTo(cx + (R / 2 + 0.6) * dx, yB); ctx.stroke();
+      if (N > 30) { ctx.beginPath(); for (let i = 0; i <= 120; i++) { const k = -0.5 + (R + 1) * i / 120, y = yB - N * Math.exp(-(((k - R / 2) / sd) ** 2) / 2) / (sd * Math.sqrt(2 * Math.PI)) * sc;
+          i ? ctx.lineTo(cx + (k - R / 2) * dx, y) : ctx.moveTo(cx + (k - R / 2) * dx, y); } ctx.strokeStyle = P.c2; ctx.lineWidth = 2.2; ctx.stroke(); }
+      for (const [u, bits] of fly) { const j = Math.min(R, Math.floor(u)), f = u - j; let r = 0; for (let i = 0; i < Math.min(j, R); i++) r += bits[i]; let x, y;
+        if (j < R) { x = cx + (r + bits[j] * f - (j + f) / 2) * dx; y = y0 + (j + f) * dy - dy * 0.55 - Math.sin(Math.PI * f) * dy * 0.35; }
+        else { x = cx + (r - R / 2) * dx; const ys = y0 + R * dy - dy * 0.55; y = ys + f * (yB - cnt[r] * sc - ys); }
+        ctx.beginPath(); ctx.arc(x, y, 2.8, 0, Math.PI * 2); ctx.fillStyle = P.red; ctx.fill(); }
+      if (wide) {
+        const x1 = w * 0.6;
+        text(ctx, "Trật tự từ ngẫu nhiên", x1, h * 0.36, P.ink, { size: 28, weight: 700, font: serif });
+        text(ctx, "√n (X̄ₙ − μ) / σ  →  𝒩(0, 1)", x1, h * 0.36 + 38, P.c2, { size: 20, weight: 700, font: serif });
+        text(ctx, `${N} viên bi · không viên nào biết mình rơi đâu`, x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Thống kê: một trăm khoảng tin cậy ---------- */
+  SCENES.statistics = {
+    still: 21,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, RATE = 4, L = 14, Rt = wide ? w * 0.56 : w - 14, step = 9;
+      const K = Math.floor((Rt - L) / step), cy = h / 2, s = h * 0.105, nb = Math.floor(t * RATE);
+      ctx.strokeStyle = P.c1; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L - 6, cy); ctx.lineTo(Rt + 6, cy); ctx.stroke();
+      let miss = 0, tot = 0;
+      for (let b = Math.max(0, nb - K + 1), q = 0; b <= nb; b++, q++) {
+        const u1 = Math.max(1e-6, hash01(b, 1)), u2 = hash01(b, 2), z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2), m = cy + z * s, e = 1.96 * s, bad = Math.abs(m - cy) > e;
+        const x = Rt - (nb - b) * step - (t * RATE % 1) * 0; tot++; if (bad) miss++;
+        ctx.strokeStyle = bad ? P.red : P.c4; ctx.globalAlpha = bad ? 1 : 0.6; ctx.lineWidth = bad ? 3 : 2.2;
+        ctx.beginPath(); ctx.moveTo(x, m - e); ctx.lineTo(x, m + e); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(x, m, 2.4, 0, Math.PI * 2); ctx.fillStyle = bad ? P.red : P.c3; ctx.fill(); }
+      text(ctx, "μ", L - 2, cy - 8, P.c1, { size: 15, weight: 700, font: serif });
+      if (wide) {
+        const x1 = w * 0.62;
+        text(ctx, "Đoán cái chung từ cái riêng", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
+        text(ctx, "x̄ ± 1,96 σ/√n", x1, h * 0.36 + 38, P.c2, { size: 22, weight: 700, font: serif });
+        text(ctx, `${tot - miss}/${tot} khoảng chứa μ`, x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       }
     },
   };

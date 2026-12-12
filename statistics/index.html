@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="statistics" data-page="statistics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Thống kê: đoán cái chung từ cái riêng">
+<meta property="og:description" content="Các định lý lớn của thống kê bằng mô phỏng: chia cho n − 1, khoảng tin cậy, định lý Glivenko–Cantelli, p-value, bình phương tối thiểu và Gauss–Markov, hợp lý cực đại và Cramér–Rao, bootstrap, nghịch lý Simpson.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/statistics/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/statistics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thống kê: đoán cái chung từ cái riêng">
+<meta name="twitter:card" content="summary_large_image">
+<title>Thống kê: đoán cái chung từ cái riêng</title>
+<meta name="description" content="Thống kê giải thích bằng mô phỏng: ước lượng không chệch và chia cho n − 1, khoảng tin cậy, định lý cơ bản của thống kê (Glivenko–Cantelli), kiểm định và p-value, bình phương tối thiểu và định lý Gauss–Markov, hồi quy về trung bình, hợp lý cực đại và bất đẳng thức Cramér–Rao, bootstrap, nghịch lý Simpson.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="statistics.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="statistics.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../probability/index.html">← Bài trước: Xác suất</a>
+  <h4>Thống kê</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Thống kê</p>
+  <h1>Thống kê: đoán cái chung từ cái riêng</h1>
+  <p class="lead">Xác suất đi từ một mô hình đã biết tới dữ liệu: biết đồng xu cân đối, đoán xem tung 100 lần được bao nhiêu mặt ngửa. Thống kê đi theo chiều ngược lại: thấy 100 lần tung, đoán xem đồng xu có cân đối không, và đoán sai đến mức nào. Bài này đi qua các định lý lớn trả lời câu hỏi đó: chúng cho biết dữ liệu nói được gì, nói chắc đến đâu, và khi nào dữ liệu nói dối.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="statistics" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một trăm khoảng tin cậy 95%, mỗi khoảng tính từ một mẫu khác nhau. Khoảng nào màu đỏ là không chứa giá trị thật. Về lâu dài, cứ 20 khoảng thì có chừng một khoảng trượt.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Mẫu → ước lượng</span><span class="arr">→</span>
+    <span class="box">Khoảng tin cậy: sai bao nhiêu</span><span class="arr">→</span>
+    <span class="box">Glivenko–Cantelli: mẫu đủ lớn thì thấy cả phân phối</span><span class="arr">→</span>
+    <span class="box">Kiểm định, p-value</span><span class="arr">→</span>
+    <span class="box">Bình phương tối thiểu, hợp lý cực đại: ước lượng tốt nhất</span><span class="arr">→</span>
+    <span class="box">Bootstrap, Simpson: dữ liệu tự nói và nói dối</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-n">cỡ mẫu n</span> ·
+<span class="sym sym-th">tham số thật θ</span> ·
+<span class="sym sym-hat">ước lượng θ̂</span> ·
+<span class="sym sym-x">dữ liệu x</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Nên đọc trước:</b> bài <a href="../probability/index.html">Xác suất</a>, nhất là luật số lớn và định lý giới hạn trung tâm. Thống kê dùng hai định lý đó ở gần như mọi bước.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Mẫu, ước lượng, và vì sao chia cho n − 1</h2>
+
+<p>Ta muốn biết một con số của cả <b>quần thể</b>, chẳng hạn chiều cao trung bình của thanh niên Việt Nam, gọi là tham số $\cth$. Đo hết cả quần thể thì không thể, nên ta đo một <b>mẫu</b> ngẫu nhiên $\cx_1,\dots,\cx_{\cn}$ và tính một <b>ước lượng</b> $\chat$ từ mẫu. Ước lượng là một đại lượng ngẫu nhiên: lấy mẫu khác thì được số khác. Câu hỏi của thống kê là $\chat$ phân bố ra sao quanh $\cth$.</p>
+
+<p>Một ước lượng gọi là <b>không chệch</b> nếu trung bình của nó, qua mọi mẫu có thể, đúng bằng $\cth$. Trung bình mẫu $\bar{\cx}$ là ước lượng không chệch của kỳ vọng $\mu$. Còn phương sai thì có một chi tiết lạ mà ai học thống kê cũng từng thắc mắc:</p>
+<div class="eq"><span class="tag">phương sai mẫu</span>
+$$s^2=\frac1{\cn-1}\sum_{i=1}^{\cn}(\cx_i-\bar{\cx})^2,\qquad\text{vì}\qquad\mathbb E\Big[\frac1{\cn}\sum(\cx_i-\bar{\cx})^2\Big]=\frac{\cn-1}{\cn}\,\sigma^2.$$
+</div>
+<p>Lý do: các điểm dữ liệu luôn nằm gần trung bình mẫu $\bar{\cx}$ của chính chúng hơn là gần trung bình thật $\mu$, vì $\bar{\cx}$ được tính ra để nằm giữa chúng. Đo độ phân tán quanh $\bar{\cx}$ vì thế luôn đánh giá thấp $\sigma^2$, đúng một tỉ lệ $(\cn-1)/\cn$. Chia cho $\cn-1$ thay vì $\cn$ (gọi là <b>hiệu chỉnh Bessel</b>) bù lại đúng phần đó. Con số $\cn-1$ còn có tên là <b>bậc tự do</b>: $\cn$ độ lệch $\cx_i-\bar{\cx}$ luôn có tổng bằng 0, nên chỉ $\cn-1$ trong số chúng là tự do.</p>
+
+<div class="widget" id="w-bessel">
+  <div class="widget-head"><span class="widget-title">Chia cho n hay n − 1?</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Liên tục lấy mẫu $\cn$ điểm từ một phân phối có $\sigma^2=1$. Hai đường là trung bình cộng dồn của hai cách tính phương sai. Đường chia cho $\cn$ dừng lại ở $(\cn-1)/\cn$, không bao giờ về 1. Với $\cn=2$, nó chỉ được một nửa.</p>
+  <canvas id="bessel-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w1-n" min="2" max="20" step="1" value="3"><output id="w1-n-out"></output></label>
+    <button class="btn" id="w1-re">Chạy lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Khoảng tin cậy</h2>
+
+<p>Một con số ước lượng thôi thì chưa đủ; ta cần biết nó có thể sai bao nhiêu. Định lý giới hạn trung tâm cho biết $\bar{\cx}$ có phân phối gần chuẩn quanh $\mu$ với độ lệch chuẩn $\sigma/\sqrt{\cn}$. Vì 95% diện tích dưới đường chuẩn nằm trong $\pm1{,}96$ độ lệch chuẩn, khoảng</p>
+<div class="eq"><span class="tag">khoảng tin cậy 95%</span>
+$$\Big[\ \bar{\cx}-1{,}96\,\frac{\sigma}{\sqrt{\cn}}\ ,\ \ \bar{\cx}+1{,}96\,\frac{\sigma}{\sqrt{\cn}}\ \Big]$$
+</div>
+<p>chứa $\mu$ với xác suất 95%. Jerzy Neyman đưa ra khái niệm này năm 1937, và cách hiểu nó rất dễ sai. Câu "xác suất để $\mu$ nằm trong khoảng $[48{,}2;\,53{,}1]$ là 95%" là <b>sai</b>: $\mu$ là một con số cố định, nó nằm trong khoảng đó hoặc không. Cái ngẫu nhiên là chính cái khoảng. Cách nói đúng: <em>phương pháp</em> tạo khoảng này, dùng lặp lại trên nhiều mẫu, cho ra khoảng chứa $\mu$ trong 95% số lần.</p>
+
+<p>Đây cũng là nguồn gốc của "sai số $\pm3\%$" trong các cuộc thăm dò dư luận: với $\cn=1000$ người và tỉ lệ quanh 50%, $1{,}96\sqrt{0{,}25/1000}\approx3{,}1\%$. Muốn sai số còn 1% thì cần khoảng 9600 người: sai số giảm như $1/\sqrt{\cn}$, nên muốn chính xác gấp 3 thì phải tốn gấp 9.</p>
+
+<div class="widget" id="w-ci">
+  <div class="widget-head"><span class="widget-title">Một trăm khoảng tin cậy</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi vạch ngang là một khoảng tin cậy tính từ một mẫu mới của quần thể có $\mu=50$, $\sigma=10$. Khoảng màu đỏ không chứa $\mu$. Tăng $\cn$: khoảng hẹp lại, nhưng tỉ lệ khoảng trượt vẫn quanh mức đã chọn.</p>
+  <canvas id="ci-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w2-n" min="4" max="200" step="1" value="20"><output id="w2-n-out"></output></label>
+    <button class="btn" data-lvl="80">80%</button>
+    <button class="btn on" data-lvl="95">95%</button>
+    <button class="btn" data-lvl="99">99%</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Định lý cơ bản của thống kê</h2>
+
+<p>Khoảng tin cậy ở trên chỉ nói về một con số, trung bình. Liệu một mẫu có cho ta biết <em>toàn bộ</em> phân phối không? Gọi $F(t)=P(X\le t)$ là hàm phân phối thật, và $F_{\cn}(t)$ là tỉ lệ điểm dữ liệu $\le t$ trong mẫu, một hàm bậc thang nhảy lên $1/\cn$ tại mỗi điểm dữ liệu. Năm 1933, Valery Glivenko và Francesco Paolo Cantelli chứng minh:</p>
+<div class="eq"><span class="tag">Glivenko–Cantelli</span>
+$$\sup_{t}\,\big|F_{\cn}(t)-F(t)\big|\ \xrightarrow[\cn\to\infty]{}\ 0\qquad\text{với xác suất 1.}$$
+</div>
+<p>Luật số lớn chỉ nói $F_{\cn}(t)\to F(t)$ tại từng điểm $t$. Glivenko–Cantelli mạnh hơn: sai lệch lớn nhất trên mọi $t$ cùng lúc cũng về 0. Vì thế nhiều người gọi nó là <b>định lý cơ bản của thống kê</b>: mẫu đủ lớn thì thấy được cả phân phối. Bất đẳng thức Dvoretzky–Kiefer–Wolfowitz (1956, hằng số tối ưu do Massart tìm năm 1990) còn cho tốc độ cụ thể:</p>
+<div class="eq"><span class="tag">DKW</span>
+$$P\Big(\sup_t|F_{\cn}(t)-F(t)|>\varepsilon\Big)\le2e^{-2\cn\varepsilon^2}.$$
+</div>
+<p>Từ đó có một "dải tin cậy 95%" bao quanh $F_{\cn}$ với bề rộng $\varepsilon=\sqrt{\ln40/(2\cn)}\approx1{,}36/\sqrt{\cn}$, và nó không phụ thuộc gì vào hình dạng của $F$.</p>
+
+<div class="widget" id="w-gc">
+  <div class="widget-head"><span class="widget-title">Hàm phân phối thực nghiệm</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Đường cam là $F$ thật (một phân phối hai đỉnh). Bậc thang xanh là $F_{\cn}$ từ mẫu, dải mờ là dải DKW 95%. Vạch đỏ đánh dấu chỗ hai đường cách xa nhau nhất. Kéo $\cn$ để thấy bậc thang ôm sát đường cong.</p>
+  <canvas id="gc-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w3-n" min="0.7" max="3.4" step="0.01" value="1.3"><output id="w3-n-out"></output></label>
+    <button class="btn" id="w3-re">Mẫu mới</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Kiểm định giả thuyết và p-value</h2>
+
+<p>Một loại thuốc mới có tác dụng không? Cách làm của thống kê hơi ngược: giả sử thuốc <b>không</b> có tác dụng (gọi là <b>giả thuyết không</b> $H_0$), rồi hỏi dữ liệu ta thấy có "lạ" đến mức nào dưới giả thiết đó. Con số đo độ lạ là <b>p-value</b>: xác suất, nếu $H_0$ đúng, thấy được kết quả ít nhất là cực đoan như đã thấy. p-value nhỏ thì hoặc $H_0$ sai, hoặc ta vừa gặp một chuyện hiếm.</p>
+
+<p>Ronald Fisher đề xuất mốc 0,05 trong cuốn sách năm 1925 của ông, như một quy ước thuận tiện chứ không phải ranh giới thiêng liêng. Năm 1933, Jerzy Neyman và Egon Pearson đặt bài toán chặt chẽ hơn: cố định xác suất báo động nhầm $\alpha$ (bác bỏ $H_0$ khi nó đúng), tìm phép kiểm định ít bỏ sót nhất. <b>Bổ đề Neyman–Pearson</b> trả lời: phép kiểm định mạnh nhất là so sánh <b>tỉ số hợp lý</b></p>
+<div class="eq"><span class="tag">Neyman–Pearson</span>
+$$\frac{L(\cx\mid H_1)}{L(\cx\mid H_0)}>k,$$
+</div>
+<p>với ngưỡng $k$ chọn sao cho xác suất báo động nhầm đúng bằng $\alpha$. Tức là: bác bỏ $H_0$ khi dữ liệu khả dĩ dưới $H_1$ hơn nhiều so với dưới $H_0$.</p>
+
+<p>Một sự thật ít người biết: nếu $H_0$ đúng, p-value có <b>phân phối đều</b> trên $[0,1]$. Nghĩa là cứ 20 thí nghiệm vô ích thì có trung bình một thí nghiệm cho $p&lt;0{,}05$. Thử 20 giả thuyết sai, khả năng ít nhất một cái "có ý nghĩa thống kê" là $1-0{,}95^{20}\approx64\%$. Đây là gốc rễ của "p-hacking" và một phần của cuộc khủng hoảng tái lập trong khoa học. Năm 2016, Hiệp hội Thống kê Hoa Kỳ ra hẳn một tuyên bố chính thức nhắc rằng p-value không đo xác suất giả thuyết đúng, cũng không đo độ lớn của hiệu ứng.</p>
+
+<div class="widget" id="w-pv">
+  <div class="widget-head"><span class="widget-title">p-value của 2000 thí nghiệm</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Mỗi thí nghiệm đo $\cn$ người và kiểm định "hiệu ứng bằng 0". Biểu đồ là phân phối p-value của 2000 thí nghiệm như vậy; cột đỏ là $p&lt;0{,}05$. Khi hiệu ứng thật bằng 0, biểu đồ phẳng và đúng 5% rơi vào cột đỏ. Tăng hiệu ứng hoặc $\cn$ để thấy p-value dồn về 0.</p>
+  <canvas id="pv-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">hiệu ứng thật <input type="range" id="w4-d" min="0" max="0.8" step="0.01" value="0"><output id="w4-d-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w4-n" min="5" max="200" step="1" value="30"><output id="w4-n-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Bình phương tối thiểu và định lý Gauss–Markov</h2>
+
+<p>Có một đám điểm $(\cx_i,y_i)$, cần vẽ một đường thẳng $y=a+b\cx$ "đi qua chúng tốt nhất". Năm 1805, Adrien-Marie Legendre đề nghị chọn đường làm cho <b>tổng bình phương sai số</b> nhỏ nhất. Carl Friedrich Gauss công bố cùng phương pháp năm 1809 và nói ông đã dùng nó từ năm 1795, chẳng hạn để tìm lại tiểu hành tinh Ceres năm 1801; hai người tranh cãi về quyền tác giả suốt nhiều năm. Lấy đạo hàm bằng 0 cho ngay nghiệm:</p>
+<div class="eq"><span class="tag">bình phương tối thiểu</span>
+$$\hat b=\frac{\sum(\cx_i-\bar{\cx})(y_i-\bar y)}{\sum(\cx_i-\bar{\cx})^2},\qquad\hat a=\bar y-\hat b\,\bar{\cx}.$$
+</div>
+<p>Vì sao bình phương mà không phải trị tuyệt đối? <b>Định lý Gauss–Markov</b> trả lời: nếu sai số có trung bình 0, cùng phương sai và không tương quan với nhau, thì trong mọi ước lượng tuyến tính không chệch, bình phương tối thiểu có phương sai nhỏ nhất. Ước lượng này được gọi là <b>BLUE</b> (best linear unbiased estimator). Đáng chú ý là định lý không đòi sai số phải có phân phối chuẩn.</p>
+
+<p>Chữ "hồi quy" (regression) đến từ Francis Galton. Năm 1886, khi so chiều cao của cha mẹ và con cái, ông thấy con của cha mẹ rất cao thường thấp hơn cha mẹ, và con của cha mẹ rất thấp thường cao hơn. Ông gọi hiện tượng đó là "hồi quy về mức trung bình". Đó không phải là một quy luật sinh học bí ẩn mà là hệ quả thống kê thuần tuý: khi hai đại lượng tương quan không hoàn hảo, giá trị cực đoan của cái này đi kèm với giá trị bớt cực đoan hơn của cái kia. Nhiều "hiệu quả" của các biện pháp áp dụng sau một đợt kết quả tệ bất thường thật ra chỉ là hồi quy về trung bình.</p>
+
+<div class="widget" id="w-reg">
+  <div class="widget-head"><span class="widget-title">Kéo các điểm, xem đường thẳng tốt nhất</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Kéo bất kỳ điểm nào. Đường cam là đường bình phương tối thiểu; các hình vuông mờ là bình phương sai số, và tổng diện tích của chúng là nhỏ nhất có thể. Kéo một điểm thật xa để thấy bình phương nhạy với điểm ngoại lai thế nào.</p>
+  <canvas id="reg-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" id="w5-sq">Hình vuông sai số: bật</button>
+    <button class="btn" id="w5-re">Dữ liệu mới</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Hợp lý cực đại và bất đẳng thức Cramér–Rao</h2>
+
+<p>Năm 1922, Ronald Fisher đề xuất một nguyên tắc chung để ước lượng bất kỳ tham số nào: chọn $\chat$ làm cho dữ liệu đã thấy <b>khả dĩ nhất</b>. Hàm <b>hợp lý</b> $L(\cth)=P(\text{dữ liệu}\mid\cth)$ được xem như hàm của $\cth$, và $\chat$ là điểm cực đại của nó. Với đồng xu tung $\cn$ lần được $k$ mặt ngửa, $L(\cth)=\cth^k(1-\cth)^{\cn-k}$ đạt cực đại tại $\chat=k/\cn$, đúng như trực giác.</p>
+
+<p>Ước lượng tốt đến đâu thì là hết mức? Harald Cramér (1946) và C. R. Rao (1945) chứng minh độc lập một giới hạn dưới cho mọi ước lượng không chệch:</p>
+<div class="eq"><span class="tag">Cramér–Rao</span>
+$$\operatorname{Var}(\chat)\ \ge\ \frac1{\cn\,I(\cth)},\qquad I(\cth)=\mathbb E\Big[\Big(\frac{\partial}{\partial\cth}\ln f(X\mid\cth)\Big)^2\Big].$$
+</div>
+<p>Con số $I(\cth)$, gọi là <b>thông tin Fisher</b>, đo mỗi quan sát mang bao nhiêu thông tin về $\cth$; nó lớn khi hàm hợp lý nhọn. Với đồng xu, $I(\cth)=1/(\cth(1-\cth))$, nên không ước lượng không chệch nào có phương sai dưới $\cth(1-\cth)/\cn$. Và $\chat=k/\cn$ đạt đúng giới hạn đó. Tổng quát hơn, khi $\cn$ lớn, ước lượng hợp lý cực đại có phân phối xấp xỉ chuẩn với phương sai tiến về đúng giới hạn Cramér–Rao: về lâu dài không có cách ước lượng nào tốt hơn.</p>
+
+<div class="widget" id="w-mle">
+  <div class="widget-head"><span class="widget-title">Hàm hợp lý nhọn dần</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Đồng xu được tung liên tục. Đường cong là hàm hợp lý $L(\cth)$ (đã co về cùng chiều cao), đỉnh của nó là $\chat$. Vạch xanh là giá trị thật. Dải cam là $\chat\pm1{,}96\sqrt{\chat(1-\chat)/\cn}$, bề rộng lấy từ giới hạn Cramér–Rao.</p>
+  <canvas id="mle-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">θ thật <input type="range" id="w6-p" min="0.05" max="0.95" step="0.01" value="0.3"><output id="w6-p-out"></output></label>
+    <button class="btn" id="w6-re">Tung lại từ đầu</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Bootstrap: mẫu tự kéo mình lên</h2>
+
+<p>Với trung bình, ta có công thức $\sigma/\sqrt{\cn}$ cho sai số. Nhưng với trung vị, hệ số tương quan, hay một thống kê phức tạp bất kỳ thì sao? Năm 1979, Bradley Efron đưa ra một ý tưởng đơn giản đến bất ngờ: coi chính mẫu như là quần thể. Lấy ngẫu nhiên <em>có hoàn lại</em> $\cn$ điểm từ mẫu, tính thống kê, lặp lại hàng nghìn lần. Độ phân tán của các giá trị thu được xấp xỉ độ phân tán của thống kê đó qua các mẫu thật.</p>
+
+<p>Tên gọi đến từ thành ngữ "tự kéo mình lên bằng dây giày" (pull oneself up by one's bootstraps): có vẻ như không thể, vì ta chỉ có một mẫu. Lý do nó hoạt động chính là định lý Glivenko–Cantelli ở mục 3: phân phối thực nghiệm $F_{\cn}$ gần với $F$, nên lấy mẫu từ $F_{\cn}$ gần giống lấy mẫu từ $F$. Bootstrap biến sức mạnh tính toán thành độ chính xác thống kê, và chỉ trở nên thực tế khi máy tính đủ rẻ.</p>
+
+<div class="widget" id="w-boot">
+  <div class="widget-head"><span class="widget-title">Bootstrap cho trung vị</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Hàng chấm trên cùng là mẫu gốc: 25 số liệu thu nhập (phân phối lệch). Mỗi nhịp, máy lấy lại 25 điểm có hoàn lại (chấm sáng) và thêm trung vị của chúng vào biểu đồ. Hai vạch cam là khoảng bootstrap 95%; vạch xanh là trung vị thật của quần thể.</p>
+  <canvas id="boot-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w7-re">Mẫu gốc mới</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Nghịch lý Simpson: khi tổng hợp nói dối</h2>
+
+<p>Một nghiên cứu năm 1986 so sánh hai phương pháp điều trị sỏi thận. Kết quả gộp chung: phương pháp B thành công 83%, phương pháp A chỉ 78%. Có vẻ B tốt hơn. Nhưng tách theo kích thước sỏi thì A thắng ở <b>cả hai</b> nhóm:</p>
+
+<table class="simpson">
+<thead><tr><th></th><th>Phương pháp A</th><th>Phương pháp B</th></tr></thead>
+<tbody>
+<tr><td>Sỏi nhỏ</td><td><b>93%</b> (81/87)</td><td>87% (234/270)</td></tr>
+<tr><td>Sỏi lớn</td><td><b>73%</b> (192/263)</td><td>69% (55/80)</td></tr>
+<tr class="tot"><td>Gộp chung</td><td>78% (273/350)</td><td><b>83%</b> (289/350)</td></tr>
+</tbody>
+</table>
+
+<p>Không có phép tính nào sai. Bí mật nằm ở chỗ ca khó (sỏi lớn) phần lớn được điều trị bằng A, còn ca dễ phần lớn bằng B. Kích thước sỏi là một <b>biến gây nhiễu</b>: nó vừa ảnh hưởng tới việc chọn phương pháp, vừa ảnh hưởng tới kết quả. Gộp số liệu lại thì B được "ưu ái" vì nhận nhiều ca dễ. Edward Simpson mô tả hiện tượng này năm 1951. Ví dụ nổi tiếng nhất là tuyển sinh sau đại học ở Đại học Berkeley năm 1973: tỉ lệ nhận nam (44%) cao hơn hẳn nữ (35%), nhưng tách theo khoa thì phần lớn các khoa nhận nữ với tỉ lệ ngang hoặc cao hơn; nữ đơn giản nộp nhiều hơn vào những khoa khó vào.</p>
+
+<p>Bài học: thống kê không tự trả lời câu hỏi nhân quả. Câu trả lời đúng ("nên tách hay nên gộp") phụ thuộc vào cấu trúc nhân quả phía sau dữ liệu, thứ mà chỉ con số thì không cho biết. Đó là lý do các thử nghiệm lâm sàng phải <b>phân nhóm ngẫu nhiên</b>, một ý tưởng khác của Fisher: tung đồng xu để chọn ai nhận thuốc thì cắt đứt mọi đường ảnh hưởng của biến gây nhiễu.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Lịch sử một ý tưởng</h2>
+
+<div class="timeline">
+  <div><b>1805</b>: Adrien-Marie Legendre công bố phương pháp bình phương tối thiểu. Gauss công bố năm 1809.</div>
+  <div><b>1821–1823</b>: Gauss chứng minh bình phương tối thiểu là tối ưu; Andrey Markov phát biểu lại năm 1912, nên định lý mang tên Gauss–Markov.</div>
+  <div><b>1886</b>: Francis Galton mô tả hiện tượng hồi quy về trung bình qua chiều cao cha mẹ và con cái.</div>
+  <div><b>1900</b>: Karl Pearson đưa ra phép kiểm định khi bình phương.</div>
+  <div><b>1908</b>: William Gosset, dưới bút danh "Student", tìm ra phân phối t khi làm cho nhà máy bia Guinness.</div>
+  <div><b>1922–1925</b>: Ronald Fisher xây dựng hợp lý cực đại, thông tin Fisher, và trong <em>Statistical Methods for Research Workers</em> phổ biến mốc 0,05.</div>
+  <div><b>1933</b>: Bổ đề Neyman–Pearson; định lý Glivenko–Cantelli.</div>
+  <div><b>1937</b>: Jerzy Neyman đưa ra khái niệm khoảng tin cậy.</div>
+  <div><b>1945–1946</b>: C. R. Rao và Harald Cramér chứng minh độc lập bất đẳng thức Cramér–Rao.</div>
+  <div><b>1951</b>: Edward Simpson mô tả nghịch lý mang tên ông.</div>
+  <div><b>1979</b>: Bradley Efron đưa ra phương pháp bootstrap.</div>
+  <div><b>2016</b>: Hiệp hội Thống kê Hoa Kỳ ra tuyên bố chính thức về cách hiểu và dùng p-value.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Tự kiểm tra</h2>
+
+<details><summary>Một cuộc thăm dò hỏi 400 người. Sai số 95% là bao nhiêu khi tỉ lệ ủng hộ quanh 50%? Cần hỏi bao nhiêu người để sai số giảm một nửa?</summary>
+<p>$1{,}96\sqrt{0{,}25/400}\approx4{,}9\%$. Sai số tỉ lệ với $1/\sqrt{\cn}$, nên để giảm một nửa cần gấp 4 lần, tức 1600 người.</p></details>
+
+<details><summary>Một nhà nghiên cứu nói: "khoảng tin cậy 95% của chúng tôi là [2,1; 3,4], vậy có 95% khả năng hiệu ứng thật nằm trong đó." Câu này sai ở đâu?</summary>
+<p>Hiệu ứng thật là một con số cố định, không có xác suất để nằm đâu đó. Con số 95% nói về phương pháp: nếu lặp lại nghiên cứu nhiều lần, 95% số khoảng tính ra sẽ chứa giá trị thật. (Muốn phát biểu kiểu "95% khả năng" thì phải dùng khoảng tin cậy Bayes, với một phân phối tiên nghiệm.)</p></details>
+
+<details><summary>Một tạp chí công bố 100 nghiên cứu, mỗi cái có p &lt; 0,05. Nếu thật ra không giả thuyết nào trong số được thử là đúng, có bao nhiêu nghiên cứu phải được thực hiện để có 100 kết quả như vậy?</summary>
+<p>Khi $H_0$ đúng, p-value đều trên $[0,1]$, nên 5% thí nghiệm cho $p&lt;0{,}05$. Cần khoảng 2000 thí nghiệm; 1900 cái "không có kết quả" nằm trong ngăn kéo. Đây là "hiệu ứng ngăn kéo hồ sơ" (file drawer effect).</p></details>
+
+<details><summary>Học sinh có điểm thấp nhất lớp trong kỳ thi đầu được học kèm, và ở kỳ thi sau điểm trung bình của nhóm này tăng rõ. Có chắc là nhờ học kèm không?</summary>
+<p>Không. Điểm thi có một phần ngẫu nhiên, nên nhóm điểm thấp nhất gồm nhiều người vừa gặp ngày tệ. Ở lần thi sau, điểm của họ sẽ hồi quy về trung bình ngay cả khi không làm gì. Muốn biết tác dụng của học kèm cần một nhóm đối chứng được chọn ngẫu nhiên từ cùng nhóm điểm thấp.</p></details>
+
+<details><summary>Với đồng xu có $\cth=0{,}5$, cần tung bao nhiêu lần để độ lệch chuẩn của $\chat$ không quá 0,01?</summary>
+<p>$\sqrt{\cth(1-\cth)/\cn}\le0{,}01$ cho $\cn\ge0{,}25/0{,}0001=2500$ lần. Theo Cramér–Rao, không ước lượng không chệch nào làm được với ít lần tung hơn.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Một ước lượng là một đại lượng ngẫu nhiên. Phương sai mẫu chia cho $\cn-1$ vì độ lệch quanh $\bar{\cx}$ luôn nhỏ hơn độ lệch quanh $\mu$.</li>
+<li>Khoảng tin cậy 95% nói về phương pháp, không nói về một khoảng cụ thể. Sai số giảm như $1/\sqrt{\cn}$.</li>
+<li>Glivenko–Cantelli: mẫu đủ lớn cho thấy cả phân phối, và đó là nền móng của bootstrap.</li>
+<li>Khi $H_0$ đúng, p-value có phân phối đều: thử 20 lần thì gần như chắc sẽ có một lần "có ý nghĩa". Neyman–Pearson: kiểm định mạnh nhất dựa trên tỉ số hợp lý.</li>
+<li>Bình phương tối thiểu là BLUE (Gauss–Markov), hợp lý cực đại đạt giới hạn Cramér–Rao khi $\cn$ lớn. Nhưng không phương pháp nào tự trả lời câu hỏi nhân quả: hãy nhớ Simpson.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../probability/index.html"><small>← Bài trước</small>Xác suất</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>L. Wasserman, <em>All of Statistics: A Concise Course in Statistical Inference</em>, Springer, 2004. (Mục 1–7.)</li>
+<li>G. Casella, R. L. Berger, <em>Statistical Inference</em>, 2nd ed., Duxbury, 2002. (Mục 1, 4, 6.)</li>
+<li>J. Neyman, “Outline of a theory of statistical estimation based on the classical theory of probability”, <em>Philosophical Transactions of the Royal Society A</em> 236 (1937), 333–380. (Mục 2.)</li>
+<li>P. Massart, “The tight constant in the Dvoretzky–Kiefer–Wolfowitz inequality”, <em>Annals of Probability</em> 18 (1990), 1269–1283. (Mục 3.)</li>
+<li>R. L. Wasserstein, N. A. Lazar, “The ASA statement on p-values: context, process, and purpose”, <em>The American Statistician</em> 70 (2016), 129–133. (Mục 4.)</li>
+<li>S. M. Stigler, <em>The History of Statistics: The Measurement of Uncertainty before 1900</em>, Harvard University Press, 1986. (Legendre, Gauss, Galton; mục 5, 9.)</li>
+<li>B. Efron, “Bootstrap methods: another look at the jackknife”, <em>Annals of Statistics</em> 7 (1979), 1–26. (Mục 7.)</li>
+<li>C. R. Charig, D. R. Webb, S. R. Payne, J. E. Wickham, “Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy”, <em>British Medical Journal</em> 292 (1986), 879–882. (Mục 8.)</li>
+<li>P. J. Bickel, E. A. Hammel, J. W. O'Connell, “Sex bias in graduate admissions: data from Berkeley”, <em>Science</em> 187 (1975), 398–404. (Mục 8.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài (sai số thăm dò, 64% khi thử 20 giả thuyết, bảng sỏi thận) được tính lại bằng máy tính. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

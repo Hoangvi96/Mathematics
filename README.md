@@ -21,6 +21,8 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Khoá thuỷ triều | [`tidal-lock/`](tidal-lock/index.html) |
 | Hình học vi phân | [`diffgeo/`](diffgeo/index.html) |
 | Chứng minh không dùng lời | [`pww/`](pww/index.html) |
+| Xác suất | [`probability/`](probability/index.html) |
+| Thống kê | [`statistics/`](statistics/index.html) |
 
 ## Cấu trúc
 

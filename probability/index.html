@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="probability" data-page="probability">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Xác suất: trật tự sinh ra từ ngẫu nhiên">
+<meta property="og:description" content="Các định lý lớn của xác suất bằng mô phỏng: định lý Bayes và xét nghiệm dương tính, bất đẳng thức Chebyshev, luật số lớn, định lý giới hạn trung tâm với bảng Galton, luật số hiếm Poisson, bước ngẫu nhiên và định lý Pólya.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/probability/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/probability.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xác suất: trật tự sinh ra từ ngẫu nhiên">
+<meta name="twitter:card" content="summary_large_image">
+<title>Xác suất: trật tự sinh ra từ ngẫu nhiên</title>
+<meta name="description" content="Xác suất giải thích bằng mô phỏng: tiên đề Kolmogorov, nghịch lý ngày sinh, định lý Bayes, bất đẳng thức Markov và Chebyshev, luật số lớn (yếu và mạnh), phân phối Cauchy, định lý giới hạn trung tâm và bảng Galton, luật số hiếm Poisson, bước ngẫu nhiên và định lý Pólya.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="probability.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="probability.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../statistics/index.html">Bài tiếp theo: Thống kê →</a>
+  <h4>Xác suất</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Xác suất</p>
+  <h1>Xác suất: trật tự sinh ra từ ngẫu nhiên</h1>
+  <p class="lead">Không ai đoán được một đồng xu sắp rơi mặt nào. Nhưng tung một triệu đồng xu, ai cũng đoán được gần đúng có bao nhiêu mặt ngửa, và sai lệch quanh con số đó có hình dạng gì. Sòng bạc, công ty bảo hiểm và các phòng thí nghiệm đều sống nhờ khoảng cách giữa hai điều ấy. Bài này đi qua những định lý lớn biến ngẫu nhiên ở quy mô nhỏ thành trật tự ở quy mô lớn, mỗi định lý kèm một mô phỏng để bạn tự tung xu.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="probability" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Bảng Galton: mỗi viên bi rẽ trái hoặc phải một cách ngẫu nhiên ở mỗi hàng đinh. Không viên nào biết mình sẽ rơi đâu, nhưng cả đống bi luôn xếp thành hình chuông.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Ba tiên đề Kolmogorov</span><span class="arr">→</span>
+    <span class="box">Bayes: cập nhật niềm tin</span><span class="arr">→</span>
+    <span class="box">Chebyshev: chặn độ lệch bằng phương sai</span><span class="arr">→</span>
+    <span class="box">Luật số lớn: trung bình hội tụ</span><span class="arr">→</span>
+    <span class="box">Giới hạn trung tâm: sai lệch có hình chuông</span><span class="arr">→</span>
+    <span class="box">Poisson, Pólya: các luật khác của cái ngẫu nhiên</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-n">cỡ mẫu n</span> ·
+<span class="sym sym-mu">kỳ vọng μ</span> ·
+<span class="sym sym-s">độ lệch chuẩn σ</span> ·
+<span class="sym sym-x">trung bình mẫu X̄ₙ</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> phân số, tổng $\sum$, và ý niệm về tích phân như diện tích dưới đồ thị. Kỳ vọng $\mathbb E[X]$ là giá trị trung bình "về lâu dài" của $X$, phương sai $\operatorname{Var}(X)=\mathbb E[(X-\cmu)^2]=\csig^2$ đo độ phân tán quanh kỳ vọng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Xác suất là gì?</h2>
+
+<p>Xác suất ra đời từ những ván bài. Năm 1654, nhà quý tộc Chevalier de Méré hỏi Blaise Pascal nên chia tiền cược thế nào khi một ván bài bị dừng giữa chừng. Pascal và Pierre de Fermat trao đổi thư từ để giải bài toán đó, và lý thuyết xác suất bắt đầu từ những lá thư ấy. Gần ba thế kỷ sau, năm 1933, Andrey Kolmogorov đặt cho nó một nền móng chặt chẽ bằng ba tiên đề. Một <b>xác suất</b> $P$ gán cho mỗi biến cố $A$ một con số sao cho:</p>
+<div class="eq"><span class="tag">tiên đề Kolmogorov</span>
+$$P(A)\ge0,\qquad P(\Omega)=1,\qquad P\Big(\bigcup_i A_i\Big)=\sum_i P(A_i)\ \text{ khi các } A_i \text{ rời nhau.}$$
+</div>
+<p>Chỉ vậy thôi. Mọi định lý trong bài đều suy ra từ ba dòng này. Các tiên đề không trả lời xác suất "là" gì (tần suất trong rất nhiều lần thử, hay mức độ tin tưởng của một người), và đó là chủ ý: cả hai cách hiểu đều tuân theo cùng một bộ quy tắc.</p>
+
+<p>Trực giác về xác suất thường sai một cách đáng ngạc nhiên. Ví dụ quen thuộc là <b>nghịch lý ngày sinh</b>: trong một lớp 23 người, khả năng có hai người trùng ngày sinh đã vượt 50% (chính xác là 50,7%). Lý do là ta không so một người với 22 người còn lại, mà so mọi cặp với nhau, và 23 người tạo thành $\binom{23}2=253$ cặp.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Định lý Bayes: kết quả xét nghiệm dương tính</h2>
+
+<p>Một bệnh hiếm gặp ở 1% dân số. Xét nghiệm phát hiện đúng 90% người bệnh, và báo nhầm dương tính ở 9% người khoẻ. Bạn xét nghiệm và nhận kết quả dương tính. Khả năng bạn thật sự mắc bệnh là bao nhiêu?</p>
+
+<p>Phần lớn mọi người, kể cả nhiều bác sĩ trong các khảo sát, trả lời quanh 80–90%. Câu trả lời đúng là khoảng <b>9%</b>. Công cụ để tính là <b>định lý Bayes</b>:</p>
+<div class="eq"><span class="tag">Bayes</span>
+$$P(\text{bệnh}\mid +)=\frac{P(+\mid\text{bệnh})\,P(\text{bệnh})}{P(+\mid\text{bệnh})\,P(\text{bệnh})+P(+\mid\text{khoẻ})\,P(\text{khoẻ})}=\frac{0{,}9\cdot0{,}01}{0{,}9\cdot0{,}01+0{,}09\cdot0{,}99}\approx0{,}092.$$
+</div>
+<p>Cách dễ hiểu hơn là đếm người, như nhà tâm lý học Gerd Gigerenzer khuyên: trong 1000 người, 10 người bệnh, 9 người trong số đó dương tính. 990 người khoẻ, khoảng 89 người trong số đó cũng dương tính. Vậy trong 98 người dương tính, chỉ 9 người thật sự bệnh. Người bệnh hiếm đến mức những người khoẻ bị báo nhầm áp đảo họ về số lượng. Nếu làm thêm một lần xét nghiệm độc lập và lại dương tính, xác suất tăng lên khoảng 50%: Bayes là công thức để cập nhật niềm tin mỗi khi có bằng chứng mới.</p>
+
+<div class="widget" id="w-bayes">
+  <div class="widget-head"><span class="widget-title">1000 người và một xét nghiệm</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Mỗi ô là một người. Ô đỏ là người bệnh, ô có viền đậm là người có kết quả dương tính. Kéo các thanh trượt và xem trong số những người dương tính, bao nhiêu người thật sự bệnh.</p>
+  <canvas id="bayes-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--red)">tỉ lệ mắc <input type="range" id="w1-p" min="0.1" max="30" step="0.1" value="1"><output id="w1-p-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">độ nhạy <input type="range" id="w1-se" min="50" max="100" step="1" value="90"><output id="w1-se-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">dương tính giả <input type="range" id="w1-fp" min="0" max="30" step="0.5" value="9"><output id="w1-fp-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Bất đẳng thức Chebyshev</h2>
+
+<p>Nếu chỉ biết kỳ vọng $\cmu$ và độ lệch chuẩn $\csig$ của một đại lượng ngẫu nhiên $X$, ta nói được gì về khả năng $X$ đi xa khỏi $\cmu$? Pafnuty Chebyshev trả lời năm 1867, cho <b>mọi</b> phân phối:</p>
+<div class="eq"><span class="tag">Chebyshev</span>
+$$P\big(|X-\cmu|\ge k\csig\big)\le\frac1{k^2}.$$
+</div>
+<p>Chứng minh chỉ một dòng. Với $X\ge0$, <b>bất đẳng thức Markov</b> cho $P(X\ge a)\le\mathbb E[X]/a$, vì $X\ge a\cdot\mathbf 1_{X\ge a}$. Áp dụng cho $(X-\cmu)^2$ với $a=k^2\csig^2$ là xong. Ví dụ: dù phân phối có hình dạng kỳ quặc đến đâu, khả năng lệch quá $3\csig$ cũng không vượt quá $1/9\approx11\%$. Với phân phối chuẩn con số thật nhỏ hơn nhiều (0,27%), nên Chebyshev thường rất "thô". Nhưng nó đúng với mọi phân phối, và có những phân phối đạt đúng dấu bằng.</p>
+
+<div class="widget" id="w-cheb">
+  <div class="widget-head"><span class="widget-title">Cận Chebyshev và xác suất thật</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Vùng tô cam là phần $|X-\cmu|\ge k\csig$. Thanh bên phải so diện tích vùng đó với cận $1/k^2$. Chọn phân phối "ba điểm" để thấy cận Chebyshev đạt đúng dấu bằng.</p>
+  <canvas id="cheb-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-dist="normal">Chuẩn</button>
+    <button class="btn" data-dist="unif">Đều</button>
+    <button class="btn" data-dist="exp">Mũ</button>
+    <button class="btn" data-dist="three">Ba điểm</button>
+    <label class="lab" style="--c:var(--c2)">k <input type="range" id="w2-k" min="1" max="4" step="0.05" value="2"><output id="w2-k-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Luật số lớn</h2>
+
+<p>Tung một con xúc xắc $\cn$ lần và lấy trung bình các mặt: $\cX=\tfrac1{\cn}(X_1+\cdots+X_{\cn})$. Khi $\cn$ lớn, $\cX$ dồn về $3{,}5$. Đây là <b>luật số lớn</b>, định lý đầu tiên của lý thuyết xác suất, được Jacob Bernoulli chứng minh sau 20 năm suy nghĩ và in năm 1713 trong cuốn <em>Ars Conjectandi</em>. Với Chebyshev trong tay, chứng minh chỉ còn hai dòng: các $X_i$ độc lập nên phương sai cộng lại, $\operatorname{Var}(\cX)=\csig^2/\cn$, và</p>
+<div class="eq"><span class="tag">luật số lớn (yếu)</span>
+$$P\big(|\cX-\cmu|\ge\varepsilon\big)\le\frac{\csig^2}{\cn\,\varepsilon^2}\ \xrightarrow[\cn\to\infty]{}\ 0.$$
+</div>
+<p>Đó là <b>luật yếu</b>: với mỗi $\cn$ lớn, $\cX$ khó lòng lệch xa. <b>Luật mạnh</b>, do Kolmogorov chứng minh trọn vẹn năm 1930, khẳng định nhiều hơn: với xác suất 1, cả dãy $\cX$ hội tụ về $\cmu$, chỉ cần $\mathbb E|X|<\infty$.</p>
+
+<p>Luật số lớn là lý do sòng bạc luôn thắng. Với cửa đỏ/đen ở bàn roulette châu Âu, người chơi thắng với xác suất $18/37$, nên mỗi đồng cược mất trung bình $1/37\approx2{,}7\%$. Một ván thì ai cũng có thể thắng; một triệu ván thì nhà cái gần như chắc chắn thu về khoảng 2,7% tổng tiền cược.</p>
+
+<p>Luật số lớn cũng có điều kiện. Phân phối <b>Cauchy</b> (tỉ số của hai biến chuẩn) có đuôi dày đến mức kỳ vọng không tồn tại, và trung bình của $\cn$ biến Cauchy lại có đúng phân phối Cauchy, không hề co lại. Lấy trung bình bao nhiêu lần cũng vô ích.</p>
+
+<div class="widget" id="w-lln">
+  <div class="widget-head"><span class="widget-title">Trung bình chạy của nhiều chuỗi thử</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mỗi đường là trung bình $\cX$ của một chuỗi lần tung, trục hoành theo thang log. Dải mờ là $\cmu\pm2\csig/\sqrt{\cn}$, co lại như $1/\sqrt{\cn}$. Chọn Cauchy để thấy các đường không bao giờ yên.</p>
+  <canvas id="lln-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-src="coin">Đồng xu</button>
+    <button class="btn" data-src="die">Xúc xắc</button>
+    <button class="btn" data-src="cauchy">Cauchy</button>
+    <button class="btn" id="w3-re">Chạy lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Định lý giới hạn trung tâm</h2>
+
+<p>Luật số lớn nói $\cX$ tiến về $\cmu$. Câu hỏi tiếp theo: các sai lệch $\cX-\cmu$, phóng to lên $\sqrt{\cn}$ lần, có hình dạng gì? Câu trả lời là một trong những kết quả đáng kinh ngạc nhất của toán học: <b>luôn là hình chuông</b>, bất kể phân phối ban đầu ra sao, miễn là nó có phương sai hữu hạn.</p>
+<div class="eq"><span class="tag">giới hạn trung tâm</span>
+$$\frac{\sqrt{\cn}\,(\cX-\cmu)}{\csig}\ \xrightarrow{\ \text{phân phối}\ }\ \mathcal N(0,1),\qquad\text{tức}\qquad P\!\left(\frac{\sqrt{\cn}(\cX-\cmu)}{\csig}\le z\right)\to\int_{-\infty}^z\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,dt.$$
+</div>
+<p>Abraham de Moivre tìm ra nó năm 1733 cho trường hợp tung đồng xu, Pierre-Simon Laplace mở rộng năm 1812, và Aleksandr Lyapunov chứng minh chặt chẽ cho trường hợp tổng quát năm 1901. Đây là lý do phân phối chuẩn xuất hiện khắp nơi: chiều cao, sai số đo, điểm thi, tiếng ồn trong mạch điện đều là tổng của rất nhiều tác động nhỏ, độc lập.</p>
+
+<p>Francis Galton làm một cái máy để minh hoạ điều đó năm 1873: một tấm bảng đóng đinh thành hàng, bi thả từ trên xuống, ở mỗi hàng đinh rẽ trái hoặc phải với xác suất bằng nhau. Vị trí cuối cùng là tổng của nhiều bước $\pm1$, và bi xếp thành hình chuông.</p>
+
+<div class="widget" id="w-galton">
+  <div class="widget-head"><span class="widget-title">Bảng Galton</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Bi rơi qua các hàng đinh. Đường cong là phân phối chuẩn có cùng kỳ vọng và phương sai. Đổi xác suất rẽ phải để thấy chuông lệch sang một bên nhưng vẫn là chuông.</p>
+  <canvas id="galton-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">số hàng đinh <input type="range" id="w4-rows" min="4" max="16" step="1" value="12"><output id="w4-rows-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">xác suất rẽ phải <input type="range" id="w4-q" min="0.1" max="0.9" step="0.05" value="0.5"><output id="w4-q-out"></output></label>
+    <button class="btn" id="w4-re">Làm lại</button>
+  </div>
+</div>
+
+<p>Bảng Galton bắt đầu từ các bước $\pm1$ đối xứng, nên dễ tin kết quả là hình chuông. Điều ngạc nhiên thật sự là xuất phát từ phân phối nào cũng vậy: lệch hẳn về một phía, hai đỉnh, hay chỉ gồm hai giá trị. Mô phỏng dưới đây lấy trung bình của $\cn$ biến từ một phân phối bạn chọn.</p>
+
+<div class="widget" id="w-clt">
+  <div class="widget-head"><span class="widget-title">Trung bình của n biến, từ phân phối bất kỳ</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Khung nhỏ là phân phối ban đầu. Biểu đồ lớn là tần suất của $\cX$ sau rất nhiều lần lấy mẫu, đã chuẩn hoá; đường cong là $\mathcal N(0,1)$. Tăng $\cn$ và xem mọi phân phối đều thành chuông.</p>
+  <canvas id="clt-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-base="exp">Lệch (mũ)</button>
+    <button class="btn" data-base="bimodal">Hai đỉnh</button>
+    <button class="btn" data-base="bern">Hai giá trị (10% / 90%)</button>
+    <button class="btn" data-base="unif">Đều</button>
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w5-n" min="1" max="60" step="1" value="1"><output id="w5-n-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Luật số hiếm của Poisson</h2>
+
+<p>Không phải giới hạn nào cũng là hình chuông. Xét một sự kiện hiếm: mỗi trong $\cn$ lần thử có xác suất rất nhỏ $p$, sao cho số lần xảy ra trung bình $\lambda=\cn p$ là một số vừa phải. Khi $\cn\to\infty$, số lần xảy ra có <b>phân phối Poisson</b>:</p>
+<div class="eq"><span class="tag">Poisson</span>
+$$\binom{\cn}{k}\Big(\frac\lambda{\cn}\Big)^k\Big(1-\frac\lambda{\cn}\Big)^{\cn-k}\ \xrightarrow[\cn\to\infty]{}\ e^{-\lambda}\frac{\lambda^k}{k!}.$$
+</div>
+<p>Siméon Denis Poisson tìm ra nó năm 1837. Ví dụ nổi tiếng nhất đến từ Ladislaus Bortkiewicz năm 1898: ông đếm số kỵ binh Phổ bị ngựa đá chết, trong 14 quân đoàn suốt 20 năm. Tổng cộng 196 ca trong 280 "quân đoàn–năm", tức $\lambda=0{,}7$, và tần suất 0, 1, 2, 3, 4 ca mỗi năm khớp với công thức Poisson đến kinh ngạc. Ngày nay cùng công thức ấy mô tả số cuộc gọi tới tổng đài trong một phút, số hạt phóng xạ đập vào máy đếm, số lỗi đánh máy trên một trang.</p>
+
+<div class="widget" id="w-pois">
+  <div class="widget-head"><span class="widget-title">Nhị thức tiến về Poisson</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Cột xanh là phân phối nhị thức $\mathrm{B}(\cn,\lambda/\cn)$, chấm cam là Poisson($\lambda$). Tăng $\cn$: các cột bám sát các chấm. Con số bên phải đo khoảng cách giữa hai phân phối.</p>
+  <canvas id="pois-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w6-n" min="2" max="200" step="1" value="10"><output id="w6-n-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">λ <input type="range" id="w6-l" min="0.2" max="8" step="0.1" value="3"><output id="w6-l-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Bước ngẫu nhiên và định lý Pólya</h2>
+
+<p>Một người say rượu đi trên các ô bàn cờ, mỗi bước chọn ngẫu nhiên một trong các hướng. Anh ta có chắc chắn về lại được chỗ xuất phát không? Năm 1921, George Pólya chứng minh câu trả lời phụ thuộc vào số chiều:</p>
+<ul>
+<li>Trên đường thẳng (1 chiều) và mặt phẳng (2 chiều): <b>có</b>, với xác suất 1. Thậm chí anh ta sẽ quay về vô số lần.</li>
+<li>Trong không gian 3 chiều: <b>không</b>. Xác suất quay về chỉ khoảng $34\%$; với xác suất 66% anh ta lạc mãi.</li>
+</ul>
+<p>Shizuo Kakutani tóm tắt bằng một câu: "Người say rượu rồi sẽ về được nhà, nhưng con chim say thì có thể lạc mãi mãi." Lý do nằm ở một chuỗi số. Xác suất đang ở gốc sau $2m$ bước tỉ lệ với $m^{-d/2}$ trong $d$ chiều, và số lần quay về trung bình là tổng của chuỗi đó. Chuỗi $\sum m^{-1/2}$ và $\sum m^{-1}$ phân kỳ, còn $\sum m^{-3/2}$ hội tụ.</p>
+
+<div class="widget" id="w-walk">
+  <div class="widget-head"><span class="widget-title">Người say rượu và con chim say</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Hình bên trái vẽ một bước ngẫu nhiên (với 3 chiều là hình chiếu). Bên phải, rất nhiều bước ngẫu nhiên chạy song song; đường cong là tỉ lệ đã quay về gốc ít nhất một lần, theo số bước.</p>
+  <canvas id="walk-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" data-dim="1">1 chiều</button>
+    <button class="btn on" data-dim="2">2 chiều</button>
+    <button class="btn" data-dim="3">3 chiều</button>
+    <button class="btn" id="w7-re">Chạy lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Lịch sử một ý tưởng</h2>
+
+<div class="timeline">
+  <div><b>1654</b>: Blaise Pascal và Pierre de Fermat trao đổi thư về bài toán chia tiền cược, đặt nền cho lý thuyết xác suất.</div>
+  <div><b>1713</b>: <em>Ars Conjectandi</em> của Jacob Bernoulli được in sau khi ông mất, với luật số lớn đầu tiên.</div>
+  <div><b>1733</b>: Abraham de Moivre tìm ra phân phối chuẩn như giới hạn của phân phối nhị thức.</div>
+  <div><b>1763</b>: Bài viết của Thomas Bayes về xác suất ngược được Richard Price công bố sau khi Bayes mất. Laplace phát triển độc lập và tổng quát hơn từ năm 1774.</div>
+  <div><b>1812</b>: Laplace xuất bản <em>Théorie analytique des probabilités</em>, với định lý giới hạn trung tâm.</div>
+  <div><b>1837</b>: Siméon Denis Poisson đưa ra phân phối mang tên ông.</div>
+  <div><b>1867</b>: Pafnuty Chebyshev công bố bất đẳng thức của mình và dùng nó chứng minh luật số lớn.</div>
+  <div><b>1873</b>: Francis Galton chế tạo bảng đinh để minh hoạ phân phối chuẩn.</div>
+  <div><b>1921</b>: George Pólya chứng minh định lý về bước ngẫu nhiên quay về gốc.</div>
+  <div><b>1933</b>: Andrey Kolmogorov xuất bản <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, đặt lý thuyết xác suất trên nền lý thuyết độ đo.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>
+
+<details><summary>Một lớp có 40 người. Khả năng có hai người trùng ngày sinh là bao nhiêu (đoán trước rồi tính)?</summary>
+<p>$1-\dfrac{365\cdot364\cdots326}{365^{40}}\approx89\%$.</p></details>
+
+<details><summary>Với ví dụ xét nghiệm ở mục 2, nếu bệnh phổ biến hơn, gặp ở 10% dân số, thì một kết quả dương tính đáng tin bao nhiêu?</summary>
+<p>$\dfrac{0{,}9\cdot0{,}1}{0{,}9\cdot0{,}1+0{,}09\cdot0{,}9}=\dfrac{0{,}09}{0{,}171}\approx53\%$. Cùng một xét nghiệm, nhưng ý nghĩa của kết quả phụ thuộc mạnh vào tỉ lệ mắc bệnh ban đầu.</p></details>
+
+<details><summary>Một nhà máy sản xuất bóng đèn có tuổi thọ trung bình 1000 giờ, độ lệch chuẩn 100 giờ. Không biết gì thêm về phân phối, có thể nói gì về tỉ lệ bóng đèn có tuổi thọ dưới 700 hoặc trên 1300 giờ?</summary>
+<p>Theo Chebyshev với $k=3$, tỉ lệ đó không quá $1/9\approx11\%$.</p></details>
+
+<details><summary>Muốn trung bình của các lần tung xúc xắc lệch khỏi 3,5 không quá 0,1 với xác suất khoảng 95%, cần tung khoảng bao nhiêu lần?</summary>
+<p>Phương sai một lần tung là $35/12\approx2{,}92$, nên $\csig\approx1{,}71$. Theo giới hạn trung tâm, cần $2\csig/\sqrt{\cn}\approx0{,}1$, tức $\cn\approx(2\cdot1{,}71/0{,}1)^2\approx1170$ lần.</p></details>
+
+<details><summary>Một trang sách trung bình có 2 lỗi đánh máy. Xác suất một trang không có lỗi nào là bao nhiêu?</summary>
+<p>Theo Poisson với $\lambda=2$: $e^{-2}\approx13{,}5\%$.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Mọi thứ suy ra từ ba tiên đề Kolmogorov. Trực giác về xác suất thì hay sai: 23 người đã đủ để hơn 50% có hai người trùng ngày sinh.</li>
+<li>Bayes: $P(A\mid B)\propto P(B\mid A)P(A)$. Với bệnh hiếm, phần lớn kết quả dương tính là dương tính giả.</li>
+<li>Chebyshev: $P(|X-\cmu|\ge k\csig)\le1/k^2$ cho mọi phân phối. Từ đó, $\operatorname{Var}(\cX)=\csig^2/\cn$ cho luật số lớn: trung bình hội tụ về $\cmu$ (trừ khi đuôi quá dày, như Cauchy).</li>
+<li>Giới hạn trung tâm: $\sqrt{\cn}(\cX-\cmu)/\csig$ tiến về $\mathcal N(0,1)$ với mọi phân phối có phương sai hữu hạn. Vì thế hình chuông có mặt khắp nơi.</li>
+<li>Sự kiện hiếm cho phân phối Poisson; bước ngẫu nhiên quay về gốc chắc chắn trong 1 và 2 chiều, nhưng chỉ khoảng 34% trong 3 chiều.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../pww/index.html"><small>← Bài trước</small>Chứng minh không dùng lời</a>
+  <a href="../statistics/index.html" style="text-align:right"><small>Đọc tiếp →</small>Thống kê</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. I, 3rd ed., Wiley, 1968. (Mục 1–7.)</li>
+<li>G. Grimmett, D. Stirzaker, <em>Probability and Random Processes</em>, 4th ed., Oxford University Press, 2020. (Mục 3–7.)</li>
+<li>A. N. Kolmogorov, <em>Grundbegriffe der Wahrscheinlichkeitsrechnung</em>, Springer, 1933. (Mục 1, 8.)</li>
+<li>G. Gigerenzer, U. Hoffrage, “How to improve Bayesian reasoning without instruction: frequency formats”, <em>Psychological Review</em> 102 (1995), 684–704. (Mục 2.)</li>
+<li>J. Bernoulli, <em>Ars Conjectandi</em>, Basel, 1713. (Mục 4.)</li>
+<li>S. M. Stigler, <em>The History of Statistics: The Measurement of Uncertainty before 1900</em>, Harvard University Press, 1986. (de Moivre, Laplace, Galton; mục 5, 8.)</li>
+<li>L. von Bortkiewicz, <em>Das Gesetz der kleinen Zahlen</em>, Teubner, Leipzig, 1898. (Mục 6.)</li>
+<li>G. Pólya, “Über eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Straßennetz”, <em>Mathematische Annalen</em> 84 (1921), 149–160. (Mục 7.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài (xét nghiệm 9,2%, nghịch lý ngày sinh 50,7%, xác suất quay về trong 3 chiều) được tính lại bằng máy tính và mô phỏng. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

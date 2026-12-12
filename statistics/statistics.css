@@ -1,0 +1,19 @@
+/* ==========================================================
+   Thống kê — style riêng của bài
+   Quy ước màu: n tím · θ xanh dương · θ̂ cam · dữ liệu xanh lá
+   ========================================================== */
+.sym-n { color: var(--c4); }
+.sym-th { color: var(--c1); }
+.sym-hat { color: var(--c2); }
+.sym-x { color: var(--c3); }
+
+.timeline { border-left: 2px solid var(--line); margin: 14px 0 20px 8px; padding-left: 22px; }
+.timeline div { position: relative; margin: 0 0 12px; }
+.timeline div::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c1); box-shadow: 0 0 0 4px var(--bg); }
+
+table.simpson { border-collapse: collapse; margin: 16px auto 22px; font-size: 1rem; min-width: min(100%, 460px); }
+table.simpson th, table.simpson td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: center; }
+table.simpson td:first-child, table.simpson th:first-child { text-align: left; }
+table.simpson thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+table.simpson tr.tot td { border-top: 2px solid var(--ink); background: color-mix(in srgb, var(--c2) 10%, transparent); }
