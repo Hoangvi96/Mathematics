@@ -50,7 +50,7 @@
 <header class="hero">
   <p class="eyebrow">Toán ứng dụng · Đại số · Văn hoá</p>
   <h1>Phong thuỷ và tử vi dưới góc nhìn đại số</h1>
-  <p class="lead">Năm nay là năm Bính Ngọ. Sáu mươi năm nữa lại là Bính Ngọ. Tuổi Tý xung tuổi Ngọ, Thân Tý Thìn là tam hợp, Thuỷ sinh Mộc mà khắc Hoả, quẻ Ký Tế lật ngược thành Vị Tế. Bỏ qua chuyện tốt xấu, những quy tắc ấy là một kho cấu trúc toán học rất đẹp: số học đồng dư, nhóm cyclic, nhóm con và lớp kề, tự đẳng cấu, không gian vector trên trường hai phần tử, ma phương. Bài này đọc lại lịch can chi, ngũ hành, lá số tử vi, bát quái và cửu cung phi tinh bằng ngôn ngữ đại số.</p>
+  <p class="lead">Năm nay là năm Bính Ngọ. Sáu mươi năm nữa lại là Bính Ngọ. Tuổi Tý xung tuổi Ngọ, Thân Tý Thìn là tam hợp, Thuỷ sinh Mộc mà khắc Hoả, quẻ Ký Tế lật ngược thành Vị Tế. Gác chuyện tốt xấu sang một bên, những quy tắc ấy chứa cả một kho cấu trúc toán học rất đẹp: số học đồng dư, nhóm cyclic, nhóm con và lớp kề, tự đẳng cấu, không gian vector trên trường hai phần tử, ma phương. Bài này đọc lại lịch can chi, ngũ hành, lá số tử vi, bát quái và cửu cung phi tinh bằng ngôn ngữ đại số.</p>
   <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
 </header>
 
@@ -101,7 +101,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq"><span class="tag">năm</span>
 $$\cc\equiv Y-4\pmod{10},\qquad \cz\equiv Y-4\pmod{12}.$$
 </div>
-<p>Ví dụ $2026-4=2022$; $2022=202\cdot10+2$ cho can số 2 là Bính, $2022=168\cdot12+6$ cho chi số 6 là Ngọ. Năm 2026 là <b>Bính Ngọ</b>. Một bạn sinh năm 1984: $1980$ chia hết cho cả 10 và 12, nên đó là năm <b>Giáp Tý</b>.</p>
+<p>Chẳng hạn với năm 2026, ta có $2026-4=2022$. Vì $2022=202\cdot10+2$ nên can mang số 2, tức Bính; vì $2022=168\cdot12+6$ nên chi mang số 6, tức Ngọ. Vậy năm 2026 là <b>Bính Ngọ</b>. Còn nếu bạn sinh năm 1984 thì $1980$ chia hết cho cả 10 lẫn 12, nên đó là năm <b>Giáp Tý</b>.</p>
 
 <p>Trong ngôn ngữ đại số, can là một phần tử của nhóm cyclic $\Z_{10}=\{0,1,\dots,9\}$ với phép cộng modulo 10, chi là phần tử của $\Z_{12}$. Cặp can chi của năm $Y$ là ảnh của $Y-4$ qua ánh xạ</p>
 <div class="eq">
@@ -110,7 +110,7 @@ $$\varphi:\Z\to\Z_{10}\times\Z_{12},\qquad n\mapsto(n\bmod10,\ n\bmod12).$$
 <p>Ánh xạ này là một <b>đồng cấu nhóm</b>: $\varphi(m+n)=\varphi(m)+\varphi(n)$. Đi thêm $k$ năm thì can và chi cùng cộng thêm $k$.</p>
 
 <h3 id="s1-1">1.1 Vì sao chỉ có 60 năm, không phải 120?</h3>
-<p>Có $10\times12=120$ cặp (can, chi), nhưng lịch chỉ dùng 60 cặp, gọi là <b>lục thập hoa giáp</b>. Không bao giờ có năm "Giáp Sửu" hay "Ất Tý". Lý do: can và chi xuất phát cùng lúc (0, 0) và mỗi năm cùng tăng 1, nên hiệu của chúng không đổi tính chẵn lẻ. Mà 10 và 12 đều chẵn, nên</p>
+<p>Có $10\times12=120$ cặp (can, chi), nhưng lịch chỉ dùng 60 cặp, gọi là <b>lục thập hoa giáp</b>. Không bao giờ có năm "Giáp Sửu" hay "Ất Tý". Lý do là can và chi cùng xuất phát từ (0, 0) và mỗi năm cùng tăng 1, nên hiệu của chúng không đổi tính chẵn lẻ. Mà 10 và 12 đều chẵn, nên</p>
 <div class="eq"><span class="tag">ràng buộc</span>
 $$\cc\equiv\cz\pmod 2.$$
 </div>
@@ -118,7 +118,7 @@ $$\cc\equiv\cz\pmod 2.$$
 <div class="eq">
 $$\operatorname{lcm}(10,12)=60,$$
 </div>
-<p>tức là cặp (Giáp, Tý) quay về sau đúng 60 năm, và chiếm đúng một nửa trong 120 cặp. Đó cũng là lý do $\Z_{10}\times\Z_{12}$ <b>không</b> phải nhóm cyclic: không có phần tử nào đi hết cả 120 cặp. Định lý phần dư Trung Hoa nói $\Z_m\times\Z_n\cong\Z_{mn}$ chỉ khi $\gcd(m,n)=1$; ở đây $\gcd(10,12)=2$.</p>
+<p>tức là cặp (Giáp, Tý) quay về sau đúng 60 năm, và 60 cặp ấy chiếm đúng một nửa trong 120 cặp. Cũng vì thế mà $\Z_{10}\times\Z_{12}$ <b>không</b> phải nhóm cyclic: không có phần tử nào đi hết cả 120 cặp. Định lý phần dư Trung Hoa chỉ cho $\Z_m\times\Z_n\cong\Z_{mn}$ khi $\gcd(m,n)=1$, mà ở đây $\gcd(10,12)=2$.</p>
 
 <div class="widget" id="w-gear">
   <div class="widget-head"><span class="widget-title">Hai vòng can chi và bảng 120 ô</span><span class="stat" id="w1-stat"></span></div>
@@ -132,11 +132,11 @@ $$\operatorname{lcm}(10,12)=60,$$
 </div>
 
 <h3 id="s1-2">1.2 Từ can chi tìm lại năm</h3>
-<p>Bài toán ngược: biết năm Bính Tý, hỏi năm nào? Cần tìm $n$ với $n\equiv\cc\pmod{10}$ và $n\equiv\cz\pmod{12}$. Một công thức gọn, dễ kiểm tra:</p>
+<p>Giờ làm ngược lại: biết một năm là Bính Tý, hỏi đó là năm nào? Ta cần tìm $n$ sao cho $n\equiv\cc\pmod{10}$ và $n\equiv\cz\pmod{12}$. Có một công thức gọn và dễ kiểm tra:</p>
 <div class="eq"><span class="tag">giải ngược</span>
 $$n\equiv6\,\cc-5\,\cz\pmod{60},\qquad Y=n+4+60k.$$
 </div>
-<p>Thật vậy, $6\cc-5\cz-\cc=5(\cc-\cz)$ chia hết cho 10 khi $\cc,\cz$ cùng chẵn lẻ, và $6\cc-5\cz-\cz=6(\cc-\cz)$ chia hết cho 12 cũng vì thế. Với Bính Tý: $n=6\cdot2-0=12$, nên $Y=16+60k$: các năm 1936, <b>1996</b>, 2056. Nếu $\cc,\cz$ khác chẵn lẻ thì không có $n$ nào, đúng như mục 1.1.</p>
+<p>Thật vậy, $6\cc-5\cz-\cc=5(\cc-\cz)$ chia hết cho 10 khi $\cc,\cz$ cùng chẵn lẻ, và $6\cc-5\cz-\cz=6(\cc-\cz)$ chia hết cho 12 cũng vì thế. Với Bính Tý, $n=6\cdot2-0=12$, nên $Y=16+60k$, tức các năm 1936, <b>1996</b>, 2056. Nếu $\cc,\cz$ khác chẵn lẻ thì không có $n$ nào, đúng như mục 1.1.</p>
 
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Lịch sử: từ mai rùa đến Leibniz</h2>
@@ -147,7 +147,7 @@ $$n\equiv6\,\cc-5\,\cz\pmod{60},\qquad Y=n+4+60k.$$
   <div><b>Thế kỷ 3 TCN</b>: Trâu Diễn hệ thống hoá thuyết Âm dương – Ngũ hành, với hai vòng tương sinh và tương khắc.</div>
   <div><b>Khoảng đời Hán</b>: Can chi bắt đầu được dùng để gọi tên năm. Sách <i>Đại Đái Lễ ký</i> ghi dãy số 2 9 4 / 7 5 3 / 6 1 8, chính là ma phương 3 × 3 mà đời sau gọi là Lạc thư.</div>
   <div><b>Thế kỷ 10 – 11</b>: Tương truyền Trần Đoàn soạn ra <i>Tử vi đẩu số</i>. Thiệu Ung (1011 – 1077) sắp 64 quẻ theo thứ tự "Tiên thiên", mà về sau người ta nhận ra là đếm nhị phân từ 0 đến 63.</div>
-  <div><b>1701 – 1703</b>: Nhà truyền giáo Joachim Bouvet ở Bắc Kinh gửi cho Gottfried Leibniz sơ đồ quẻ của Thiệu Ung. Leibniz, người đang nghiên cứu hệ nhị phân, thấy ngay sự trùng khớp và đưa nó vào bài <i>Explication de l'arithmétique binaire</i> (1703).</div>
+  <div><b>1701 – 1703</b>: Nhà truyền giáo Joachim Bouvet ở Bắc Kinh gửi cho Gottfried Leibniz sơ đồ quẻ của Thiệu Ung. Lúc ấy Leibniz đang nghiên cứu hệ nhị phân, nên ông nhận ra ngay sự trùng khớp và đưa nó vào bài <i>Explication de l'arithmétique binaire</i> (1703).</div>
   <div><b>Cuối thế kỷ 19</b>: Thẩm Trúc Nhưng (1849 – 1906) hệ thống hoá phái <i>Huyền không phi tinh</i>: chín "sao" di chuyển qua chín cung theo đường đi của Lạc thư.</div>
   <div><b>1968, 1985</b>: Năm 1967, miền Bắc Việt Nam chuyển lịch âm sang tính theo múi giờ UTC+7. Kết quả là Tết Mậu Thân 1968 ở miền Bắc sớm hơn miền Nam một ngày, và Tết Ất Sửu 1985 ở Việt Nam (21/1) sớm hơn Trung Quốc (20/2) gần một tháng. Can chi của <i>năm</i> không đổi, nhưng ranh giới giữa các năm âm lịch phụ thuộc vào thiên văn và múi giờ.</div>
 </div>
@@ -160,18 +160,18 @@ $$n\equiv6\,\cc-5\,\cz\pmod{60},\qquad Y=n+4+60k.$$
 <div class="eq"><span class="tag">ngày</span>
 $$\cc\equiv J+9\pmod{10},\qquad \cz\equiv J+1\pmod{12}.$$
 </div>
-<p>Với $J=2451545$: $\cc\equiv4$ là Mậu, $\cz\equiv6$ là Ngọ. Ngày 1/1/2000 là ngày <b>Mậu Ngọ</b>. Ngày can chi không cần lịch âm: nó chỉ phụ thuộc số thứ tự của ngày.</p>
+<p>Với $J=2451545$: $\cc\equiv4$ là Mậu, $\cz\equiv6$ là Ngọ. Ngày 1/1/2000 là ngày <b>Mậu Ngọ</b>. Như vậy, muốn biết can chi của một ngày thì không cần đến lịch âm: nó chỉ phụ thuộc vào số thứ tự của ngày.</p>
 
 <h3 id="s3-2">3.2 Ngũ hổ độn và ngũ thử độn: phép nhân 2 modulo 10</h3>
 <p>Tháng âm lịch luôn có chi cố định: tháng Giêng là Dần, tháng 2 là Mão, …, tức chi tháng $m$ là $m+1\pmod{12}$. Can của tháng thì tra bằng bài thơ "ngũ hổ độn": năm Giáp, Kỷ thì tháng Giêng là Bính Dần; năm Ất, Canh thì Mậu Dần; năm Bính, Tân thì Canh Dần; Đinh, Nhâm thì Nhâm Dần; Mậu, Quý thì Giáp Dần. Viết thành số, cả bài thơ chỉ là</p>
 <div class="eq"><span class="tag">tháng</span>
 $$\cc_{\text{tháng Giêng}}\equiv2\,\cc_{\text{năm}}+2\pmod{10}.$$
 </div>
-<p>Vì sao lại là "nhân 2"? Vì tháng cũng chạy liên tục trên vòng 60 (bỏ qua tháng nhuận): mỗi năm có 12 tháng, nên sang năm sau can tháng tiến thêm $12\equiv2\pmod{10}$. Can năm tăng 1 thì can tháng Giêng tăng 2. Giờ cũng vậy: mỗi ngày có 12 giờ (mỗi giờ can chi dài 2 tiếng), và "ngũ thử độn" nói giờ Tý của ngày có can $\cc$ mang can</p>
+<p>Vì sao lại là "nhân 2"? Vì tháng cũng chạy liên tục trên vòng 60 (bỏ qua tháng nhuận): mỗi năm có 12 tháng, nên sang năm sau can tháng tiến thêm $12\equiv2\pmod{10}$. Can năm tăng 1 thì can tháng Giêng tăng 2. Giờ cũng vậy: mỗi ngày có 12 giờ (mỗi giờ can chi dài 2 tiếng), và theo "ngũ thử độn", giờ Tý của ngày có can $\cc$ sẽ mang can</p>
 <div class="eq"><span class="tag">giờ</span>
 $$\cc_{\text{giờ Tý}}\equiv2\,\cc_{\text{ngày}}\pmod{10}.$$
 </div>
-<p>Hai bài thơ học thuộc lòng thực ra là một sự kiện số học: $12\equiv2\pmod{10}$. Vì $2\cc$ chỉ phụ thuộc $\cc$ modulo 5, các năm cách nhau 5 can (Giáp và Kỷ, Ất và Canh, …) có lịch tháng giống hệt nhau về can, đúng như bài thơ ghép chúng thành từng cặp.</p>
+<p>Hai bài thơ phải học thuộc lòng hoá ra chỉ gói gọn trong một sự kiện số học: $12\equiv2\pmod{10}$. Vì $2\cc$ chỉ phụ thuộc $\cc$ modulo 5, các năm cách nhau 5 can (Giáp và Kỷ, Ất và Canh, …) có lịch tháng giống hệt nhau về can, đúng như bài thơ ghép chúng thành từng cặp.</p>
 
 <div class="widget" id="w-calc">
   <div class="widget-head"><span class="widget-title">Máy tính can chi, có hiện từng bước</span><span class="stat" id="w2-stat"></span></div>
@@ -189,11 +189,11 @@ $$\cc_{\text{giờ Tý}}\equiv2\,\cc_{\text{ngày}}\pmod{10}.$$
 <h2 id="s4"><span class="num">4</span>Âm dương, Ngũ hành và nhóm ℤ₅</h2>
 
 <h3 id="s4-1">4.1 Sinh và khắc: cộng 1 và cộng 2</h3>
-<p>Ngũ hành gồm Mộc, Hoả, Thổ, Kim, Thuỷ. Đánh số theo thứ tự đó, từ 0 đến 4. Vòng <b>tương sinh</b> "Mộc sinh Hoả, Hoả sinh Thổ, Thổ sinh Kim, Kim sinh Thuỷ, Thuỷ sinh Mộc" chính là phép cộng 1 trong $\Z_5$. Vòng <b>tương khắc</b> "Mộc khắc Thổ, Thổ khắc Thuỷ, Thuỷ khắc Hoả, Hoả khắc Kim, Kim khắc Mộc" là phép cộng 2:</p>
+<p>Ngũ hành gồm Mộc, Hoả, Thổ, Kim, Thuỷ. Đánh số theo thứ tự đó, từ 0 đến 4. Vòng <b>tương sinh</b> "Mộc sinh Hoả, Hoả sinh Thổ, Thổ sinh Kim, Kim sinh Thuỷ, Thuỷ sinh Mộc" ứng với phép cộng 1 trong $\Z_5$. Vòng <b>tương khắc</b> "Mộc khắc Thổ, Thổ khắc Thuỷ, Thuỷ khắc Hoả, Hoả khắc Kim, Kim khắc Mộc" là phép cộng 2:</p>
 <div class="eq"><span class="tag">ngũ hành</span>
 $$\text{sinh}:\ \ch\mapsto \ch+1,\qquad \text{khắc}:\ \ch\mapsto \ch+2\pmod 5.$$
 </div>
-<p>Vẽ năm hành trên đỉnh một ngũ giác đều, vòng sinh là các cạnh, vòng khắc là ngôi sao năm cánh bên trong. Từ công thức suy ra ngay: <i>khắc = sinh hai lần</i>. Mộc sinh Hoả, Hoả sinh Thổ, nên Mộc khắc Thổ, "ông khắc cháu". Và vì 5 là số nguyên tố, cộng 2 cũng đi hết năm hành trước khi quay về: vòng khắc cũng là một vòng trọn vẹn.</p>
+<p>Vẽ năm hành trên đỉnh một ngũ giác đều, vòng sinh là các cạnh, vòng khắc là ngôi sao năm cánh bên trong. Công thức cho thấy ngay rằng <i>khắc = sinh hai lần</i>. Mộc sinh Hoả, Hoả sinh Thổ, nên Mộc khắc Thổ, kiểu "ông khắc cháu". Vì 5 là số nguyên tố nên cộng 2 liên tiếp vẫn đi qua đủ năm hành rồi mới quay về, tức vòng khắc cũng khép kín trọn vẹn như vòng sinh.</p>
 
 <h3 id="s4-2">4.2 Vòng sinh và vòng khắc là đẳng cấu</h3>
 <p>Phép nhân với 2, $\ch\mapsto2\ch\pmod5$, là một song ánh từ $\Z_5$ vào chính nó và giữ phép cộng, tức là một <b>tự đẳng cấu</b>. Nó biến mỗi bước $+1$ thành bước $+2$: biến vòng sinh thành vòng khắc. Nói cách khác, nếu đổi tên năm hành theo $\ch\mapsto2\ch$ (Mộc giữ nguyên, Hoả thành Thổ, Thổ thành Thuỷ, Kim thành Hoả, Thuỷ thành Kim) thì mọi câu "A sinh B" trở thành một câu "A′ khắc B′" đúng. Hai vòng có cùng cấu trúc, chỉ khác cách gọi tên, đúng tinh thần bài <a href="../isomorphism/index.html">Đẳng cấu</a>.</p>
@@ -215,7 +215,7 @@ $$\text{sinh}:\ \ch\mapsto \ch+1,\qquad \text{khắc}:\ \ch\mapsto \ch+2\pmod 5.
 <h3 id="s4-3">4.3 Thập thần: ℤ₅ × ℤ₂</h3>
 <p>Mười can chia đều cho năm hành, mỗi hành một can dương, một can âm: Giáp Ất là Mộc, Bính Đinh là Hoả, Mậu Kỷ là Thổ, Canh Tân là Kim, Nhâm Quý là Thuỷ. Can số $\cc$ có hành $\lfloor \cc/2\rfloor$ và âm dương theo $\cc\bmod2$. Như một tập hợp, 10 can là $\Z_5\times\Z_2$.</p>
 <p>Trong tử bình (bát tự), quan hệ giữa can của ngày sinh $d$ và một can $x$ khác được xếp vào 10 loại gọi là <b>thập thần</b>. Bỏ tên gọi đi, thập thần chỉ ghi lại hai thông tin: hiệu hành $\ch(x)-\ch(d)\in\Z_5$ (cùng hành, ta sinh, ta khắc, khắc ta, sinh ta ứng với 0, 1, 2, 3, 4) và hai can cùng hay khác âm dương ($\Z_2$). Năm loại quan hệ ngũ hành, mỗi loại tách đôi: $5\times2=10$.</p>
-<p>Một điểm tinh tế: hành của can là $\lfloor \cc/2\rfloor$, một phép chia nguyên, <i>không</i> phải đồng cấu từ $\Z_{10}$ sang $\Z_5$. Chẳng hạn Ất + Ất $=1+1=2$ là Bính (Hoả), trong khi Mộc + Mộc trong $\Z_5$ vẫn là Mộc. Nó cũng không trùng với đẳng cấu $\Z_{10}\cong\Z_5\times\Z_2$ của định lý phần dư Trung Hoa ($\cc\mapsto(\cc\bmod5,\cc\bmod2)$). Cấu trúc nhóm áp dụng cho <i>vòng</i> can (đi tới, đi lui), không cho việc cộng hai can tuỳ ý.</p>
+<p>Một điểm tinh tế: hành của can là $\lfloor \cc/2\rfloor$, một phép chia nguyên, <i>không</i> phải đồng cấu từ $\Z_{10}$ sang $\Z_5$. Chẳng hạn Ất + Ất $=1+1=2$ là Bính (Hoả), trong khi Mộc + Mộc trong $\Z_5$ vẫn là Mộc. Nó cũng không trùng với đẳng cấu $\Z_{10}\cong\Z_5\times\Z_2$ của định lý phần dư Trung Hoa ($\cc\mapsto(\cc\bmod5,\cc\bmod2)$). Cấu trúc nhóm chỉ dùng được cho việc đi tới, đi lui trên <i>vòng</i> can, chứ không phải để cộng hai can tuỳ ý.</p>
 
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Địa chi: mọi nhóm con của ℤ₁₂ đều có tên</h2>
@@ -238,7 +238,7 @@ $$\text{sinh}:\ \ch\mapsto \ch+1,\qquad \text{khắc}:\ \ch\mapsto \ch+2\pmod 5.
 <div class="eq"><span class="tag">lục hợp</span>
 $$\cz\ \text{hợp với}\ 1-\cz\pmod{12}.$$
 </div>
-<p>Đây không phải phép tịnh tiến mà là một <b>phép phản xạ</b>: trên mặt đồng hồ, nó là phép lấy đối xứng qua trục đi giữa Tý–Sửu và giữa Ngọ–Mùi. Tịnh tiến (như $\cz\mapsto\cz+6$ của lục xung) và phản xạ cùng nhau tạo thành nhóm nhị diện $D_{12}$, nhóm đối xứng của hình 12 cạnh đều. Phép phản xạ này đảo ngược chiều, và vì vậy không có phép tịnh tiến nào biến cặp lục hợp này thành cặp kia mà vẫn giữ chiều.</p>
+<p>Đây không phải phép tịnh tiến mà là một <b>phép phản xạ</b>: trên mặt đồng hồ, nó là phép lấy đối xứng qua trục đi giữa Tý–Sửu và giữa Ngọ–Mùi. Tịnh tiến (như $\cz\mapsto\cz+6$ của lục xung) và phản xạ cùng nhau tạo thành nhóm nhị diện $D_{12}$, nhóm đối xứng của hình 12 cạnh đều. Phép phản xạ này đảo ngược chiều quay. Ngược lại, phép tịnh tiến hầu như luôn phá vỡ các cặp lục hợp: dời cả hai chi đi $t$ bước thì tổng của chúng tăng thêm $2t$, nên chỉ có $t=0$ và $t=6$ giữ được tổng $\equiv 1 \pmod{12}$.</p>
 
 <div class="widget" id="w-z12">
   <div class="widget-head"><span class="widget-title">Mặt đồng hồ 12 chi và các nhóm con của ℤ₁₂</span><span class="stat" id="w4-stat"></span></div>
@@ -257,13 +257,13 @@ $$\cz\ \text{hợp với}\ 1-\cz\pmod{12}.$$
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Tử vi: lá số là một vòng ℤ₁₂</h2>
 
-<p>Một lá số tử vi gồm 12 ô xếp thành vòng quanh một hình vuông, mỗi ô ứng với một địa chi. Việc đầu tiên khi lập lá số là tìm <b>cung Mệnh</b> và <b>cung Thân</b>, theo khẩu quyết: "khởi Dần là tháng Giêng, đếm thuận đến tháng sinh; từ đó coi là giờ Tý, đếm nghịch đến giờ sinh là Mệnh, đếm thuận đến giờ sinh là Thân". Với tháng âm $m$ và chi của giờ sinh $\cz_h$:</p>
+<p>Một lá số tử vi gồm 12 ô xếp thành vòng quanh một hình vuông, mỗi ô ứng với một địa chi. Khi lập lá số, việc đầu tiên là tìm <b>cung Mệnh</b> và <b>cung Thân</b>, theo khẩu quyết: "khởi Dần là tháng Giêng, đếm thuận đến tháng sinh; từ đó coi là giờ Tý, đếm nghịch đến giờ sinh là Mệnh, đếm thuận đến giờ sinh là Thân". Với tháng âm $m$ và chi của giờ sinh $\cz_h$:</p>
 <div class="eq"><span class="tag">Mệnh, Thân</span>
 $$\text{Mệnh}\equiv m+1-\cz_h,\qquad\text{Thân}\equiv m+1+\cz_h\pmod{12}.$$
 </div>
 <p>Trừ hai vế: $\text{Thân}-\text{Mệnh}\equiv2\cz_h$. Mệnh và Thân trùng nhau khi $2\cz_h\equiv0\pmod{12}$, tức $\cz_h=0$ hoặc $6$: người sinh giờ Tý hoặc giờ Ngọ có "Mệnh Thân đồng cung", một quy tắc mà sách tử vi phát biểu riêng, nhưng thật ra chỉ là nghiệm của một phương trình đồng dư. Cũng vì $2\cz_h$ luôn chẵn, cung Thân chỉ có thể nằm ở 6 vị trí tính từ Mệnh: cách 0, 2, 4, 6, 8 hoặc 10 cung.</p>
 
-<p>Từ cung Mệnh, 11 cung còn lại xếp nghịch chiều: Huynh đệ, Phu thê, Tử tức, Tài bạch, Tật ách, Thiên di, Nô bộc, Quan lộc, Điền trạch, Phúc đức, Phụ mẫu. Cung thứ $k$ nằm ở $\text{Mệnh}-k$. Khi xem một cung, người ta xét cả "tam phương tứ chính": cung đó, hai cung tam hợp với nó và cung xung chiếu. Với cung Mệnh, đó là Tài bạch ($-4$), Quan lộc ($-8$) và Thiên di ($-6$): đúng lớp kề của $\langle4\rangle$ cộng thêm phần tử đối xứng qua $\langle6\rangle$. Cấu trúc nhóm con của mục 5 xuất hiện lại ngay trong cách đọc lá số.</p>
+<p>Từ cung Mệnh, 11 cung còn lại xếp nghịch chiều: Huynh đệ, Phu thê, Tử tức, Tài bạch, Tật ách, Thiên di, Nô bộc, Quan lộc, Điền trạch, Phúc đức, Phụ mẫu. Cung thứ $k$ nằm ở $\text{Mệnh}-k$. Khi xem một cung, người ta xét cả "tam phương tứ chính": cung đó, hai cung tam hợp với nó và cung xung chiếu. Với cung Mệnh, đó là Tài bạch ($-4$), Quan lộc ($-8$) và Thiên di ($-6$): tức là lớp kề của $\langle4\rangle$ chứa Mệnh, thêm cung đối diện theo $\langle6\rangle$. Vậy là cấu trúc nhóm con ở mục 5 lại hiện ra ngay trong cách đọc lá số.</p>
 
 <div class="widget" id="w-menh">
   <div class="widget-head"><span class="widget-title">An cung Mệnh, cung Thân trên lá số</span><span class="stat" id="w5-stat"></span></div>
@@ -305,17 +305,17 @@ $$\F_2^3=\{0,1\}^3,\qquad\text{với phép cộng từng thành phần modulo 2}
 </div>
 
 <h3 id="s7-2">7.2 Leibniz và hệ nhị phân</h3>
-<p>Đọc hào dưới cùng là chữ số cao nhất, mỗi quẻ là một số nhị phân. Thứ tự Tiên thiên Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn là $7,6,5,\dots,0$; thứ tự 64 quẻ của Thiệu Ung cũng đúng là đếm từ 63 xuống 0. Khi Leibniz nhận được sơ đồ này năm 1701, ông viết rằng hệ nhị phân của mình đã được người Trung Hoa biết đến từ hàng nghìn năm. Ngày nay các nhà sử học thận trọng hơn: thứ tự Thiệu Ung đúng là một phép đếm nhị phân, nhưng người xưa dùng quẻ để bói và để triết lý, không dùng để làm tính.</p>
+<p>Nếu coi hào dưới cùng là chữ số cao nhất thì mỗi quẻ là một số nhị phân. Thứ tự Tiên thiên Càn, Đoài, Ly, Chấn, Tốn, Khảm, Cấn, Khôn là $7,6,5,\dots,0$; thứ tự 64 quẻ của Thiệu Ung cũng đúng là đếm từ 63 xuống 0. Khi Leibniz nhận được sơ đồ này năm 1703 (Bouvet gửi từ cuối năm 1701), ông viết rằng hệ nhị phân của mình đã được người Trung Hoa biết đến từ hàng nghìn năm. Ngày nay các nhà sử học thận trọng hơn: thứ tự Thiệu Ung đúng là một phép đếm nhị phân, nhưng người xưa dùng quẻ để bói và để triết lý, không dùng để làm tính.</p>
 
 <h3 id="s7-3">7.3 Biến quẻ là phép toán tuyến tính</h3>
 <p>Những phép biến đổi quen thuộc trong Kinh Dịch đều là phép toán đơn giản trên $\F_2^6$:</p>
 <ul>
-  <li><b>Hào động.</b> Một hào đổi từ âm sang dương hay ngược lại: cộng vector cơ sở $e_i$. Quẻ gốc và quẻ biến cách nhau một số hào động, tức <b>khoảng cách Hamming</b> giữa hai vector. Mỗi quẻ có đúng 6 quẻ "hàng xóm" khác nó một hào.</li>
+  <li><b>Hào động.</b> Một hào đổi từ âm sang dương hay ngược lại: cộng vector cơ sở $e_i$. Số hào động giữa quẻ gốc và quẻ biến chính là <b>khoảng cách Hamming</b> giữa hai vector. Mỗi quẻ có đúng 6 quẻ "hàng xóm" khác nó một hào.</li>
   <li><b>Quẻ thác (đối).</b> Đổi mọi hào: $\cv\mapsto\cv+111111$. Đây là một phép tịnh tiến, áp dụng hai lần thì về chỗ cũ.</li>
   <li><b>Quẻ tổng (lật ngược).</b> Đọc quẻ từ trên xuống: hoán vị toạ độ $(v_1,\dots,v_6)\mapsto(v_6,\dots,v_1)$. Đây là một ánh xạ <i>tuyến tính</i>, ma trận của nó là ma trận hoán vị.</li>
   <li><b>Hỗ quái.</b> Lấy hào 2, 3, 4 làm quái hạ và hào 3, 4, 5 làm quái thượng: $(v_1,\dots,v_6)\mapsto(v_2,v_3,v_4,v_3,v_4,v_5)$. Cũng tuyến tính, với ảnh là không gian con 4 chiều (bỏ hào 1 và hào 6). Lặp lại hỗ quái thì quẻ rơi vào một trong bốn quẻ Càn, Khôn, Ký Tế, Vị Tế.</li>
 </ul>
-<p>Thác và tổng giao hoán với nhau và mỗi phép tự nghịch đảo, nên cùng phép đồng nhất chúng tạo thành nhóm Klein $\Z_2\times\Z_2$ tác động lên 64 quẻ.</p>
+<p>Thác và tổng giao hoán với nhau, và mỗi phép là nghịch đảo của chính nó. Vì thế, cùng với phép đồng nhất, chúng sinh ra nhóm Klein $\Z_2\times\Z_2$ tác động lên 64 quẻ.</p>
 
 <h3 id="s7-4">7.4 Thứ tự Văn Vương</h3>
 <p>Kinh Dịch sắp 64 quẻ theo thứ tự "Văn Vương", từ 1 (Càn) đến 64 (Vị Tế). Thứ tự này không phải đếm nhị phân, nhưng có một quy luật chặt chẽ: các quẻ đi thành 32 cặp liên tiếp $(2k-1,2k)$, và trong mỗi cặp, quẻ sau là <b>quẻ tổng</b> của quẻ trước. Chỉ khi quẻ trước lật ngược vẫn là chính nó, quẻ sau mới là <b>quẻ thác</b>. Có bao nhiêu quẻ như vậy? Quẻ không đổi khi lật ngược là xâu 6 bit đối xứng, được quyết định hoàn toàn bởi 3 hào dưới, nên có $2^3=8$ quẻ, ghép thành 4 cặp bằng phép thác. 56 quẻ còn lại ghép thành 28 cặp bằng phép lật. Tổng cộng $28+4=32$ cặp.</p>
@@ -349,8 +349,8 @@ $$\begin{array}{ccc}4&9&2\\3&5&7\\8&1&6\end{array}$$
 <div class="eq"><span class="tag">phi tinh</span>
 $$L+(k-5)\pmod 9\quad(\text{lấy đại diện trong }1,\dots,9).$$
 </div>
-<p>Cả bàn sao chỉ là Lạc thư tịnh tiến đi $k-5$ trong $\Z_9$. Hệ quả: tổng mỗi hàng, cột, chéo không còn là 15, nhưng vì mỗi đường có 3 ô, mọi tổng đều bằng $15+3(k-5)$ <b>theo modulo 9</b>. Bàn sao nào cũng là một "ma phương modulo 9". Bay nghịch thì $L\mapsto k-(L-5)$: một phép phản xạ thay vì tịnh tiến, giống lục hợp ở mục 5.2.</p>
-<p>Sao nhập trung cung của mỗi năm lùi 1 mỗi năm, chu kỳ 9 năm: năm 2024 là sao 3, 2025 sao 2, 2026 sao 1, 2027 sao 9. Công thức là $k\equiv 11-Y\pmod9$. Năm phong thuỷ bắt đầu từ tiết Lập Xuân (khoảng 4/2 dương lịch), không phải từ Tết. Ở thang lớn hơn, mỗi "vận" kéo dài 20 năm; vận 9 bắt đầu năm 2024.</p>
+<p>Cả bàn sao chỉ là Lạc thư tịnh tiến đi $k-5$ trong $\Z_9$. Hệ quả là tổng mỗi hàng, cột, chéo không còn là 15, nhưng vì mỗi đường có 3 ô, mọi tổng đều bằng $15+3(k-5)$ <b>theo modulo 9</b>. Bàn sao nào cũng là một "ma phương modulo 9". Bay nghịch thì $L\mapsto k-(L-5)$: một phép phản xạ thay vì tịnh tiến, giống lục hợp ở mục 5.2.</p>
+<p>Sao nhập trung cung lùi 1 sau mỗi năm, theo chu kỳ 9 năm: năm 2024 là sao 3, 2025 sao 2, 2026 sao 1, 2027 sao 9. Công thức là $k\equiv 11-Y\pmod9$. Năm phong thuỷ bắt đầu từ tiết Lập Xuân (khoảng 4/2 dương lịch), không phải từ Tết. Ở thang lớn hơn, mỗi "vận" kéo dài 20 năm; vận 9 bắt đầu năm 2024.</p>
 
 <div class="widget" id="w-star">
   <div class="widget-head"><span class="widget-title">Cửu cung phi tinh theo năm</span><span class="stat" id="w8-stat"></span></div>

@@ -84,7 +84,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <!-- ======================================================= -->
 <h2 id="s1"><span class="num">1</span>Từ chuỗi đến biến đổi</h2>
 
-<p>Một tín hiệu lặp lại với chu kỳ $T$ chỉ chứa các tần số $\frac1T, \frac2T, \frac3T,\dots$ Đó là các "vạch" cách đều nhau $\frac1T$. Bây giờ hãy kéo chu kỳ dài ra: các vạch <b>xích lại gần nhau</b>. Khi $T\to\infty$, tín hiệu không còn lặp lại nữa, chỉ còn <b>một</b> xung duy nhất, và các vạch dày đặc tới mức thành một <b>đường cong liền</b>. Đường cong đó chính là biến đổi Fourier.</p>
+<p>Một tín hiệu lặp lại với chu kỳ $T$ chỉ chứa các tần số $\frac1T, \frac2T, \frac3T,\dots$ Trên trục tần số, chúng là những "vạch" cách đều nhau $\frac1T$. Bây giờ hãy kéo chu kỳ dài ra, bạn sẽ thấy các vạch <b>xích lại gần nhau</b>. Khi $T\to\infty$, tín hiệu không còn lặp lại nữa, chỉ còn <b>một</b> xung duy nhất, và các vạch dày đặc tới mức thành một <b>đường cong liền</b>. Đường cong đó chính là biến đổi Fourier.</p>
 
 <div class="widget" id="w-limit">
   <div class="widget-head"><span class="widget-title">Kéo dài chu kỳ</span><span class="stat" id="w1-stat"></span></div>
@@ -101,13 +101,13 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq big"><span class="tag">biến đổi Fourier</span>
 $$\cfh{\cxi}=\int_{-\infty}^{\infty}\cft{t}\;\cker\,dt$$
 </div>
-<p>Đọc từng mảnh:</p>
+<p>Ta đọc từng phần của công thức:</p>
 <ul>
 <li>$\cker$ là một điểm chạy trên vòng tròn đơn vị, quay $\cxi$ vòng mỗi giây (theo chiều kim đồng hồ, vì có dấu trừ).</li>
-<li>Nhân với $\cft{t}$: tại thời điểm $t$, kéo điểm đó ra xa tâm một đoạn bằng $\cft{t}$. Nói cách khác, ta <b>quấn đồ thị của tín hiệu quanh tâm</b> với tốc độ $\cxi$ vòng/giây.</li>
-<li>Lấy tích phân (trung bình): tìm <b>trọng tâm</b> của hình vừa quấn.</li>
+<li>Nhân với $\cft{t}$ nghĩa là tại thời điểm $t$, ta kéo điểm đó ra xa tâm một đoạn bằng $\cft{t}$. Nói cách khác, ta <b>quấn đồ thị của tín hiệu quanh tâm</b> với tốc độ $\cxi$ vòng/giây.</li>
+<li>Lấy tích phân (tức là lấy trung bình) cho ta <b>trọng tâm</b> của hình vừa quấn.</li>
 </ul>
-<p>Khi tốc độ quấn <b>trùng</b> một tần số có trong tín hiệu, các "múi" lớn của tín hiệu luôn rơi về cùng một phía, hình quấn bị lệch và trọng tâm dịch xa khỏi tâm. Khi không trùng, hình quấn đều quanh tâm và trọng tâm nằm gần 0.</p>
+<p>Khi tốc độ quấn <b>trùng</b> một tần số có trong tín hiệu, các "múi" lớn của tín hiệu luôn rơi về cùng một phía, nên hình quấn bị lệch và trọng tâm dịch ra xa tâm. Ngược lại, khi không trùng, hình quấn phân bố đều quanh tâm và trọng tâm nằm gần 0.</p>
 
 <div class="widget" id="w-wind">
   <div class="widget-head"><span class="widget-title">Máy quấn tần số</span><span class="stat" id="w2-stat"></span></div>
@@ -122,14 +122,14 @@ $$\cfh{\cxi}=\int_{-\infty}^{\infty}\cft{t}\;\cker\,dt$$
   </div>
 </div>
 
-<p>Biến đổi Fourier <b>đảo ngược được</b>: biết phổ là dựng lại được tín hiệu, gần như cùng một công thức, chỉ đổi dấu trong số mũ:</p>
+<p>Biến đổi Fourier <b>đảo ngược được</b>: biết phổ thì dựng lại được tín hiệu, và công thức gần như y hệt, chỉ đổi dấu trong số mũ:</p>
 <div class="eq"><span class="tag">biến đổi ngược</span>
 $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 </div>
-<p>Nghĩa là tín hiệu $f$ là "tổng" (tích phân) của vô số sóng $e^{2\pi i\xi t}$, mỗi sóng có biên độ $\hat f(\xi)$. Đây chính là chuỗi Fourier, chỉ khác là tổng giờ chạy trên mọi tần số thực.</p>
+<p>Nói cách khác, tín hiệu $f$ là "tổng" (tích phân) của vô số sóng $e^{2\pi i\xi t}$, mỗi sóng có biên độ $\hat f(\xi)$. Nó giống hệt chuỗi Fourier, chỉ khác là giờ tổng chạy trên mọi tần số thực.</p>
 
 <div class="callout warn"><div class="icon">📐</div><div>
-<b>Cẩn thận với quy ước.</b> Sách vật lý và kỹ thuật hay dùng tần số góc $\omega=2\pi\xi$ (rad/s) và viết $\hat f(\omega)=\int f(t)e^{-i\omega t}dt$, khi đó công thức ngược có thêm hệ số $\frac1{2\pi}$. Bản chất không đổi, chỉ khác chỗ đặt hằng số. Bài này dùng $\xi$ (Hz) vì công thức đối xứng và dễ đọc nhất.
+<b>Cẩn thận với quy ước.</b> Sách vật lý và kỹ thuật hay dùng tần số góc $\omega=2\pi\xi$ (rad/s) và viết $\hat f(\omega)=\int f(t)e^{-i\omega t}dt$, khi đó công thức ngược có thêm hệ số $\frac1{2\pi}$. Bản chất không đổi, chỉ khác chỗ đặt hằng số. Bài này dùng $\xi$ (Hz) vì khi đó hai công thức đối xứng nhau và dễ đọc nhất.
 </div></div>
 
 <!-- ======================================================= -->
@@ -162,7 +162,7 @@ $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 <tr><td>Xung cực ngắn (tiếng "tách")</td><td>phẳng, mọi tần số như nhau</td><td>Tiếng vỗ tay chứa đủ mọi tần số.</td></tr>
 </table>
 
-<p class="small muted">Vì sao phổ có cả tần số âm? Một sóng $\cos$ thật là tổng của hai kim quay ngược chiều nhau, $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$. Với tín hiệu thực, phổ luôn đối xứng: nửa âm là "bóng gương" của nửa dương.</p>
+<p class="small muted">Vì sao phổ có cả tần số âm? Sóng $\cos$, dù là hàm thực, vẫn là tổng của hai kim quay ngược chiều nhau, $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$. Với tín hiệu thực, phổ luôn đối xứng: nửa âm là "bóng gương" của nửa dương.</p>
 
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Nguyên lý bất định</h2>
@@ -171,7 +171,7 @@ $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 
 <div class="widget" id="w-unc">
   <div class="widget-head"><span class="widget-title">Bóp hẹp – giãn rộng</span><span class="stat" id="w4-stat"></span></div>
-  <p class="widget-hint">Một "bó sóng": sóng cos tần số $\xi_0$ nằm trong một đường bao Gauss rộng $\sigma$. Bóp $\sigma$ nhỏ lại và xem phổ phình ra. Tích độ rộng hai bên luôn giữ nguyên.</p>
+  <p class="widget-hint">Một "bó sóng": sóng cos tần số $\xi_0$ nằm trong một đường bao Gauss rộng $\sigma$. Bóp $\sigma$ nhỏ lại và xem phổ phình ra, còn tích hai độ rộng thì luôn giữ nguyên.</p>
   <canvas id="unc-cv" style="height:250px"></canvas>
   <div class="controls">
     <label class="lab">Độ rộng σ <input type="range" id="w4-s" min="0" max="100" value="55"><output id="w4-s-out"></output></label>
@@ -185,7 +185,7 @@ $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 <ul class="ex">
 <li><b>Âm nhạc:</b> một nốt nhạc gõ cực nhanh ("tách") nghe không rõ cao độ. Muốn nghe rõ cao độ, nốt phải ngân đủ lâu.</li>
 <li><b>Radar và sonar:</b> xung càng ngắn thì đo khoảng cách càng chính xác, nhưng cần dải tần càng rộng.</li>
-<li><b>Cơ học lượng tử:</b> vị trí và động lượng của một hạt là cặp biến đổi Fourier của nhau. Đây chính là nguyên lý bất định Heisenberg nổi tiếng.</li>
+<li><b>Cơ học lượng tử:</b> hàm sóng của một hạt viết theo vị trí và viết theo động lượng là cặp biến đổi Fourier của nhau. Từ đó ta có nguyên lý bất định Heisenberg nổi tiếng.</li>
 </ul>
 
 <!-- ======================================================= -->
@@ -202,7 +202,7 @@ $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 </table>
 
 <div class="callout key"><div class="icon">🔑</div><div>
-<b>Vì sao kỹ sư mê biến đổi Fourier?</b> Dòng "đạo hàm thành phép nhân". Phương trình nhiệt $\partial_t u=\kappa\,\partial_x^2 u$ trong miền tần số trở thành $\partial_t\hat u=-4\pi^2\kappa\xi^2\,\hat u$: mỗi tần số tự tắt dần, không dính dáng gì tới tần số khác. Đây chính là điều Fourier phát hiện với chuỗi ở <a href="../fourier-series/index.html#s6">bài 1</a>.
+<b>Vì sao kỹ sư mê biến đổi Fourier?</b> Câu trả lời nằm ở dòng "đạo hàm thành phép nhân". Phương trình nhiệt $\partial_t u=\kappa\,\partial_x^2 u$ trong miền tần số trở thành $\partial_t\hat u=-4\pi^2\kappa\xi^2\,\hat u$: mỗi tần số tự tắt dần, không dính dáng gì tới tần số khác. Đó cũng là điều Fourier đã phát hiện với chuỗi ở <a href="../fourier-series/index.html#s6">bài 1</a>.
 </div></div>
 
 <!-- ======================================================= -->
@@ -229,21 +229,21 @@ $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 <!-- ======================================================= -->
 <h2 id="s7"><span class="num">7</span>FFT: biến đổi Fourier trên máy tính</h2>
 
-<p>Máy tính chỉ làm việc với <b>N mẫu rời rạc</b> $f_0, f_1,\dots,f_{N-1}$, nên tích phân được thay bằng tổng, gọi là <b>biến đổi Fourier rời rạc (DFT)</b>:</p>
+<p>Máy tính chỉ làm việc với <b>N mẫu rời rạc</b> $f_0, f_1,\dots,f_{N-1}$, nên ta thay tích phân bằng tổng và được <b>biến đổi Fourier rời rạc (DFT)</b>:</p>
 <div class="eq"><span class="tag">DFT</span>
 $$F_k=\sum_{n=0}^{N-1} f_n\,e^{-2\pi i\,kn/N},\qquad k=0,1,\dots,N-1$$
 </div>
-<p>Tính thẳng theo công thức cần khoảng $N^2$ phép nhân. Năm 1965, Cooley và Tukey công bố thuật toán <b>FFT</b> (Fast Fourier Transform). Thuật toán này chia đôi bài toán liên tục và chỉ cần khoảng $N\log_2 N$ phép tính. (Về sau người ta phát hiện Gauss đã dùng ý tưởng tương tự từ khoảng năm 1805, nhưng không công bố.)</p>
+<p>Nếu tính thẳng theo công thức, ta cần khoảng $N^2$ phép nhân. Năm 1965, Cooley và Tukey công bố thuật toán <b>FFT</b> (Fast Fourier Transform): bằng cách liên tục chia đôi bài toán, nó chỉ cần khoảng $N\log_2 N$ phép tính. (Về sau người ta phát hiện Gauss đã dùng ý tưởng tương tự từ khoảng năm 1805, nhưng không công bố.)</p>
 
 <table class="t">
 <tr><th>Số mẫu N</th><th>DFT trực tiếp (~N²)</th><th>FFT (~N log₂N)</th><th>Nhanh hơn</th></tr>
 <tr><td>1 024</td><td>~1 triệu</td><td>~10 nghìn</td><td>~100 lần</td></tr>
-<tr><td>1 048 576 (≈ 1 giây âm thanh 1 MHz)</td><td>~10¹²</td><td>~2·10⁷</td><td>~50 000 lần</td></tr>
+<tr><td>1 048 576 (≈ 24 giây âm thanh CD 44,1 kHz)</td><td>~10¹²</td><td>~2·10⁷</td><td>~50 000 lần</td></tr>
 </table>
 <p>Nhờ FFT, biến đổi Fourier trở thành công cụ chạy trong mọi điện thoại, máy ảnh và bộ định tuyến Wi-Fi. Mọi widget trên trang này cũng chạy FFT trực tiếp trong trình duyệt của bạn.</p>
 
 <h3 id="s7-1" data-toc="7.1 Ảnh và nén ảnh">7.1 Biến đổi Fourier của một bức ảnh</h3>
-<p>Ảnh là tín hiệu <b>hai chiều</b>. Biến đổi Fourier 2D phân tích ảnh thành các "vân sóng" theo mọi hướng. Vân thưa (tần số thấp) tạo nên hình khối lớn, vân dày (tần số cao) tạo nên cạnh sắc và chi tiết nhỏ. Phần lớn năng lượng của ảnh tự nhiên dồn vào một số ít hệ số, nên ta có thể <b>vứt đi phần lớn hệ số</b> mà ảnh vẫn nhận ra được. Đó là ý tưởng của nén ảnh.</p>
+<p>Ảnh là tín hiệu <b>hai chiều</b>. Biến đổi Fourier 2D phân tích ảnh thành các "vân sóng" theo mọi hướng. Vân thưa (tần số thấp) tạo nên hình khối lớn, vân dày (tần số cao) tạo nên cạnh sắc và chi tiết nhỏ. Phần lớn năng lượng của ảnh tự nhiên dồn vào một số ít hệ số, nên ta có thể <b>vứt đi phần lớn hệ số</b> mà ảnh vẫn nhận ra được. Nén ảnh dựa đúng trên ý tưởng đó.</p>
 
 <div class="widget" id="w-img">
   <div class="widget-head"><span class="widget-title">Nén ảnh bằng Fourier</span><span class="stat" id="w6-stat"></span></div>
@@ -264,11 +264,11 @@ $$F_k=\sum_{n=0}^{N-1} f_n\,e^{-2\pi i\,kn/N},\qquad k=0,1,\dots,N-1$$
 <p class="small muted">Chuẩn JPEG thực tế dùng một "người anh em" của biến đổi Fourier là biến đổi cosin rời rạc (DCT), áp dụng trên từng ô 8×8 điểm ảnh, nhưng ý tưởng giữ hệ số lớn và bỏ hệ số nhỏ thì y hệt.</p>
 
 <h3 id="s7-2" data-toc="7.2 Nghe và nhìn phổ">7.2 Nghe và nhìn phổ âm thanh</h3>
-<p>Ứng dụng chỉnh âm hay ứng dụng nhận diện bài hát đều liên tục chạy FFT trên âm thanh. Bấm một nút để phát âm thanh (nhớ chỉnh âm lượng vừa phải) và xem phổ được tính theo thời gian thực.</p>
+<p>Các ứng dụng chỉnh âm hay nhận diện bài hát đều liên tục chạy FFT trên âm thanh. Bấm một nút để phát âm thanh (nhớ chỉnh âm lượng vừa phải) và xem phổ được tính theo thời gian thực.</p>
 
 <div class="widget" id="w-audio">
   <div class="widget-head"><span class="widget-title">Máy phân tích phổ</span><span class="stat" id="w7-stat">chưa phát</span></div>
-  <p class="widget-hint">Một nốt thuần (sin) cho đúng một vạch. Răng cưa cho cả dãy <b>hoạ âm</b> ở mọi bội của 220 Hz. Sóng vuông chỉ có các bội lẻ (220, 660, 1100 Hz…), nên các vạch cách nhau 440 Hz. Đúng như chuỗi Fourier đã dự đoán. Hợp âm Đô trưởng (Đô – Mi – Son) cho ba vạch riêng biệt.</p>
+  <p class="widget-hint">Một nốt thuần (sin) cho đúng một vạch. Răng cưa cho cả dãy <b>hoạ âm</b> ở mọi bội của 220 Hz. Sóng vuông chỉ có các bội lẻ (220, 660, 1100 Hz…), nên các vạch cách nhau 440 Hz, đúng như chuỗi Fourier đã dự đoán. Hợp âm Đô trưởng (Đô – Mi – Son) cho ba vạch riêng biệt.</p>
   <canvas id="aud-cv" style="height:240px"></canvas>
   <div class="controls">
     <button class="btn" data-snd="sine">Nốt La 220 Hz (sin)</button>
@@ -305,7 +305,7 @@ $$F_k=\sum_{n=0}^{N-1} f_n\,e^{-2\pi i\,kn/N},\qquad k=0,1,\dots,N-1$$
 <details><summary>Vì sao làm mờ ảnh tương đương với một bộ lọc thông thấp?</summary>
 <p>Làm mờ là tích chập ảnh với một "vết nhoè" (thường là hàm Gauss). Trong miền tần số, tích chập thành phép nhân với phổ của vết nhoè, mà phổ này nhỏ dần ở tần số cao. Kết quả là chi tiết nhỏ (tần số cao) bị dập đi.</p></details>
 <details><summary>FFT nhanh hơn DFT trực tiếp khoảng bao nhiêu lần với N = 1024?</summary>
-<p>DFT cần khoảng $N^2\approx10^6$ phép tính, FFT cần khoảng $N\log_2N\approx10^4$. Nhanh hơn khoảng 100 lần, và khoảng cách càng lớn khi N tăng.</p></details>
+<p>DFT cần khoảng $N^2\approx10^6$ phép tính, FFT cần khoảng $N\log_2N\approx10^4$. Tức là nhanh hơn khoảng 100 lần, và N càng lớn thì chênh lệch càng lớn.</p></details>
 
 <div class="summary">
 <h3>5 điều cần nhớ</h3>

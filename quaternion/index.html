@@ -56,7 +56,7 @@
 </header>
 
 <figure class="cover" data-scene="quaternion" aria-hidden="true"><canvas></canvas></figure>
-<p class="cover-cap">Vật quay mượt giữa các hướng nhờ nội suy cầu (SLERP). Nét đứt tím là trục quay u, vệt tím là đường đầu trục x vạch trên mặt cầu, dòng dưới là quaternion q hiện tại.</p>
+<p class="cover-cap">Vật quay mượt giữa các hướng nhờ nội suy cầu (SLERP). Nét đứt tím là trục quay u, vệt tím là đường mà đầu trục x vạch ra trên mặt cầu, còn dòng chữ bên dưới cho biết quaternion q hiện tại.</p>
 
 <div class="summary">
   <h3>Cả bài trong một dòng</h3>
@@ -70,7 +70,7 @@
 </div>
 
 <div class="callout info"><div class="icon">📖</div><div>
-<b>Đọc thế nào:</b> mỗi khối màu ứng với một loại phát biểu. Chứng minh được thu gọn dưới mỗi khối, bấm để mở. Các hình 3D đều <strong>kéo chuột được</strong> để xoay góc nhìn. Quy ước màu trục: <span class="cx">x / i</span>, <span class="cy">y / j</span>, <span class="cz">z / k</span>.
+<b>Đọc thế nào:</b> mỗi khối màu ứng với một loại phát biểu. Chứng minh nằm thu gọn dưới mỗi khối, bấm vào để mở. Các hình 3D đều <strong>kéo chuột được</strong> để xoay góc nhìn. Quy ước màu trục: <span class="cx">x / i</span>, <span class="cy">y / j</span>, <span class="cz">z / k</span>.
 <div class="legend-boxes" style="margin-top:8px">
 <span class="def">Định nghĩa</span><span class="thm">Định lý · Mệnh đề · Hệ quả</span><span class="ex">Ví dụ</span><span class="rem">Nhận xét</span><span class="exo">Bài tập</span>
 </div>
@@ -85,7 +85,7 @@
 <h2 id="s1"><span class="num">1</span>Mở đầu: từ số phức đến quaternion</h2>
 
 <h3 id="s1-1">1.1 Số phức là phép quay phẳng</h3>
-<p>Nhân một số phức $z$ với $e^{i\theta}=\cos\theta+i\sin\theta$ là quay $z$ một góc $\theta$ quanh gốc. Hợp hai phép quay ứng với tích: $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$. Toàn bộ nhóm quay phẳng $\mathrm{SO}(2)$ chính là đường tròn đơn vị $S^1=\{z\in\C:\abs{z}=1\}$ với phép nhân. Cách mô tả này gọn đến mức tự nhiên ta hỏi: có "số ba chiều" $a+bi+cj$ nào làm được việc tương tự cho $\R^3$ không?</p>
+<p>Nhân một số phức $z$ với $e^{i\theta}=\cos\theta+i\sin\theta$ là quay $z$ một góc $\theta$ quanh gốc. Hợp hai phép quay ứng với tích: $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$. Như vậy nhóm quay phẳng $\mathrm{SO}(2)$ không gì khác hơn là đường tròn đơn vị $S^1=\{z\in\C:\abs{z}=1\}$ với phép nhân. Cách mô tả gọn đến mức ta không khỏi tự hỏi: có "số ba chiều" $a+bi+cj$ nào làm được việc tương tự cho $\R^3$ không?</p>
 
 <h3 id="s1-2">1.2 Vì sao không có "số ba chiều"</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 1.1</div>
@@ -94,12 +94,12 @@
 <p>Giả sử có, và viết $ij=a+bi+cj$ với $a,b,c\in\R$. Nhân trái hai vế với $i$ và dùng tính kết hợp: $i(ij)=(ii)j=-j$. Mặt khác
 $$i(a+bi+cj)=ai-b+c\,ij=ai-b+c(a+bi+cj)=(ca-b)+(a+cb)\,i+c^2\,j.$$
 So sánh hệ số của $j$: $c^2=-1$, vô lý với $c$ thực. <span class="qed">∎</span></p></details>
-<p>Như vậy nếu muốn giữ tính kết hợp và có "hai căn của $-1$", ta buộc phải có thêm một chiều nữa cho tích $ij$. Đó là $k$.</p>
+<p>Vậy nếu muốn giữ tính kết hợp mà vẫn có hai căn của $-1$, ta buộc phải dành thêm một chiều nữa cho tích $ij$. Chiều mới ấy là $k$.</p>
 
 <h3 id="s1-3">1.3 Cây cầu Brougham, 1843</h3>
-<p>William Rowan Hamilton mất hơn mười năm tìm "bộ ba số". Ngày 16/10/1843, khi đi bộ dọc kênh Royal ở Dublin, ông nhận ra lời giải cần <em>bốn</em> thành phần và phải bỏ tính giao hoán. Ông khắc công thức lên đá của cầu Brougham:
+<p>William Rowan Hamilton đã mất hơn mười năm loay hoay tìm "bộ ba số". Ngày 16/10/1843, khi đi bộ dọc kênh Royal ở Dublin, ông nhận ra lời giải cần <em>bốn</em> thành phần và phải bỏ tính giao hoán. Ông khắc công thức lên đá của cầu Brougham:
 $$i^2=j^2=k^2=ijk=-1.$$
-Toàn bộ phần đại số dưới đây đều suy ra từ đúng một dòng này.</p>
+Toàn bộ phần đại số phía sau đều suy ra từ một dòng duy nhất này.</p>
 
 <!-- ===================================================== -->
 <h2 id="s2"><span class="num">2</span>Đại số quaternion</h2>
@@ -110,7 +110,7 @@ Toàn bộ phần đại số dưới đây đều suy ra từ đúng một dòn
 $$\HH=\{\,q=w+xi+yj+zk\;:\;w,x,y,z\in\R\,\}.$$
 Phép nhân trên $\HH$ là phép nhân song tuyến tính (phân phối với phép cộng, giao hoán với số thực) xác định bởi quy tắc Hamilton $i^2=j^2=k^2=ijk=-1$.</p></div>
 
-<p>Từ quy tắc Hamilton suy ra toàn bộ bảng nhân. Chẳng hạn từ $ijk=-1$, nhân phải với $k$: $ij k^2=-k$, tức $-ij=-k$, nên $ij=k$. Các tích khác tính tương tự.</p>
+<p>Chỉ từ quy tắc Hamilton, ta suy ra được cả bảng nhân. Chẳng hạn, nhân phải hai vế của $ijk=-1$ với $k$ ta được $ij k^2=-k$, tức $-ij=-k$, nên $ij=k$. Các tích khác tính tương tự.</p>
 
 <table class="mul">
 <tr><th class="corner">$\cdot$</th><th>$1$</th><th>$i$</th><th>$j$</th><th>$k$</th></tr>
@@ -145,13 +145,13 @@ Phép nhân trên $\HH$ là phép nhân song tuyến tính (phân phối với p
 </figure>
 
 <div class="box rem"><div class="box-title">Nhận xét 2.2</div>
-<p>$\HH$ <strong>không giao hoán</strong>: $ij=k$ nhưng $ji=-k$. Tuy vậy phép nhân vẫn <strong>kết hợp</strong> $(pq)r=p(qr)$, và các số thực giao hoán với mọi quaternion. Ta đồng nhất $\R\subset\HH$ (các $w+0i+0j+0k$) và $\C\subset\HH$ (các $w+xi$). Như vậy $\HH$ chứa $\C$ như một đại số con, nhưng còn rất nhiều bản sao khác của $\C$ (xem §2.4).</p></div>
+<p>$\HH$ <strong>không giao hoán</strong>: $ij=k$ nhưng $ji=-k$. Tuy vậy phép nhân vẫn <strong>kết hợp</strong> $(pq)r=p(qr)$, và các số thực giao hoán với mọi quaternion. Ta đồng nhất $\R\subset\HH$ (các $w+0i+0j+0k$) và $\C\subset\HH$ (các $w+xi$). Như vậy $\HH$ chứa $\C$ như một đại số con, nhưng bên trong $\HH$ còn rất nhiều bản sao khác của $\C$ (xem §2.4).</p></div>
 
 <details class="proof"><summary>Kiểm tra tính kết hợp</summary>
-<p>Do song tuyến tính, chỉ cần kiểm tra $(ab)c=a(bc)$ với $a,b,c\in\{1,i,j,k\}$. Nếu một trong ba là $1$ thì hiển nhiên. Với $a,b,c\in\{i,j,k\}$ có $27$ trường hợp. Ví dụ $(ij)k=k\cdot k=-1$ và $i(jk)=i\cdot i=-1$; $(ij)j=kj=-i$ và $i(jj)=-i$; $(ii)j=-j$ và $i(ij)=ik=-j$. Cách gọn hơn: §2.6 cho thấy $\HH$ đẳng cấu với một đại số ma trận $2\times2$ phức, mà phép nhân ma trận vốn kết hợp. <span class="qed">∎</span></p></details>
+<p>Do song tuyến tính, chỉ cần kiểm tra $(ab)c=a(bc)$ với $a,b,c\in\{1,i,j,k\}$. Nếu một trong ba là $1$ thì hiển nhiên. Với $a,b,c\in\{i,j,k\}$ có $27$ trường hợp. Ví dụ $(ij)k=k\cdot k=-1$ và $i(jk)=i\cdot i=-1$; $(ij)j=kj=-i$ và $i(jj)=-i$; $(ii)j=-j$ và $i(ij)=ik=-j$. Một cách gọn hơn là dùng §2.6: $\HH$ đẳng cấu với một đại số ma trận $2\times2$ phức, mà phép nhân ma trận vốn đã kết hợp. <span class="qed">∎</span></p></details>
 
 <h3 id="s2-2">2.2 Dạng vô hướng–vectơ và công thức tích</h3>
-<p>Viết $q=w+xi+yj+zk$ thành cặp $q=(w,\vv v)$ với <em>phần thực</em> $\Re q=w\in\R$ và <em>phần ảo</em> (phần vectơ) $\vv v=(x,y,z)\in\R^3$, đồng nhất với $xi+yj+zk$. Quaternion có $w=0$ gọi là <strong>thuần ảo</strong>; tập chúng ký hiệu $\Im\HH\cong\R^3$.</p>
+<p>Viết $q=w+xi+yj+zk$ thành cặp $q=(w,\vv v)$ với <em>phần thực</em> $\Re q=w\in\R$ và <em>phần ảo</em> (phần vectơ) $\vv v=(x,y,z)\in\R^3$, đồng nhất với $xi+yj+zk$. Ta gọi quaternion có $w=0$ là <strong>thuần ảo</strong>, và ký hiệu tập các quaternion này là $\Im\HH\cong\R^3$.</p>
 
 <div class="box thm" id="dl-tich"><div class="box-title">Định lý 2.3 <span class="name">(Công thức tích Hamilton)</span></div>
 <p>Với $p=(s,\vv v)$ và $q=(t,\vv w)$:
@@ -171,11 +171,11 @@ $$pq=\big(\,st-\vv v\cdot\vv w,\;\; s\vv w+t\vv v+\vv v\times\vv w\,\big).$$
 <li>Với $\vv v$ thuần ảo: $\vv v^2=-\abs{\vv v}^2$. Hai vectơ thuần ảo vuông góc thì <em>phản giao hoán</em>: $\vv v\vv w=-\vv w\vv v=\vv v\times\vv w$.</li>
 </ol></div>
 
-<p>Như vậy tích quaternion "đóng gói" cả tích vô hướng lẫn tích có hướng của $\R^3$ vào một phép toán duy nhất. Về mặt lịch sử, giải tích vectơ của Gibbs và Heaviside ra đời chính bằng cách tách đôi phép nhân này.</p>
+<p>Nói cách khác, tích quaternion gói gọn cả tích vô hướng lẫn tích có hướng của $\R^3$ trong một phép toán duy nhất. Điều thú vị là giải tích vectơ của Gibbs và Heaviside ra đời bằng cách tách đôi chính phép nhân này.</p>
 
 <div class="widget" id="w-calc">
 <div class="w-title">Máy tính quaternion</div>
-<div class="w-desc">Nhập hai quaternion $p,q$. Quan sát: $pq\ne qp$ nói chung, hiệu $pq-qp$ luôn thuần ảo, và $\abs{pq}=\abs p\abs q$.</div>
+<div class="w-desc">Nhập hai quaternion $p,q$ rồi để ý: nói chung $pq\ne qp$, hiệu $pq-qp$ luôn thuần ảo, và $\abs{pq}=\abs p\abs q$.</div>
 <div class="qin"><span class="lab">p</span>
 <input name="pw" value="1" type="number" step="any"> + <input name="px" value="2" type="number" step="any"> i + <input name="py" value="0" type="number" step="any"> j + <input name="pz" value="-1" type="number" step="any"> k</div>
 <div class="qin" style="margin-top:6px"><span class="lab">q</span>
@@ -192,7 +192,7 @@ $$pq=\big(\,st-\vv v\cdot\vv w,\;\; s\vv w+t\vv v+\vv v\times\vv w\,\big).$$
 <div class="box def"><div class="box-title">Định nghĩa 2.5</div>
 <p>Với $q=w+\vv v$, <strong>liên hợp</strong> của $q$ là $\qc q=w-\vv v$, <strong>chuẩn</strong> của $q$ là
 $$\abs q=\sqrt{q\qc q}=\sqrt{w^2+x^2+y^2+z^2}.$$</p></div>
-<p>Thật vậy, theo Định lý 2.3: $q\qc q=(w,\vv v)(w,-\vv v)=(w^2+\vv v\cdot\vv v,\;-w\vv v+w\vv v-\vv v\times\vv v)=(w^2+\abs{\vv v}^2,\vv 0)$. Chuẩn này chính là chuẩn Euclid của $\R^4$, và $\ip pq=\Re(p\qc q)$ là tích vô hướng Euclid.</p>
+<p>Thật vậy, theo Định lý 2.3: $q\qc q=(w,\vv v)(w,-\vv v)=(w^2+\vv v\cdot\vv v,\;-w\vv v+w\vv v-\vv v\times\vv v)=(w^2+\abs{\vv v}^2,\vv 0)$. Như vậy chuẩn quaternion trùng với chuẩn Euclid của $\R^4$, và $\ip pq=\Re(p\qc q)$ là tích vô hướng Euclid.</p>
 
 <div class="box thm" id="dl-chuan"><div class="box-title">Định lý 2.6</div>
 <p>Với mọi $p,q\in\HH$:</p>
@@ -210,17 +210,17 @@ $$\abs q=\sqrt{q\qc q}=\sqrt{w^2+x^2+y^2+z^2}.$$</p></div>
 <div class="box ex"><div class="box-title">Ví dụ 2.7 <span class="name">(Đẳng thức bốn bình phương của Euler)</span></div>
 <p>Viết (2) thành toạ độ: với $p=a_1+a_2i+a_3j+a_4k$, $q=b_1+b_2i+b_3j+b_4k$,
 $$(a_1^2+a_2^2+a_3^2+a_4^2)(b_1^2+b_2^2+b_3^2+b_4^2)=c_1^2+c_2^2+c_3^2+c_4^2,$$
-trong đó $c_1=a_1b_1-a_2b_2-a_3b_3-a_4b_4$, $c_2=a_1b_2+a_2b_1+a_3b_4-a_4b_3$, $c_3=a_1b_3-a_2b_4+a_3b_1+a_4b_2$, $c_4=a_1b_4+a_2b_3-a_3b_2+a_4b_1$. Euler đã biết đẳng thức này từ năm 1748, gần một thế kỷ trước Hamilton. Tích của hai số là tổng bốn bình phương lại là tổng bốn bình phương; §5.5 dùng điều này để chứng minh định lý Lagrange.</p></div>
+trong đó $c_1=a_1b_1-a_2b_2-a_3b_3-a_4b_4$, $c_2=a_1b_2+a_2b_1+a_3b_4-a_4b_3$, $c_3=a_1b_3-a_2b_4+a_3b_1+a_4b_2$, $c_4=a_1b_4+a_2b_3-a_3b_2+a_4b_1$. Euler đã biết đẳng thức này từ năm 1748, gần một thế kỷ trước Hamilton. Nói gọn: tích của hai tổng bốn bình phương lại là một tổng bốn bình phương. §5.5 sẽ dùng điều này để chứng minh định lý Lagrange.</p></div>
 
 <div class="box rem"><div class="box-title">Nhận xét 2.8</div>
-<p>Phép chia không giao hoán nên "$p/q$" mơ hồ: $pq^{-1}$ và $q^{-1}p$ nói chung khác nhau. Phương trình $ax=b$ có nghiệm duy nhất $x=a^{-1}b$, còn $xa=b$ có nghiệm $x=ba^{-1}$.</p></div>
+<p>Vì không có tính giao hoán, ký hiệu $p/q$ trở nên mơ hồ: $pq^{-1}$ và $q^{-1}p$ nói chung khác nhau. Phương trình $ax=b$ có nghiệm duy nhất $x=a^{-1}b$, còn $xa=b$ có nghiệm $x=ba^{-1}$.</p></div>
 
 <h3 id="s2-4" data-toc="2.4 Căn bậc hai của −1">2.4 Căn bậc hai của $-1$</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 2.9</div>
 <p>$q^2=-1$ khi và chỉ khi $q$ là quaternion thuần ảo đơn vị: $q=\vv u$ với $\abs{\vv u}=1$. Vậy phương trình $x^2+1=0$ có <strong>vô số</strong> nghiệm trong $\HH$, lấp đầy mặt cầu $S^2\subset\Im\HH$.</p></div>
 <details class="proof"><summary>Chứng minh</summary>
 <p>Với $q=(w,\vv v)$: $q^2=(w^2-\abs{\vv v}^2,\;2w\vv v)$ (tích có hướng $\vv v\times\vv v=\vv 0$). Điều kiện $q^2=-1$ cho $2w\vv v=\vv 0$ và $w^2-\abs{\vv v}^2=-1$. Nếu $\vv v=\vv 0$ thì $w^2=-1$, vô lý. Vậy $w=0$ và $\abs{\vv v}=1$. Ngược lại, $\vv u^2=-\abs{\vv u}^2=-1$ theo Hệ quả 2.4. <span class="qed">∎</span></p></details>
-<p>Mỗi $\vv u\in S^2$ sinh ra một bản sao $\C_{\vv u}=\{a+b\vv u\}$ của số phức bên trong $\HH$. Đa thức bậc hai có vô số nghiệm: đây là dấu hiệu đầu tiên của việc "định lý cơ bản của đại số" theo nghĩa cổ điển không còn đúng trên một vành không giao hoán.</p>
+<p>Mỗi $\vv u\in S^2$ sinh ra một bản sao $\C_{\vv u}=\{a+b\vv u\}$ của số phức bên trong $\HH$. Một đa thức bậc hai mà có vô số nghiệm: đó là dấu hiệu đầu tiên cho thấy quy tắc quen thuộc "đa thức bậc $n$ có không quá $n$ nghiệm" không còn đúng trên vành không giao hoán. (Phần tồn tại nghiệm thì vẫn còn: Niven chứng minh năm 1941 rằng mọi đa thức một biến hệ số quaternion đều có nghiệm trong $\HH$.)</p>
 
 <div class="box prop"><div class="box-title">Mệnh đề 2.10 <span class="name">(Tâm của $\HH$)</span></div>
 <p>Các quaternion giao hoán với mọi quaternion là đúng các số thực: $Z(\HH)=\R$.</p></div>
@@ -237,10 +237,10 @@ Nếu $q$ là số thực khác $0$ thì $\varphi\in\{0,\pi\}$ và $\vv u$ tuỳ
 
 <p>Tập quaternion đơn vị
 $$S^3=\{q\in\HH:\abs q=1\}$$
-là mặt cầu 3 chiều trong $\R^4$. Theo Định lý 2.6, $S^3$ đóng với phép nhân và nghịch đảo ($q^{-1}=\qc q$), nên là một <strong>nhóm</strong>. Đây là nhóm Lie compact, và như ta sẽ thấy, nó chính là "phiên bản 3 chiều" của $S^1$ trong mặt phẳng.</p>
+là mặt cầu 3 chiều trong $\R^4$. Theo Định lý 2.6, $S^3$ đóng với phép nhân và nghịch đảo ($q^{-1}=\qc q$), nên là một <strong>nhóm</strong>. Hơn nữa đó là một nhóm Lie compact, và như ta sẽ thấy, nó đóng vai trò của $S^1$ trong mặt phẳng, nhưng cho không gian 3 chiều.</p>
 
 <div class="box rem"><div class="box-title">Nhận xét 2.12 <span class="name">(Tôpô)</span></div>
-<p>Theo định lý của Adams (1960), chỉ các mặt cầu $S^0,S^1,S^3,S^7$ có phép nhân liên tục với phần tử đơn vị; trong đó chỉ $S^0,S^1,S^3$ là nhóm ($S^7$ đến từ octonion, phép nhân không kết hợp). Đó là lý do "phép quay 3D" có cấu trúc đại số đẹp như vậy, còn không gian có số chiều khác thì không.</p></div>
+<p>Theo định lý của Adams (1960), chỉ các mặt cầu $S^0,S^1,S^3,S^7$ có phép nhân liên tục với phần tử đơn vị; trong đó chỉ $S^0,S^1,S^3$ là nhóm ($S^7$ đến từ octonion, phép nhân không kết hợp). Vì thế phép quay trong 3 chiều mới có cấu trúc đại số đẹp như vậy, điều mà các số chiều khác không có được.</p></div>
 
 <h3 id="s2-6">2.6 Biểu diễn bằng ma trận</h3>
 <div class="box thm"><div class="box-title">Định lý 2.13 <span class="name">($\HH$ như ma trận phức $2\times2$)</span></div>
@@ -255,21 +255,21 @@ Tính trực tiếp: $\rho(i)^2=\rho(j)^2=\rho(k)^2=-I$ và $\rho(i)\rho(j)=\beg
 
 <p>Cũng có biểu diễn thực $4\times4$: phép nhân trái $L_p:q\mapsto pq$ là ánh xạ tuyến tính trên $\R^4$, với $p=w+xi+yj+zk$ có ma trận
 $$L_p=\begin{pmatrix}w&-x&-y&-z\\x&w&-z&y\\y&z&w&-x\\z&-y&x&w\end{pmatrix}.$$
-Khi $\abs p=1$, $L_p$ là ma trận trực giao (do $\abs{pq}=\abs q$). Cách viết này hay dùng khi lập trình, vì tích quaternion trở thành tích ma trận–vectơ.</p>
+Khi $\abs p=1$, $L_p$ là ma trận trực giao (do $\abs{pq}=\abs q$). Khi lập trình người ta hay viết theo cách này, vì khi đó tích quaternion trở thành tích ma trận với vectơ.</p>
 
 <h3 id="s2-7">2.7 Định lý Frobenius</h3>
 <div class="box thm"><div class="box-title">Định lý 2.14 <span class="name">(Frobenius, 1877)</span></div>
 <p>Mọi đại số chia kết hợp hữu hạn chiều trên $\R$ đều đẳng cấu với một trong ba đại số $\R$, $\C$ hoặc $\HH$.</p></div>
-<p>Nếu bỏ tính kết hợp còn có thêm octonion $\mathbb O$ (8 chiều), và định lý Hurwitz nói $\R,\C,\HH,\mathbb O$ là các đại số chuẩn hoá duy nhất. Mỗi bước nhân đôi số chiều mất một tính chất: $\R\to\C$ mất thứ tự, $\C\to\HH$ mất tính giao hoán, $\HH\to\mathbb O$ mất tính kết hợp. Vậy $\HH$ là nơi cuối cùng còn có "đại số thông thường" (kết hợp, chia được).</p>
+<p>Nếu bỏ tính kết hợp còn có thêm octonion $\mathbb O$ (8 chiều), và định lý Hurwitz nói $\R,\C,\HH,\mathbb O$ là các đại số chuẩn hoá duy nhất. Mỗi bước nhân đôi số chiều mất một tính chất: $\R\to\C$ mất thứ tự, $\C\to\HH$ mất tính giao hoán, $\HH\to\mathbb O$ mất tính kết hợp. Vậy $\HH$ là trạm cuối cùng mà ta còn làm "đại số thông thường" được (kết hợp, chia được).</p>
 
 <!-- ===================================================== -->
 <h2 id="s3" data-toc="3. Quaternion và phép quay trong ℝ³"><span class="num">3</span>Quaternion và phép quay trong $\R^3$</h2>
 
 <h3 id="s3-1" data-toc="3.1 Nhóm quay SO(3)">3.1 Nhóm quay $\SO$</h3>
-<p>Một <strong>phép quay</strong> của $\R^3$ là một ánh xạ tuyến tính $R$ bảo toàn tích vô hướng ($R^\top R=I$) và hướng ($\det R=1$). Tập chúng là nhóm $\SO$. Định lý quay của Euler khẳng định: mọi $R\in\SO$ là phép quay một góc $\theta$ quanh một trục $\vv u\in S^2$ (vì $R$ luôn có giá trị riêng $1$). Như vậy một phép quay được xác định bởi <em>trục và góc</em>, tổng cộng 3 tham số.</p>
+<p>Một <strong>phép quay</strong> của $\R^3$ là một ánh xạ tuyến tính $R$ bảo toàn tích vô hướng ($R^\top R=I$) và hướng ($\det R=1$). Các phép quay lập thành nhóm $\SO$. Định lý quay của Euler khẳng định rằng mọi $R\in\SO$ đều là phép quay một góc $\theta$ quanh một trục $\vv u\in S^2$ (vì $R$ luôn có giá trị riêng $1$). Vì thế, để xác định một phép quay chỉ cần biết <em>trục và góc</em>, tổng cộng 3 tham số.</p>
 
 <h3 id="s3-2" data-toc="3.2 Phép liên hợp v ↦ q v q̄">3.2 Phép liên hợp $\vv v\mapsto q\vv v\qc q$</h3>
-<p>Với $q\in S^3$, xét ánh xạ $R_q:\Im\HH\to\Im\HH$, $R_q(\vv v)=q\,\vv v\,\qc q$. Nó thực sự biến vectơ thuần ảo thành vectơ thuần ảo: $\overline{q\vv v\qc q}=q\,\qc{\vv v}\,\qc q=-q\vv v\qc q$, nên phần thực bằng $0$. Hơn nữa $\abs{R_q(\vv v)}=\abs{\vv v}$. Định lý sau nói chính xác $R_q$ là phép quay nào.</p>
+<p>Với $q\in S^3$, xét ánh xạ $R_q:\Im\HH\to\Im\HH$, $R_q(\vv v)=q\,\vv v\,\qc q$. Nó thực sự biến vectơ thuần ảo thành vectơ thuần ảo: $\overline{q\vv v\qc q}=q\,\qc{\vv v}\,\qc q=-q\vv v\qc q$, nên phần thực bằng $0$. Hơn nữa $\abs{R_q(\vv v)}=\abs{\vv v}$. Định lý dưới đây cho biết chính xác $R_q$ là phép quay nào.</p>
 
 <div class="box thm" id="dl-quay"><div class="box-title">Định lý 3.1 <span class="name">(Quaternion biểu diễn phép quay)</span></div>
 <p>Cho $\vv u\in S^2$, $\theta\in\R$ và
@@ -287,12 +287,12 @@ $$q\vv v_\perp\qc q=\vv v_\perp\,\qc q^{\,2}=\vv v_\perp(\cos\theta-\vv u\sin\th
 <p>Cặp $(\vv v_\perp,\vv u\times\vv v_\perp)$ là hai vectơ vuông góc cùng độ dài trong mặt phẳng vuông góc với $\vv u$, sắp theo hướng dương. Biểu thức trên đúng là phép quay góc $\theta$ trong mặt phẳng đó. Cộng lại, dùng $\vv u\times\vv v_\perp=\vv u\times\vv v$ và $\vv v_\perp=\vv v-(\vv u\cdot\vv v)\vv u$, ta được công thức Rodrigues. <span class="qed">∎</span></p></details>
 
 <div class="callout intuition"><span class="extra-badge intuition-badge">Trực giác</span>
-Vì sao lại là <strong>nửa góc</strong> $\theta/2$? Phép liên hợp $q\vv v\qc q$ dùng $q$ hai lần. Thành phần vuông góc "đi qua" $q$ thành $\qc q$ (do phản giao hoán), nên bị nhân hai lần với $\qc q$, góc cộng dồn thành $2\cdot\frac\theta2=\theta$. Thành phần song song thì giao hoán, nên $q$ và $\qc q$ triệt tiêu nhau.</div>
+Vì sao lại là <strong>nửa góc</strong> $\theta/2$? Phép liên hợp $q\vv v\qc q$ dùng $q$ hai lần. Khi "đi qua" thành phần vuông góc, $q$ biến thành $\qc q$ (do phản giao hoán), nên thành phần này bị nhân hai lần với $\qc q$ và góc cộng dồn thành $2\cdot\frac\theta2=\theta$. Còn thành phần song song thì giao hoán với $q$, nên $q$ và $\qc q$ triệt tiêu nhau.</div>
 
 <div class="box ex"><div class="box-title">Ví dụ 3.2</div>
 <p>Quay $90^\circ$ quanh trục $z$: $q=\cos45^\circ+k\sin45^\circ=\tfrac{\sqrt2}2(1+k)$. Áp dụng cho $\vv v=i$:
 $$q\,i\,\qc q=\tfrac12(1+k)\,i\,(1-k)=\tfrac12(i+ki)(1-k)=\tfrac12(i+j)(1-k)=\tfrac12(i-ik+j-jk)=\tfrac12(i+j+j-i)=j.$$
-Đúng: trục $x$ quay thành trục $y$.</p></div>
+Đúng như mong đợi: trục $x$ quay thành trục $y$.</p></div>
 
 <div class="box prop"><div class="box-title">Mệnh đề 3.3 <span class="name">(Ma trận quay từ quaternion)</span></div>
 <p>Với $q=w+xi+yj+zk\in S^3$, ma trận của $R_q$ trong cơ sở $i,j,k$ là
@@ -302,7 +302,7 @@ $$R(q)=\begin{pmatrix}1-2(y^2+z^2)&2(xy-wz)&2(xz+wy)\\2(xy+wz)&1-2(x^2+z^2)&2(yz
 
 <div class="widget" id="w-rot">
 <div class="w-title">Minh hoạ: quay quanh trục $\vv u$ một góc $\theta$</div>
-<div class="w-desc">Chọn trục $\vv u$ (màu tím) bằng góc phương vị và góc nâng, rồi chọn góc quay $\theta$. Máy bay quay bởi $q=\cos\frac\theta2+\vv u\sin\frac\theta2$. Đường tím đậm là quỹ đạo của mũi máy bay: một cung tròn trong mặt phẳng vuông góc với $\vv u$. Cho $\theta$ chạy quá $360^\circ$: vật quay về chỗ cũ nhưng $q$ đổi dấu. Kéo chuột trên hình để đổi góc nhìn.</div>
+<div class="w-desc">Chọn trục $\vv u$ (màu tím) bằng góc phương vị và góc nâng, rồi chọn góc quay $\theta$. Máy bay quay bởi $q=\cos\frac\theta2+\vv u\sin\frac\theta2$. Đường tím đậm là quỹ đạo của mũi máy bay: một cung tròn trong mặt phẳng vuông góc với $\vv u$. Thử cho $\theta$ chạy quá $360^\circ$: vật về lại chỗ cũ nhưng $q$ đã đổi dấu. Kéo chuột trên hình để đổi góc nhìn.</div>
 <canvas data-ratio="0.66"></canvas>
 <div class="controls">
 <label>phương vị <input type="range" name="az" min="0" max="360" step="1" value="35"></label>
@@ -320,7 +320,7 @@ $$R(q)=\begin{pmatrix}1-2(y^2+z^2)&2(xy-wz)&2(xz+wy)\\2(xy+wz)&1-2(x^2+z^2)&2(yz
 <p>Với $p,q\in S^3$: $R_p\circ R_q=R_{pq}$. Nói cách khác, "quay theo $q$ trước, rồi theo $p$" ứng với tích $pq$ (đọc từ phải sang trái, như hợp ánh xạ).</p></div>
 <details class="proof"><summary>Chứng minh</summary>
 <p>$R_p(R_q(\vv v))=p(q\vv v\qc q)\qc p=(pq)\vv v(\qc q\,\qc p)=(pq)\vv v\,\overline{pq}$, dùng tính kết hợp và Định lý 2.6(1). <span class="qed">∎</span></p></details>
-<p>Do đó, tính không giao hoán của $\HH$ phản ánh đúng tính không giao hoán của phép quay trong không gian. Ghép hai phép quay bằng quaternion chỉ tốn 16 phép nhân, so với 27 phép nhân khi nhân hai ma trận $3\times3$.</p>
+<p>Vậy tính không giao hoán của $\HH$ phản ánh đúng việc các phép quay trong không gian không giao hoán với nhau. Về mặt tính toán, ghép hai phép quay bằng quaternion chỉ tốn 16 phép nhân, trong khi nhân hai ma trận $3\times3$ tốn tới 27.</p>
 
 <div class="widget" id="w-noncomm">
 <div class="w-title">Minh hoạ: thứ tự quay quan trọng</div>
@@ -345,7 +345,7 @@ và mỗi phép quay ứng với đúng <strong>hai</strong> quaternion đơn v�
 <details class="proof"><summary>Chứng minh</summary>
 <p>Đồng cấu: Mệnh đề 3.4. Toàn ánh: theo định lý Euler, mọi phép quay là quay góc $\theta$ quanh trục $\vv u$ nào đó, và Định lý 3.1 cho $q$ tương ứng. Hạt nhân: $R_q=\mathrm{id}$ nghĩa là $q\vv v=\vv v q$ với mọi $\vv v$ thuần ảo; theo Mệnh đề 2.10 thì $q\in\R$, kết hợp $\abs q=1$ cho $q=\pm1$. Vậy $R_p=R_q\iff pq^{-1}=\pm1\iff p=\pm q$. <span class="qed">∎</span></p></details>
 
-<p>Một hệ quả khó tin: đi theo đường $\alpha\mapsto q(\alpha)=\cos\frac\alpha2+\vv u\sin\frac\alpha2$ từ $\alpha=0$ đến $360^\circ$, vật quay đúng một vòng và trở về vị trí cũ, nhưng quaternion đi từ $1$ đến $-1$, tức là <em>chưa</em> khép kín. Phải quay tiếp đến $720^\circ$ thì $q$ mới về $1$. Về mặt tôpô: vòng lặp "quay $360^\circ$" trong $\SO$ không co rút được về một điểm, còn vòng "quay $720^\circ$" thì co rút được; $\pi_1(\SO)=\Z/2$. Đây là nội dung của "trò thắt lưng" (belt trick) của Dirac và "trò khay bánh" (plate trick).</p>
+<p>Một hệ quả khó tin: đi theo đường $\alpha\mapsto q(\alpha)=\cos\frac\alpha2+\vv u\sin\frac\alpha2$ từ $\alpha=0$ đến $360^\circ$, vật quay đúng một vòng và trở về vị trí cũ, nhưng quaternion đi từ $1$ đến $-1$, tức là <em>chưa</em> khép kín. Phải quay tiếp đến $720^\circ$ thì $q$ mới về $1$. Về mặt tôpô: vòng lặp "quay $360^\circ$" trong $\SO$ không co rút được về một điểm, còn vòng "quay $720^\circ$" thì co rút được; $\pi_1(\SO)=\Z/2$. Đó cũng là bản chất của "trò thắt lưng" (belt trick) của Dirac và "trò khay bánh" (plate trick).</p>
 
 <div class="widget" id="w-double">
 <div class="w-title">Minh hoạ: quay $360^\circ$ chưa đủ, quay $720^\circ$ mới về $q=1$</div>
@@ -368,7 +368,7 @@ và mỗi phép quay ứng với đúng <strong>hai</strong> quaternion đơn v�
 <h3 id="s3-5">3.5 Từ ma trận quay về quaternion</h3>
 <p>Từ Mệnh đề 3.3: $\tr R=3-4(x^2+y^2+z^2)=4w^2-1$, và các hiệu $R_{32}-R_{23}=4wx$, $R_{13}-R_{31}=4wy$, $R_{21}-R_{12}=4wz$. Suy ra công thức đảo
 $$w=\tfrac12\sqrt{1+\tr R},\qquad x=\frac{R_{32}-R_{23}}{4w},\quad y=\frac{R_{13}-R_{31}}{4w},\quad z=\frac{R_{21}-R_{12}}{4w}.$$
-Công thức này mất ổn định số khi $w\approx0$ (góc quay gần $180^\circ$). Phương pháp Shepperd chọn thành phần lớn nhất trong bốn số $w^2=\frac{1+\tr R}4$, $x^2=\frac{1+R_{11}-R_{22}-R_{33}}4$, $y^2=\frac{1-R_{11}+R_{22}-R_{33}}4$, $z^2=\frac{1-R_{11}-R_{22}+R_{33}}4$, tính nó bằng căn bậc hai, rồi suy các thành phần còn lại từ các tổng/hiệu của phần tử ngoài đường chéo.</p>
+Công thức này mất ổn định số khi $w\approx0$ (góc quay gần $180^\circ$). Phương pháp Shepperd chọn thành phần lớn nhất trong bốn số $w^2=\frac{1+\tr R}4$, $x^2=\frac{1+R_{11}-R_{22}-R_{33}}4$, $y^2=\frac{1-R_{11}+R_{22}-R_{33}}4$, $z^2=\frac{1-R_{11}-R_{22}+R_{33}}4$, tính nó bằng căn bậc hai, rồi suy các thành phần còn lại từ tổng và hiệu của các phần tử ngoài đường chéo.</p>
 
 <h3 id="s3-6">3.6 Góc Euler và khoá gimbal</h3>
 <p>Cách mô tả hướng phổ biến nhất trong hàng không là ba góc Euler theo thứ tự Z–Y–X: <em>yaw</em> $\psi$ (quanh trục đứng $z$), <em>pitch</em> $\theta$ (quanh trục ngang $y$), <em>roll</em> $\varphi$ (quanh trục dọc thân $x$):
@@ -390,7 +390,7 @@ Do đó $R=R_z(\psi)R_z(-\varphi)R_y(\frac\pi2)=R_z(\psi-\varphi)R_y(\frac\pi2)$
 
 <div class="widget" id="w-gimbal">
 <div class="w-title">Minh hoạ: ba vòng gimbal và khoá gimbal</div>
-<div class="w-desc">Vòng ngoài (xanh dương) quay quanh trục đứng cố định: yaw. Vòng giữa (xanh lá) quay quanh trục mà vòng ngoài giữ: pitch. Vòng trong (đỏ) quay quanh trục mà vòng giữa giữ: roll, và gắn với máy bay. Đặt pitch $=90^\circ$: trục roll đỏ trùng trục yaw xanh dương, và kéo $\psi$ hay $\varphi$ đều cho cùng một chuyển động.</div>
+<div class="w-desc">Vòng ngoài (xanh dương) quay quanh trục đứng cố định: yaw. Vòng giữa (xanh lá) quay quanh trục mà vòng ngoài giữ: pitch. Vòng trong (đỏ) quay quanh trục mà vòng giữa giữ: roll, và gắn với máy bay. Khi đặt pitch $=90^\circ$, trục roll (đỏ) trùng với trục yaw (xanh dương), và kéo $\psi$ hay $\varphi$ đều cho cùng một chuyển động.</div>
 <canvas data-ratio="0.68"></canvas>
 <div class="controls">
 <label>yaw $\psi$ <input type="range" name="psi" min="-180" max="180" step="1" value="30"></label>
@@ -402,7 +402,7 @@ Do đó $R=R_z(\psi)R_z(-\varphi)R_y(\frac\pi2)=R_z(\psi-\varphi)R_y(\frac\pi2)$
 <span class="readout block" data-out></span>
 </div>
 
-<p>Quaternion không có điểm kỳ dị kiểu này. Theo Định lý 3.5, $S^3\to\SO$ là phủ hai lớp: quanh mỗi điểm, nó là vi phôi địa phương. Không có hệ toạ độ 3 tham số nào phủ được toàn bộ $\SO$ mà không có kỳ dị (vì $\SO\cong\R P^3$ không đồng phôi với một tập mở của $\R^3$). Cái giá là quaternion dùng 4 số với một ràng buộc $\abs q=1$, một sự dư thừa nhỏ và dễ xử lý.</p>
+<p>Quaternion không có điểm kỳ dị kiểu này. Theo Định lý 3.5, $S^3\to\SO$ là phủ hai lớp: quanh mỗi điểm, nó là vi phôi địa phương. Không có hệ toạ độ 3 tham số nào phủ được toàn bộ $\SO$ mà không có kỳ dị (vì $\SO\cong\R P^3$ không đồng phôi với một tập mở của $\R^3$). Cái giá phải trả là quaternion dùng 4 số kèm một ràng buộc $\abs q=1$, nhưng sự dư thừa này nhỏ và dễ xử lý.</p>
 
 <table>
 <tr><th>Cách biểu diễn</th><th>Số tham số</th><th>Kỳ dị</th><th>Ghép phép quay</th><th>Nội suy</th></tr>
@@ -429,12 +429,12 @@ $$\exp(s+\vv v)=e^s\big(\cos\abs{\vv v}+\vv u\sin\abs{\vv v}\big).$$
 <p>Số thực $s$ giao hoán với $\vv v$, nên như với ma trận giao hoán: $\exp(s+\vv v)=e^s\exp(\vv v)$ (nhân hai chuỗi hội tụ tuyệt đối và dùng khai triển nhị thức, vốn đúng khi hai phần tử giao hoán). Với $\varphi=\abs{\vv v}$ có $\vv v=\varphi\vv u$ và $\vv u^2=-1$, nên $\vv v^{2m}=(-1)^m\varphi^{2m}$, $\vv v^{2m+1}=(-1)^m\varphi^{2m+1}\vv u$. Tách chuỗi theo chỉ số chẵn/lẻ:
 $$\exp\vv v=\sum_m\frac{(-1)^m\varphi^{2m}}{(2m)!}+\vv u\sum_m\frac{(-1)^m\varphi^{2m+1}}{(2m+1)!}=\cos\varphi+\vv u\sin\varphi.\qquad\blacksquare$$</p></details>
 
-<p>Nói cách khác, trong mỗi mặt phẳng phức $\C_{\vv u}$, hàm mũ quaternion trùng với hàm mũ phức. Ánh xạ $\exp:\Im\HH\to S^3$ phủ toàn bộ $S^3$; quả cầu đóng bán kính $\pi$ bị ánh xạ lên $S^3$, mặt biên bán kính $\pi$ bị co về điểm $-1$.</p>
+<p>Nói cách khác, trong mỗi mặt phẳng phức $\C_{\vv u}$, hàm mũ quaternion trùng với hàm mũ phức. Ánh xạ $\exp:\Im\HH\to S^3$ phủ toàn bộ $S^3$: nó ánh xạ quả cầu đóng bán kính $\pi$ lên $S^3$, còn mặt cầu biên bán kính $\pi$ thì bị co về một điểm là $-1$.</p>
 
 <div class="box rem"><div class="box-title">Nhận xét 4.3 <span class="name">($e^{p+q}\ne e^pe^q$)</span></div>
 <p>Nếu $pq=qp$ thì $\exp(p+q)=\exp p\exp q$, nhưng nói chung đẳng thức sai. Ví dụ $\exp(\frac\pi2 i)\exp(\frac\pi2 j)=ij=k$, trong khi
 $$\exp\!\big(\tfrac\pi2(i+j)\big)=\cos\tfrac{\pi}{\sqrt2}+\tfrac{i+j}{\sqrt2}\sin\tfrac{\pi}{\sqrt2}\approx-0.606+0.562\,i+0.562\,j,$$
-không bằng $k$. Phần chênh lệch được mô tả bởi công thức Baker–Campbell–Hausdorff: $\log(e^pe^q)=p+q+\frac12[p,q]+\dots$, với $[p,q]=pq-qp=2\,\vv v\times\vv w$. Ý nghĩa hình học: "cộng hai vectơ quay" không cho hợp hai phép quay.</p></div>
+không bằng $k$. Công thức Baker–Campbell–Hausdorff mô tả phần chênh lệch này: $\log(e^pe^q)=p+q+\frac12[p,q]+\dots$, với $[p,q]=pq-qp=2\,\vv v\times\vv w$. Về hình học, điều này có nghĩa là cộng hai vectơ quay không cho ta hợp của hai phép quay.</p></div>
 
 <div class="box def"><div class="box-title">Định nghĩa 4.4 <span class="name">(Logarit và luỹ thừa)</span></div>
 <p>Với $q=\abs q(\cos\varphi+\vv u\sin\varphi)$, $\varphi\in[0,\pi]$, định nghĩa nhánh chính
@@ -442,7 +442,7 @@ $$\log q=\ln\abs q+\vv u\,\varphi,\qquad q^t=\exp(t\log q)=\abs q^t(\cos t\varph
 (Tại $q$ thực âm, $\varphi=\pi$ và $\vv u$ không xác định duy nhất.) Với $q\in S^3$ là phép quay góc $\theta$ quanh $\vv u$, $\log q=\frac\theta2\vv u$, và $q^t$ là phép quay góc $t\theta$ quanh <em>cùng</em> trục $\vv u$.</p></div>
 
 <h3 id="s4-2" data-toc="4.2 Đường cong trên S³ và vận tốc góc">4.2 Đường cong trên $S^3$ và vận tốc góc</h3>
-<p>Một vật rắn chuyển động quay được mô tả bởi đường cong khả vi $q:\R\to S^3$: tại thời điểm $t$, điểm $\vv v_0$ của vật (trong hệ toạ độ gắn với vật) nằm ở $\vv v(t)=q(t)\vv v_0\qc q(t)$.</p>
+<p>Ta mô tả chuyển động quay của một vật rắn bằng một đường cong khả vi $q:\R\to S^3$: tại thời điểm $t$, điểm $\vv v_0$ của vật (trong hệ toạ độ gắn với vật) nằm ở $\vv v(t)=q(t)\vv v_0\qc q(t)$.</p>
 
 <div class="box prop"><div class="box-title">Mệnh đề 4.5</div>
 <p>Nếu $q(t)\in S^3$ với mọi $t$ thì $\dot q\,\qc q$ và $\qc q\,\dot q$ là thuần ảo. Nói cách khác, không gian tiếp xúc của $S^3$ tại $q$ là $T_qS^3=\Im\HH\cdot q=q\cdot\Im\HH$.</p></div>
@@ -461,7 +461,7 @@ Theo Hệ quả 2.4, $\boldsymbol\omega\vv v-\vv v\boldsymbol\omega=2\,\boldsymb
 
 <p>Đây là điểm mạnh của quaternion trong giải tích: phương trình chuyển động quay trở thành một <em>phương trình vi phân tuyến tính</em> $\dot q=\frac12\boldsymbol\omega q$, không có hàm lượng giác hay kỳ dị như phương trình cho góc Euler:
 $$\dot\varphi=\omega_x+(\omega_y\sin\varphi+\omega_z\cos\varphi)\tan\theta,\quad\dots$$
-(với $\omega_x,\omega_y,\omega_z$ đo trong hệ thân; phương trình chứa $\tan\theta$, nổ tung tại $\theta=\pm90^\circ$, đúng là khoá gimbal ở mức đạo hàm).</p>
+(ở đây $\omega_x,\omega_y,\omega_z$ đo trong hệ thân; số hạng $\tan\theta$ bùng nổ tại $\theta=\pm90^\circ$, tức là khoá gimbal hiện ra ngay ở mức đạo hàm).</p>
 
 <h3 id="s4-3" data-toc="4.3 Tích phân số: giữ q trên mặt cầu">4.3 Tích phân số: giữ $q$ trên mặt cầu</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 4.7</div>
@@ -487,10 +487,10 @@ nên $\abs{q_n}$ tăng theo cấp số nhân, bất kể $\Delta t$ nhỏ đến
 </div>
 <span class="readout block" data-out></span>
 </div>
-<p>Trong thực tế (bộ lọc định hướng trên điện thoại, drone, tàu vũ trụ) người ta dùng bước ánh xạ mũ với $\boldsymbol\omega$ lấy từ con quay hồi chuyển (gyroscope), hoặc tích phân bằng một phương pháp bậc cao rồi <em>chuẩn hoá lại</em> $q\leftarrow q/\abs q$ sau mỗi bước. Chuẩn hoá chỉ tốn một căn bậc hai, so với việc trực giao hoá Gram–Schmidt cả một ma trận $3\times3$.</p>
+<p>Trong thực tế (bộ lọc định hướng trên điện thoại, drone, tàu vũ trụ) người ta dùng bước ánh xạ mũ với $\boldsymbol\omega$ lấy từ con quay hồi chuyển (gyroscope), hoặc tích phân bằng một phương pháp bậc cao rồi <em>chuẩn hoá lại</em> $q\leftarrow q/\abs q$ sau mỗi bước. Chuẩn hoá chỉ tốn một phép khai căn, rẻ hơn hẳn so với trực giao hoá Gram–Schmidt cả một ma trận $3\times3$.</p>
 
 <h3 id="s4-4">4.4 Nội suy cầu: SLERP</h3>
-<p>Bài toán: cho hai hướng $q_0,q_1\in S^3$, tìm đường đi $q(t)$, $t\in[0,1]$, chuyển "đẹp nhất" từ $q_0$ sang $q_1$. Tự nhiên nhất là quay quanh một trục cố định với vận tốc góc không đổi. Trên $S^3$ (với metric cảm sinh từ $\R^4$), các đường trắc địa là các đường tròn lớn.</p>
+<p>Cho hai hướng $q_0,q_1\in S^3$, ta muốn tìm đường đi $q(t)$, $t\in[0,1]$, chuyển "đẹp nhất" từ $q_0$ sang $q_1$. Lựa chọn tự nhiên nhất là quay quanh một trục cố định với vận tốc góc không đổi. Trên $S^3$ (với metric cảm sinh từ $\R^4$), các đường trắc địa là các đường tròn lớn.</p>
 
 <div class="box thm" id="dl-slerp"><div class="box-title">Định lý 4.8 <span class="name">(SLERP, Shoemake 1985)</span></div>
 <p>Giả sử $\ip{q_0}{q_1}=\cos\Omega$ với $\Omega\in(0,\pi)$. Hai biểu thức sau bằng nhau:
@@ -521,23 +521,23 @@ Hai vectơ $q_0$ và $q_0\vv u$ trực chuẩn trong $\R^4$ (vì $L_{q_0}$ trự
 </div>
 
 <div class="box rem"><div class="box-title">Nhận xét 4.9 <span class="name">(Đường cong mượt qua nhiều điểm)</span></div>
-<p>SLERP nối hai khung hình. Với nhiều khung hình $q_0,q_1,\dots,q_n$, nối các cung SLERP liên tiếp cho đường liên tục nhưng vận tốc góc nhảy tại mỗi nút. Để có đường cong $C^1$, người ta tổng quát hoá đường cong Bézier bằng thuật toán de Casteljau trên mặt cầu (thay mỗi phép nội suy tuyến tính bằng SLERP), hoặc dùng SQUAD:
+<p>SLERP chỉ nối được hai khung hình. Khi có nhiều khung hình $q_0,q_1,\dots,q_n$, nếu nối liên tiếp các cung SLERP thì đường đi liên tục nhưng vận tốc góc bị nhảy tại mỗi nút. Để có đường cong $C^1$, người ta tổng quát hoá đường cong Bézier bằng thuật toán de Casteljau trên mặt cầu (thay mỗi phép nội suy tuyến tính bằng SLERP), hoặc dùng SQUAD:
 $$\operatorname{squad}(q_i,q_{i+1},s_i,s_{i+1};t)=\slerp\big(\slerp(q_i,q_{i+1};t),\,\slerp(s_i,s_{i+1};t);\,2t(1-t)\big),$$
 với các điểm điều khiển $s_i=q_i\exp\!\Big(-\dfrac{\log(\qc q_iq_{i+1})+\log(\qc q_iq_{i-1})}{4}\Big)$.</p></div>
 
 <h3 id="s4-5">4.5 Đạo hàm khi các thừa số không giao hoán</h3>
-<p>Quy tắc Leibniz vẫn đúng, nhưng <em>thứ tự</em> phải giữ nguyên. Hệ quả: nhiều công thức quen thuộc của giải tích một biến không còn đúng.</p>
+<p>Quy tắc Leibniz vẫn đúng, miễn là giữ nguyên <em>thứ tự</em> các thừa số. Vì thế nhiều công thức quen thuộc của giải tích một biến không còn đúng nữa.</p>
 <div class="box ex"><div class="box-title">Ví dụ 4.10</div>
 <p>Cho $q(t)=t\,i+j$. Khi đó $q^2=t^2i^2+t(ij+ji)+j^2=-t^2-1$, nên $\frac{\mathrm d}{\mathrm dt}q^2=-2t$. Theo Leibniz: $\dot qq+q\dot q=i(ti+j)+(ti+j)i=(-t+k)+(-t-k)=-2t$, đúng. Nhưng "công thức quen thuộc" $2q\dot q=2(ti+j)i=-2t-2k$ thì <strong>sai</strong>.</p></div>
 <p>Tương tự, $\frac{\mathrm d}{\mathrm dt}\exp(q(t))\ne\exp(q)\,\dot q$ trừ khi $q$ và $\dot q$ giao hoán. Công thức đúng là
 $$\frac{\mathrm d}{\mathrm dt}e^{q(t)}=\int_0^1e^{sq}\,\dot q\,e^{(1-s)q}\,\mathrm ds.$$
-Đây chính là vì sao bước tích phân ở §4.3 cập nhật bằng <em>nhân</em> $q_{n+1}=\exp(\frac{\Delta t}2\boldsymbol\omega)q_n$, chứ không cộng các vectơ quay.</p>
+Cũng vì lý do này mà bước tích phân ở §4.3 cập nhật bằng phép <em>nhân</em> $q_{n+1}=\exp(\frac{\Delta t}2\boldsymbol\omega)q_n$, chứ không cộng các vectơ quay.</p>
 
 <h3 id="s4-6">4.6 Hàm biến quaternion: có "chỉnh hình" không?</h3>
 <p>Với hàm phức, khả vi theo nghĩa $\lim_{h\to0}h^{-1}(f(z+h)-f(z))$ dẫn tới lý thuyết hàm chỉnh hình rất phong phú. Bắt chước y hệt trên $\HH$ thì thất bại: các hàm $f:\HH\to\HH$ có giới hạn $\lim_{h\to0}h^{-1}(f(q+h)-f(q))$ tồn tại tại mọi điểm chỉ là các hàm dạng $f(q)=a+qb$ (kết quả cổ điển, xem Sudbery, 1979). Ngay cả $f(q)=q^2$ cũng không "khả vi" theo nghĩa này, vì $(q+h)^2-q^2=qh+hq+h^2$ và $h^{-1}(qh+hq)$ phụ thuộc vào hướng của $h$.</p>
 <p>Lối thoát của Fueter (1935) là thay điều kiện giới hạn bằng phương trình Cauchy–Riemann–Fueter
 $$\frac{\partial f}{\partial w}+i\frac{\partial f}{\partial x}+j\frac{\partial f}{\partial y}+k\frac{\partial f}{\partial z}=0.$$
-Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển chuỗi luỹ thừa riêng, và mỗi thành phần đều điều hoà. Một hướng khác gần đây là lý thuyết hàm <em>chính quy lát cắt</em> (slice regular, Gentili–Struppa 2006): chỉ đòi hỏi $f$ chỉnh hình trên từng mặt phẳng phức $\C_{\vv u}$; lớp này chứa mọi chuỗi luỹ thừa $\sum q^na_n$.</p>
+Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển chuỗi luỹ thừa riêng, và mỗi thành phần đều điều hoà. Một hướng khác gần đây là lý thuyết hàm <em>chính quy lát cắt</em> (slice regular, Gentili–Struppa 2006): lý thuyết này chỉ đòi hỏi $f$ chỉnh hình trên từng mặt phẳng phức $\C_{\vv u}$, và lớp hàm thu được chứa mọi chuỗi luỹ thừa $\sum q^na_n$.</p>
 
 <h3 id="s4-7" data-toc="4.7 Hình học của S³: phân thớ Hopf">4.7 Hình học của $S^3$: phân thớ Hopf</h3>
 <p>Ánh xạ $h:S^3\to S^2$, $h(q)=q\,i\,\qc q$ (lấy ảnh của trục $x$ qua phép quay $q$) có thớ là các đường tròn: $h(q)=h(q')$ khi và chỉ khi $q'=q\,e^{it}$ với $t\in\R$ nào đó (vì $e^{it}$ giao hoán với $i$, và chỉ các phần tử dạng này giữ $i$ cố định). Như vậy $S^3$ là hợp rời của các đường tròn, mỗi đường tròn ứng với một điểm của $S^2$. Hai thớ bất kỳ <em>móc xích</em> với nhau đúng một lần.</p>
@@ -558,10 +558,10 @@ Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển 
 <h2 id="s5"><span class="num">5</span>Ứng dụng</h2>
 
 <h3 id="s5-1">5.1 Đồ hoạ máy tính, game và hoạt hình</h3>
-<p>Mọi game engine lớn (Unity, Unreal, Godot) và các phần mềm 3D (Blender, Maya) đều lưu hướng của đối tượng, camera và khớp xương dưới dạng quaternion. Lý do:</p>
+<p>Mọi game engine lớn (Unity, Unreal, Godot) và các phần mềm 3D (Blender, Maya) đều lưu hướng của đối tượng, camera và khớp xương dưới dạng quaternion. Có mấy lý do:</p>
 <ul>
 <li><strong>Hoạt hình khung xương</strong>: mỗi khớp lưu một quaternion cho mỗi khung hình chính, các khung ở giữa được nội suy bằng SLERP/NLERP (§4.4). Nội suy góc Euler gây hiện tượng tay chân "xoắn" bất thường.</li>
-<li><strong>Camera quỹ đạo, camera tự do</strong>: ghép các phép quay nhỏ do chuột/joystick tạo ra bằng phép nhân quaternion, chuẩn hoá lại định kỳ. Không bao giờ bị khoá gimbal khi nhìn thẳng lên/xuống.</li>
+<li><strong>Camera quỹ đạo, camera tự do</strong>: các phép quay nhỏ do chuột hay joystick tạo ra được ghép lại bằng phép nhân quaternion và chuẩn hoá lại định kỳ, nên camera không bao giờ bị khoá gimbal khi nhìn thẳng lên hoặc xuống.</li>
 <li><strong>Bộ nhớ và băng thông</strong>: 4 số thay vì 9; có thể nén còn 3 số (bỏ thành phần lớn nhất, khôi phục từ $\abs q=1$), rất hữu ích khi gửi qua mạng trong game nhiều người chơi.</li>
 <li><strong>Trackball ảo</strong> (Shoemake, 1992): biến hai điểm kéo chuột $\vv a,\vv b$ trên mặt cầu thành quaternion $q=\vv b\,\qc{\vv a}=\vv a\cdot\vv b+\vv a\times\vv b$, ứng với phép quay góc $2\angle(\vv a,\vv b)$ trong mặt phẳng chứa chúng.</li>
 </ul>
@@ -572,11 +572,11 @@ Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển 
 <li><strong>Tích phân con quay hồi chuyển</strong>: gyroscope đo $\boldsymbol\omega_b$ trong hệ thân; hướng được cập nhật bằng $q\leftarrow q\exp(\frac{\Delta t}2\boldsymbol\omega_b)$ như §4.3.</li>
 <li><strong>Hợp nhất cảm biến</strong>: bộ lọc Kalman mở rộng nhân tính (MEKF) và bộ lọc Madgwick/Mahony kết hợp gyro với gia tốc kế và từ kế. Sai số được biểu diễn bằng một quaternion nhỏ $\delta q\approx1+\frac12\delta\boldsymbol\theta$, nhờ đó trạng thái lỗi chỉ có 3 chiều.</li>
 <li><strong>Bài toán Wahba</strong> (xác định hướng từ các cặp vectơ đo được, như hướng sao và hướng Mặt Trời): phương pháp $q$ của Davenport đưa bài toán về tìm vectơ riêng ứng với giá trị riêng lớn nhất của một ma trận đối xứng $4\times4$.</li>
-<li>Hệ dẫn đường quán tính của tàu Apollo dùng ba vòng gimbal cơ học và có vùng cảnh báo khoá gimbal mà phi hành gia phải tránh. Đó đúng là tình huống của widget ở §3.6.</li>
+<li>Hệ dẫn đường quán tính của tàu Apollo dùng ba vòng gimbal cơ học và có vùng cảnh báo khoá gimbal mà phi hành gia phải tránh. Đó chính xác là tình huống bạn thấy trong hình tương tác ở §3.6.</li>
 </ul>
 
 <h3 id="s5-3">5.3 Robot và thị giác máy tính</h3>
-<p>Một chuyển động rắn (quay rồi tịnh tiến) được biểu diễn gọn bằng <strong>quaternion kép</strong> $\sigma=q+\varepsilon\,\frac12\vv t\,q$ với $\varepsilon^2=0$. Hợp các chuyển động trở thành tích quaternion kép, và có cả phiên bản SLERP cho chuyển động rắn (ScLERP), dùng trong động học robot, hiệu chuẩn tay–mắt, và "dual quaternion skinning" giúp khớp xương không bị "xẹp" như kỹ thuật pha trộn ma trận tuyến tính. Trong SLAM và hiệu chỉnh chùm tia (bundle adjustment), tư thế camera được tham số hoá bằng quaternion và tối ưu trên đa tạp $S^3$ qua ánh xạ mũ.</p>
+<p>Một chuyển động rắn (quay rồi tịnh tiến) được biểu diễn gọn bằng <strong>quaternion kép</strong> $\sigma=q+\varepsilon\,\frac12\vv t\,q$ với $\varepsilon^2=0$. Hợp các chuyển động trở thành tích quaternion kép, và SLERP cũng có phiên bản cho chuyển động rắn (ScLERP). Quaternion kép được dùng trong động học robot, hiệu chuẩn tay–mắt, và trong kỹ thuật "dual quaternion skinning", giúp khớp xương không bị "xẹp" như khi pha trộn ma trận tuyến tính. Trong SLAM và hiệu chỉnh chùm tia (bundle adjustment), tư thế camera được tham số hoá bằng quaternion và tối ưu trên đa tạp $S^3$ qua ánh xạ mũ.</p>
 
 <h3 id="s5-4" data-toc="5.4 Vật lý: spin và SU(2)">5.4 Vật lý: spin và $\SU$</h3>
 <p>Theo §2.6, $S^3\cong\SU$, và các phần tử $i,j,k$ ứng với $i_\C\sigma_3$, $i_\C\sigma_2$, $i_\C\sigma_1$ (theo biểu diễn $\rho$ ở trên), với $\sigma_1,\sigma_2,\sigma_3$ là các ma trận Pauli. Hạt có spin $\frac12$ (electron, proton) biến đổi theo $\SU$ chứ không theo $\SO$: quay electron $360^\circ$ làm hàm sóng đổi dấu, đúng như hiện tượng $q\to-q$ ở §3.4. Thí nghiệm giao thoa neutron những năm 1970 đã đo được trực tiếp dấu trừ này. Về lịch sử, Maxwell trình bày một phần lý thuyết điện từ bằng ký hiệu quaternion, trước khi Gibbs và Heaviside rút gọn thành giải tích vectơ hiện đại.</p>
@@ -584,14 +584,14 @@ Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển 
 <h3 id="s5-5">5.5 Lý thuyết số: định lý bốn bình phương của Lagrange</h3>
 <div class="box thm"><div class="box-title">Định lý 5.1 <span class="name">(Lagrange, 1770)</span></div>
 <p>Mọi số tự nhiên đều là tổng của bốn số chính phương.</p></div>
-<p>Phác thảo chứng minh bằng quaternion. Nhờ đẳng thức Euler (Ví dụ 2.7), tập các tổng bốn bình phương đóng với phép nhân, nên chỉ cần chứng minh cho số nguyên tố $p$. Xét vành các <strong>số nguyên Hurwitz</strong>
+<p>Dưới đây là phác thảo chứng minh bằng quaternion. Nhờ đẳng thức Euler (Ví dụ 2.7), tập các tổng bốn bình phương đóng với phép nhân, nên chỉ cần chứng minh cho số nguyên tố $p$. Xét vành các <strong>số nguyên Hurwitz</strong>
 $$\mathcal H=\Big\{a+bi+cj+dk:\ a,b,c,d\in\Z\ \text{hoặc}\ a,b,c,d\in\Z+\tfrac12\Big\}.$$
-Vành này có phép chia có dư (theo chuẩn), nên mọi ideal một phía đều chính. Bằng nguyên lý chuồng bồ câu có $x,y$ với $1+x^2+y^2\equiv0\pmod p$; từ đó $p$ không thể "bất khả quy" trong $\mathcal H$, nên $p=\alpha\bar\alpha=\abs\alpha^2$ với $\alpha\in\mathcal H$, rồi điều chỉnh để $\alpha$ có toạ độ nguyên. Ví dụ cụ thể: $7=2^2+1^2+1^2+1^2$, $15=3^2+2^2+1^2+1^2$, và
+Vành này có phép chia có dư (theo chuẩn), nên mọi ideal một phía đều chính. Nguyên lý chuồng bồ câu cho ta $x,y$ với $1+x^2+y^2\equiv0\pmod p$. Từ đó $p$ không thể "bất khả quy" trong $\mathcal H$, nên $p=\alpha\bar\alpha=\abs\alpha^2$ với $\alpha\in\mathcal H$, rồi ta điều chỉnh để $\alpha$ có toạ độ nguyên. Ví dụ cụ thể: $7=2^2+1^2+1^2+1^2$, $15=3^2+2^2+1^2+1^2$, và
 $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 (Kiểm tra bằng nút “7 · 15 = 105” trong máy tính ở §2.2.)</p>
 
 <h3 id="s5-6">5.6 Một thư viện quaternion tối giản</h3>
-<p>Toàn bộ các hình trong trang này chạy trên chừng ấy dòng mã (rút gọn từ <code>quaternion/quat3d.js</code>):</p>
+<p>Mọi hình minh hoạ trong trang này chỉ chạy trên chừng ấy dòng mã (rút gọn từ <code>quaternion/quat3d.js</code>):</p>
 <pre class="code"><span class="c">// q = [w, x, y, z]</span>
 <span class="k">function</span> mul(p, q) {             <span class="c">// tích Hamilton (Định lý 2.3)</span>
   <span class="k">return</span> [p[0]*q[0] - p[1]*q[1] - p[2]*q[2] - p[3]*q[3],
@@ -621,7 +621,7 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
   <span class="k">const</span> dq = th &lt; 1e-12 ? [1, 0, 0, 0] : axisAngle(omega.map(x =&gt; x / Math.hypot(...omega)), th);
   <span class="k">return</span> mul(dq, q);
 }</pre>
-<p>Lưu ý thực hành: tránh so sánh $q$ bằng toán tử <code>==</code> (vì $\pm q$); nhớ chuẩn hoá sau nhiều phép nhân; và ghi rõ quy ước thứ tự lưu trữ (<code>[w,x,y,z]</code> hay <code>[x,y,z,w]</code>), vì các thư viện khác nhau dùng khác nhau (Eigen, Unity dùng $xyzw$ khi lưu, ROS cũng vậy).</p>
+<p>Lưu ý thực hành: tránh so sánh $q$ bằng toán tử <code>==</code> (vì $\pm q$); nhớ chuẩn hoá sau nhiều phép nhân; và ghi rõ quy ước thứ tự lưu trữ (<code>[w,x,y,z]</code> hay <code>[x,y,z,w]</code>), vì mỗi thư viện một kiểu (Eigen, Unity dùng $xyzw$ khi lưu, ROS cũng vậy).</p>
 
 <h3 id="s5-7">5.7 Bảng tóm tắt công thức</h3>
 <table>
@@ -648,7 +648,7 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 <div class="box exo"><div class="box-title">Bài 2</div>
 <p>Tìm quaternion đơn vị $q$ biểu diễn phép quay $120^\circ$ quanh trục $\frac1{\sqrt3}(1,1,1)$. Chứng minh $R_q$ hoán vị vòng các trục: $i\mapsto j\mapsto k\mapsto i$, và $q^3=-1$.</p></div>
 <details class="solution"><summary>Lời giải</summary>
-<p>$q=\cos60^\circ+\frac{i+j+k}{\sqrt3}\sin60^\circ=\frac12(1+i+j+k)$. Ta có $q\,i=\frac12(i-1-k+j)$ và $q\,i\,\qc q=\frac12(-1+i+j-k)\cdot\frac12(1-i-j-k)$. Khai triển ra được $j$. Bằng tính đối xứng vòng của $q$ (hoán vị $i\to j\to k$ giữ nguyên $q$) suy ra $j\mapsto k$, $k\mapsto i$. Cuối cùng $q=\exp(\frac\pi3\vv u)$ nên $q^3=\exp(\pi\vv u)=\cos\pi+\vv u\sin\pi=-1$: quay $3\times120^\circ=360^\circ$ cho $-1$, đúng như §3.4. <span class="qed">∎</span></p></details>
+<p>$q=\cos60^\circ+\frac{i+j+k}{\sqrt3}\sin60^\circ=\frac12(1+i+j+k)$. Ta có $q\,i=\frac12(i-1-k+j)$ và $q\,i\,\qc q=\frac12(-1+i+j-k)\cdot\frac12(1-i-j-k)$. Khai triển ra được $j$. Nhờ tính đối xứng vòng của $q$ (hoán vị $i\to j\to k$ giữ nguyên $q$), ta suy ra $j\mapsto k$, $k\mapsto i$. Cuối cùng $q=\exp(\frac\pi3\vv u)$ nên $q^3=\exp(\pi\vv u)=\cos\pi+\vv u\sin\pi=-1$: quay $3\times120^\circ=360^\circ$ cho $-1$, đúng như §3.4. <span class="qed">∎</span></p></details>
 
 <div class="box exo"><div class="box-title">Bài 3</div>
 <p>Chứng minh rằng với $q\in S^3$, $R_q$ có định thức $+1$ (tức là phép quay thật sự, không phải phép đối xứng).</p></div>

@@ -47,7 +47,7 @@
 <header class="hero">
   <p class="eyebrow">Toán ứng dụng · Cơ học chất lưu · Phương trình đạo hàm riêng</p>
   <h1>Phương trình Navier–Stokes</h1>
-  <p class="lead">Định luật Newton dành cho mọi thứ biết chảy, từ ly cà phê, dòng máu đến cơn bão. Trang này tháo rời phương trình ra từng mảnh và giải thích mỗi mảnh bằng hình vẽ và chuyển động. Bạn không cần biết trước vật lý.</p>
+  <p class="lead">Định luật Newton dành cho mọi thứ biết chảy, từ ly cà phê, dòng máu đến cơn bão. Bài này tháo rời phương trình thành từng mảnh, rồi dùng hình vẽ và chuyển động để giải thích từng mảnh một. Bạn không cần biết trước vật lý.</p>
   <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
 </header>
 
@@ -78,7 +78,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở nh
 </div></div>
 
 <div class="callout tip"><div class="icon">🔁</div><div>
-<b>Cần biết trước:</b> định luật Newton $F = m\,a$, và ý tưởng đạo hàm là "tốc độ thay đổi". Mọi thứ còn lại đều được giải thích trên trang.
+<b>Cần biết trước:</b> định luật Newton $F = m\,a$, và ý tưởng đạo hàm là "tốc độ thay đổi". Mọi thứ khác sẽ được giải thích ngay trong bài.
 </div></div>
 
 <!-- ======================================================= -->
@@ -89,11 +89,11 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở nh
 <li><b>hướng</b> của mũi tên cho biết chất lưu ở điểm đó chảy về phía nào;</li>
 <li><b>độ dài và màu</b> cho biết nó chảy nhanh hay chậm.</li>
 </ul>
-<p>Toàn bộ các mũi tên đó gọi là <b>trường vector vận tốc</b> $\mathbf u(x,y,z,t)$, tức "ảnh chụp" dòng chảy tại thời điểm $t$. <b>Navier–Stokes trả lời đúng một câu hỏi: bức ảnh này sẽ thay đổi thế nào ở khoảnh khắc tiếp theo?</b></p>
+<p>Tập hợp tất cả các mũi tên ấy gọi là <b>trường vector vận tốc</b> $\mathbf u(x,y,z,t)$, giống như một tấm ảnh chụp dòng chảy tại thời điểm $t$. <b>Navier–Stokes trả lời đúng một câu hỏi: bức ảnh này sẽ thay đổi thế nào ở khoảnh khắc tiếp theo?</b></p>
 
 <div class="widget" id="w-field">
   <div class="widget-head"><span class="widget-title">Sáu kiểu trường vận tốc</span></div>
-  <p class="widget-hint">Chọn một kiểu dòng chảy. Di chuột lên hình để đọc vector vận tốc tại từng điểm. Các vệt xám là "hạt bụi" thả vào dòng: chúng không tự đi đâu, chỉ bị mũi tên ở chỗ chúng đứng cuốn đi. Đường hạt vạch ra gọi là <b>đường dòng</b>.</p>
+  <p class="widget-hint">Chọn một kiểu dòng chảy. Di chuột lên hình để đọc vector vận tốc tại từng điểm. Các vệt xám là "hạt bụi" thả vào dòng: chúng không tự đi, chỉ bị mũi tên tại chỗ mình đang đứng cuốn theo. Vì các dòng chảy ở đây không đổi theo thời gian, đường hạt vạch ra cũng chính là <b>đường dòng</b>.</p>
   <canvas id="vf-cv" style="height:400px"></canvas>
   <div class="controls" id="vf-bar">
     <button class="btn" data-f="uniform">Dòng đều</button>
@@ -145,7 +145,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở nh
 <li><span class="sym sym-visc">Ma sát trong (độ nhớt).</span> Lớp nước phía trên chảy nhanh hơn thì kéo mặt trên đi theo, lớp phía dưới chảy chậm hơn thì níu mặt dưới lại.</li>
 <li><span class="sym sym-f">Lực bên ngoài.</span> Chủ yếu là trọng lực, ngoài ra có thể có lực Coriolis hay lực điện từ.</li>
 </ol>
-<p>Cộng các lực lại, đặt bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén:</p>
+<p>Cộng các lực lại rồi cho bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén:</p>
 
 <div class="eq big" id="eq-main"><span class="tag">Navier–Stokes</span>
 $$\crho\Big(\cdt+\cconv\Big)=\cp+\cvisc+\cf$$
@@ -174,7 +174,7 @@ $$\cdiv=0$$
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Hộp đồ nghề: ba cách dùng ký hiệu ∇</h2>
 
-<p>Ký hiệu $\nabla$ trông đáng sợ nhưng chỉ có ba công dụng, và mỗi công dụng đều có một hình ảnh đời thường đi kèm.</p>
+<p>Ký hiệu $\nabla$ trông đáng sợ, nhưng thật ra chỉ có ba công dụng, mỗi công dụng gắn với một hình ảnh đời thường.</p>
 
 <div class="trio">
 <figure>
@@ -228,7 +228,7 @@ $$\cdiv=0$$
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Mổ xẻ từng thành phần</h2>
 
-<p>Mỗi số hạng là một "nhân vật" có tính cách riêng. Mỗi nhân vật dưới đây có một mô phỏng nhỏ để bạn quan sát.</p>
+<p>Mỗi số hạng giống như một "nhân vật" có tính cách riêng, và nhân vật nào dưới đây cũng đi kèm một mô phỏng nhỏ để bạn quan sát.</p>
 
 <h3 id="s4-0" data-toc="4.0 Gia tốc của chất lưu">4.0 Trước tiên: "gia tốc" của chất lưu là gì?</h3>
 
@@ -269,7 +269,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
 
 <!-- 4.1 -->
 <h3 id="s4-1" data-toc="4.1 Gia tốc tại chỗ ∂u/∂t">4.1 Gia tốc tại chỗ $\cdt$</h3>
-<p>Đứng yên một chỗ và đo: vận tốc <b>ngay tại điểm đó</b> thay đổi nhanh cỡ nào theo thời gian? Nếu dòng chảy "đứng yên" theo thời gian (gọi là dòng <b>dừng</b>), số hạng này bằng 0.</p>
+<p>Ta đứng yên một chỗ và đo xem vận tốc <b>ngay tại điểm đó</b> thay đổi nhanh cỡ nào theo thời gian. Nếu dòng chảy không đổi theo thời gian (gọi là dòng <b>dừng</b>), số hạng này bằng 0.</p>
 <ul class="ex">
 <li>Tim bơm máu theo nhịp, nên vận tốc máu tại một điểm trong động mạch lúc nhanh lúc chậm.</li>
 <li>Vặn vòi nước to dần, nước tại miệng vòi chảy nhanh dần lên.</li>
@@ -282,7 +282,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
 
 <!-- 4.2 -->
 <h3 id="s4-2" data-toc="4.2 Gia tốc đối lưu (u·∇)u">4.2 Gia tốc đối lưu $\cconv$</h3>
-<p>Đây là phần gia tốc sinh ra vì giọt nước <b>bị cuốn tới chỗ có vận tốc khác</b>. Trong ống bên dưới, dòng chảy hoàn toàn dừng: ở mỗi điểm cố định, vận tốc không bao giờ đổi. Vậy mà giọt màu cam vẫn tăng tốc khi vào đoạn hẹp, vì cùng một lượng nước phải lọt qua khe nhỏ hơn.</p>
+<p>Phần gia tốc này sinh ra vì giọt nước <b>bị cuốn tới chỗ có vận tốc khác</b>. Trong ống bên dưới, dòng chảy hoàn toàn dừng: ở mỗi điểm cố định, vận tốc không bao giờ đổi. Vậy mà giọt màu cam vẫn tăng tốc khi vào đoạn hẹp, vì cùng một lượng nước phải lọt qua khe nhỏ hơn.</p>
 <ul class="ex">
 <li>Bóp đầu vòi tưới cây thì nước phụt ra xa hơn.</li>
 <li>Gió rít mạnh hơn khi lùa qua khe giữa hai toà nhà.</li>
@@ -293,12 +293,12 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
   <canvas id="conv-cv" style="height:230px"></canvas>
 </div>
 <div class="callout warn"><div class="icon">⚠️</div><div>
-<b>Vì sao số hạng này đáng sợ?</b> Trong $\cconv$, vận tốc $\mathbf u$ xuất hiện hai lần và nhân với chính nó. Phương trình vì thế là <b>phi tuyến</b>: nhân đôi nguyên nhân không có nghĩa là nhân đôi kết quả. Dòng chảy tự cuốn lấy chính mình, xoáy lớn đẻ ra xoáy nhỏ, xoáy nhỏ đẻ ra xoáy nhỏ hơn nữa. Đó là nguồn gốc của <b>chảy rối (turbulence)</b> và là lý do không ai giải được phương trình này bằng một công thức gọn.
+<b>Vì sao số hạng này đáng sợ?</b> Trong $\cconv$, vận tốc $\mathbf u$ xuất hiện hai lần và nhân với chính nó. Vì thế phương trình là <b>phi tuyến</b>: nhân đôi nguyên nhân không có nghĩa là nhân đôi kết quả. Dòng chảy tự cuốn lấy chính mình, xoáy lớn đẻ ra xoáy nhỏ, xoáy nhỏ đẻ ra xoáy nhỏ hơn nữa. Đó là nguồn gốc của <b>chảy rối (turbulence)</b>, và cũng là lý do không ai giải được phương trình này bằng một công thức gọn.
 </div></div>
 
 <!-- 4.3 -->
 <h3 id="s4-3" data-toc="4.3 Lực áp suất −∇p">4.3 Lực áp suất $\cp$</h3>
-<p>Chất lưu bị đẩy <b>từ nơi áp suất cao về nơi áp suất thấp</b>. Áp suất đều nhau thì các lực ép cân bằng và không sinh lực gì. Lực chỉ xuất hiện khi áp suất <b>chênh lệch</b>, và dốc áp suất càng đứng thì lực càng mạnh.</p>
+<p>Chất lưu bị đẩy <b>từ nơi áp suất cao về nơi áp suất thấp</b>. Nếu áp suất đều nhau, các lực ép cân bằng và không sinh ra lực nào cả. Lực chỉ xuất hiện khi áp suất <b>chênh lệch</b>, và dốc áp suất càng đứng thì lực càng mạnh.</p>
 <ul class="ex">
 <li>Bản tin thời tiết nói "vùng áp thấp": gió từ khắp nơi thổi dồn về đó, tạo thành bão.</li>
 <li>Hút nước bằng ống hút: bạn giảm áp suất trong miệng, và áp suất khí quyển đẩy nước lên.</li>
@@ -308,7 +308,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
   <p class="widget-hint"><b>Kéo thả</b> hai vùng "CAO" và "THẤP". Nền đỏ là áp suất cao, nền xanh là áp suất thấp. Mũi tên là lực <span class="sym sym-p">−∇p</span>, luôn chỉ "xuống dốc" áp suất.</p>
   <canvas id="pres-cv" style="height:280px"></canvas>
 </div>
-<p>Áp suất còn đóng một vai đặc biệt: nó <b>điều phối</b> dòng chảy để $\cdiv=0$ luôn được giữ. Khi bạn đẩy nước ở một chỗ, áp suất phía trước tăng lên ngay và lan đi, báo cho phần nước xung quanh phải dạt ra. Bạn sẽ thấy điều này ở mục 6.</p>
+<p>Áp suất còn đóng một vai đặc biệt: nó <b>điều phối</b> dòng chảy để điều kiện $\cdiv=0$ luôn đúng. Khi bạn đẩy nước ở một chỗ, áp suất phía trước tăng lên ngay và lan đi, báo cho phần nước xung quanh phải dạt ra. Bạn sẽ thấy điều này ở mục 6.</p>
 
 <!-- 4.4 -->
 <h3 id="s4-4" data-toc="4.4 Lực nhớt μ∇²u">4.4 Lực nhớt $\cvisc$</h3>
@@ -332,7 +332,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
 
 <!-- 4.5 -->
 <h3 id="s4-5" data-toc="4.5 Lực ngoài ρf">4.5 Lực bên ngoài $\cf$</h3>
-<p>Đây là mọi lực tác dụng lên <b>toàn bộ khối</b> chất lưu từ bên ngoài, khác với áp suất và nhớt vốn tác dụng qua bề mặt. Phổ biến nhất là <b>trọng lực</b>. Ở quy mô Trái Đất còn có <b>lực Coriolis</b> do hành tinh tự quay: chính lực này làm bão xoáy ngược chiều kim đồng hồ ở Bắc bán cầu. Với kim loại lỏng hay plasma thì có thêm <b>lực điện từ</b>.</p>
+<p>Nhóm này gồm mọi lực từ bên ngoài tác dụng lên <b>toàn bộ khối</b> chất lưu, khác với áp suất và nhớt vốn tác dụng qua bề mặt. Phổ biến nhất là <b>trọng lực</b>. Ở quy mô Trái Đất còn có <b>lực Coriolis</b> do hành tinh tự quay: chính lực này làm bão xoáy ngược chiều kim đồng hồ ở Bắc bán cầu. Với kim loại lỏng hay plasma thì có thêm <b>lực điện từ</b>.</p>
 <div class="widget" id="w-force">
   <div class="widget-head"><span class="widget-title">Đài phun nước</span></div>
   <p class="widget-hint">Trọng lực bẻ cong tia nước thành vòng cung, gió ngang đẩy nó lệch sang bên. Bỏ trọng lực đi thì nước bay thẳng mãi.</p>
@@ -360,7 +360,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Cuộc giằng co: quán tính hay độ nhớt? Số Reynolds</h2>
 
-<p>Trong phương trình có hai phe kéo ngược nhau. <span class="sym sym-conv">Quán tính</span> (số hạng đối lưu) muốn giữ chuyển động và cuộn nó thành xoáy. <span class="sym sym-visc">Độ nhớt</span> muốn hãm mọi thứ lại cho êm. Phe nào thắng được đo bằng một con số duy nhất:</p>
+<p>Trong phương trình có hai phe kéo ngược nhau. <span class="sym sym-conv">Quán tính</span> (số hạng đối lưu) muốn giữ chuyển động và cuộn nó thành xoáy. <span class="sym sym-visc">Độ nhớt</span> muốn hãm mọi thứ lại cho êm. Để biết phe nào thắng, ta chỉ cần một con số duy nhất:</p>
 <div class="eq"><span class="tag">số Reynolds</span>
 $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\text{quán tính}}}{\htmlClass{sym sym-visc}{\text{độ nhớt}}}$$
 </div>
@@ -379,7 +379,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 
 <div class="widget" id="w-lbm">
   <div class="widget-head"><span class="widget-title">Đường hầm gió mini</span><span class="stat" id="re-stat"></span></div>
-  <p class="widget-hint">Đây là mô phỏng thật một dòng chảy 2D qua vật cản, giải gần đúng Navier–Stokes bằng phương pháp Lattice Boltzmann. Kéo thanh <b>Re</b> để xem dòng chảy đổi tính cách. <b>Kéo chuột trên hình</b> để vẽ thêm vật cản. Dòng chảy cần vài giây để ổn định.</p>
+  <p class="widget-hint">Đây là mô phỏng thật của một dòng chảy 2D qua vật cản, giải gần đúng Navier–Stokes bằng phương pháp Lattice Boltzmann. Kéo thanh <b>Re</b> để xem dòng chảy đổi tính cách. <b>Kéo chuột trên hình</b> để vẽ thêm vật cản. Dòng chảy cần vài giây để ổn định.</p>
   <canvas id="lbm-cv" style="aspect-ratio:260/90"></canvas>
   <div class="controls">
     <label class="lab" style="--c:var(--c2)"><b class="sym-conv">Re</b> <input type="range" id="re-sl" min="0" max="100" value="78"><output id="re-out"></output></label>
@@ -436,7 +436,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 <!-- ======================================================= -->
 <h2 id="s7"><span class="num">7</span>Phương trình này đang ở quanh bạn</h2>
 
-<p>Rất hiếm khi giải được Navier–Stokes bằng giấy bút. Siêu máy tính chia không gian thành hàng triệu tới hàng tỷ ô nhỏ rồi giải gần đúng từng bước thời gian, giống hai mô phỏng ở trên. Lĩnh vực này gọi là <b>CFD</b> (Computational Fluid Dynamics).</p>
+<p>Ta rất hiếm khi giải được Navier–Stokes bằng giấy bút. Siêu máy tính chia không gian thành hàng triệu tới hàng tỷ ô nhỏ rồi giải gần đúng từng bước thời gian, giống hai mô phỏng ở trên. Lĩnh vực này gọi là <b>CFD</b> (Computational Fluid Dynamics).</p>
 
 <div class="apps">
   <div class="app"><svg viewBox="0 0 48 48"><path d="M14 30a8 8 0 1 1 3-15 10 10 0 0 1 19 3 7 7 0 0 1-1 13H14z" fill="none" stroke="#2a78d6" stroke-width="2.5"/><path d="M18 36l-2 6M26 36l-2 6M34 36l-2 6" stroke="#2a78d6" stroke-width="2.5"/></svg><div><b>Thời tiết và khí hậu</b><p>Mô hình khí quyển giải các phương trình dựa trên Navier–Stokes, thêm lực Coriolis, nhiệt độ và độ ẩm.</p></div></div>
@@ -450,7 +450,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 <!-- ======================================================= -->
 <h2 id="s8"><span class="num">8</span>Câu hỏi trị giá 1 triệu đô la</h2>
 
-<p>Kỹ sư dùng Navier–Stokes hằng ngày, vậy mà các nhà toán học suốt gần một thế kỷ vẫn chưa chắc phương trình này luôn "cư xử tử tế".</p>
+<p>Kỹ sư dùng Navier–Stokes hằng ngày, vậy mà suốt gần một thế kỷ, các nhà toán học vẫn chưa chắc phương trình này có luôn "cư xử tử tế" hay không.</p>
 <p>Câu hỏi được phát biểu như sau. Cho chất lưu ba chiều, không nén, bắt đầu từ một trạng thái <b>trơn tru</b>. Liệu lời giải có <b>trơn tru mãi mãi</b>, hay sẽ có lúc vận tốc ở một điểm nào đó vọt lên <b>vô cùng</b> sau một khoảng thời gian hữu hạn (hiện tượng <b>"nổ"</b>, hay điểm kỳ dị)?</p>
 <p>Thủ phạm chính là $\cconv$: nó có thể dồn năng lượng vào những xoáy ngày càng nhỏ và quay ngày càng nhanh. $\cvisc$ thì cố dập tắt chúng. Câu hỏi đặt ra là phe nào luôn thắng. Trong <b>hai chiều</b>, câu trả lời đã có từ những năm 1960: lời giải luôn trơn tru. Khó khăn nằm ở <b>ba chiều</b>, khi xoáy có thể bị kéo giãn và xoắn lại, điều không xảy ra được trên mặt phẳng.</p>
 
@@ -460,8 +460,8 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
   <div><b>2000</b>: Viện Toán học Clay đưa bài toán vào danh sách 7 Bài toán Thiên niên kỷ, mỗi bài thưởng 1 triệu USD.</div>
 </div>
 
-<p>Đến nay, Viện Clay vẫn chưa công nhận lời giải nào cho bài toán này, và giải thưởng 1 triệu USD vẫn chưa được trao.</p>
-<p class="small muted">Dù cuối cùng câu trả lời là gì, việc dùng Navier–Stokes để thiết kế máy bay hay dự báo thời tiết vẫn không thay đổi. Các điểm kỳ dị kiểu này, nếu có, xảy ra ở những cấu hình cực kỳ đặc biệt, nhỏ hơn nhiều so với kích thước kỹ sư quan tâm.</p>
+<p>Đến nay, Viện Clay chưa công nhận lời giải nào cho bài toán này, và giải thưởng 1 triệu USD vẫn chưa có chủ.</p>
+<p class="small muted">Dù cuối cùng câu trả lời là gì, cách ta dùng Navier–Stokes để thiết kế máy bay hay dự báo thời tiết vẫn sẽ không thay đổi. Các điểm kỳ dị kiểu này, nếu có, xảy ra ở những cấu hình cực kỳ đặc biệt, nhỏ hơn nhiều so với kích thước kỹ sư quan tâm.</p>
 
 <!-- ======================================================= -->
 <h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>

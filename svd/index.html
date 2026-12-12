@@ -88,11 +88,11 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq"><span class="tag">ma trận 2×2</span>
 $$A=\begin{pmatrix} a & b\\ c & d\end{pmatrix},\qquad A\mathbf e_1=\begin{pmatrix} a\\ c\end{pmatrix},\quad A\mathbf e_2=\begin{pmatrix} b\\ d\end{pmatrix}$$
 </div>
-<p>Phép biến đổi kiểu này luôn giữ đường thẳng là đường thẳng, giữ gốc toạ độ đứng yên, và biến lưới ô vuông thành lưới hình bình hành đều nhau. Người ta gọi nó là phép biến đổi <b>tuyến tính</b>.</p>
+<p>Phép biến đổi kiểu này luôn biến đường thẳng thành đường thẳng, giữ nguyên gốc toạ độ và biến lưới ô vuông thành lưới hình bình hành đều nhau. Người ta gọi đó là phép biến đổi <b>tuyến tính</b>.</p>
 
 <div class="widget" id="w-map">
   <div class="widget-head"><span class="widget-title">Bẻ cong lưới toạ độ</span><span class="stat" id="w1-stat"></span></div>
-  <p class="widget-hint">Kéo bốn thanh trượt (hoặc bấm một mẫu) và xem lưới bị biến dạng. Ô vuông đơn vị tô màu biến thành hình bình hành có diện tích $|\det A|$. Ma trận ở đây dùng chung cho mục 2 và 3.</p>
+  <p class="widget-hint">Kéo bốn thanh trượt (hoặc bấm một mẫu) và xem lưới biến dạng ra sao. Ô vuông đơn vị tô màu biến thành hình bình hành có diện tích $|\det A|$. Mục 2 và 3 cũng dùng chung ma trận này.</p>
   <canvas id="map-cv" style="height:380px"></canvas>
   <div class="ctrl-grid four" id="mat-sliders"></div>
   <div class="controls" id="mat-presets">
@@ -109,11 +109,11 @@ $$A=\begin{pmatrix} a & b\\ c & d\end{pmatrix},\qquad A\mathbf e_1=\begin{pmatri
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Ý tưởng hình học: hình tròn thành elip</h2>
 
-<p>Lấy mọi vector dài đúng 1, chúng tạo thành <b>đường tròn đơn vị</b>. Cho tất cả đi qua ma trận $A$: đường tròn luôn biến thành một <b>hình elip</b>, có thể dẹt hẳn thành một đoạn thẳng. Từ đó có ba nhận xét:</p>
+<p>Tất cả các vector có độ dài đúng bằng 1 tạo thành <b>đường tròn đơn vị</b>. Cho chúng cùng đi qua ma trận $A$, ta thấy đường tròn luôn biến thành một <b>hình elip</b>, có khi dẹt hẳn thành một đoạn thẳng. Từ đó ta rút ra ba nhận xét:</p>
 <ol class="steps">
 <li>Elip có một <b>bán trục lớn</b> và một <b>bán trục nhỏ</b>, vuông góc với nhau. Độ dài của chúng là $\csig{1}\ge\csig{2}\ge0$, gọi là các <b>giá trị kỳ dị</b> (singular values).</li>
 <li>Hướng của hai bán trục là hai vector đơn vị $\cu{1}$, $\cu{2}$ ở <b>đầu ra</b>, vuông góc với nhau.</li>
-<li>Trên đường tròn ban đầu có đúng hai hướng $\cv{1}$, $\cv{2}$, cũng vuông góc với nhau, được đưa tới hai bán trục đó: $A\cv{1}=\csig{1}\cu{1}$ và $A\cv{2}=\csig{2}\cu{2}$.</li>
+<li>Trên đường tròn ban đầu có hai hướng $\cv{1}$, $\cv{2}$ (duy nhất khi hai bán trục dài khác nhau), cũng vuông góc với nhau, được ma trận đưa tới đúng hai bán trục đó: $A\cv{1}=\csig{1}\cu{1}$ và $A\cv{2}=\csig{2}\cu{2}$.</li>
 </ol>
 
 <div class="widget" id="w-ellipse">
@@ -131,7 +131,7 @@ $$A=\begin{pmatrix} a & b\\ c & d\end{pmatrix},\qquad A\mathbf e_1=\begin{pmatri
 </div>
 
 <div class="callout key"><div class="icon">🔑</div><div>
-<b>Ý nghĩa của σ.</b> $\sigma_1$ là mức kéo dài <b>lớn nhất</b> mà $A$ có thể gây ra cho một vector, $\sigma_2$ là mức <b>nhỏ nhất</b>. Nếu $\sigma_2=0$, có một hướng bị ép bẹp hoàn toàn về 0: ma trận làm "mất một chiều" và không thể đảo ngược. Tỉ số $\kappa=\sigma_1/\sigma_2$ gọi là <b>số điều kiện</b>, cho biết ma trận "dẹt" cỡ nào. $\kappa$ càng lớn thì giải hệ $A\mathbf x=\mathbf b$ trên máy tính càng dễ sai số.
+<b>Ý nghĩa của σ.</b> $\sigma_1$ là mức kéo dài <b>lớn nhất</b> mà $A$ có thể gây ra cho một vector, $\sigma_2$ là mức <b>nhỏ nhất</b>. Nếu $\sigma_2=0$ thì có một hướng bị ép bẹp hoàn toàn về 0, tức ma trận làm "mất một chiều" và không thể đảo ngược. Tỉ số $\kappa=\sigma_1/\sigma_2$ gọi là <b>số điều kiện</b>, cho biết ma trận "dẹt" cỡ nào. $\kappa$ càng lớn thì giải hệ $A\mathbf x=\mathbf b$ trên máy tính càng dễ bị sai số.
 </div></div>
 
 <!-- ======================================================= -->
@@ -150,7 +150,7 @@ $$A=\cU\,\cSig\,\cVt$$
 
 <div class="widget" id="w-steps">
   <div class="widget-head"><span class="widget-title">Từng bước một</span><span class="stat" id="w3-stat"></span></div>
-  <p class="widget-hint">Hình mẫu (đường tròn kèm chữ "R" để nhìn ra chiều xoay và phản xạ) đi qua ba bước: <span class="sym sym-v">Vᵀ</span> xoay, <span class="sym sym-sig">Σ</span> giãn theo trục, <span class="sym sym-u">U</span> xoay (kèm lật nếu det A <span class="sym sym-u">U</span> xoay. Kết quả cuốilt; 0). Kết quả cuối trùng khớp với hình gốc nhân trực tiếp với $A$ (viền mờ). Kéo thanh hoặc bấm ▶.</p>
+  <p class="widget-hint">Hình mẫu (đường tròn kèm chữ "R" để nhìn ra chiều xoay và phản xạ) đi qua ba bước: <span class="sym sym-v">Vᵀ</span> xoay, <span class="sym sym-sig">Σ</span> giãn theo trục, <span class="sym sym-u">U</span> xoay (kèm lật nếu det A &lt; 0). Kết quả cuối trùng khớp với hình gốc nhân trực tiếp với $A$ (viền mờ). Kéo thanh hoặc bấm ▶.</p>
   <canvas id="steps-cv" style="height:360px"></canvas>
   <div class="controls">
     <label class="lab">Tiến trình <input type="range" id="w3-t" min="0" max="3" step="0.01" value="0"><output id="w3-t-out"></output></label>
@@ -167,16 +167,16 @@ $$A=\cU\,\cSig\,\cVt$$
 <div class="eq"><span class="tag">tổng các lớp hạng 1</span>
 $$A=\csig{1}\,\cu{1}\cv{1}^{\top}+\csig{2}\,\cu{2}\cv{2}^{\top}+\dots+\csig{r}\,\cu{r}\cv{r}^{\top}$$
 </div>
-<p>Mỗi số hạng $\sigma_i\mathbf u_i\mathbf v_i^{\top}$ là một ma trận <b>hạng 1</b>, tức một "lớp" cực kỳ đơn giản: mọi hàng của nó tỉ lệ với nhau. SVD xếp các lớp theo thứ tự quan trọng giảm dần, vì $\sigma_1$ lớn nhất. Mục 5 tận dụng đúng điều này.</p>
+<p>Mỗi số hạng $\sigma_i\mathbf u_i\mathbf v_i^{\top}$ là một ma trận <b>hạng 1</b>, tức một "lớp" cực kỳ đơn giản vì mọi hàng của nó tỉ lệ với nhau. Do $\sigma_1$ lớn nhất, SVD tự nhiên xếp các lớp theo mức quan trọng giảm dần, và mục 5 sẽ tận dụng đúng điều này.</p>
 
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Tìm SVD như thế nào?</h2>
 
-<p>Mẹo là nhân $A$ với chính nó để triệt tiêu $U$:</p>
+<p>Mẹo là nhân $A$ với chuyển vị của chính nó để $U$ tự triệt tiêu:</p>
 <div class="eq"><span class="tag">liên hệ với trị riêng</span>
 $$A^{\top}A=(\cU\cSig\cVt)^{\top}(\cU\cSig\cVt)=\cV\,\cSig^{\top}\cSig\,\cVt$$
 </div>
-<p>Vế phải chính là <b>chéo hoá</b> của ma trận đối xứng $A^{\top}A$. Vậy:</p>
+<p>Vế phải là một phép <b>chéo hoá</b> ma trận đối xứng $A^{\top}A$. Từ đó suy ra:</p>
 <ol class="steps">
 <li>Các $\cv{i}$ là <b>vector riêng</b> của $A^{\top}A$.</li>
 <li>Các $\csig{i}=\sqrt{\lambda_i}$, trong đó $\lambda_i$ là <b>trị riêng</b> của $A^{\top}A$ (luôn $\ge0$).</li>
@@ -192,7 +192,7 @@ $$A^{\top}A=(\cU\cSig\cVt)^{\top}(\cU\cSig\cVt)=\cV\,\cSig^{\top}\cSig\,\cVt$$
 </details>
 
 <div class="callout warn"><div class="icon">💻</div><div>
-<b>Trên máy tính thì khác.</b> Cách qua $A^{\top}A$ rất hợp để hiểu, nhưng khi tính số thì nó bình phương số điều kiện ($\kappa(A^{\top}A)=\kappa(A)^2$), nên mất bớt độ chính xác. Thư viện thật (LAPACK, NumPy, MATLAB) dùng thuật toán Golub–Kahan: đưa $A$ về dạng hai đường chéo rồi lặp. Widget nén ảnh ở mục 5 dùng phương pháp Jacobi một phía: liên tục "xoay" từng cặp cột cho đến khi chúng vuông góc với nhau.
+<b>Trên máy tính thì khác.</b> Đi qua $A^{\top}A$ giúp ta dễ hiểu, nhưng khi tính bằng số thì cách này bình phương số điều kiện ($\kappa(A^{\top}A)=\kappa(A)^2$) và làm mất bớt độ chính xác. Các thư viện thực tế (LAPACK, NumPy, MATLAB) dùng thuật toán Golub–Kahan: đưa $A$ về dạng hai đường chéo rồi lặp. Widget nén ảnh ở mục 5 thì dùng phương pháp Jacobi một phía, liên tục "xoay" từng cặp cột cho đến khi chúng vuông góc với nhau.
 </div></div>
 
 <!-- ======================================================= -->
@@ -202,11 +202,11 @@ $$A^{\top}A=(\cU\cSig\cVt)^{\top}(\cU\cSig\cVt)=\cV\,\cSig^{\top}\cSig\,\cVt$$
 <div class="eq"><span class="tag">xấp xỉ hạng k</span>
 $$\cAk=\sum_{i=1}^{k}\csig{i}\,\cu{i}\cv{i}^{\top}$$
 </div>
-<p><b>Định lý Eckart–Young (1936)</b> nói rằng không có ma trận nào có hạng tối đa $k$ gần $A$ hơn $\cAk$. Sai số đo theo chuẩn Frobenius đúng bằng phần năng lượng bị bỏ đi:</p>
+<p><b>Định lý Eckart–Young (1936)</b> khẳng định rằng trong các ma trận có hạng không quá $k$, không ma trận nào gần $A$ hơn $\cAk$. Sai số đo theo chuẩn Frobenius đúng bằng phần năng lượng bị bỏ đi:</p>
 <div class="eq"><span class="tag">Eckart–Young</span>
 $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 </div>
-<p>Một bức ảnh xám chính là một ma trận: mỗi điểm ảnh là một số. Ảnh dưới đây có $120\times160=19\,200$ số. Lưu $k$ lớp chỉ cần $k\,(120+160+1)$ số.</p>
+<p>Một bức ảnh xám thực ra là một ma trận, mỗi điểm ảnh là một số. Ảnh dưới đây có $120\times160=19\,200$ số, trong khi lưu $k$ lớp chỉ cần $k\,(120+160+1)$ số.</p>
 
 <div class="widget" id="w-img">
   <div class="widget-head"><span class="widget-title">Nén ảnh bằng SVD</span><span class="stat" id="w4-stat">đang tính SVD…</span></div>
@@ -228,16 +228,16 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 </div>
 
 <div class="callout idea"><div class="icon">🧩</div><div>
-<b>Vì sao "Ô kẻ" chỉ cần vài lớp?</b> Một ảnh được ghép từ các sọc ngang và dọc có cấu trúc rất "thẳng hàng": hàng nào cũng là tổ hợp của vài mẫu hàng cơ bản. Ma trận như vậy có hạng thấp, nên chỉ vài $\sigma$ khác 0 và mọi lớp sau đều trống. Ảnh phong cảnh phức tạp hơn nhưng vẫn có phần lớn năng lượng dồn vào vài chục lớp đầu. Đó là lý do nén được.
+<b>Vì sao "Ô kẻ" chỉ cần vài lớp?</b> Một ảnh được ghép từ các sọc ngang và dọc có cấu trúc rất "thẳng hàng": hàng nào cũng là tổ hợp của vài mẫu hàng cơ bản. Ma trận như vậy có hạng thấp, nên chỉ vài $\sigma$ khác 0 và mọi lớp sau đều trống. Ảnh phong cảnh phức tạp hơn nhưng vẫn có phần lớn năng lượng dồn vào vài chục lớp đầu. Nhờ vậy mà ảnh nén được.
 </div></div>
 
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>SVD và PCA: tìm hướng chính của dữ liệu</h2>
 
-<p>Cho một đám mây điểm dữ liệu, chẳng hạn chiều cao và cân nặng của 150 người. <b>Phân tích thành phần chính (PCA)</b> hỏi: dữ liệu trải dài nhất theo hướng nào? Câu trả lời chính là SVD. Đặt các điểm (đã trừ đi trung bình) thành các hàng của ma trận $X$, rồi lấy $X=U\Sigma V^{\top}$:</p>
+<p>Cho một đám mây điểm dữ liệu, chẳng hạn chiều cao và cân nặng của 150 người. <b>Phân tích thành phần chính (PCA)</b> đặt câu hỏi: dữ liệu trải dài nhất theo hướng nào? Câu trả lời nằm ngay trong SVD. Hãy xếp các điểm (đã trừ đi trung bình) thành các hàng của ma trận $X$, rồi phân rã $X=U\Sigma V^{\top}$:</p>
 <ul>
 <li>Các cột $\cv{i}$ của $V$ là các <b>hướng chính</b>, xếp theo độ trải giảm dần.</li>
-<li>Độ lệch chuẩn dọc hướng thứ $i$ là $\csig{i}/\sqrt{N-1}$, phần phương sai giữ được là $\sigma_i^2/\sum_j\sigma_j^2$.</li>
+<li>Độ lệch chuẩn dọc hướng thứ $i$ là $\csig{i}/\sqrt{N-1}$, còn tỉ lệ phương sai mà hướng đó giữ lại là $\sigma_i^2/\sum_j\sigma_j^2$.</li>
 <li>Chiếu dữ liệu lên $k$ hướng đầu là cách <b>giảm số chiều</b> mà mất ít thông tin nhất.</li>
 </ul>
 
@@ -259,12 +259,12 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 <h2 id="s7"><span class="num">7</span>SVD ở khắp nơi</h2>
 
 <div class="apps">
-  <div class="app"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="#2a78d6" stroke-width="2.5"/><path d="M6 30l10-8 8 6 8-7 10 9" fill="none" stroke="#2a78d6" stroke-width="2.2"/></svg><div><b>Nén và khử nhiễu ảnh</b><p>Giữ vài chục lớp đầu tiên. Cùng ý tưởng được dùng để lọc nhiễu tín hiệu và ảnh y khoa.</p></div></div>
-  <div class="app"><svg viewBox="0 0 48 48"><path d="M8 38V14l8-6 8 6 8-6 8 6v24" fill="none" stroke="#e0782b" stroke-width="2.5"/><path d="M16 22h4M28 22h4M16 30h4M28 30h4" stroke="#e0782b" stroke-width="2.5"/></svg><div><b>Hệ gợi ý</b><p>Bảng "người dùng × bộ phim" gần như có hạng thấp: vài "gu" ẩn giải thích phần lớn điểm đánh giá. Các phương pháp phân rã ma trận kiểu SVD nổi tiếng nhờ cuộc thi Netflix Prize.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="3" fill="none" stroke="#2a78d6" stroke-width="2.5"/><path d="M6 30l10-8 8 6 8-7 10 9" fill="none" stroke="#2a78d6" stroke-width="2.2"/></svg><div><b>Nén và khử nhiễu ảnh</b><p>Chỉ cần giữ vài chục lớp đầu tiên. Ý tưởng này cũng được dùng để lọc nhiễu tín hiệu và ảnh y khoa.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M8 38V14l8-6 8 6 8-6 8 6v24" fill="none" stroke="#e0782b" stroke-width="2.5"/><path d="M16 22h4M28 22h4M16 30h4M28 30h4" stroke="#e0782b" stroke-width="2.5"/></svg><div><b>Hệ gợi ý</b><p>Bảng "người dùng × bộ phim" gần như có hạng thấp: vài "gu" ẩn giải thích phần lớn điểm đánh giá. Các phương pháp phân rã ma trận kiểu SVD trở nên nổi tiếng nhờ cuộc thi Netflix Prize.</p></div></div>
   <div class="app"><svg viewBox="0 0 48 48"><path d="M8 12h22M8 20h32M8 28h26M8 36h18" stroke="#2fa36b" stroke-width="2.5" stroke-linecap="round"/></svg><div><b>Xử lý ngôn ngữ</b><p>Phân tích ngữ nghĩa tiềm ẩn (LSA): SVD của ma trận "từ × văn bản" gom các từ đồng nghĩa về cùng một hướng.</p></div></div>
-  <div class="app"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="9" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><path d="M10 40c3-8 8-11 14-11s11 3 14 11" fill="none" stroke="#8b5cf6" stroke-width="2.5"/></svg><div><b>Nhận dạng khuôn mặt</b><p>"Eigenfaces": PCA trên hàng nghìn ảnh khuôn mặt cho ra vài chục "khuôn mặt gốc", mỗi khuôn mặt là tổ hợp của chúng.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="9" fill="none" stroke="#8b5cf6" stroke-width="2.5"/><path d="M10 40c3-8 8-11 14-11s11 3 14 11" fill="none" stroke="#8b5cf6" stroke-width="2.5"/></svg><div><b>Nhận dạng khuôn mặt</b><p>Với phương pháp "Eigenfaces", PCA trên hàng nghìn ảnh khuôn mặt cho ra vài chục "khuôn mặt gốc", và mỗi khuôn mặt là một tổ hợp của chúng.</p></div></div>
   <div class="app"><svg viewBox="0 0 48 48"><path d="M8 34l12-12 8 8 12-16" fill="none" stroke="#d64545" stroke-width="2.5"/><circle cx="20" cy="22" r="2.5" fill="#d64545"/><circle cx="28" cy="30" r="2.5" fill="#d64545"/></svg><div><b>Bình phương tối thiểu</b><p>Giả nghịch đảo $A^{+}=V\Sigma^{+}U^{\top}$ cho nghiệm "gần đúng nhất" của hệ vô nghiệm, cùng số điều kiện $\sigma_1/\sigma_n$ để đánh giá độ tin cậy.</p></div></div>
-  <div class="app"><svg viewBox="0 0 48 48"><path d="M24 8v32M8 24h32" stroke="#0f9b8e" stroke-width="2"/><path d="M14 14l20 20" stroke="#0f9b8e" stroke-width="2.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="#0f9b8e" stroke-width="2.2" stroke-dasharray="4 4"/></svg><div><b>Robot và đồ hoạ 3D</b><p>Thuật toán Kabsch dùng SVD để tìm phép quay khớp hai đám điểm nhất, ví dụ ghép hai bản quét 3D. Phép quay đó có thể đổi sang <a href="../quaternion/index.html">quaternion</a>.</p></div></div>
+  <div class="app"><svg viewBox="0 0 48 48"><path d="M24 8v32M8 24h32" stroke="#0f9b8e" stroke-width="2"/><path d="M14 14l20 20" stroke="#0f9b8e" stroke-width="2.5"/><circle cx="24" cy="24" r="12" fill="none" stroke="#0f9b8e" stroke-width="2.2" stroke-dasharray="4 4"/></svg><div><b>Robot và đồ hoạ 3D</b><p>Thuật toán Kabsch dùng SVD để tìm phép quay giúp hai đám điểm khớp nhau nhất, ví dụ ghép hai bản quét 3D. Phép quay đó có thể đổi sang <a href="../quaternion/index.html">quaternion</a>.</p></div></div>
 </div>
 
 <!-- ======================================================= -->
@@ -273,7 +273,7 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 <details><summary>Ma trận quay 30° có các giá trị kỳ dị bằng bao nhiêu?</summary>
 <p>Cả hai đều bằng 1. Phép quay không kéo giãn gì, nên đường tròn đơn vị biến thành chính nó: $\sigma_1=\sigma_2=1$.</p></details>
 <details><summary>$\sigma_2=0$ nói lên điều gì về ma trận 2×2?</summary>
-<p>Có một hướng $\mathbf v_2$ bị ép về vector 0: ma trận làm dẹt mặt phẳng thành một đường thẳng, có hạng 1, định thức bằng 0 và không khả nghịch.</p></details>
+<p>Khi đó hướng $\mathbf v_2$ bị ép về vector 0. Ma trận làm dẹt mặt phẳng thành một đường thẳng, có hạng 1, định thức bằng 0 và không khả nghịch.</p></details>
 <details><summary>Tích $\sigma_1\sigma_2$ của ma trận 2×2 liên quan gì đến định thức?</summary>
 <p>$\sigma_1\sigma_2=|\det A|$. $U$ và $V$ là các phép quay hoặc lật, có định thức $\pm1$, nên chỉ $\Sigma$ làm thay đổi diện tích.</p></details>
 <details><summary>Giá trị kỳ dị có phải là trị riêng không?</summary>

@@ -89,14 +89,14 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq">
 $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{T'=-k\,(T-T_{\text{phòng}})}_{\text{định luật làm nguội Newton}}\qquad\underbrace{m\,x''=-k\,x}_{\text{lò xo}}$$
 </div>
-<p>Nghiệm không phải là một con số mà là cả một <b>hàm</b>. Và thường có vô số nghiệm: $\cdy=\cy$ có nghiệm $\cy=Ce^x$ với mọi hằng số $C$. Muốn chọn ra một nghiệm, cần thêm <b>điều kiện ban đầu</b> như $\cy(0)=2$. Phương trình cấp $n$ cần $n$ điều kiện: với lò xo, cần biết cả vị trí lẫn vận tốc lúc đầu.</p>
+<p>Nghiệm ở đây không phải một con số mà là cả một <b>hàm</b>, và thường có vô số nghiệm như thế: $\cdy=\cy$ có nghiệm $\cy=Ce^x$ với mọi hằng số $C$. Muốn chọn ra một nghiệm cụ thể, ta cần thêm <b>điều kiện ban đầu</b>, chẳng hạn $\cy(0)=2$. Phương trình cấp $n$ cần $n$ điều kiện. Với lò xo, ta phải biết cả vị trí lẫn vận tốc lúc đầu.</p>
 
 <h3 id="s1-1">1.1 Nhìn phương trình như một bản đồ độ dốc</h3>
-<p>Phương trình cấp 1 dạng $\cdy=f(x,\cy)$ nói rằng: tại mỗi điểm $(x,y)$ của mặt phẳng, đồ thị nghiệm đi qua đó phải có độ dốc đúng bằng $f(x,y)$. Vẽ một gạch nhỏ với độ dốc ấy tại mỗi điểm, ta được <b>trường hướng</b>. Giải phương trình nghĩa là vẽ một đường cong luôn tiếp xúc với các gạch, như một chiếc lá trôi theo dòng nước.</p>
+<p>Phương trình cấp 1 dạng $\cdy=f(x,\cy)$ cho biết tại mỗi điểm $(x,y)$ của mặt phẳng, đồ thị nghiệm đi qua đó phải có độ dốc đúng bằng $f(x,y)$. Vẽ tại mỗi điểm một gạch nhỏ có độ dốc ấy, ta được <b>trường hướng</b>. Giải phương trình khi đó giống như vẽ một đường cong luôn tiếp xúc với các gạch, như chiếc lá trôi theo dòng nước.</p>
 
 <div class="widget" id="w-field">
   <div class="widget-head"><span class="widget-title">Trường hướng: bấm vào đâu, nghiệm mọc ra từ đó</span><span class="stat" id="w1-stat"></span></div>
-  <p class="widget-hint">Mỗi gạch nhỏ có độ dốc $f(x,y)$. Bấm (hoặc chạm) vào bất kỳ điểm nào: máy giải phương trình với điều kiện ban đầu tại điểm đó, vẽ nghiệm theo cả hai chiều. Bốn phương trình ứng với bốn loại sẽ học ở mục 3. Để ý phương trình Riccati: nghiệm phóng thẳng lên vô cực sau một khoảng hữu hạn.</p>
+  <p class="widget-hint">Mỗi gạch nhỏ có độ dốc $f(x,y)$. Bấm (hoặc chạm) vào một điểm bất kỳ, máy sẽ giải phương trình với điều kiện ban đầu tại điểm đó và vẽ nghiệm theo cả hai chiều. Bốn phương trình ứng với bốn dạng sẽ học ở mục 3. Hãy để ý phương trình Riccati: nghiệm phóng thẳng lên vô cực chỉ sau một khoảng hữu hạn.</p>
   <canvas id="field-cv" style="height:360px"></canvas>
   <div class="controls">
     <button class="btn on" data-ode="sep">y′ = −2xy (tách biến)</button>
@@ -109,8 +109,8 @@ $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{
 </div>
 
 <h3 id="s1-2">1.2 Có nghiệm không, và có duy nhất không?</h3>
-<p>Câu hỏi nghe có vẻ triết học, nhưng rất thực tế: nếu một mô hình vật lý có hai nghiệm cùng điều kiện ban đầu, nó không dự đoán được gì. <b>Định lý Cauchy–Lipschitz</b> (hay Picard–Lindelöf) khẳng định: nếu $f$ liên tục và không thay đổi quá đột ngột theo $y$ (điều kiện Lipschitz, chẳng hạn khi $\partial f/\partial y$ bị chặn), thì qua mỗi điểm có <b>đúng một</b> nghiệm, ít nhất trong một khoảng gần điểm đó. Hình học: các đường nghiệm trong trường hướng không bao giờ cắt nhau.</p>
-<p>Chữ "trong một khoảng" là quan trọng. Nghiệm của $\cdy=x^2+\cy^2$ với $\cy(0)=0$ tồn tại và duy nhất, nhưng tiến ra vô cực khi $x\to2{,}0031\ldots$: nó không kéo dài được mãi.</p>
+<p>Câu hỏi nghe có vẻ triết lý nhưng lại rất thực tế: nếu một mô hình vật lý có hai nghiệm cùng điều kiện ban đầu, nó không dự đoán được gì. <b>Định lý Cauchy–Lipschitz</b> (hay Picard–Lindelöf) khẳng định rằng nếu $f$ liên tục và không thay đổi quá đột ngột theo $y$ (điều kiện Lipschitz, chẳng hạn khi $\partial f/\partial y$ bị chặn), thì qua mỗi điểm có <b>đúng một</b> nghiệm, ít nhất trong một khoảng gần điểm đó. Về mặt hình học, các đường nghiệm trong trường hướng không bao giờ cắt nhau.</p>
+<p>Cụm "trong một khoảng" không hề thừa. Nghiệm của $\cdy=x^2+\cy^2$ với $\cy(0)=0$ tồn tại và duy nhất, nhưng lại tiến ra vô cực khi $x\to2{,}0031\ldots$, nên không thể kéo dài mãi.</p>
 
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Lịch sử: từ "bài toán ngược của tiếp tuyến" đến máy tính</h2>
@@ -131,7 +131,7 @@ $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Phương trình cấp 1</h2>
 
-<p>Không có công thức chung cho mọi phương trình cấp 1. Thay vào đó, có một bộ sưu tập các dạng giải được, mỗi dạng một mẹo. Bốn dạng dưới đây chiếm phần lớn các bài toán thực tế.</p>
+<p>Không có công thức chung cho mọi phương trình cấp 1. Thay vào đó, ta có một bộ sưu tập những dạng giải được, mỗi dạng đi kèm một mẹo riêng. Bốn dạng dưới đây chiếm phần lớn các bài toán thực tế.</p>
 
 <h3 id="s3-1">3.1 Tách biến</h3>
 <p>Nếu vế phải là tích của một hàm theo $x$ và một hàm theo $y$, ta đưa mỗi biến về một phía rồi tích phân hai vế:</p>
@@ -154,13 +154,13 @@ $$\cdy+p(x)\,\cy=\cq(x)$$
 <div class="eq">
 $$\cy(x)=\frac{1}{\mu(x)}\Big(\int\mu(x)\,\cq(x)\,dx+C\Big),\qquad\mu=e^{\int p\,dx}$$
 </div>
-<p>Ví dụ $\cdy=x-\cy$ ở mô phỏng trên: $p=1$, $\mu=e^x$, $(e^xy)'=xe^x$, nên $\cy=x-1+Ce^{-x}$. Mọi nghiệm đều tiến về đường thẳng $y=x-1$, đúng như trường hướng cho thấy. Mạch điện RC, bể pha loãng nước muối, thuốc truyền vào máu với tốc độ đều đều là những phương trình loại này.</p>
+<p>Ví dụ $\cdy=x-\cy$ ở mô phỏng trên: $p=1$, $\mu=e^x$, $(e^xy)'=xe^x$, nên $\cy=x-1+Ce^{-x}$. Mọi nghiệm đều tiến về đường thẳng $y=x-1$, đúng như trường hướng cho thấy. Mạch điện RC, bể nước muối đang được pha loãng hay thuốc truyền vào máu với tốc độ không đổi đều dẫn tới phương trình loại này.</p>
 
 <h3 id="s3-3">3.3 Phương trình Bernoulli</h3>
 <div class="eq"><span class="tag">Bernoulli</span>
 $$\cdy+p(x)\,\cy=\cq(x)\,\cy^{\,n},\qquad n\ne0,1$$
 </div>
-<p>Số hạng $y^n$ làm phương trình phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ ta được</p>
+<p>Số hạng $y^n$ khiến phương trình trở thành phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ ta được</p>
 <div class="eq">
 $$z'+(1-n)\,p(x)\,z=(1-n)\,\cq(x)$$
 </div>
@@ -169,7 +169,7 @@ $$z'+(1-n)\,p(x)\,z=(1-n)\,\cq(x)$$
 <div class="eq"><span class="tag">logistic</span>
 $$\cdy=r\,\cy\Big(1-\frac{\cy}{K}\Big)\qquad\xrightarrow{\ z=1/y\ }\qquad z'=-r\,z+\frac rK$$
 </div>
-<p>Đây là Bernoulli với $n=2$. Phương trình theo $z$ chỉ là "làm nguội Newton": $z$ tiến về $1/K$ theo hàm mũ. Đổi ngược lại:</p>
+<p>Đây là phương trình Bernoulli với $n=2$. Phương trình theo $z$ thực chất chỉ là định luật làm nguội Newton: $z$ tiến về $1/K$ theo hàm mũ. Đổi ngược lại, ta được</p>
 <div class="eq">
 $$\cy(t)=\frac{K}{1+\big(K/\cy_0-1\big)e^{-rt}}$$
 </div>
@@ -189,10 +189,10 @@ $$\cy(t)=\frac{K}{1+\big(K/\cy_0-1\big)e^{-rt}}$$
 <div class="eq"><span class="tag">Riccati</span>
 $$\cdy=q_0(x)+q_1(x)\,\cy+q_2(x)\,\cy^{\,2}$$
 </div>
-<p>Khác Bernoulli ở chỗ có thêm số hạng tự do $q_0$, và chính số hạng đó làm phương trình nói chung <b>không</b> giải được bằng công thức: Liouville đã chứng minh điều này cho $y'=x^2+y^2$. Nhưng có hai lối thoát:</p>
+<p>So với Bernoulli, phương trình này có thêm số hạng tự do $q_0$, và chính số hạng ấy khiến nó nói chung <b>không</b> giải được bằng công thức (Liouville đã chứng minh điều này cho $y'=x^2+y^2$). Dù vậy, ta vẫn có hai lối thoát:</p>
 <ul>
   <li><b>Biết trước một nghiệm.</b> Nếu đoán được một nghiệm riêng $y_1$, đặt $\cy=y_1+1/z$ thì phương trình theo $z$ là tuyến tính. Một nghiệm mở khoá tất cả các nghiệm còn lại.</li>
-  <li><b>Lên cấp 2.</b> Đặt $\cy=-u'/(q_2u)$, phương trình Riccati trở thành một phương trình <b>tuyến tính cấp 2</b> theo $u$. Với $y'=x^2+y^2$ đó là $u''+x^2u=0$, có nghiệm là hàm Bessel. Nghiệm $y$ nổ ra vô cực đúng tại các không điểm của $u$: hiện tượng ở mô phỏng đầu bài.</li>
+  <li><b>Lên cấp 2.</b> Đặt $\cy=-u'/(q_2u)$, phương trình Riccati trở thành một phương trình <b>tuyến tính cấp 2</b> theo $u$. Với $y'=x^2+y^2$ đó là $u''+x^2u=0$, có nghiệm là hàm Bessel. Nghiệm $y$ nổ ra vô cực đúng tại các không điểm của $u$, và đó là hiện tượng bạn đã thấy ở mô phỏng đầu bài.</li>
 </ul>
 
 <p><b>Ví dụ vật lý: rơi có sức cản không khí.</b> Với vật lớn và nhanh như người nhảy dù, lực cản tỉ lệ với bình phương vận tốc:</p>
@@ -219,15 +219,15 @@ $$v(t)=v_t\tanh\!\Big(\frac{g\,t}{v_t}\Big),\qquad v_t=\sqrt{\frac{mg}{c}}$$
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Phương trình tuyến tính cấp 2 hệ số hằng</h2>
 
-<p>Định luật Newton $F=ma$ chứa gia tốc, tức đạo hàm cấp 2 của vị trí, nên hầu hết các bài toán cơ học là phương trình cấp 2. Dạng quan trọng nhất là</p>
+<p>Định luật Newton $F=ma$ chứa gia tốc, tức đạo hàm cấp 2 của vị trí, nên hầu hết bài toán cơ học đều dẫn tới phương trình cấp 2. Dạng quan trọng nhất là</p>
 <div class="eq"><span class="tag">thuần nhất</span>
 $$a\,\cy''+b\,\cy'+c\,\cy=0$$
 </div>
-<p><b>Mẹo của Euler</b>: hàm mũ là hàm duy nhất mà đạo hàm tỉ lệ với chính nó, nên thử $\cy=e^{rx}$. Thay vào: $(ar^2+br+c)e^{rx}=0$. Vì $e^{rx}\ne0$, phải có</p>
+<p><b>Mẹo của Euler</b>: hàm mũ là hàm duy nhất mà đạo hàm tỉ lệ với chính nó, nên ta thử $\cy=e^{rx}$. Thay vào phương trình, ta được $(ar^2+br+c)e^{rx}=0$. Vì $e^{rx}\ne0$ nên</p>
 <div class="eq"><span class="tag">phương trình đặc trưng</span>
 $$a\,r^2+b\,r+c=0$$
 </div>
-<p>Một bài toán giải tích đã trở thành một phương trình bậc hai! Có ba trường hợp theo dấu của $\Delta=b^2-4ac$:</p>
+<p>Thế là một bài toán giải tích đã biến thành phương trình bậc hai! Tuỳ theo dấu của $\Delta=b^2-4ac$, ta có ba trường hợp:</p>
 <ul>
   <li><b>$\Delta&gt;0$, hai nghiệm thực $r_1\ne r_2$:</b> $\cy=C_1e^{r_1x}+C_2e^{r_2x}$.</li>
   <li><b>$\Delta=0$, nghiệm kép $r$:</b> $\cy=(C_1+C_2x)e^{rx}$. Số hạng $xe^{rx}$ xuất hiện để bù cho nghiệm bị "trùng".</li>
@@ -238,13 +238,13 @@ $$a\,r^2+b\,r+c=0$$
 <p>Vì phương trình tuyến tính, tổng hai nghiệm cũng là nghiệm: tập nghiệm là một <b>không gian vectơ hai chiều</b>, đẳng cấu với $\mathbb R^2$ qua điều kiện ban đầu $(\cy(0),\cy'(0))$ (xem <a href="../isomorphism/index.html">bài Đẳng cấu</a>).</p>
 
 <h3 id="s4-1">4.1 Khi có vế phải</h3>
-<p>Với phương trình không thuần nhất $a\cy''+b\cy'+c\cy=\cf(x)$, nghiệm tổng quát bằng <b>nghiệm tổng quát của phương trình thuần nhất</b> cộng <b>một nghiệm riêng</b> bất kỳ. Nghiệm riêng tìm bằng cách đoán dạng (nếu $\cf$ là đa thức, hàm mũ, sin, cos) hoặc bằng phương pháp biến thiên hằng số của Lagrange. Mục 5.3 dùng đúng điều này để hiểu cộng hưởng.</p>
+<p>Với phương trình không thuần nhất $a\cy''+b\cy'+c\cy=\cf(x)$, nghiệm tổng quát bằng <b>nghiệm tổng quát của phương trình thuần nhất</b> cộng <b>một nghiệm riêng</b> bất kỳ. Ta tìm nghiệm riêng bằng cách đoán dạng (khi $\cf$ là đa thức, hàm mũ, sin, cos) hoặc dùng phương pháp biến thiên hằng số của Lagrange. Mục 5.4 dùng đúng điều này để hiểu cộng hưởng.</p>
 
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Dao động</h2>
 
 <h3 id="s5-1">5.1 Dao động điều hoà</h3>
-<p>Vật khối lượng $m$ gắn vào lò xo độ cứng $k$. Định luật Hooke: lực kéo về $F=-kx$. Định luật Newton:</p>
+<p>Gắn một vật khối lượng $m$ vào lò xo có độ cứng $k$. Theo định luật Hooke, lực kéo về là $F=-kx$. Kết hợp với định luật Newton, ta có</p>
 <div class="eq"><span class="tag">dao động điều hoà</span>
 $$m\,x''+k\,x=0\qquad\Longleftrightarrow\qquad x''+\cw_0^2\,x=0,\quad\cw_0=\sqrt{k/m}$$
 </div>
@@ -259,7 +259,7 @@ $$x(t)=A\cos(\cw_0t+\varphi),\qquad T=\frac{2\pi}{\cw_0}=2\pi\sqrt{\frac mk}$$
 <div class="eq">
 $$T=\frac{2}{\pi}\,K\!\Big(\sin\frac{\theta_0}{2}\Big)\cdot T_0\ \approx\ T_0\Big(1+\frac{\theta_0^2}{16}+\dots\Big)$$
 </div>
-<p>với $K$ là tích phân elliptic loại một. Ở $\theta_0=10^\circ$ sai số chỉ $0{,}2\%$; ở $90^\circ$ chu kỳ dài hơn $18\%$. Đó là lý do Huygens cần đến cung cycloid để có đồng hồ thật chính xác.</p>
+<p>với $K$ là tích phân elliptic loại một. Ở $\theta_0=10^\circ$, sai số chỉ $0{,}2\%$, nhưng ở $90^\circ$ chu kỳ đã dài hơn $18\%$. Vì thế Huygens mới cần đến cung cycloid để có đồng hồ thật chính xác.</p>
 
 <div class="widget" id="w-pend">
   <div class="widget-head"><span class="widget-title">Con lắc thật và con lắc "điều hoà"</span><span class="stat" id="w4-stat"></span></div>
@@ -272,17 +272,17 @@ $$T=\frac{2}{\pi}\,K\!\Big(\sin\frac{\theta_0}{2}\Big)\cdot T_0\ \approx\ T_0\Bi
 </div>
 
 <h3 id="s5-3">5.3 Dao động tắt dần</h3>
-<p>Thêm lực ma sát tỉ lệ với vận tốc, $-cx'$ (giảm xóc, không khí, dầu):</p>
+<p>Bây giờ thêm một lực ma sát tỉ lệ với vận tốc, $-cx'$, như lực cản của giảm xóc, không khí hay dầu:</p>
 <div class="eq"><span class="tag">tắt dần</span>
 $$m\,x''+c\,x'+k\,x=0,\qquad r=\frac{-c\pm\sqrt{c^2-4mk}}{2m}$$
 </div>
-<p>Ba trường hợp của mục 4 giờ có tên vật lý. Đặt <b>hệ số tắt dần</b> $\zeta=\dfrac{c}{2\sqrt{mk}}$:</p>
+<p>Ba trường hợp ở mục 4 giờ đây đều có tên gọi vật lý. Đặt <b>hệ số tắt dần</b> $\zeta=\dfrac{c}{2\sqrt{mk}}$:</p>
 <ul>
   <li><b>$\zeta&lt;1$, dao động tắt dần</b> (nghiệm phức): vật vẫn qua lại, biên độ giảm theo $e^{-ct/2m}$.</li>
   <li><b>$\zeta=1$, tắt dần tới hạn</b> (nghiệm kép): về vị trí cân bằng <i>nhanh nhất</i> mà không vọt qua.</li>
   <li><b>$\zeta&gt;1$, quá tắt</b> (hai nghiệm thực âm): bò chậm về cân bằng, không dao động.</li>
 </ul>
-<p>Kỹ sư thiết kế giảm xóc ô tô, cơ cấu tự đóng cửa, kim đồng hồ đo điện ở gần mức tới hạn: đủ "mềm" để không giật, đủ "cứng" để không rung mãi.</p>
+<p>Giảm xóc ô tô, cơ cấu tự đóng cửa hay kim của đồng hồ đo điện đều được kỹ sư chỉnh cho gần mức tới hạn: đủ "mềm" để không giật, đủ "cứng" để không rung mãi.</p>
 
 <div class="widget" id="w-osc">
   <div class="widget-head"><span class="widget-title">Lò xo tắt dần và nghiệm của phương trình đặc trưng</span><span class="stat" id="w5-stat"></span></div>
@@ -302,11 +302,11 @@ $$m\,x''+c\,x'+k\,x=0,\qquad r=\frac{-c\pm\sqrt{c^2-4mk}}{2m}$$
 <div class="eq"><span class="tag">cưỡng bức</span>
 $$x''+2\zeta\cw_0\,x'+\cw_0^2\,x=\frac{F_0}{m}\cos\omega t$$
 </div>
-<p>Theo mục 4.1, nghiệm = nghiệm thuần nhất (tắt dần, sẽ biến mất sau một lúc) + một nghiệm riêng dao động đúng theo tần số lực đẩy $\omega$, với biên độ</p>
+<p>Theo mục 4.1, nghiệm là tổng của nghiệm thuần nhất (tắt dần, sẽ biến mất sau một lúc) và một nghiệm riêng dao động đúng theo tần số lực đẩy $\omega$, với biên độ</p>
 <div class="eq"><span class="tag">biên độ</span>
 $$A(\omega)=\frac{F_0/m}{\sqrt{\big(\cw_0^2-\omega^2\big)^2+\big(2\zeta\cw_0\,\omega\big)^2}}$$
 </div>
-<p>Khi $\omega$ gần tần số riêng $\cw_0$ và ma sát nhỏ, mẫu số gần bằng $0$ và biên độ vọt lên: <b>cộng hưởng</b>. Với $\zeta$ nhỏ, biên độ đỉnh xấp xỉ $\dfrac{1}{2\zeta}$ lần độ lệch tĩnh $F_0/k$.</p>
+<p>Khi $\omega$ gần tần số riêng $\cw_0$ và ma sát nhỏ, mẫu số gần bằng $0$ và biên độ vọt lên. Đó là hiện tượng <b>cộng hưởng</b>. Với $\zeta$ nhỏ, biên độ đỉnh xấp xỉ $\dfrac{1}{2\zeta}$ lần độ lệch tĩnh $F_0/k$.</p>
 
 <div class="widget" id="w-res">
   <div class="widget-head"><span class="widget-title">Cộng hưởng: đẩy đúng nhịp</span><span class="stat" id="w6-stat"></span></div>
@@ -319,7 +319,7 @@ $$A(\omega)=\frac{F_0/m}{\sqrt{\big(\cw_0^2-\omega^2\big)^2+\big(2\zeta\cw_0\,\o
 </div>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
-<b>Cộng hưởng ngoài đời, và một hiểu lầm phổ biến.</b> Năm 1831, cầu treo Broughton ở Anh sập khi một đoàn lính đi đều bước qua; từ đó quân đội Anh ra lệnh lính phải đi lệch bước khi qua cầu. Năm 2000, cầu Millennium ở London rung ngang mạnh tới mức phải đóng cửa hai ngày sau khi khánh thành: người đi bộ vô thức bước theo nhịp rung, tự đẩy cây cầu đúng tần số riêng. Cầu được lắp thêm bộ giảm chấn (tăng $\zeta$) và mở lại năm 2002. Còn cầu Tacoma Narrows (1940), ví dụ hay bị gọi là "cộng hưởng", thật ra sập vì <i>dao động tự kích do khí đàn hồi</i> (flutter): gió đều không có tần số nào để "trùng", chính cây cầu dao động đã tạo ra lực đẩy nó.
+<b>Cộng hưởng ngoài đời, và một hiểu lầm phổ biến.</b> Năm 1831, cầu treo Broughton ở Anh sập khi một đoàn lính đi đều bước qua; từ đó quân đội Anh ra lệnh lính phải đi lệch bước khi qua cầu. Năm 2000, cầu Millennium ở London rung ngang mạnh tới mức phải đóng cửa hai ngày sau khi khánh thành. Nguyên nhân là người đi bộ vô thức bước theo nhịp rung, và thế là tự đẩy cây cầu đúng tần số riêng của nó. Cầu được lắp thêm bộ giảm chấn (tăng $\zeta$) và mở lại năm 2002. Còn cầu Tacoma Narrows (1940), ví dụ hay bị gán cho cộng hưởng, thật ra sập vì <i>dao động tự kích do khí đàn hồi</i> (flutter). Gió thổi đều thì chẳng có tần số nào để "trùng"; chính dao động của cây cầu đã tạo ra lực đẩy nó.
 </div></div>
 
 <h3 id="s5-5">5.5 Một phương trình, nhiều thế giới</h3>
@@ -327,12 +327,12 @@ $$A(\omega)=\frac{F_0/m}{\sqrt{\big(\cw_0^2-\omega^2\big)^2+\big(2\zeta\cw_0\,\o
 <div class="eq">
 $$L\,q''+R\,q'+\frac1C\,q=E(t)$$
 </div>
-<p>với $q$ là điện tích trên tụ. Đây <i>chính xác</i> là phương trình lò xo, với $L\leftrightarrow m$, $R\leftrightarrow c$, $1/C\leftrightarrow k$. Vặn núm dò đài radio là thay đổi $C$ để tần số riêng $1/\sqrt{LC}$ trùng tần số của đài muốn nghe: cộng hưởng chọn ra một đài giữa hàng trăm sóng cùng lúc. Trước khi có máy tính số, kỹ sư còn dựng mạch điện để "giải" bài toán cơ học bằng cách đo dòng điện.</p>
+<p>với $q$ là điện tích trên tụ. Đây <i>chính xác</i> là phương trình lò xo, với $L\leftrightarrow m$, $R\leftrightarrow c$, $1/C\leftrightarrow k$. Khi vặn núm dò đài radio, bạn đang thay đổi $C$ để tần số riêng $1/\sqrt{LC}$ trùng với tần số của đài muốn nghe. Nhờ cộng hưởng, máy chọn ra được một đài giữa hàng trăm sóng đến cùng lúc. Trước khi có máy tính số, kỹ sư còn dựng mạch điện để "giải" bài toán cơ học bằng cách đo dòng điện.</p>
 
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Giải số: khi không có công thức</h2>
 
-<p>Phần lớn phương trình gặp trong thực tế (con lắc góc lớn, quỹ đạo ba vật, khí hậu, dịch tễ) không có nghiệm dạng công thức. Ta giải gần đúng bằng cách bước từng bước nhỏ $h$.</p>
+<p>Phần lớn phương trình gặp trong thực tế (con lắc góc lớn, quỹ đạo ba vật, khí hậu, dịch tễ) không có nghiệm dạng công thức. Khi đó ta giải gần đúng, tiến từng bước nhỏ $h$.</p>
 <ul>
   <li><b>Phương pháp Euler</b> (1768): đi theo độ dốc tại điểm hiện tại, $y_{n+1}=y_n+h\,f(x_n,y_n)$. Đơn giản, nhưng sai số tỉ lệ với $h$: muốn chính xác gấp 10 phải bước nhỏ gấp 10.</li>
   <li><b>Runge–Kutta bậc 4 (RK4)</b>: mỗi bước "thăm dò" độ dốc ở bốn điểm rồi lấy trung bình có trọng số. Sai số tỉ lệ với $h^4$: bước nhỏ gấp 10 thì chính xác gấp $10\,000$. Mọi mô phỏng trong bài này đều dùng RK4.</li>
@@ -354,7 +354,7 @@ $$L\,q''+R\,q'+\frac1C\,q=E(t)$$
   <li><b>Dược động học.</b> Thuốc bị đào thải theo $C'=-kC$; uống đều đặn mỗi 8 giờ thì nồng độ dao động quanh một mức ổn định. Bác sĩ chọn liều và khoảng cách từ chu kỳ bán thải.</li>
   <li><b>Dịch tễ học.</b> Mô hình SIR (Kermack–McKendrick, 1927) là một hệ ba phương trình cấp 1 cho số người dễ nhiễm, đang nhiễm và đã khỏi; "hệ số lây nhiễm cơ bản" $R_0$ đến từ đây.</li>
   <li><b>Cơ học thiên thể.</b> Newton suy ra quỹ đạo elip của hành tinh từ $m\,\mathbf r''=-GMm\,\mathbf r/|\mathbf r|^3$. Với ba vật trở lên không có công thức, và quỹ đạo tàu vũ trụ được tính bằng phương pháp số.</li>
-  <li><b>Kỹ thuật điều khiển.</b> Bộ điều khiển PID trong máy điều hoà, drone, xe tự lái được thiết kế để phương trình của hệ kín có nghiệm đặc trưng nằm bên trái mặt phẳng phức: dao động tắt dần, không rung, không trôi.</li>
+  <li><b>Kỹ thuật điều khiển.</b> Bộ điều khiển PID trong máy điều hoà, drone, xe tự lái được thiết kế để phương trình của hệ kín có nghiệm đặc trưng nằm ở nửa trái mặt phẳng phức: dao động tắt dần, không rung, không trôi.</li>
   <li><b>Kinh tế và tài chính.</b> Lãi kép liên tục $A'=rA$, mô hình tăng trưởng Solow, và phương trình Black–Scholes (phương trình đạo hàm riêng) định giá quyền chọn.</li>
   <li><b>Vật liệu có trí nhớ.</b> Khi lực cản phụ thuộc cả lịch sử chuyển động, người ta dùng đạo hàm cấp phân số thay cho $x'$ (xem bài <a href="../fractional/index.html">Fractional Calculus</a>).</li>
 </ul>

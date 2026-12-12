@@ -84,7 +84,7 @@ Hàm gốc <i>f</i> luôn vẽ màu trung tính (không tô màu). Rê chuột l
 <!-- ======================================================= -->
 <h2 id="s1"><span class="num">1</span>Viên gạch: sóng sin</h2>
 
-<p>Lấy một điểm chạy đều trên một vòng tròn rồi nhìn <b>độ cao</b> của nó theo thời gian: bạn được một <b>sóng sin</b>. Một sóng sin được mô tả trọn vẹn bằng ba con số:</p>
+<p>Lấy một điểm chạy đều trên một vòng tròn rồi nhìn <b>độ cao</b> của nó theo thời gian: bạn sẽ thấy một <b>sóng sin</b>. Chỉ cần ba con số là mô tả trọn vẹn nó:</p>
 <div class="eq"><span class="tag">sóng sin</span>
 $$y = A\,\sin(\cn\,x + \varphi)$$
 </div>
@@ -108,7 +108,7 @@ $$y = A\,\sin(\cn\,x + \varphi)$$
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Ghép sóng: từ sóng sin ra sóng vuông</h2>
 
-<p>Năm 1807, Joseph Fourier đưa ra một khẳng định táo bạo: <b>hàm tuần hoàn nào cũng viết được thành tổng các sóng sin và cos</b>, với tần số là 1, 2, 3, … lần tần số gốc. Hồi đó nhiều nhà toán học không tin, vì làm sao các đường cong mềm mại lại cộng ra được một <b>góc vuông sắc lẹm</b>? Bạn hãy tự thử.</p>
+<p>Năm 1807, Joseph Fourier đưa ra một khẳng định táo bạo: <b>hàm tuần hoàn nào cũng viết được thành tổng các sóng sin và cos</b>, với tần số là 1, 2, 3, … lần tần số gốc. Hồi đó nhiều nhà toán học không tin, vì làm sao các đường cong mềm mại lại cộng ra được một <b>góc vuông sắc lẹm</b>? Bạn hãy tự tay thử xem.</p>
 
 <div class="widget" id="w-mix">
   <div class="widget-head"><span class="widget-title">Bàn trộn sóng</span><span class="stat" id="w2-stat"></span></div>
@@ -127,32 +127,32 @@ $$y = A\,\sin(\cn\,x + \varphi)$$
 </div>
 
 <div class="callout idea"><div class="icon">🎻</div><div>
-<b>Âm sắc chính là công thức Fourier.</b> Đàn piano và đàn violin cùng chơi nốt La (440 Hz) nghe vẫn khác nhau, vì ngoài sóng 440 Hz chúng còn chứa các <b>hoạ âm</b> 880, 1320, 1760 Hz… với tỉ lệ khác nhau. Thử nghe "Chỉ sin x" (trong, tròn như tiếng sáo) rồi so với "Sóng vuông" (rè, giống tiếng máy chơi game cổ).
+<b>Âm sắc cũng là chuyện của Fourier.</b> Đàn piano và đàn violin cùng chơi nốt La (440 Hz) nghe vẫn khác nhau, vì ngoài sóng 440 Hz chúng còn chứa các <b>hoạ âm</b> 880, 1320, 1760 Hz… với tỉ lệ khác nhau. Thử nghe "Chỉ sin x" (trong, tròn như tiếng sáo) rồi so với "Sóng vuông" (rè, giống tiếng máy chơi game cổ).
 </div></div>
 
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Công thức chuỗi Fourier</h2>
 
-<p>Viết gọn lại, một hàm $f$ tuần hoàn chu kỳ $2\pi$ được phân tích thành:</p>
+<p>Viết gọn lại, một hàm $f$ tuần hoàn chu kỳ $2\pi$ phân tích được thành:</p>
 <div class="eq"><span class="tag">chuỗi Fourier</span>
 $$f(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{\infty}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\cn x)\Big)$$
 </div>
-<p>Phần còn lại chỉ là tìm các con số $\ca{n}$, $\cb{n}$. Fourier đưa ra hai công thức:</p>
+<p>Giờ chỉ còn phải tìm các con số $\ca{n}$, $\cb{n}$, và Fourier cho ta hai công thức:</p>
 <div class="eq"><span class="tag">hệ số Fourier</span>
 $$\ca{n}=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos(\cn x)\,dx,\qquad \cb{n}=\frac1\pi\int_{-\pi}^{\pi} f(x)\sin(\cn x)\,dx$$
 </div>
 
 <h3 id="s3-1" data-toc="3.1 Tích phân đo độ giống">3.1 Vì sao tích phân lại tìm được hệ số?</h3>
-<p>Nhân $f(x)$ với $\sin(nx)$ rồi lấy diện tích có dấu. Nếu $f$ "đồng điệu" với $\sin(nx)$, tức chỗ nào sin dương thì $f$ cũng dương và ngược lại, thì tích luôn dương và diện tích lớn. Nếu chúng không liên quan, phần dương và phần âm <b>triệt tiêu nhau</b>, diện tích về 0. Tích phân này vì thế là một <b>máy đo độ giống</b>.</p>
+<p>Hãy nhân $f(x)$ với $\sin(nx)$ rồi tính diện tích có dấu. Nếu $f$ "đồng điệu" với $\sin(nx)$, tức chỗ nào sin dương thì $f$ cũng dương và ngược lại, thì tích luôn dương và diện tích lớn. Nếu chúng không liên quan, phần dương và phần âm <b>triệt tiêu nhau</b>, diện tích về 0. Vì thế, ta có thể coi tích phân này như một <b>máy đo độ giống</b>.</p>
 
-<p>Bí mật nằm ở chỗ các sóng sin, cos khác tần số <b>hoàn toàn không giống nhau</b>, người ta gọi là <b>trực giao</b>:</p>
+<p>Bí quyết là các sóng sin, cos khác tần số thì <b>hoàn toàn không giống nhau</b>. Người ta gọi tính chất này là <b>trực giao</b>:</p>
 <table class="t">
 <tr><th>Tích phân trên $[-\pi,\pi]$</th><th>khi $m\neq n$</th><th>khi $m=n\ge1$</th></tr>
 <tr><td>$\int\sin(mx)\sin(nx)\,dx$</td><td>0</td><td>$\pi$</td></tr>
 <tr><td>$\int\cos(mx)\cos(nx)\,dx$</td><td>0</td><td>$\pi$</td></tr>
 <tr><td>$\int\sin(mx)\cos(nx)\,dx$</td><td colspan="2">luôn bằng 0</td></tr>
 </table>
-<p>Nên khi "đo" $f$ bằng $\sin(3x)$, mọi số hạng khác trong chuỗi đều cho kết quả 0, chỉ còn lại $\cb{3}\cdot\pi$. Chia cho $\pi$ là ra đúng $\cb{3}$.</p>
+<p>Vì thế khi ta đo $f$ bằng $\sin(3x)$, mọi số hạng khác trong chuỗi đều cho kết quả 0, chỉ còn lại $\cb{3}\cdot\pi$. Chia cho $\pi$ là ra đúng $\cb{3}$.</p>
 
 <div class="callout key"><div class="icon">🧭</div><div>
 <b>Hình dung bằng vector:</b> trong không gian 3 chiều, muốn biết vector $\mathbf v$ đi về phía trục $x$ bao nhiêu, ta lấy tích vô hướng $\mathbf v\cdot\mathbf e_x$. Chuỗi Fourier làm y hệt, chỉ khác là có vô số "trục" $\sin(nx)$, $\cos(nx)$ vuông góc với nhau, và tích phân đóng vai tích vô hướng.
@@ -208,12 +208,12 @@ $$\cS{N}(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{N}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\
 <b>Hiện tượng Gibbs.</b> Ở chỗ sóng vuông nhảy bậc, tổng riêng luôn <b>vọt lố khoảng 9%</b> chiều cao bước nhảy, dù bạn cộng bao nhiêu số hạng đi nữa. Thêm số hạng chỉ làm phần vọt lố hẹp lại chứ không thấp xuống. Trong âm thanh và hình ảnh, hiện tượng này gây ra những "gợn" (ringing) quanh các cạnh sắc.
 </div></div>
 
-<p><b>Càng trơn thì hệ số càng giảm nhanh.</b> Hãy so phổ của ba hàm: sóng vuông có bước nhảy, hệ số giảm như $1/n$. Sóng tam giác liền mạch nhưng có góc gãy, hệ số giảm như $1/n^2$, nhanh hơn hẳn, nên chỉ vài số hạng đã rất giống. Đây là nguyên lý đằng sau nén dữ liệu: tín hiệu trơn chỉ cần ít hệ số.</p>
+<p><b>Càng trơn thì hệ số càng giảm nhanh.</b> Hãy so phổ của sóng vuông và sóng tam giác. Sóng vuông có bước nhảy nên hệ số giảm như $1/n$. Sóng tam giác liền mạch nhưng có góc gãy, nên hệ số giảm như $1/n^2$, nhanh hơn hẳn, và chỉ cần vài số hạng là đã rất giống. Nén dữ liệu cũng dựa trên nguyên lý này: tín hiệu trơn chỉ cần ít hệ số.</p>
 
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Vòng tròn chồng vòng tròn</h2>
 
-<p>Gộp hai số hạng cùng tần số thành một sóng $A_n\sin(nx+\varphi_n)$ với $A_n=\sqrt{a_n^2+b_n^2}$: đó là bóng của một điểm quay trên vòng tròn bán kính $A_n$, quay $n$ vòng mỗi chu kỳ, xuất phát lệch một góc $\varphi_n$. Đặt vòng tròn thứ hai lên đầu kim của vòng thứ nhất, vòng thứ ba lên đầu kim vòng thứ hai… Độ cao của đầu kim cuối cùng chính là tổng chuỗi Fourier.</p>
+<p>Ta gộp hai số hạng cùng tần số thành một sóng $A_n\sin(nx+\varphi_n)$ với $A_n=\sqrt{a_n^2+b_n^2}$. Sóng này là bóng của một điểm quay trên vòng tròn bán kính $A_n$, quay $n$ vòng mỗi chu kỳ, xuất phát lệch một góc $\varphi_n$. Đặt vòng tròn thứ hai lên đầu kim của vòng thứ nhất, vòng thứ ba lên đầu kim vòng thứ hai… Độ cao của đầu kim cuối cùng cho ta đúng tổng chuỗi Fourier.</p>
 
 <div class="widget" id="w-epi">
   <div class="widget-head"><span class="widget-title">Bánh răng Fourier</span><span class="stat" id="w5-stat"></span></div>
@@ -233,7 +233,7 @@ $$\cS{N}(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{N}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\
 <div class="eq"><span class="tag">dạng phức</span>
 $$f(x)=\sum_{\cn=-\infty}^{\infty} c_{\cn}\,e^{i\cn x},\qquad c_{\cn}=\frac1{2\pi}\int_{-\pi}^{\pi} f(x)\,e^{-i\cn x}\,dx$$
 </div>
-<p>Mỗi $c_n e^{inx}$ là một kim quay dài $|c_n|$, quay $n$ vòng (ngược chiều kim đồng hồ nếu $n&gt;0$, cùng chiều nếu $n&lt;0$). Khi $f$ nhận giá trị phức, tức là một <b>đường cong khép kín trên mặt phẳng</b>, chuỗi Fourier vẽ lại được cả đường cong đó.</p>
+<p>Mỗi $c_n e^{inx}$ là một kim quay dài $|c_n|$, quay $n$ vòng (ngược chiều kim đồng hồ nếu $n&gt;0$, cùng chiều nếu $n&lt;0$). Khi $f$ nhận giá trị phức, nó mô tả một <b>đường cong khép kín trên mặt phẳng</b>, và chuỗi Fourier vẽ lại được cả đường cong đó.</p>
 
 <div class="widget" id="w-draw">
   <div class="widget-head"><span class="widget-title">Vẽ bằng vòng tròn</span><span class="stat" id="w6-stat"></span></div>
@@ -257,7 +257,7 @@ $$f(x)=\sum_{\cn=-\infty}^{\infty} c_{\cn}\,e^{i\cn x},\qquad c_{\cn}=\frac1{2\p
 <div class="eq"><span class="tag">phương trình nhiệt</span>
 $$\frac{\partial u}{\partial t}=\kappa\,\frac{\partial^2 u}{\partial x^2}$$
 </div>
-<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin. Mỗi sóng $\sin(\cn x)$ khi đưa vào phương trình chỉ đơn giản <b>tắt dần</b> theo thời gian với tốc độ $e^{-\kappa \cn^2 t}$, không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy mọi chỗ gồ ghề bị san phẳng trước, và hình dạng tổng thể biến mất sau cùng.</p>
+<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin. Đưa vào phương trình, mỗi sóng $\sin(\cn x)$ chỉ đơn giản <b>tắt dần</b> theo thời gian, nhân với thừa số $e^{-\kappa \cn^2 t}$, và không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy các chỗ gồ ghề bị san phẳng trước, còn hình dạng tổng thể mất đi sau cùng.</p>
 <div class="eq"><span class="tag">lời giải</span>
 $$u(x,t)=\sum_{\cn=1}^{\infty}\cb{n}\,e^{-\kappa \cn^2 t}\,\sin(\cn x)$$
 </div>
