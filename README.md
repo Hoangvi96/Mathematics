@@ -23,6 +23,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Chứng minh không dùng lời | [`pww/`](pww/index.html) |
 | Xác suất | [`probability/`](probability/index.html) |
 | Thống kê | [`statistics/`](statistics/index.html) |
+| Âm nhạc và Toán học | [`music/`](music/index.html) |
 
 ## Cấu trúc
 

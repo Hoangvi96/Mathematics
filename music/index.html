@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="music" data-page="music">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Âm nhạc và Toán học: nghe được những con số">
+<meta property="og:description" content="Âm nhạc qua con mắt toán học, nghe được ngay trong trình duyệt: tần số và quãng tám, tỉ số của Pythagoras, tiếng phách, hoạ âm và chuỗi Fourier, dấu phẩy Pythagoras, vì sao một quãng tám có 12 nốt, đồng hồ 12 cung, và nhịp điệu Euclid.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/music/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/music.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Âm nhạc và Toán học: nghe được những con số">
+<meta name="twitter:card" content="summary_large_image">
+<title>Âm nhạc và Toán học: nghe được những con số</title>
+<meta name="description" content="Âm nhạc và toán học, có âm thanh chạy trong trình duyệt: tần số, quãng tám và thang logarit; tỉ số đơn giản của Pythagoras và tiếng phách; hoạ âm, âm sắc và chuỗi Fourier; vòng quãng năm và dấu phẩy Pythagoras; bình quân 12 và liên phân số; chuyển giọng và đảo trên đồng hồ ℤ₁₂; nhịp điệu Euclid.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="music.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../fourier-series/index.html">Bài liên quan: Chuỗi Fourier →</a>
+  <h4>Âm nhạc và Toán học</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Âm nhạc</p>
+  <h1>Âm nhạc và Toán học: nghe được những con số</h1>
+  <p class="lead">Vì sao hai nốt cách nhau một quãng tám nghe như "cùng một nốt"? Vì sao cây đàn piano có đúng 12 phím trong mỗi quãng tám, chứ không phải 10 hay 13? Vì sao cây đàn violin và cây kèn clarinet chơi cùng một nốt mà nghe khác hẳn nhau? Mỗi câu hỏi đều có câu trả lời là một mẩu toán học: tỉ số, logarit, chuỗi Fourier, liên phân số, số học đồng dư. Bài này đi qua chúng, và mọi mô phỏng đều phát ra tiếng để bạn nghe được điều mình đang đọc.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="music" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Hai sợi dây đàn với tỉ số chiều dài 3 : 2, quãng năm đúng của Pythagoras. Dao động của chúng gặp lại nhau sau mỗi 2 chu kỳ của dây dài và 3 chu kỳ của dây ngắn.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Cao độ = logarit của tần số</span><span class="arr">→</span>
+    <span class="box">Hoà hợp = tỉ số đơn giản</span><span class="arr">→</span>
+    <span class="box">Âm sắc = chuỗi Fourier</span><span class="arr">→</span>
+    <span class="box">(3/2)¹² ≠ 2⁷: không thang âm nào hoàn hảo</span><span class="arr">→</span>
+    <span class="box">12 nốt từ liên phân số</span><span class="arr">→</span>
+    <span class="box">ℤ₁₂ và nhịp Euclid</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-f">tần số f</span> ·
+<span class="sym sym-r">tỉ số r</span> ·
+<span class="sym sym-n">bậc hoạ âm n</span> ·
+<span class="sym sym-c">cent</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔊</div><div>
+<b>Bài này có tiếng.</b> Các nút "Nghe" phát âm thanh tạo ngay trong trình duyệt. Hãy vặn nhỏ loa trước, rồi tăng dần. Trên điện thoại, nhớ tắt chế độ im lặng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Âm thanh, tần số và quãng tám</h2>
+
+<p>Âm thanh là dao động của áp suất không khí. Một âm đơn thuần nhất là dao động hình sin, $p(t)=\sin(2\pi\cf t)$, và <b>tần số</b> $\cf$ (số dao động mỗi giây, đơn vị Hz) là thứ tai ta cảm nhận như <b>cao độ</b>: tần số càng lớn, nốt càng cao. Tai người nghe được khoảng từ 20 Hz đến 20 000 Hz, dù giới hạn trên giảm dần theo tuổi. Nốt La chuẩn mà các dàn nhạc dùng để lên dây là A4 = 440 Hz.</p>
+
+<p>Điều đáng chú ý là tai không cảm nhận tần số theo phép cộng mà theo phép <b>nhân</b>. Từ 110 Hz lên 220 Hz nghe như "một bước" bằng đúng từ 440 Hz lên 880 Hz, dù khoảng cách thứ nhất là 110 Hz còn khoảng thứ hai là 440 Hz. Mỗi lần tần số nhân đôi, ta đi lên một <b>quãng tám</b>, và hai nốt cách nhau một quãng tám nghe giống nhau đến mức mọi nền âm nhạc trên thế giới đều gọi chúng cùng một tên. Cao độ vì thế là <b>logarit</b> của tần số. Đơn vị đo khoảng cách giữa hai nốt là <b>cent</b>: một quãng tám chia thành 1200 cent, và</p>
+<div class="eq"><span class="tag">khoảng cách tính bằng cent</span>
+$$\text{khoảng cách}=1200\,\log_2\frac{\cf_2}{\cf_1}\ \text{cent}.$$
+</div>
+<p>Tai người tập luyện phân biệt được chênh lệch khoảng 5–10 cent. Trên đàn piano, mỗi phím cách phím bên cạnh đúng 100 cent, nên nốt thứ $k$ tính từ A4 có tần số $440\cdot2^{k/12}$ Hz.</p>
+
+<div class="widget" id="w-tone">
+  <div class="widget-head"><span class="widget-title">Từ tần số đến phím đàn</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo thanh trượt để đổi tần số (thang logarit), hoặc bấm thẳng vào một phím đàn. Mỗi quãng tám trên bàn phím có cùng độ rộng, dù tần số đã nhân đôi.</p>
+  <canvas id="tone-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">tần số <input type="range" id="w1-f" min="5.78136" max="10.78136" step="0.001" value="8.78136"><output id="w1-f-out"></output></label>
+    <button class="btn" id="w1-play">Nghe</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Pythagoras và những tỉ số đơn giản</h2>
+
+<p>Theo truyền thuyết, Pythagoras đi ngang một lò rèn và nghe tiếng búa gõ lúc hoà hợp, lúc chói tai. Câu chuyện về búa thật ra sai về vật lý, nhưng phát hiện mà trường phái Pythagoras ghi lại trên dây đàn thì đúng: chia đôi dây được quãng tám, lấy $2/3$ dây được một quãng nghe rất "êm" gọi là <b>quãng năm đúng</b>, lấy $3/4$ dây được <b>quãng bốn đúng</b>. Tần số của dây tỉ lệ nghịch với chiều dài (định luật Mersenne, 1636: $\cf=\tfrac1{2L}\sqrt{T/\mu}$), nên các quãng nghe hoà hợp ứng với những <b>tỉ số tần số đơn giản</b>:</p>
+<div class="eq"><span class="tag">các quãng thuần</span>
+$$\text{quãng tám } \cr=\tfrac21,\quad\text{quãng năm } \cr=\tfrac32,\quad\text{quãng bốn } \cr=\tfrac43,\quad\text{quãng ba trưởng } \cr=\tfrac54,\quad\text{quãng ba thứ } \cr=\tfrac65.$$
+</div>
+<p>Đây có lẽ là định luật toán học đầu tiên về thế giới tự nhiên được con người phát hiện: một điều cảm nhận được bằng tai lại khớp với một tỉ số giữa các số nguyên nhỏ. Vì sao tỉ số đơn giản nghe êm? Với $\cr=3/2$, hai dao động gặp lại nhau sau mỗi 2 chu kỳ của nốt thấp, nên tổng của chúng là một mẫu ngắn lặp lại đều đặn. Với tỉ số phức tạp, mẫu lặp lại rất dài, hoặc không bao giờ lặp.</p>
+
+<p>Còn nếu hai nốt gần như trùng nhau thì sao? Công thức cộng lượng giác cho ngay câu trả lời:</p>
+<div class="eq"><span class="tag">phách</span>
+$$\sin(2\pi\cf_1t)+\sin(2\pi\cf_2t)=2\cos\!\Big(2\pi\,\frac{\cf_1-\cf_2}{2}\,t\Big)\,\sin\!\Big(2\pi\,\frac{\cf_1+\cf_2}{2}\,t\Big).$$
+</div>
+<p>Ta nghe một nốt ở tần số trung bình, nhưng âm lượng phập phồng $|\cf_1-\cf_2|$ lần mỗi giây. Đó là <b>tiếng phách</b>. Người lên dây đàn dùng chính nó: vặn dây cho tới khi tiếng phách chậm dần rồi biến mất. Khi phách nhanh khoảng 20–30 lần mỗi giây, tai không còn nghe ra từng nhịp mà nghe thành cảm giác "ráp", "chói". Plomp và Levelt (1965) đo được rằng cảm giác chói lớn nhất khi hai âm cách nhau khoảng một phần tư "dải tới hạn" của tai.</p>
+
+<div class="widget" id="w-ratio">
+  <div class="widget-head"><span class="widget-title">Hai nốt, một tỉ số</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Chọn một quãng. Hai đường trên là hai dao động, đường dưới là tổng của chúng. Kéo "lệch" để nốt trên lệch khỏi tỉ số đúng vài cent: tổng không còn lặp lại đều đặn, và với quãng đồng âm (1 : 1) bạn sẽ nghe rõ tiếng phách.</p>
+  <canvas id="ratio-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn" data-r="1/1">1 : 1</button>
+    <button class="btn" data-r="2/1">2 : 1</button>
+    <button class="btn on" data-r="3/2">3 : 2</button>
+    <button class="btn" data-r="4/3">4 : 3</button>
+    <button class="btn" data-r="5/4">5 : 4</button>
+    <button class="btn" data-r="6/5">6 : 5</button>
+    <button class="btn" data-r="45/32">45 : 32</button>
+    <label class="lab" style="--c:var(--c3)">lệch <input type="range" id="w2-d" min="-50" max="50" step="1" value="0"><output id="w2-d-out"></output></label>
+    <button class="btn" id="w2-play">Nghe</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Âm sắc, hoạ âm và chuỗi Fourier</h2>
+
+<p>Một dây đàn thật không chỉ dao động ở tần số $\cf$. Dây cố định hai đầu có thể dao động thành 1, 2, 3, … múi, ứng với các tần số $\cf,2\cf,3\cf,\dots$, và trong thực tế nó dao động theo tất cả các kiểu đó cùng lúc. Các thành phần $\cn\cf$ gọi là <b>hoạ âm</b> (hay bồi âm). Âm thanh ta nghe là tổng</p>
+<div class="eq"><span class="tag">chuỗi Fourier</span>
+$$p(t)=\sum_{\cn=1}^{\infty}a_{\cn}\sin(2\pi\,\cn\cf\,t+\varphi_{\cn}),$$
+</div>
+<p>đúng là một chuỗi Fourier. Cao độ được quyết định bởi $\cf$, còn <b>âm sắc</b>, thứ phân biệt violin với clarinet, nằm ở dãy biên độ $a_1,a_2,a_3,\dots$. Dây đàn vĩ cầm bị vĩ kéo cho gần đúng sóng răng cưa, có đủ mọi hoạ âm với $a_{\cn}\approx1/\cn$. Ống kèn clarinet hở một đầu nên trội hẳn các hoạ âm bậc lẻ, gần với sóng vuông. Năm 1843, Georg Ohm phát biểu rằng tai làm đúng một phép phân tích Fourier: ốc tai tách âm thanh thành các tần số thành phần, mỗi vùng của màng đáy rung theo một tần số.</p>
+
+<p>Dãy hoạ âm còn giải thích luôn các quãng hoà hợp ở mục trước. Hoạ âm thứ 2 và 1 cách nhau một quãng tám, thứ 3 và 2 một quãng năm, thứ 4 và 3 một quãng bốn, thứ 5 và 4 một quãng ba trưởng. Hai nốt cách nhau tỉ số đơn giản có nhiều hoạ âm trùng nhau, nên ít cặp hoạ âm nào đứng sát nhau để tạo phách chói tai. Đó là lời giải thích của Hermann von Helmholtz năm 1863 cho câu hỏi của Pythagoras.</p>
+
+<p>Một hiện tượng lạ: nếu xoá hẳn hoạ âm thứ nhất, tai vẫn nghe ra cao độ $\cf$. Gọi là <b>âm cơ bản bị mất</b>. Bộ não suy ra $\cf$ từ khoảng cách đều giữa các hoạ âm còn lại. Nhờ vậy, chiếc loa điện thoại bé xíu không phát được tần số dưới vài trăm Hz mà ta vẫn nghe ra giọng trầm của người nói.</p>
+
+<div class="widget" id="w-harm">
+  <div class="widget-head"><span class="widget-title">Tự pha âm sắc</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo đầu mỗi cột lên xuống để đặt biên độ của hoạ âm thứ $\cn$. Đường cong bên trên là dạng sóng thu được. Thử xoá cột đầu tiên rồi bấm Nghe: cao độ không đổi.</p>
+  <canvas id="harm-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-h="sine">Sin thuần</button>
+    <button class="btn on" data-h="saw">Răng cưa (violin)</button>
+    <button class="btn" data-h="square">Vuông (clarinet)</button>
+    <button class="btn" data-h="missing">Mất âm cơ bản</button>
+    <button class="btn" id="w3-play">Nghe</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Vòng quãng năm và dấu phẩy Pythagoras</h2>
+
+<p>Pythagoras dựng cả một thang âm chỉ từ quãng năm $3/2$: bắt đầu từ một nốt, đi lên quãng năm, rồi lại quãng năm, và hạ xuống quãng tám mỗi khi đi quá cao. Mười hai bước như vậy cho ra đúng 12 nốt của thang âm phương Tây (Đô, Son, Rê, La, Mi, Si, Fa♯, …). Sau 12 bước, ta đã đi lên khoảng 7 quãng tám, và lẽ ra phải về đúng nốt xuất phát. Nhưng</p>
+<div class="eq"><span class="tag">dấu phẩy Pythagoras</span>
+$$\Big(\frac32\Big)^{12}=\frac{531\,441}{4\,096}\approx129{,}75\ \ne\ 2^7=128,\qquad\frac{3^{12}}{2^{19}}\approx1{,}01364\ \approx\ 23{,}46\text{ cent}.$$
+</div>
+<p>Vòng tròn không khép kín. Thật ra nó không thể khép kín bao giờ: $3^a=2^b$ với $a,b$ nguyên dương là vô lý, vì vế trái lẻ còn vế phải chẵn. Tương đương, $\log_2 3$ là số vô tỉ. Chênh lệch $23{,}46$ cent gọi là <b>dấu phẩy Pythagoras</b>, nhỏ hơn một phần tư phím đàn nhưng nghe rõ. Thang Pythagoras còn một tật khác: quãng ba trưởng của nó là $81/64$ (407,8 cent), lệch 21,5 cent so với quãng ba thuần $5/4$ (386,3 cent), nên các hợp âm ba nghe khá chói. Cả lịch sử của các hệ thống lên dây, từ thuần, trung bình (meantone), "bình quân tốt" thời Bach cho tới bình quân 12, là lịch sử của việc giấu dấu phẩy này vào đâu.</p>
+
+<div class="widget" id="w-fifths">
+  <div class="widget-head"><span class="widget-title">Mười hai quãng năm không khép thành vòng</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Góc của mỗi điểm là cao độ trong quãng tám (một vòng = 1200 cent), bán kính tăng dần sau mỗi quãng năm. Bước thứ 12 rơi lệch khỏi điểm xuất phát đúng 23,46 cent. Bấm "Lên một quãng năm" để đi từng bước và nghe từng nốt.</p>
+  <canvas id="fifths-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w4-step">Lên một quãng năm</button>
+    <button class="btn" id="w4-reset">Đặt lại</button>
+    <button class="btn" id="w4-cmp">Nghe nốt đầu và nốt thứ 13</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Vì sao 12 nốt? Bình quân và liên phân số</h2>
+
+<p>Giải pháp hiện đại là <b>bình quân 12</b>: chia quãng tám thành 12 bước bằng nhau, mỗi bước là tỉ số $2^{1/12}\approx1{,}05946$. Chu Tái Dục (朱載堉) ở Trung Hoa công bố cách tính chính xác năm 1584, Simon Stevin ở Hà Lan làm điều tương tự khoảng năm 1605. Mọi quãng giờ đều hơi sai, nhưng sai đều, nên ta chuyển giọng sang bất kỳ nốt nào cũng được. Quãng năm bình quân là 700 cent, chỉ hụt $1{,}96$ cent so với $3/2$; quãng ba trưởng là 400 cent, thừa $13{,}7$ cent so với $5/4$.</p>
+
+<p>Nhưng vì sao lại là 12? Ta cần một số $N$ sao cho $N$ bước đều có một bước gần đúng quãng năm, tức là cần một phân số $k/N$ thật gần với $\log_2(3/2)\approx0{,}58496$. Công cụ tìm các xấp xỉ hữu tỉ tốt nhất chính là <b>liên phân số</b>:</p>
+<div class="eq"><span class="tag">liên phân số</span>
+$$\log_2\frac32=0{,}58496\ldots=\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{2+\cfrac{1}{2+\cfrac{1}{3+\cdots}}}}}\qquad\Longrightarrow\qquad\frac12,\ \frac35,\ \frac7{12},\ \frac{24}{41},\ \frac{31}{53},\ \dots$$
+</div>
+<p>Các phân số rút ra lần lượt là những xấp xỉ tốt nhất với mẫu số không lớn hơn. Mẫu 5 cho thang ngũ cung, nền của nhiều dòng nhạc dân gian, trong đó có nhiều điệu dân ca Việt Nam. Mẫu 12 cho bàn phím piano. Mẫu 53 cho một quãng năm sai chưa tới 0,1 cent, và được nhắc tới trong lý thuyết âm nhạc Trung Hoa cổ (Kinh Phòng, thế kỷ 1 TCN) lẫn nhạc Thổ Nhĩ Kỳ. Mười hai thắng thế vì cân bằng giữa độ chính xác và số phím mà bàn tay người chơi nổi.</p>
+
+<div class="widget" id="w-tet">
+  <div class="widget-head"><span class="widget-title">Chia quãng tám thành N phần</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Vòng tròn là một quãng tám chia $N$ phần đều. Các vạch màu là quãng thuần (quãng năm $3/2$, quãng ba trưởng $5/4$, quãng ba thứ $6/5$); chấm là bước gần nhất của thang $N$ phần, cột bên dưới là sai số tính bằng cent. Nghe hợp âm trưởng thuần và hợp âm trưởng trong thang $N$ phần để so.</p>
+  <canvas id="tet-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" data-n="5">5</button>
+    <button class="btn" data-n="7">7</button>
+    <button class="btn on" data-n="12">12</button>
+    <button class="btn" data-n="19">19</button>
+    <button class="btn" data-n="31">31</button>
+    <button class="btn" data-n="53">53</button>
+    <button class="btn" id="w5-just">Nghe hợp âm thuần</button>
+    <button class="btn" id="w5-tet">Nghe hợp âm N phần</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Đồng hồ 12 cung: chuyển giọng và đảo</h2>
+
+<p>Vì các nốt cách nhau một quãng tám được coi là một, ta có thể đánh số 12 nốt là $0,1,\dots,11$ (Đô = 0, Đô♯ = 1, …, Si = 11) và làm tính theo modulo 12, giống như trên mặt đồng hồ. Âm nhạc lúc đó trở thành số học trong $\mathbb Z_{12}$, đúng cái nhóm đã gặp ở bài <a href="../isomorphism/index.html">Đẳng cấu</a> và bài <a href="../fengshui/index.html">Phong thuỷ</a>.</p>
+<ul>
+<li><b>Chuyển giọng</b> lên $k$ nửa cung là phép tịnh tiến $T_k(x)=x+k\pmod{12}$, tức là xoay đồng hồ.</li>
+<li><b>Đảo</b> là phép phản xạ $I(x)=-x\pmod{12}$: quãng đi lên thành quãng đi xuống.</li>
+</ul>
+<p>Hợp âm Đô trưởng là $\{0,4,7\}$: chồng quãng ba trưởng (4 nửa cung) rồi quãng ba thứ (3 nửa cung). Đảo nó được $\{0,8,5\}=\{5,8,0\}$, tức Fa thứ: quãng ba thứ ở dưới, ba trưởng ở trên. Vậy hợp âm thứ chính là "ảnh qua gương" của hợp âm trưởng. 12 phép tịnh tiến và 12 phép đảo hợp lại thành <b>nhóm nhị diện</b> $D_{12}$ gồm 24 phần tử, và nó tác động lên 24 hợp âm trưởng và thứ một cách hoàn hảo: từ một hợp âm đi được tới mọi hợp âm khác bằng đúng một phép duy nhất. Các nhà soạn nhạc đã dùng những đối xứng này từ lâu trước khi có lý thuyết nhóm: Bach viết một "canon con cua" trong <em>Musical Offering</em> (1747), trong đó một bè chơi giai điệu từ đầu tới cuối còn bè kia chơi chính giai điệu đó từ cuối về đầu.</p>
+
+<div class="widget" id="w-clock">
+  <div class="widget-head"><span class="widget-title">Hợp âm trên đồng hồ ℤ₁₂</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Bấm vào các nốt trên đồng hồ để bật tắt. Dùng các nút để chuyển giọng (xoay) hoặc đảo (lật qua trục Đô–Fa♯), rồi nghe. Hình dạng của hợp âm, tức các khoảng cách 4–3–5, không đổi khi xoay, và bị lật ngược khi đảo.</p>
+  <canvas id="clock-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w6-dn">T₋₁ (xuống nửa cung)</button>
+    <button class="btn" id="w6-up">T₊₁ (lên nửa cung)</button>
+    <button class="btn" id="w6-inv">Đảo I</button>
+    <button class="btn" id="w6-play">Nghe</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Nhịp điệu Euclid</h2>
+
+<p>Toán học không chỉ có trong cao độ mà còn trong nhịp. Bài toán: rải $k$ tiếng gõ vào $n$ phách sao cho <b>đều nhất có thể</b>. Nếu $k$ chia hết $n$ thì dễ. Nếu không, chẳng hạn 3 tiếng trong 8 phách, câu trả lời là <code>x . . x . . x .</code>: khoảng cách 3–3–2. Năm 2005, nhà khoa học máy tính Godfried Toussaint nhận ra rằng thuật toán sinh ra những mẫu này, vốn được Eric Bjorklund dùng để điều khiển các xung trong máy gia tốc hạt, chính là <b>thuật toán Euclid</b> tìm ước chung lớn nhất, và rằng các mẫu đó xuất hiện khắp nơi trong âm nhạc truyền thống:</p>
+<ul>
+<li>$E(3,8)$ = <code>x..x..x.</code>: nhịp <em>tresillo</em> của Cuba, nền của rất nhiều điệu nhạc Mỹ Latin và nhạc pop.</li>
+<li>$E(5,8)$ = <code>x.xx.xx.</code>: nhịp <em>cinquillo</em> của Cuba.</li>
+<li>$E(7,12)$: mẫu tiếng chuông phổ biến trong âm nhạc Tây Phi.</li>
+</ul>
+<p>Một cách khác cho ra cùng mẫu (có thể xoay đi vài phách): phách thứ $i$ có tiếng gõ khi $\lfloor ik/n\rfloor$ nhảy lên một đơn vị. Đó cũng là cách thuật toán Bresenham vẽ một đường thẳng có độ dốc $k/n$ trên lưới điểm ảnh: một nhịp đều nhất chính là một đường thẳng được làm tròn.</p>
+
+<div class="widget" id="w-euclid">
+  <div class="widget-head"><span class="widget-title">Nhịp Euclid trên vòng tròn</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Vòng tròn có $n$ phách, $k$ chấm đậm là tiếng gõ; đa giác nối chúng gần với đa giác đều nhất có thể. Bấm Nghe để phát vòng nhịp lặp lại (thêm tiếng phách nền nhẹ). Xoay để bắt đầu từ chỗ khác: cùng một "vòng cổ" cho ra những nhịp nghe khác nhau.</p>
+  <canvas id="euclid-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">k <input type="range" id="w7-k" min="1" max="16" step="1" value="3"><output id="w7-k-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w7-n" min="2" max="16" step="1" value="8"><output id="w7-n-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">xoay <input type="range" id="w7-r" min="0" max="15" step="1" value="0"><output id="w7-r-out"></output></label>
+    <button class="btn" id="w7-play">Nghe</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Lịch sử một ý tưởng</h2>
+
+<div class="timeline">
+  <div><b>Khoảng thế kỷ 6 TCN</b>: Trường phái Pythagoras gắn các quãng hoà hợp với tỉ số 2 : 1, 3 : 2, 4 : 3 trên dây đàn.</div>
+  <div><b>Thế kỷ 1 TCN</b>: Kinh Phòng (京房) ở Trung Hoa kéo dài chuỗi quãng năm tới 60 bước và nhận ra bước thứ 53 gần như khép vòng.</div>
+  <div><b>1584</b>: Chu Tái Dục công bố cách tính chính xác thang bình quân 12; Simon Stevin làm điều tương tự ở châu Âu khoảng năm 1605.</div>
+  <div><b>1636</b>: Marin Mersenne, trong <em>Harmonie universelle</em>, phát biểu các định luật về tần số dây đàn.</div>
+  <div><b>1722</b>: Bach viết tập I của <em>Das Wohltemperierte Klavier</em>, 24 bản cho 24 giọng trưởng và thứ, trên một hệ "bình quân tốt".</div>
+  <div><b>1739</b>: Leonhard Euler, trong <em>Tentamen novae theoriae musicae</em>, đưa ra một thước đo độ hoà hợp và vẽ lưới nốt sau này gọi là <em>Tonnetz</em>.</div>
+  <div><b>1807–1822</b>: Joseph Fourier phát triển lý thuyết chuỗi lượng giác, nền cho phân tích âm sắc.</div>
+  <div><b>1843</b>: Georg Ohm phát biểu định luật âm học: tai phân tích âm thanh thành các thành phần sin.</div>
+  <div><b>1863</b>: Hermann von Helmholtz xuất bản <em>Die Lehre von den Tonempfindungen</em>, giải thích hoà hợp bằng sự trùng khớp của hoạ âm.</div>
+  <div><b>1939</b>: Một hội nghị quốc tế ở London chọn A4 = 440 Hz làm cao độ chuẩn.</div>
+  <div><b>1965</b>: Reinier Plomp và Willem Levelt đo đường cong cảm giác chói theo khoảng cách hai âm.</div>
+  <div><b>2005</b>: Godfried Toussaint chỉ ra thuật toán Euclid sinh ra nhiều nhịp điệu truyền thống.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>
+
+<details><summary>Nốt Đô giữa (C4) cách A4 = 440 Hz 9 nửa cung về phía dưới. Tần số của nó là bao nhiêu?</summary>
+<p>$440\cdot2^{-9/12}\approx261{,}6$ Hz.</p></details>
+
+<details><summary>Hai dây đàn lên ở 440 Hz và 443 Hz. Bạn nghe gì?</summary>
+<p>Một nốt khoảng 441,5 Hz với âm lượng phập phồng 3 lần mỗi giây. Độ lệch là $1200\log_2(443/440)\approx11{,}8$ cent.</p></details>
+
+<details><summary>Vì sao không thể có một thang âm mà mọi quãng năm đều đúng $3/2$ và mọi quãng tám đều đúng $2$, với hữu hạn nốt?</summary>
+<p>Nếu đi $a$ quãng năm về đúng nốt cũ sau $b$ quãng tám thì $(3/2)^a=2^b$, tức $3^a=2^{a+b}$. Vế trái lẻ, vế phải chẵn, vô lý. Nói cách khác, $\log_2 3$ là số vô tỉ.</p></details>
+
+<details><summary>Hợp âm La thứ là $\{9,0,4\}$. Đảo nó qua phép $I(x)=-x$ được hợp âm gì?</summary>
+<p>$\{-9,0,-4\}=\{3,0,8\}=\{8,0,3\}$: La♭ – Đô – Mi♭, tức hợp âm La♭ trưởng.</p></details>
+
+<details><summary>Nhịp $E(4,12)$ và $E(3,12)$ có gì đặc biệt so với $E(5,12)$?</summary>
+<p>4 và 3 đều chia hết 12, nên các tiếng gõ cách đều tuyệt đối: đa giác là hình vuông và tam giác đều. Với $E(5,12)$ thì không chia đều được, khoảng cách phải là hỗn hợp 2 và 3 phách (3–2–3–2–2), và đó là lúc thuật toán Euclid vào cuộc.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Cao độ là logarit của tần số: quãng tám là nhân đôi, một quãng tám có 1200 cent, phím piano thứ $k$ có tần số $440\cdot2^{k/12}$.</li>
+<li>Các quãng hoà hợp ứng với tỉ số nhỏ $2/1,3/2,4/3,5/4$. Hai tần số gần nhau tạo phách với tần số $|\cf_1-\cf_2|$.</li>
+<li>Âm sắc là dãy hệ số của chuỗi Fourier. Hoạ âm $\cn\cf$ vừa tạo âm sắc vừa giải thích vì sao tỉ số đơn giản nghe êm.</li>
+<li>$(3/2)^{12}\neq2^7$: dấu phẩy Pythagoras 23,46 cent. Không thang âm hữu hạn nào khép kín được, vì $\log_23$ vô tỉ.</li>
+<li>12 đến từ liên phân số của $\log_2(3/2)$; nốt nhạc sống trong $\mathbb Z_{12}$ với nhóm đối xứng $D_{12}$; nhịp đều nhất đến từ thuật toán Euclid.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../statistics/index.html"><small>← Bài trước</small>Thống kê</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>D. J. Benson, <em>Music: A Mathematical Offering</em>, Cambridge University Press, 2006. (Mục 1–6.)</li>
+<li>G. Loy, <em>Musimathics: The Mathematical Foundations of Music</em>, Vol. 1, MIT Press, 2006. (Mục 1–5.)</li>
+<li>J. Fauvel, R. Flood, R. Wilson (eds.), <em>Music and Mathematics: From Pythagoras to Fractals</em>, Oxford University Press, 2003. (Mục 2, 4, 8.)</li>
+<li>H. von Helmholtz, <em>Die Lehre von den Tonempfindungen als physiologische Grundlage für die Theorie der Musik</em>, Vieweg, Braunschweig, 1863. (Mục 3.)</li>
+<li>R. Plomp, W. J. M. Levelt, “Tonal consonance and critical bandwidth”, <em>Journal of the Acoustical Society of America</em> 38 (1965), 548–560. (Mục 2.)</li>
+<li>D. Tymoczko, <em>A Geometry of Music</em>, Oxford University Press, 2011. (Mục 6.)</li>
+<li>G. T. Toussaint, “The Euclidean algorithm generates traditional musical rhythms”, <em>Proceedings of BRIDGES: Mathematical Connections in Art, Music and Science</em>, 2005, 47–56. (Mục 7.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài (dấu phẩy Pythagoras, sai số của các thang N phần, liên phân số) được tính lại bằng máy tính. Âm thanh trong các mô phỏng được tạo trực tiếp trong trình duyệt bằng Web Audio.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

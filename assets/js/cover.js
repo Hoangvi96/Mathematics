@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -472,6 +472,31 @@
         text(ctx, "w(θ) ≡ a", tx, h / 2 - (wide ? 26 : 14), P.ink, { size: sz, weight: 700, font: serif });
         text(ctx, "chu vi = πa", tx, h / 2 + (wide ? 14 : 10), P.c1, { size: wide ? 19 : 13, weight: 700, font: serif });
         text(ctx, "khoét được 98,77% hình vuông", tx, h / 2 + (wide ? 44 : 30), P.muted, { size: wide ? 14 : 11 });
+      }
+    },
+  };
+
+  /* ---------- Âm nhạc: hai dây đàn 3 : 2 và đường Lissajous ---------- */
+  SCENES.music = {
+    still: 1.43,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, x0 = 20, L = wide ? w * 0.34 : w * 0.56, A = h * 0.13, w0 = 2.2;
+      const str = (y, len, f, col, lab) => {
+        ctx.strokeStyle = P.faint || "#d8d2c4"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + len, y); ctx.stroke();
+        ctx.beginPath(); for (let i = 0; i <= 80; i++) { const u = i / 80, yy = y - A * Math.sin(Math.PI * u) * Math.cos(w0 * f * t) - A * 0.28 * Math.sin(2 * Math.PI * u) * Math.cos(2 * w0 * f * t + 1);
+          i ? ctx.lineTo(x0 + len * u, yy) : ctx.moveTo(x0 + len * u, yy); } ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.stroke();
+        for (const x of [x0, x0 + len]) { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fillStyle = P.ink; ctx.fill(); }
+        text(ctx, lab, x0 + len + 10, y + 5, col, { size: 14, weight: 700, font: serif }); };
+      str(h * 0.32, L, 2, P.c1, "L"); str(h * 0.7, L * 2 / 3, 3, P.c2, "⅔ L");
+      // đường Lissajous của hai dao động 2 : 3
+      const cx = wide ? w * 0.53 : w * 0.84, cy = h / 2, R = Math.min(h * 0.36, wide ? w * 0.09 : w * 0.12), ph = t * 0.35;
+      ctx.beginPath(); for (let i = 0; i <= 240; i++) { const s = i / 240 * Math.PI * 2; const x = cx + R * Math.sin(2 * s), y = cy - R * Math.sin(3 * s + ph); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = P.c4; ctx.lineWidth = 1.8; ctx.stroke();
+      if (wide) {
+        const x1 = w * 0.66;
+        text(ctx, "Nghe được những con số", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
+        text(ctx, "3 : 2   ·   (3/2)¹² ≈ 2⁷", x1, h * 0.36 + 38, P.c2, { size: 20, weight: 700, font: serif });
+        text(ctx, "Pythagoras, Fourier, Euclid", x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       }
     },
   };

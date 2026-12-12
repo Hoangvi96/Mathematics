@@ -25,7 +25,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -49,6 +49,8 @@
       "z ↦ 1 − z", "k ≡ 11 − Y (mod 9)", "12 ≡ 2 (mod 10)"],
     reuleaux: ["L = πa", "S = (π − √3)a²/2", "h(θ) + h(θ+π) = a", "L = ∫₀^π w(θ) dθ", "ρ(θ) + ρ(θ+π) = a", "2√3 + π/6 − 3 ≈ 0,9877",
       "x = e cos 3t + R cos t", "(2/√3 − 1)a", "w(θ) ≡ a", "(π − √3)/2 ≈ 0,7048"],
+    music: ["f = 440 · 2^{k/12}", "3 : 2", "(3/2)¹² ≈ 2⁷", "1200 log₂(f₂/f₁)", "Σ aₙ sin(2π n f t)",
+      "|f₁ − f₂|", "7/12 ≈ log₂(3/2)", "ℤ₁₂", "x..x..x.", "2^{1/12}"],
     probability: ["P(A|B) = P(B|A)P(A)/P(B)", "P(|X−μ| ≥ kσ) ≤ 1/k²", "X̄ₙ → μ", "√n(X̄ₙ−μ)/σ → 𝒩(0,1)", "e^{−λ}λᵏ/k!",
       "Var(X̄ₙ) = σ²/n", "P(Ω) = 1", "E[X] = Σ x p(x)", "Pólya: 1, 1, 0,34", "φ(x) = e^{−x²/2}/√(2π)"],
     statistics: ["s² = Σ(xᵢ−x̄)²/(n−1)", "x̄ ± 1,96 σ/√n", "sup |Fₙ − F| → 0", "p < 0,05", "Var(θ̂) ≥ 1/(n I(θ))",

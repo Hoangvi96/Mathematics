@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Toán học, một miền thơ">
-<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê.">
+<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê, âm nhạc và toán học.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Toán học, một miền thơ">
 <meta name="twitter:card" content="summary_large_image">
 <title>Toán ứng dụng · giải thích trực quan</title>
-<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê.">
+<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê, âm nhạc và toán học.">
 <link rel="stylesheet" href="assets/css/mml.css">
 <style>
   main { padding-top: 56px; }
@@ -85,7 +85,7 @@
 
 <section class="group" data-g="g1">
   <h2 class="sec">Fourier và chất lưu</h2>
-  <p class="glead">Tách tín hiệu thành các tần số, rồi dùng ý đó để hiểu dòng chảy.</p>
+  <p class="glead">Tách tín hiệu thành các tần số, rồi dùng ý đó để hiểu dòng chảy và âm nhạc.</p>
   <div class="cards">
   <a class="card" data-g="g1" href="fourier-series/index.html">
     <div class="thumb" data-scene="fourier-series"><svg viewBox="0 0 120 84"><path d="M6 42 Q18 8 30 42 T54 42 T78 42 T102 42" fill="none" stroke="#2a78d6" stroke-width="2" opacity=".45"/>
@@ -108,6 +108,12 @@
     <div class="body"><div class="k">Cơ học chất lưu</div><h3>Phương trình Navier–Stokes</h3>
       <p>Định luật Newton cho mọi thứ biết chảy: trường vận tốc, từng số hạng của phương trình, số Reynolds, đường hầm gió và bể chất lưu tự khuấy.</p>
       <div class="tags"><span>9 mô phỏng</span><span>Lattice Boltzmann</span><span>Stable Fluids</span></div></div>
+  </a>
+  <a class="card" data-g="g1" href="music/index.html">
+    <div class="thumb" data-scene="music" data-vw="520"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round"><path d="M14 28H74" stroke="#b9b3a8" stroke-width="1"/><path d="M14.0 28.0 L15.5 27.3 L17.0 26.6 L18.5 25.9 L20.0 25.2 L21.5 24.6 L23.0 23.9 L24.5 23.3 L26.0 22.7 L27.5 22.2 L29.0 21.6 L30.5 21.2 L32.0 20.7 L33.5 20.3 L35.0 20.0 L36.5 19.7 L38.0 19.4 L39.5 19.2 L41.0 19.1 L42.5 19.0 L44.0 19.0 L45.5 19.0 L47.0 19.1 L48.5 19.2 L50.0 19.4 L51.5 19.7 L53.0 20.0 L54.5 20.3 L56.0 20.7 L57.5 21.2 L59.0 21.6 L60.5 22.2 L62.0 22.7 L63.5 23.3 L65.0 23.9 L66.5 24.6 L68.0 25.2 L69.5 25.9 L71.0 26.6 L72.5 27.3 L74.0 28.0" stroke="#2a78d6" stroke-width="2.2"/><circle cx="14" cy="28" r="2.4" fill="currentColor"/><circle cx="74" cy="28" r="2.4" fill="currentColor"/><path d="M14 58H54" stroke="#b9b3a8" stroke-width="1"/><path d="M14.0 58.0 L15.0 57.3 L16.0 56.6 L17.0 55.9 L18.0 55.2 L19.0 54.6 L20.0 53.9 L21.0 53.3 L22.0 52.7 L23.0 52.2 L24.0 51.6 L25.0 51.2 L26.0 50.7 L27.0 50.3 L28.0 50.0 L29.0 49.7 L30.0 49.4 L31.0 49.2 L32.0 49.1 L33.0 49.0 L34.0 49.0 L35.0 49.0 L36.0 49.1 L37.0 49.2 L38.0 49.4 L39.0 49.7 L40.0 50.0 L41.0 50.3 L42.0 50.7 L43.0 51.2 L44.0 51.6 L45.0 52.2 L46.0 52.7 L47.0 53.3 L48.0 53.9 L49.0 54.6 L50.0 55.2 L51.0 55.9 L52.0 56.6 L53.0 57.3 L54.0 58.0" stroke="#e0782b" stroke-width="2.2"/><circle cx="14" cy="58" r="2.4" fill="currentColor"/><circle cx="54" cy="58" r="2.4" fill="currentColor"/><path d="M94.0 35.8 L95.7 33.5 L97.3 31.5 L98.9 29.8 L100.5 28.3 L102.0 27.2 L103.4 26.4 L104.7 26.0 L105.9 26.1 L106.9 26.5 L107.9 27.3 L108.6 28.4 L109.2 29.9 L109.7 31.7 L109.9 33.7 L110.0 36.0 L109.9 38.4 L109.7 40.9 L109.2 43.4 L108.6 45.8 L107.9 48.2 L106.9 50.5 L105.9 52.5 L104.7 54.2 L103.4 55.7 L102.0 56.8 L100.5 57.6 L98.9 58.0 L97.3 57.9 L95.7 57.5 L94.0 56.7 L92.3 55.6 L90.7 54.1 L89.1 52.3 L87.5 50.3 L86.0 48.0 L84.6 45.6 L83.3 43.1 L82.1 40.6 L81.1 38.2 L80.1 35.8 L79.4 33.5 L78.8 31.5 L78.3 29.8 L78.1 28.3 L78.0 27.2 L78.1 26.4 L78.3 26.0 L78.8 26.1 L79.4 26.5 L80.1 27.3 L81.1 28.4 L82.1 29.9 L83.3 31.7 L84.6 33.7 L86.0 36.0 L87.5 38.4 L89.1 40.9 L90.7 43.4 L92.3 45.8 L94.0 48.2 L95.7 50.5 L97.3 52.5 L98.9 54.2 L100.5 55.7 L102.0 56.8 L103.4 57.6 L104.7 58.0 L105.9 57.9 L106.9 57.5 L107.9 56.7 L108.6 55.6 L109.2 54.1 L109.7 52.3 L109.9 50.3 L110.0 48.0 L109.9 45.6 L109.7 43.1 L109.2 40.6 L108.6 38.2 L107.9 35.8 L106.9 33.5 L105.9 31.5 L104.7 29.8 L103.4 28.3 L102.0 27.2 L100.5 26.4 L98.9 26.0 L97.3 26.1 L95.7 26.5 L94.0 27.3 L92.3 28.4 L90.7 29.9 L89.1 31.7 L87.5 33.7 L86.0 36.0 L84.6 38.4 L83.3 40.9 L82.1 43.4 L81.1 45.8 L80.1 48.2 L79.4 50.5 L78.8 52.5 L78.3 54.2 L78.1 55.7 L78.0 56.8 L78.1 57.6 L78.3 58.0 L78.8 57.9 L79.4 57.5 L80.1 56.7 L81.1 55.6 L82.1 54.1 L83.3 52.3 L84.6 50.3 L86.0 48.0 L87.5 45.6 L89.1 43.1 L90.7 40.6 L92.3 38.2 L94.0 35.8" stroke="#8b5cf6" stroke-width="1.6"/></g></svg></div>
+    <div class="body"><div class="k">Âm nhạc · Fourier</div><h3>Âm nhạc và Toán học</h3>
+      <p>Nghe được những con số: tần số và quãng tám, tỉ số của Pythagoras, tiếng phách, hoạ âm và chuỗi Fourier, dấu phẩy Pythagoras, vì sao có 12 nốt, đồng hồ ℤ₁₂ và nhịp điệu Euclid.</p>
+      <div class="tags"><span>7 mô phỏng có tiếng</span><span>liên phân số</span><span>nhịp Euclid</span></div></div>
   </a>
   </div>
 </section>
