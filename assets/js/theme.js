@@ -25,7 +25,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -49,6 +49,10 @@
       "z ↦ 1 − z", "k ≡ 11 − Y (mod 9)", "12 ≡ 2 (mod 10)"],
     reuleaux: ["L = πa", "S = (π − √3)a²/2", "h(θ) + h(θ+π) = a", "L = ∫₀^π w(θ) dθ", "ρ(θ) + ρ(θ+π) = a", "2√3 + π/6 − 3 ≈ 0,9877",
       "x = e cos 3t + R cos t", "(2/√3 − 1)a", "w(θ) ≡ a", "(π − √3)/2 ≈ 0,7048"],
+    "tidal-lock": ["ω = n", "a = (GM/d³)(2x, −y)", "F ∝ 1/d²", "a_tt ∝ 1/d³", "Γ ∝ k₂ G M² R⁵ / d⁶", "L = Iω + μ√(GMd)",
+      "n² d³ = GM", "t ∝ d⁶", "87,97 / 58,65 = 3/2", "ΔT ≈ 2 ms / thế kỷ"],
+    pid: ["u = Kₚ e + Kᵢ ∫e dt + K_d de/dt", "e = r − y", "ζ = K_d / 2√(m Kₚ)", "K_d Kₚ > m Kᵢ", "m y‴ + K_d y″ + Kₚ y′ + Kᵢ y = Kᵢ r",
+      "Kₚ = 0,6 Kᵤ", "Tᵤ = 2π/√3", "e∞ = br / (Kₚ + b)", "ω = √(Kₚ/m)", "s³ + K_d s² + Kₚ s + Kᵢ = 0"],
     ode: ["y′ = ky", "m x″ + c x′ + k x = 0", "r² + 2ζω₀ r + ω₀² = 0", "y′ + p y = q yⁿ", "y′ = q₀ + q₁y + q₂y²",
       "T = 2π √(m/k)", "z = y^{1−n}", "e^{(α+iβ)t}", "yₙ₊₁ = yₙ + h f", "v = vₜ tanh(gt/vₜ)"],
     home: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "i² = j² = k² = ijk = −1", "∇·u = 0", "∂u/∂t = κ ∂²u/∂x²",

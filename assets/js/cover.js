@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -472,6 +472,66 @@
         text(ctx, "w(θ) ≡ a", tx, h / 2 - (wide ? 26 : 14), P.ink, { size: sz, weight: 700, font: serif });
         text(ctx, "chu vi = πa", tx, h / 2 + (wide ? 14 : 10), P.c1, { size: wide ? 19 : 13, weight: 700, font: serif });
         text(ctx, "khoét được 98,77% hình vuông", tx, h / 2 + (wide ? 44 : 30), P.muted, { size: wide ? 14 : 11 });
+      }
+    },
+  };
+
+  /* ---------- Khoá thuỷ triều: Trái Đất quay nhanh, chỗ phồng đi trước Mặt Trăng ---------- */
+  SCENES["tidal-lock"] = {
+    still: 2.2,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const cx = wide ? w * 0.3 : w / 2, cy = h / 2, D = Math.min(wide ? w * 0.24 : w * 0.4, h * 0.4), R = D * 0.3;
+      const th = t * 0.35, sp = t * 2.2, lag = 0.38, ba = th + lag;
+      ctx.save(); ctx.setLineDash([4, 6]); ctx.strokeStyle = P.faint; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, D, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      // chỗ phồng
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-ba); ctx.beginPath(); ctx.ellipse(0, 0, R * 1.35, R * 0.92, 0, 0, Math.PI * 2);
+      ctx.fillStyle = P.c1; ctx.globalAlpha = 0.16; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = P.c1; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = P.ink; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + R * 0.72 * Math.cos(sp), cy - R * 0.72 * Math.sin(sp), 4, 0, Math.PI * 2); ctx.fillStyle = P.c1; ctx.fill();
+      const mx = cx + D * Math.cos(th), my = cy - D * Math.sin(th), mr = R * 0.36;
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = P.c4; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(mx, my); ctx.stroke(); ctx.restore();
+      ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fillStyle = P.faint; ctx.fill(); ctx.strokeStyle = P.muted; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx - mr * 0.55 * Math.cos(th), my + mr * 0.55 * Math.sin(th), mr * 0.28, 0, Math.PI * 2); ctx.fillStyle = P.red; ctx.fill();
+      // mô men hãm
+      const r = R * 1.7, a0 = ba + 0.5, a1 = a0 + 0.9;
+      ctx.beginPath(); ctx.arc(cx, cy, r, -a1, -a0); ctx.strokeStyle = P.c2; ctx.lineWidth = 2.6; ctx.stroke();
+      const ex = cx + r * Math.cos(a0), ey = cy - r * Math.sin(a0), tx = Math.sin(a0), ty = Math.cos(a0);
+      ctx.beginPath(); ctx.moveTo(ex + tx * 2, ey + ty * 2); ctx.lineTo(ex - tx * 9 + ty * 5, ey - ty * 9 - tx * 5); ctx.lineTo(ex - tx * 9 - ty * 5, ey - ty * 9 + tx * 5); ctx.closePath(); ctx.fillStyle = P.c2; ctx.fill();
+      if (wide) {
+        const x0 = w * 0.6;
+        text(ctx, "ω > n", x0, h * 0.3, P.c1, { size: 26, weight: 700, font: serif });
+        text(ctx, "L = Iω + μ√(GMd)", x0, h * 0.3 + 40, P.ink, { size: 20, weight: 700, font: serif });
+        text(ctx, "ngày dài ra · Mặt Trăng lùi xa 3,8 cm/năm", x0, h * 0.3 + 74, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- PID: ba drone cùng đổi độ cao, chỉ P / PD / PID ---------- */
+  SCENES.pid = {
+    still: 5.5,
+    init() { // mô phỏng sẵn 9 giây cho ba bộ điều khiển; đích đổi 1 m → 3 m lúc t = 1 s
+      const g = 9.81, run = (kp, ki, kd) => { let y = ki ? 1 : 1 - g / kp, v = 0, I = ki ? g / ki : 0; const o = [];
+        for (let i = 0; i <= 9000; i++) { const r = i < 1000 ? 1 : 3, e = r - y, u = kp * e + ki * I - kd * v; I += e * 0.001; v += (u - g - 0.15 * v) * 0.001; y += v * 0.001; if (i % 20 === 0) o.push(y); }
+        return o; };
+      return { tr: [run(20, 0, 0), run(20, 0, 6), run(20, 8, 6)] };
+    },
+    draw(ctx, w, h, t, P, st) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, tt = t % 9, k = Math.min(450, Math.floor(tt / 0.02)), r = tt < 1 ? 1 : 3;
+      const cols = [P.c1, P.c4, P.ink], names = ["P", "PD", "PID"];
+      const top = 34, gy = h - 22, s = (gy - top) / 5, sw = wide ? w * 0.42 : w, colW = sw / 3;
+      ctx.strokeStyle = P.faint; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(8, gy); ctx.lineTo(sw - 8, gy); ctx.stroke();
+      ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = P.c2; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(8, gy - r * s); ctx.lineTo(sw - 8, gy - r * s); ctx.stroke(); ctx.restore();
+      st.tr.forEach((tr, i) => { const cx = colW * (i + 0.5), y = gy - clamp(tr[k], 0, 5.4) * s, c = cols[i];
+        ctx.fillStyle = c; ctx.fillRect(cx - 22, y - 3, 44, 6); ctx.fillRect(cx - 7, y - 8, 14, 9);
+        ctx.strokeStyle = P.muted; ctx.lineWidth = 2.4; [-19, 19].forEach(sx => { ctx.beginPath(); ctx.moveTo(cx + sx - 10, y - 7); ctx.lineTo(cx + sx + 10, y - 7); ctx.stroke(); });
+        text(ctx, names[i], cx, top - 12, c, { size: 13, weight: 700, align: "center" }); });
+      if (wide) {
+        const x0 = sw + 30, x1 = w - 20, X = i => x0 + i / 450 * (x1 - x0), Y = v => gy - v * s;
+        ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x1, gy); ctx.moveTo(x0, top); ctx.lineTo(x0, gy); ctx.stroke();
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = P.c2; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x0, Y(1)); ctx.lineTo(X(50), Y(1)); ctx.lineTo(X(50), Y(3)); ctx.lineTo(x1, Y(3)); ctx.stroke(); ctx.restore();
+        st.tr.forEach((tr, i) => { ctx.beginPath(); for (let j = 0; j <= k; j++) { const x = X(j), y = Y(clamp(tr[j], 0, 5.4)); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } stroke(ctx, P, cols[i], i === 2 ? 2.6 : 2, i === 2); });
+        text(ctx, "u = Kp e + Ki ∫e dt + Kd de/dt", x0, top - 10, P.ink, { size: 16, weight: 700, font: serif });
       }
     },
   };

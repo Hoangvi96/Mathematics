@@ -17,6 +17,8 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Phương trình vi phân | [`ode/`](ode/index.html) |
 | Phong thuỷ và tử vi dưới góc nhìn đại số | [`fengshui/`](fengshui/index.html) |
 | Tam giác Reuleaux | [`reuleaux/`](reuleaux/index.html) |
+| Bộ điều khiển PID | [`pid/`](pid/index.html) |
+| Khoá thuỷ triều | [`tidal-lock/`](tidal-lock/index.html) |
 
 ## Cấu trúc
 

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="pid" data-page="pid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bộ điều khiển PID: hiện tại, quá khứ và tương lai của sai số">
+<meta property="og:description" content="Ba số hạng nhìn vào sai số ở hiện tại, quá khứ và tương lai, đủ để giữ tốc độ xe, độ cao drone và nhiệt độ lò. Sai số dư, tích phân tràn, điều kiện ổn định và cách chỉnh Ziegler–Nichols, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/pid/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/pid.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bộ điều khiển PID: hiện tại, quá khứ và tương lai của sai số">
+<meta name="twitter:card" content="summary_large_image">
+<title>Bộ điều khiển PID: hiện tại, quá khứ và tương lai của sai số</title>
+<meta name="description" content="Bộ điều khiển PID giải thích bằng mô phỏng: vòng phản hồi, điều khiển bật tắt, khâu tỉ lệ và sai số dư, khâu tích phân và hiện tượng tích phân tràn, khâu vi phân và giảm chấn, điều kiện ổn định Kd·Kp > m·Ki, phương pháp Ziegler–Nichols, cách viết PID thành code, lịch sử từ bộ điều tốc Watt tới Minorsky.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="pid.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="pid.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../ode/index.html">Bài liên quan: Phương trình vi phân →</a>
+  <h4>Bộ điều khiển PID</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Điều khiển · Phương trình vi phân</p>
+  <h1>Bộ điều khiển PID: hiện tại, quá khứ và tương lai của sai số</h1>
+  <p class="lead">Chiếc xe tự giữ 80 km/h khi lên dốc, chiếc drone đứng yên giữa trời gió, lò nướng giữ đúng 180 độ, tất cả đều chạy cùng một công thức chỉ có ba số hạng. Số hạng thứ nhất nhìn vào sai số lúc này, số hạng thứ hai cộng dồn sai số trong quá khứ, số hạng thứ ba đoán xem sai số sắp đi về đâu. Bài này đi qua từng số hạng, xem mỗi cái sửa được gì và gây ra rắc rối gì, rồi tìm điều kiện để cả hệ không mất ổn định.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="pid" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một chiếc drone được lệnh đổi độ cao. Chỉ có khâu P thì nó dao động mãi và lơ lửng thấp hơn đích; thêm D thì hết dao động; thêm I thì về đúng đích.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Phản hồi: đo sai số e = r − y</span><span class="arr">→</span>
+    <span class="box">P: đẩy theo sai số hiện tại</span><span class="arr">→</span>
+    <span class="box">I: cộng dồn quá khứ, xoá sai số dư</span><span class="arr">→</span>
+    <span class="box">D: nhìn xu hướng, giảm dao động</span><span class="arr">→</span>
+    <span class="box">Ổn định khi K<sub>d</sub>K<sub>p</sub> &gt; mK<sub>i</sub></span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-e">sai số e</span> ·
+<span class="sym sym-p">khâu tỉ lệ P</span> ·
+<span class="sym sym-i">khâu tích phân I</span> ·
+<span class="sym sym-d">khâu vi phân D</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> đạo hàm và tích phân ở mức phổ thông, định luật hai Newton $F=ma$. Mục 5 và 6 dùng phương trình dao động $m\,y''+c\,y'+k\,y=0$; bài <a href="../ode/index.html">Phương trình vi phân</a> giải thích kỹ phương trình này.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Vòng phản hồi</h2>
+
+<p>Muốn xe chạy 80 km/h, cách ngây thơ nhất là tra bảng: ở 80 km/h trên đường phẳng thì cần đạp ga chừng này. Cách đó gọi là <b>điều khiển vòng hở</b>, và nó hỏng ngay khi có gì đó khác bảng: lên dốc, xe chở nặng, gió ngược. Người lái xe không làm vậy. Họ nhìn đồng hồ tốc độ, thấy chậm thì nhấn thêm ga, thấy nhanh thì nhả ra. Đó là <b>điều khiển vòng kín</b>, hay <b>phản hồi</b>: đo kết quả, so với mong muốn, rồi sửa.</p>
+
+<p>Ta đặt tên cho các đại lượng. $r$ là giá trị mong muốn (setpoint), $y$ là giá trị đo được, $u$ là tín hiệu điều khiển ta được phép chỉnh (lực kéo, lực đẩy cánh quạt, công suất lò). Hiệu giữa mong muốn và thực tế là <b>sai số</b>:</p>
+<div class="eq"><span class="tag">sai số</span>
+$$\ce(t)=r(t)-y(t).$$
+</div>
+
+<figure class="loop" aria-label="Sơ đồ vòng phản hồi">
+<svg viewBox="0 0 640 170" role="img">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M14 60H96" marker-end="url(#ar)"/>
+    <circle cx="112" cy="60" r="15"/>
+    <path d="M127 60H196" marker-end="url(#ar)" class="ln-e"/>
+    <rect x="200" y="32" width="150" height="56" rx="8"/>
+    <path d="M350 60H416" marker-end="url(#ar)"/>
+    <rect x="420" y="32" width="120" height="56" rx="8"/>
+    <path d="M540 60H626" marker-end="url(#ar)"/>
+    <path d="M590 60V140H112V77" marker-end="url(#ar)"/>
+  </g>
+  <g fill="currentColor" font-size="15" text-anchor="middle">
+    <text x="50" y="50" font-style="italic">r</text>
+    <text x="104" y="52" font-size="13">+</text><text x="100" y="82" font-size="15">−</text>
+    <text x="162" y="50" font-style="italic" class="tx-e">e</text>
+    <text x="275" y="57" font-size="14" font-weight="700">Bộ điều khiển</text>
+    <text x="275" y="76" font-size="12">P + I + D</text>
+    <text x="383" y="50" font-style="italic">u</text>
+    <text x="480" y="57" font-size="14" font-weight="700">Đối tượng</text>
+    <text x="480" y="76" font-size="12">xe, drone, lò…</text>
+    <text x="608" y="50" font-style="italic">y</text>
+    <text x="350" y="160" font-size="12">cảm biến đo y rồi đưa ngược về</text>
+  </g>
+</svg>
+</figure>
+
+<p>Toàn bộ bài toán thiết kế là chọn một quy tắc biến $\ce$ thành $u$. Quy tắc PID nổi tiếng là</p>
+<div class="eq"><span class="tag">PID</span>
+$$u(t)=\Kp\,\ce(t)+\Ki\int_0^t\ce(\tau)\,d\tau+\Kd\,\frac{d\ce}{dt}.$$
+</div>
+<p>Ba hệ số $\Kp$, $\Ki$, $\Kd$ là ba núm vặn. Số hạng đầu phản ứng với sai số <b>hiện tại</b>, số hạng giữa với tổng sai số trong <b>quá khứ</b>, số hạng cuối với tốc độ thay đổi của sai số, tức là xu hướng của nó trong <b>tương lai</b> gần. Phần còn lại của bài giải thích vì sao cần cả ba.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Bật tắt: cách đơn giản nhất</h2>
+
+<p>Bình nóng lạnh, tủ lạnh hay bàn là đời cũ điều khiển theo cách đơn giản nhất: nóng chưa đủ thì bật hết công suất, đủ rồi thì tắt. Để tránh bật tắt liên tục khi nhiệt độ chập chờn quanh ngưỡng, người ta để một <b>vùng trễ</b>: chỉ bật khi thấp hơn đích nửa độ, chỉ tắt khi cao hơn đích nửa độ.</p>
+
+<p>Vấn đề là hệ thật luôn có độ trễ. Thanh đốt cần thời gian để nóng lên rồi mới truyền nhiệt ra phòng, và nhiệt kế cũng cần thời gian mới cảm nhận được nhiệt độ mới. Khi phòng vừa đạt đích và bộ điều khiển tắt, thanh đốt vẫn còn nóng và phòng tiếp tục ấm thêm một lúc. Ngược lại, lúc bật lại thì phòng còn tiếp tục nguội một lúc nữa. Kết quả là nhiệt độ dao động mãi, với biên độ lớn hơn hẳn vùng trễ.</p>
+
+<p>Cách sửa tự nhiên là đừng nhị phân như thế: còn xa đích thì đốt mạnh, gần tới thì đốt nhẹ dần. Tức là cho công suất tỉ lệ với sai số, $u=\Kp\ce$. Đó là khâu P.</p>
+
+<div class="widget" id="w-heat">
+  <div class="widget-head"><span class="widget-title">Sưởi một căn phòng: bật tắt hay tỉ lệ</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Phòng cần giữ ở 21 °C, ngoài trời 8 °C. Thanh đốt nóng lên chậm, nhiệt kế lại treo xa thanh đốt, nên hệ có độ trễ. Đường đậm là nhiệt độ phòng, dải màu bên dưới là công suất thanh đốt. Với chế độ tỉ lệ, kéo $\Kp$ để thấy nhiệt độ ổn định nhưng hụt dưới đích một chút.</p>
+  <canvas id="heat-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-heat="onoff">Bật tắt</button>
+    <button class="btn" data-heat="p">Tỉ lệ (P)</button>
+    <label class="lab" style="--c:var(--c1)">K<sub>p</sub> <input type="range" id="w1-kp" min="0.05" max="1.5" step="0.05" value="0.4"><output id="w1-kp-out"></output></label>
+    <button class="btn" id="w1-reset">Bắt đầu lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Khâu P và sai số dư</h2>
+
+<p>Xét chiếc xe khối lượng $m$ chịu lực kéo $u$ của động cơ, lực cản $b\,v$ tỉ lệ với vận tốc và thành phần trọng lực $m g\sin\alpha$ khi lên dốc góc $\alpha$:</p>
+<div class="eq"><span class="tag">xe</span>
+$$m\,v'=u-b\,v-m g\sin\alpha.$$
+</div>
+<p>Dùng khâu P, $u=\Kp(r-v)$. Khi xe đã chạy đều, $v'=0$, nên $\Kp(r-v)=b\,v+m g\sin\alpha$. Giải ra sai số còn lại:</p>
+<div class="eq"><span class="tag">sai số dư</span>
+$$\ce_\infty=r-v=\frac{b\,r+m g\sin\alpha}{\Kp+b}.$$
+</div>
+<p>Sai số này không bao giờ bằng 0, và điều đó có lý do rất đơn giản: muốn có lực kéo để thắng lực cản thì phải có sai số, vì khâu P chỉ đẩy khi có sai số. Xe nặng 1200 kg, $b=50$ N·s/m, $\Kp=500$ N cho mỗi m/s sai số, đặt chạy 80 km/h trên đường phẳng thì chỉ đạt khoảng 72,7 km/h. Lên dốc 3% (tức $\sin\alpha\approx0{,}03$) thì tụt xuống còn khoảng 70,4 km/h.</p>
+
+<p>Tăng $\Kp$ thì sai số dư nhỏ đi, nhưng không bao giờ hết, và với hệ thật thì $\Kp$ quá lớn sẽ gây dao động, như ta sẽ thấy ở mục 5. Cần một ý tưởng khác.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Khâu I: nhớ lại quá khứ</h2>
+
+<p>Thêm vào bộ điều khiển số hạng $\Ki\int\ce\,d\tau$. Chừng nào xe còn chậm hơn đích, tích phân còn tăng, lực kéo còn tăng. Lý luận ngược lại cho thấy vì sao khâu I xoá được sai số dư: nếu hệ đã đứng yên ở một trạng thái nào đó thì mọi thứ không đổi, kể cả tích phân. Tích phân không đổi nghĩa là đạo hàm của nó bằng 0, mà đạo hàm của $\int\ce$ chính là $\ce$. Vậy ở trạng thái ổn định, <b>sai số bắt buộc phải bằng 0</b>, dù dốc bao nhiêu, xe nặng bao nhiêu.</p>
+
+<p>Lực kéo cần để thắng lực cản giờ do số hạng tích phân "nhớ" và giữ, khâu P không cần sai số để tạo ra nó nữa. Cái giá phải trả là phản ứng chậm hơn và dễ vọt lố: tích phân là tổng tích luỹ, nên khi sai số đã về 0 thì nó vẫn còn lớn và đẩy hệ vượt qua đích một chút, rồi mới từ từ xả bớt.</p>
+
+<h3 id="s4-1">4.1 Tích phân tràn</h3>
+<p>Động cơ có giới hạn: lực kéo không thể lớn hơn một mức nào đó. Giả sử ta đặt tốc độ từ 60 lên 100 km/h. Sai số lớn, bộ điều khiển đòi lực kéo vượt quá mức tối đa, động cơ chỉ cho được mức tối đa, nên xe tăng tốc chậm hơn bộ điều khiển "tưởng". Trong suốt thời gian đó, tích phân vẫn cộng dồn sai số và phình to. Đến khi xe đạt 100 km/h, tích phân đã quá lớn và phải mất một lúc vượt quá đích mới xả hết. Hiện tượng này gọi là <b>tích phân tràn</b> (integral windup).</p>
+
+<p>Cách chữa phổ biến nhất rất đơn giản: khi đầu ra đang bị chặn ở giới hạn thì <b>ngừng cộng</b> vào tích phân. Trong mô phỏng dưới đây, với $\Kp=500$ và $\Ki=100$, xe vọt lên khoảng 108,6 km/h khi không chống tràn, và chỉ khoảng 102,6 km/h khi có.</p>
+
+<div class="widget" id="w-cruise">
+  <div class="widget-head"><span class="widget-title">Xe tự giữ tốc độ</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Đường nét đứt là tốc độ đặt, đường đậm là tốc độ xe, dải bên dưới là lực kéo (gạch chéo khi chạm giới hạn). Đặt $\Ki=0$ để thấy sai số dư của khâu P, bật dốc để thấy sai số tăng lên. Rồi tăng $\Ki$, và thử nhảy tốc độ từ 60 lên 100 km/h khi tắt chống tràn.</p>
+  <canvas id="cruise-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w2-60">Đặt 60 km/h</button>
+    <button class="btn" id="w2-100">Đặt 100 km/h</button>
+    <button class="btn" id="w2-hill">Lên dốc 3%</button>
+    <button class="btn on" id="w2-aw">Chống tràn: bật</button>
+    <label class="lab" style="--c:var(--c1)">K<sub>p</sub> <input type="range" id="w2-kp" min="0" max="2000" step="50" value="500"><output id="w2-kp-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">K<sub>i</sub> <input type="range" id="w2-ki" min="0" max="400" step="10" value="0"><output id="w2-ki-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Khâu D: nhìn về phía trước</h2>
+
+<p>Chiếc xe ở trên có lực cản giúp nó tự "phanh". Nhiều hệ không có lực cản đáng kể, và lúc đó khâu P gặp rắc rối thật sự. Xét một drone khối lượng $m$ bay thẳng đứng, lực đẩy cánh quạt $u$, trọng lực $mg$:</p>
+<div class="eq"><span class="tag">drone</span>
+$$m\,y''=u-m g.$$
+</div>
+<p>Chỉ dùng khâu P, $u=\Kp(r-y)$, ta được $m\,y''+\Kp\,y=\Kp r-mg$. Đây đúng là phương trình con lắc lò xo: drone dao động quanh một vị trí cân bằng với tần số góc $\omega=\sqrt{\Kp/m}$ mà không có gì làm tắt dần. Vị trí cân bằng cũng không phải đích, mà thấp hơn đích một đoạn $mg/\Kp$, vì phải có sai số thì khâu P mới tạo được lực nâng đỡ trọng lực.</p>
+
+<p>Thứ còn thiếu là một lực chống lại vận tốc, giống như giảm xóc. Khâu D làm đúng việc đó. Với đích cố định, $\ce'=-y'$, nên $\Kd\ce'=-\Kd y'$. Thêm nó vào, phương trình trở thành</p>
+<div class="eq"><span class="tag">PD</span>
+$$m\,y''+\Kd\,y'+\Kp\,y=\Kp r-mg,$$
+</div>
+<p>đúng là phương trình dao động tắt dần với hệ số tắt dần</p>
+<div class="eq">
+$$\zeta=\frac{\Kd}{2\sqrt{m\Kp}}.$$
+</div>
+<p>$\zeta<1$ thì drone vẫn vọt lố rồi dao động tắt dần, $\zeta=1$ là tắt dần tới hạn (về nhanh nhất mà không vọt lố), $\zeta>1$ thì về chậm như đi trong mật ong. Một cách nhìn khác: khâu D thấy sai số đang giảm nhanh nên đoán trước rằng sắp tới đích, và bớt lực đẩy <b>trước</b> khi tới nơi.</p>
+
+<p>Khâu D vẫn chưa xoá được độ hụt $mg/\Kp$. Việc đó lại là của khâu I. Đủ cả ba, $\Kp=20$, $\Ki=8$, $\Kd=6$ với drone 1 kg cho một lần đổi độ cao vọt lố khoảng 17% và ổn định trong vòng 5 giây.</p>
+
+<div class="widget" id="w-drone">
+  <div class="widget-head"><span class="widget-title">Drone giữ độ cao</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Chạm vào khung có drone để đặt độ cao mới, hoặc để drone tự đổi đích mỗi vài giây. Đồ thị ghi lại độ cao thật và độ cao đặt. Thử đặt $\Ki=\Kd=0$, rồi thêm dần $\Kd$, rồi $\Ki$. Bật nhiễu cảm biến để thấy khâu D làm lực đẩy rung lên.</p>
+  <canvas id="drone-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">K<sub>p</sub> <input type="range" id="w3-kp" min="0" max="60" step="1" value="20"><output id="w3-kp-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">K<sub>i</sub> <input type="range" id="w3-ki" min="0" max="40" step="1" value="8"><output id="w3-ki-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">K<sub>d</sub> <input type="range" id="w3-kd" min="0" max="20" step="0.5" value="6"><output id="w3-kd-out"></output></label>
+    <button class="btn" data-preset="p">Chỉ P</button>
+    <button class="btn" data-preset="pd">PD</button>
+    <button class="btn" data-preset="pid">PID</button>
+    <button class="btn" id="w3-noise">Nhiễu cảm biến</button>
+  </div>
+</div>
+
+<p>Nhược điểm của khâu D thấy rõ khi bật nhiễu. Cảm biến thật luôn rung rinh một chút, và đạo hàm của một tín hiệu rung nhanh thì rất lớn: nhiễu biên độ $\varepsilon$ ở tần số $\omega$ có đạo hàm cỡ $\varepsilon\,\omega$. Vì thế trong thực tế khâu D gần như luôn đi kèm một bộ lọc thông thấp, và nhiều bộ điều khiển công nghiệp bỏ hẳn nó, chỉ dùng PI.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Khi nào thì ổn định?</h2>
+
+<p>Đặt $\Ki$ quá lớn thì drone dao động ngày càng mạnh. Ta tìm ranh giới chính xác. Với PID đầy đủ và đích cố định, phương trình của drone là</p>
+<div class="eq">
+$$m\,y''=\Kp(r-y)+\Ki\!\int_0^t(r-y)\,d\tau-\Kd\,y'-mg.$$
+</div>
+<p>Lấy đạo hàm hai vế một lần để khử dấu tích phân. Trọng lực là hằng số nên biến mất, và đó cũng là lý do sâu xa vì sao khâu I thắng được mọi nhiễu không đổi:</p>
+<div class="eq"><span class="tag">bậc ba</span>
+$$m\,y'''+\Kd\,y''+\Kp\,y'+\Ki\,y=\Ki\,r.$$
+</div>
+<p>Như mọi phương trình tuyến tính hệ số hằng, nghiệm là tổ hợp các $e^{st}$ với $s$ là nghiệm của đa thức đặc trưng</p>
+<div class="eq">
+$$m s^3+\Kd s^2+\Kp s+\Ki=0.$$
+</div>
+<p>Hệ ổn định khi cả ba nghiệm có phần thực âm. Ranh giới giữa ổn định và không ổn định là lúc một cặp nghiệm nằm đúng trên trục ảo, $s=i\omega$: hệ dao động đều mãi mãi. Thay vào:</p>
+<div class="eq">
+$$-i m\omega^3-\Kd\,\omega^2+i\Kp\,\omega+\Ki=0.$$
+</div>
+<p>Phần thực cho $\Ki=\Kd\,\omega^2$, phần ảo cho $\omega^2=\Kp/m$. Ghép lại, ranh giới là $\Ki=\Kd\Kp/m$, và vùng ổn định là phía có $\Ki$ nhỏ hơn:</p>
+<div class="eq"><span class="tag">ổn định</span>
+$$\Kp,\Ki,\Kd>0\quad\text{và}\quad \Kd\,\Kp>m\,\Ki.$$
+</div>
+<p>Đây là trường hợp riêng của tiêu chuẩn Routh–Hurwitz cho đa thức bậc ba. Nó nói lên một điều dễ nhớ: muốn dùng khâu I mạnh thì phải có đủ khâu D để giữ hệ lại. Không có khâu D ($\Kd=0$) thì không có giá trị $\Ki>0$ nào ổn định cả.</p>
+
+<div class="widget" id="w-stab">
+  <div class="widget-head"><span class="widget-title">Bản đồ ổn định</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Khung lớn là mặt phẳng $(\Kp,\Ki)$ với drone 1 kg. Vùng tô màu là vùng ổn định, đường biên là $\Ki=\Kd\Kp$. Kéo chấm tròn để chọn hệ số, kéo thanh trượt để đổi $\Kd$. Hai khung nhỏ là ba nghiệm của đa thức đặc trưng và phản ứng của drone khi đổi độ cao.</p>
+  <canvas id="stab-cv" class="touch-draw" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">K<sub>d</sub> <input type="range" id="w4-kd" min="0" max="12" step="0.5" value="4"><output id="w4-kd-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Từ bộ điều tốc tới máy lái tàu</h2>
+
+<p>Phản hồi có từ rất lâu, nhưng PID như ta biết hôm nay hình thành trong khoảng 150 năm, từ máy hơi nước tới nhà máy hoá chất.</p>
+
+<div class="timeline">
+  <div><b>1788</b>: James Watt lắp bộ điều tốc ly tâm cho máy hơi nước. Hai quả cầu quay càng nhanh thì văng càng xa và khép bớt van hơi. Đó là một bộ điều khiển tỉ lệ bằng cơ khí, và nó có đúng nhược điểm sai số dư của khâu P.</div>
+  <div><b>1868</b>: James Clerk Maxwell viết bài “On Governors”, lần đầu phân tích ổn định của bộ điều tốc bằng phương trình vi phân và điều kiện trên hệ số của đa thức đặc trưng. Routh (1877) và Hurwitz (1895) sau đó đưa ra tiêu chuẩn tổng quát.</div>
+  <div><b>1911</b>: Elmer Sperry chế tạo máy lái tự động dùng con quay cho tàu thuỷ, rồi cho máy bay.</div>
+  <div><b>1922</b>: Nicolas Minorsky, kỹ sư người Mỹ gốc Nga, quan sát cách người cầm lái giữ hướng tàu: họ nhìn sai số hiện tại, nhìn xem tàu đang quay nhanh hay chậm, và bù dần cho những lệch kéo dài do gió và dòng nước. Ông viết thành công thức ba số hạng và thử trên chiến hạm USS New Mexico. Đây được xem là bài phân tích PID đầu tiên.</div>
+  <div><b>Thập niên 1930</b>: Các bộ điều khiển khí nén có đủ ba khâu xuất hiện trong công nghiệp hoá chất và lọc dầu.</div>
+  <div><b>1942</b>: John Ziegler và Nathaniel Nichols, hai kỹ sư của hãng Taylor Instruments, công bố quy tắc chỉnh hệ số nổi tiếng mang tên họ.</div>
+  <div><b>2002</b>: Một khảo sát của Desborough và Miller trên hơn 11 000 vòng điều khiển trong các nhà máy cho thấy khoảng 97% dùng PID, phần lớn chỉ là PI.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Chỉnh hệ số: Ziegler–Nichols</h2>
+
+<p>Ngoài đời ta ít khi biết phương trình chính xác của đối tượng, nên không thể tính hệ số như ở mục 6. Ziegler và Nichols đề xuất một thí nghiệm đơn giản ngay trên hệ thật:</p>
+<ol>
+<li>Tắt khâu I và khâu D, chỉ dùng khâu P.</li>
+<li>Tăng dần $\Kp$ cho tới khi hệ dao động đều, không tắt cũng không lớn dần. Ghi lại hệ số lúc đó là <b>hệ số tới hạn</b> $K_u$ và chu kỳ dao động $T_u$.</li>
+<li>Đặt các hệ số theo bảng:</li>
+</ol>
+<div class="eq"><span class="tag">Ziegler–Nichols</span>
+$$\Kp=0{,}6\,K_u,\qquad \Ki=\frac{1{,}2\,K_u}{T_u},\qquad \Kd=0{,}075\,K_u T_u.$$
+</div>
+<p>Thử với một đối tượng gồm ba khâu trễ nối tiếp, $y'''+3y''+3y'+y=u$ (chẳng hạn ba bể nước chảy từ bể này sang bể kia). Đa thức đặc trưng của vòng kín với khâu P là $(s+1)^3+\Kp$; nó có nghiệm thuần ảo $s=i\sqrt3$ khi $\Kp=8$. Vậy $K_u=8$ và $T_u=2\pi/\sqrt3\approx3{,}63$, cho $\Kp=4{,}8$, $\Ki\approx2{,}65$, $\Kd\approx2{,}18$.</p>
+
+<p>Kết quả về được đích, nhưng vọt lố hơn 50%. Đó là đặc điểm chung của quy tắc này: Ziegler và Nichols nhắm tới việc dập nhiễu nhanh trong nhà máy chứ không ngại vọt lố, nên các hệ số khá "hung hăng". Ngày nay người ta thường dùng nó làm điểm xuất phát rồi chỉnh tiếp bằng tay, hoặc dùng các quy tắc mềm hơn.</p>
+
+<div class="widget" id="w-zn">
+  <div class="widget-head"><span class="widget-title">Thí nghiệm Ziegler–Nichols</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Đối tượng là ba khâu trễ nối tiếp. Bước 1: chỉ dùng P, kéo $\Kp$ tới khi dao động đều (khoảng 8). Bước 2: bấm "Áp dụng Ziegler–Nichols". Đường mờ là lần thử trước để so sánh.</p>
+  <canvas id="zn-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">K<sub>p</sub> <input type="range" id="w5-kp" min="0.5" max="10" step="0.1" value="4"><output id="w5-kp-out"></output></label>
+    <button class="btn primary" id="w5-zn">Áp dụng Ziegler–Nichols</button>
+    <button class="btn" id="w5-p">Quay lại chỉ P</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Viết PID thành code</h2>
+
+<p>Máy tính không làm tích phân hay đạo hàm liên tục. Nó đọc cảm biến sau mỗi khoảng thời gian $\Delta t$ (vài mili giây với drone, vài giây với lò nung), rồi thay tích phân bằng tổng và đạo hàm bằng hiệu:</p>
+<div class="eq">
+$$\int_0^t\ce\,d\tau\approx\sum_k \ce_k\,\Delta t,\qquad \frac{d\ce}{dt}\approx\frac{\ce_k-\ce_{k-1}}{\Delta t}.$$
+</div>
+<p>Một bộ PID dùng được ngoài đời thường thêm ba chi tiết đã gặp trong bài: chống tràn tích phân, lọc khâu D, và lấy đạo hàm của phép đo thay vì của sai số. Chi tiết cuối tránh được "cú đá vi phân": khi đổi đích đột ngột, sai số nhảy bậc và đạo hàm của nó trong một bước thành cực lớn, trong khi đạo hàm của $y$ thì vẫn bình thường.</p>
+
+<pre class="code"><span class="c">// gọi mỗi dt giây; trả về tín hiệu điều khiển u</span>
+<span class="k">function</span> pid(state, r, y, dt) {
+  <span class="k">const</span> { kp, ki, kd, uMin, uMax, tau } = state;
+  <span class="k">const</span> e = r - y;
+  <span class="c">// D: đạo hàm của phép đo, qua bộ lọc thông thấp hằng số thời gian tau</span>
+  <span class="k">const</span> dy = (y - state.yPrev) / dt;
+  state.dF += (dy - state.dF) * dt / (tau + dt);
+  state.yPrev = y;
+  <span class="k">let</span> u = kp * e + ki * state.I - kd * state.dF;
+  <span class="c">// chống tràn: chỉ cộng tích phân khi đầu ra chưa chạm giới hạn</span>
+  <span class="k">if</span> (u &gt; uMax) u = uMax;
+  <span class="k">else if</span> (u &lt; uMin) u = uMin;
+  <span class="k">else</span> state.I += e * dt;
+  <span class="k">return</span> u;
+}</pre>
+
+<p>Chừng ấy dòng chạy trong bộ điều khiển bay của drone, trong máy in 3D giữ nhiệt độ đầu phun, trong ổ cứng giữ đầu đọc trên rãnh ghi, và trong hàng triệu vòng điều khiển ở các nhà máy. Các mô phỏng trong bài cũng dùng đúng thuật toán này.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Tự kiểm tra</h2>
+
+<details><summary>Xe 1200 kg, $b=50$ N·s/m, đặt 80 km/h, chỉ dùng khâu P. Cần $\Kp$ bao nhiêu để sai số dư trên đường phẳng dưới 1 km/h?</summary>
+<p>$\ce_\infty=\dfrac{b\,r}{\Kp+b}$. Muốn $\ce_\infty<r/80$ (1 km/h trên 80 km/h) thì $\Kp+b>80\,b=4000$, tức $\Kp>3950$ N·s/m.</p></details>
+
+<details><summary>Drone 1 kg chỉ dùng PD với $\Kp=20$. Nó lơ lửng thấp hơn đích bao nhiêu? Cần $\Kd$ bao nhiêu để tắt dần tới hạn?</summary>
+<p>Thấp hơn $mg/\Kp=9{,}81/20\approx0{,}49$ m. Tắt dần tới hạn khi $\zeta=1$, tức $\Kd=2\sqrt{m\Kp}=2\sqrt{20}\approx8{,}9$.</p></details>
+
+<details><summary>Với drone 1 kg, $\Kp=20$, $\Kd=6$, khâu I được phép lớn tới đâu?</summary>
+<p>Cần $\Kd\Kp>m\Ki$, tức $\Ki<120$. Ở sát giới hạn đó, drone dao động với tần số góc $\omega=\sqrt{\Kp/m}\approx4{,}47$ rad/s, chu kỳ khoảng 1,4 giây.</p></details>
+
+<details><summary>Vì sao khâu I triệt được trọng lực, lực cản, độ dốc, nhưng không triệt được một cơn gió thổi dao động qua lại?</summary>
+<p>Khi lấy đạo hàm phương trình ở mục 6, mọi nhiễu không đổi biến mất, nên ở trạng thái ổn định sai số bằng 0. Nhiễu dao động thì đạo hàm của nó không bằng 0, vẫn còn trong phương trình và tạo ra sai số dao động theo. Muốn dập nó phải nhờ đến khâu P và D đủ mạnh ở tần số đó.</p></details>
+
+<details><summary>Ziegler–Nichols cho $\Ki=1{,}2K_u/T_u$ và $\Kd=0{,}075K_uT_u$. Tính tỉ số $\Kd\Kp/\Ki$ theo $T_u$.</summary>
+<p>$\dfrac{0{,}075K_uT_u\cdot0{,}6K_u}{1{,}2K_u/T_u}=0{,}0375\,K_uT_u^2$. Với đối tượng ba khâu trễ, $K_u=8$ và $T_u\approx3{,}63$ thì tỉ số này khoảng 3,95. Còn với drone ở mục 6 thì điều kiện ổn định chính là tỉ số này lớn hơn $m$.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Phản hồi là đo sai số $\ce=r-y$ rồi sửa. PID biến sai số thành tín hiệu điều khiển bằng ba số hạng: $\Kp\ce+\Ki\int\ce+\Kd\ce'$.</li>
+<li>Khâu P đơn giản nhưng để lại sai số dư, vì phải có sai số mới có lực. Với xe, $\ce_\infty=(b\,r+mg\sin\alpha)/(\Kp+b)$.</li>
+<li>Khâu I xoá sai số dư trước mọi nhiễu không đổi, nhưng làm hệ chậm và dễ vọt lố; khi đầu ra bị chặn thì phải chống tích phân tràn.</li>
+<li>Khâu D thêm giảm chấn, $\zeta=\Kd/(2\sqrt{m\Kp})$, nhưng khuếch đại nhiễu nên cần lọc. Drone PID ổn định khi và chỉ khi $\Kd\Kp>m\Ki$.</li>
+<li>Không biết phương trình thì chỉnh bằng thí nghiệm: Ziegler–Nichols lấy $K_u$, $T_u$ từ lúc hệ dao động đều. Kết quả về đúng đích nhưng thường vọt lố nhiều, cần chỉnh thêm.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../reuleaux/index.html"><small>← Bài trước</small>Tam giác Reuleaux</a>
+  <a href="../tidal-lock/index.html" style="text-align:right"><small>Đọc tiếp →</small>Khoá thuỷ triều</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>K. J. Åström, R. M. Murray, <em>Feedback Systems: An Introduction for Scientists and Engineers</em>, 2nd ed., Princeton University Press, 2021. (Mục 1–6.)</li>
+<li>K. J. Åström, T. Hägglund, <em>Advanced PID Control</em>, ISA, 2006. (Tích phân tràn, lọc khâu D, cú đá vi phân; mục 4, 5, 9.)</li>
+<li>J. C. Maxwell, “On Governors”, <em>Proceedings of the Royal Society of London</em> 16 (1868), 270–283. (Mục 7.)</li>
+<li>N. Minorsky, “Directional stability of automatically steered bodies”, <em>Journal of the American Society of Naval Engineers</em> 34 (1922), 280–309. (Mục 7.)</li>
+<li>J. G. Ziegler, N. B. Nichols, “Optimum settings for automatic controllers”, <em>Transactions of the ASME</em> 64 (1942), 759–768. (Mục 8.)</li>
+<li>S. Bennett, <em>A History of Control Engineering 1800–1930</em>, Peter Peregrinus, 1979. (Mục 7.)</li>
+<li>L. Desborough, R. Miller, “Increasing customer value of industrial control performance monitoring: Honeywell's experience”, <em>Chemical Process Control VI</em>, AIChE Symposium Series 98 (2002). (Mục 7.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài (sai số dư của xe, tốc độ vọt lố khi tích phân tràn, độ vọt lố của drone và của quy tắc Ziegler–Nichols) được tính lại bằng mô phỏng số với bước thời gian 1 ms. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

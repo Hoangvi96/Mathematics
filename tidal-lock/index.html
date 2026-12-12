@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="tidal-lock" data-page="tidal-lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Khoá thuỷ triều: vì sao Mặt Trăng luôn nhìn về một phía">
+<meta property="og:description" content="Lực thuỷ triều giảm theo 1/d³, chỗ phồng đi lệch tạo ra mô men xoắn, và bảo toàn mô men động lượng đẩy Mặt Trăng ra xa 3,8 cm mỗi năm. Sao Thuỷ và cộng hưởng 3:2, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/tidal-lock/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/tidal-lock.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khoá thuỷ triều: vì sao Mặt Trăng luôn nhìn về một phía">
+<meta name="twitter:card" content="summary_large_image">
+<title>Khoá thuỷ triều: vì sao Mặt Trăng luôn nhìn về một phía</title>
+<meta name="description" content="Khoá thuỷ triều giải thích bằng mô phỏng: Mặt Trăng có tự quay không, lực thuỷ triều và luật 1/d³, chỗ phồng thuỷ triều đi lệch và mô men hãm, bảo toàn mô men động lượng hệ Trái Đất – Mặt Trăng, ngày dài ra và Mặt Trăng lùi xa, trạng thái khoá cuối cùng 47 ngày, cộng hưởng 3:2 của Sao Thuỷ, Diêm Vương Tinh và Charon.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="tidal.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="tidal.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../ode/index.html">Bài liên quan: Phương trình vi phân →</a>
+  <h4>Khoá thuỷ triều</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Cơ học thiên thể</p>
+  <h1>Khoá thuỷ triều: vì sao Mặt Trăng luôn nhìn về một phía</h1>
+  <p class="lead">Từ khi có loài người, chưa ai đứng trên mặt đất mà thấy được mặt kia của Mặt Trăng. Không phải vì Mặt Trăng đứng yên, mà vì nó tự quay đúng một vòng trong lúc đi hết một vòng quanh Trái Đất. Sự trùng khớp đó không phải tình cờ. Nó là kết cục của một cuộc giằng co kéo dài hàng tỉ năm giữa hai thiên thể, và cuộc giằng co ấy vẫn đang tiếp diễn: ngày trên Trái Đất dài thêm từng chút, còn Mặt Trăng lùi xa ta mỗi năm gần 4 cm.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="tidal-lock" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Trái Đất quay nhanh hơn Mặt Trăng đi quanh nó, nên chỗ phồng thuỷ triều bị kéo vượt lên trước. Mặt Trăng kéo chỗ phồng ấy lùi lại, làm Trái Đất quay chậm đi, còn chính nó thì được đẩy ra xa hơn.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Lực thuỷ triều: chênh lệch hấp dẫn, giảm theo 1/d³</span><span class="arr">→</span>
+    <span class="box">Hai chỗ phồng, bị quay lệch đi</span><span class="arr">→</span>
+    <span class="box">Mô men hãm, giảm theo 1/d⁶</span><span class="arr">→</span>
+    <span class="box">Quay chậm dần tới khi ω = n</span><span class="arr">→</span>
+    <span class="box">Bảo toàn mô men động lượng: Mặt Trăng lùi xa</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-w">tốc độ tự quay ω</span> ·
+<span class="sym sym-n">tốc độ quỹ đạo n</span> ·
+<span class="sym sym-d">khoảng cách d</span> ·
+<span class="sym sym-f">lực thuỷ triều</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> định luật vạn vật hấp dẫn $F=GMm/d^2$, khái niệm mô men động lượng, và xấp xỉ $(1+x)^{k}\approx1+kx$ khi $x$ nhỏ. Không cần biết thiên văn.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Mặt Trăng có tự quay không?</h2>
+
+<p>Nhiều người nghĩ Mặt Trăng không tự quay, vì nó lúc nào cũng hướng một mặt về phía ta. Thật ra ngược lại. Hãy tưởng tượng bạn đi một vòng quanh cái bàn mà mắt luôn nhìn vào bàn. Khi đi hết vòng, bạn đã lần lượt quay mặt về bốn hướng đông, nam, tây, bắc, tức là bạn đã tự quay đúng một vòng. Nếu bạn không tự quay, nghĩa là lúc nào cũng nhìn về hướng bắc, thì người ngồi ở bàn sẽ lần lượt thấy mặt bạn, vai bạn, lưng bạn.</p>
+
+<p>Mặt Trăng làm đúng như người đi quanh bàn: nó tự quay một vòng hết 27,3 ngày, bằng đúng thời gian đi một vòng quỹ đạo. Gọi $\cw$ là tốc độ góc tự quay và $\cn$ là tốc độ góc trên quỹ đạo, trạng thái này là</p>
+<div class="eq"><span class="tag">quay đồng bộ</span>
+$$\cw=\cn.$$
+</div>
+<p>Trạng thái đó gọi là <b>quay đồng bộ</b>, và quá trình một thiên thể bị đưa dần về trạng thái ấy gọi là <b>khoá thuỷ triều</b>. Thật ra ta thấy được khoảng 59% bề mặt Mặt Trăng chứ không chỉ 50%: quỹ đạo hơi elip nên tốc độ trên quỹ đạo lúc nhanh lúc chậm trong khi tốc độ tự quay thì đều, và trục quay hơi nghiêng. Kết quả là Mặt Trăng "bập bênh" nhẹ, cho ta ghé nhìn qua mép mỗi bên một chút. Hiện tượng này gọi là <b>sự bập bênh</b> (libration).</p>
+
+<div class="widget" id="w-face">
+  <div class="widget-head"><span class="widget-title">Quay bao nhiêu vòng thì luôn thấy một mặt?</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Mặt Trăng đi quanh Trái Đất, chấm đỏ là một miệng núi lửa cố định trên bề mặt nó. Đổi số vòng tự quay trong mỗi vòng quỹ đạo: với đúng 1 vòng, chấm đỏ luôn hướng về Trái Đất. Khung nhỏ cho thấy người trên Trái Đất nhìn thấy gì.</p>
+  <canvas id="face-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn" data-spin="0">0 vòng</button>
+    <button class="btn on" data-spin="1">1 vòng (khoá)</button>
+    <button class="btn" data-spin="1.5">1,5 vòng</button>
+    <button class="btn" data-spin="3">3 vòng</button>
+    <button class="btn" data-spin="-1">−1 vòng</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Lực thuỷ triều: chênh lệch của lực hấp dẫn</h2>
+
+<p>Mặt Trăng hút mọi điểm trên Trái Đất, nhưng không đều nhau. Điểm gần Mặt Trăng nhất bị hút mạnh hơn tâm Trái Đất, điểm xa nhất bị hút yếu hơn. Trái Đất như một khối rơi tự do về phía Mặt Trăng (đó chính là chuyển động trên quỹ đạo), nên điều ta cảm nhận được không phải là lực hút, mà là <b>phần chênh lệch</b> so với lực hút ở tâm. Phần chênh lệch đó là <b>lực thuỷ triều</b>.</p>
+
+<p>Gọi $\cd$ là khoảng cách giữa hai tâm, $M$ là khối lượng Mặt Trăng, xét một điểm cách tâm Trái Đất một đoạn $x$ theo hướng Mặt Trăng. Gia tốc thuỷ triều tại đó là</p>
+<div class="eq"><span class="tag">dọc trục</span>
+$$\frac{GM}{(\cd-x)^2}-\frac{GM}{\cd^2}=\frac{GM}{\cd^2}\Big[\big(1-\tfrac{x}{\cd}\big)^{-2}-1\Big]\approx\frac{2GM}{\cd^3}\,x.$$
+</div>
+<p>Dương khi $x>0$ (phía gần, bị kéo về phía Mặt Trăng) và âm khi $x<0$ (phía xa, bị "bỏ lại phía sau"). Cả hai phía đều bị kéo <b>ra xa tâm</b>, nên Trái Đất bị kéo dài thành hình hơi giống quả trứng, với <b>hai</b> chỗ phồng: một hướng về Mặt Trăng, một quay lưng lại. Theo hướng vuông góc, lực hút từ Mặt Trăng hơi chụm vào nhau, cho một gia tốc ép vào tâm bằng một nửa: $-GM\,y/\cd^3$. Gộp lại, trường thuỷ triều tại điểm $(x,y)$ là</p>
+<div class="eq"><span class="tag">trường thuỷ triều</span>
+$$\mathbf a_{\text{tt}}=\frac{GM}{\cd^3}\,(2x,\,-y).$$
+</div>
+
+<p>Điều quan trọng nhất ở đây là số mũ: lực hút giảm theo $1/\cd^2$, nhưng lực thuỷ triều giảm theo $1/\cd^3$. Đó là lý do Mặt Trời, dù hút Trái Đất mạnh gấp khoảng 180 lần Mặt Trăng, lại chỉ tạo thuỷ triều bằng chừng 46% thuỷ triều do Mặt Trăng: nó ở xa hơn khoảng 390 lần, và lũy thừa ba của khoảng cách thắng khối lượng. Khi hai thuỷ triều cộng vào nhau (trăng non, trăng tròn) ta có triều cường, khi chúng vuông góc (trăng bán nguyệt) ta có triều kém.</p>
+
+<div class="widget" id="w-field">
+  <div class="widget-head"><span class="widget-title">Trường lực thuỷ triều</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mặt Trăng ở bên phải. Các mũi tên là gia tốc thuỷ triều tại các điểm quanh Trái Đất: kéo giãn theo trục nối hai thiên thể, ép vào theo phương vuông góc. Kéo thanh trượt để đổi khoảng cách. Đồ thị nhỏ so sánh lực hút ($1/\cd^2$) với lực thuỷ triều ($1/\cd^3$).</p>
+  <canvas id="field-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">khoảng cách d <input type="range" id="w2-d" min="2" max="8" step="0.1" value="4"><output id="w2-d-out"></output></label>
+    <button class="btn" id="w2-sun">Thêm Mặt Trời</button>
+  </div>
+</div>
+
+<p>Với Trái Đất, gia tốc thuỷ triều do Mặt Trăng ở bề mặt chỉ cỡ $1{,}1\times10^{-6}$ m/s², bằng khoảng một phần mười triệu của trọng lực. Nếu cả Trái Đất phủ nước và nước kịp cân bằng tức thì, chỗ phồng chỉ cao chừng 36 cm so với mực trung bình, hiệu giữa đỉnh và đáy khoảng 54 cm. Thuỷ triều thật ở bờ biển có thể chênh nhiều mét là do nước dồn vào vịnh và cộng hưởng với hình dạng bờ, nhưng nguyên nhân gốc vẫn là con số nhỏ bé này.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Chỗ phồng đi lệch và mô men hãm</h2>
+
+<p>Nếu Trái Đất không tự quay, hai chỗ phồng sẽ nằm đúng trên đường nối với Mặt Trăng và mọi chuyện dừng ở đó. Nhưng Trái Đất quay một vòng mỗi ngày, nhanh hơn nhiều so với Mặt Trăng đi quanh nó (một vòng mỗi 27,3 ngày). Nước và đá không biến dạng tức thì; ma sát bên trong làm chỗ phồng hình thành chậm một chút, nên nó bị chính chuyển động quay của Trái Đất mang đi <b>vượt lên trước</b> đường nối một góc nhỏ $\delta$.</p>
+
+<p>Bây giờ hãy nhìn lực Mặt Trăng tác dụng lên hai chỗ phồng. Chỗ phồng gần bị kéo mạnh hơn chỗ phồng xa, và vì nó lệch khỏi đường nối nên lực ấy có một thành phần kéo nó <b>lùi lại</b>, ngược chiều quay. Kết quả là một <b>mô men hãm</b>, làm Trái Đất quay chậm dần. Mô men này tỉ lệ với kích thước chỗ phồng (tỉ lệ $1/\cd^3$) nhân với lực chênh lệch tác dụng lên nó (lại tỉ lệ $1/\cd^3$):</p>
+<div class="eq"><span class="tag">mô men hãm</span>
+$$\Gamma=\frac32\,k_2\,\frac{G M^2R^5}{\cd^6}\,\sin2\delta,$$
+</div>
+<p>với $R$ là bán kính hành tinh bị kéo dãn và $k_2$ là một hệ số đo độ "mềm" của nó (gọi là số Love). Mô men đổi chiều theo dấu của $\delta$: thiên thể quay <b>nhanh hơn</b> chuyển động quỹ đạo thì bị hãm, quay <b>chậm hơn</b> thì chỗ phồng bị kéo tụt lại phía sau và lại được kéo cho quay nhanh lên. Chỉ khi $\cw=\cn$, chỗ phồng đứng yên so với bề mặt, ma sát biến mất và mô men bằng 0. Trạng thái quay đồng bộ là <b>điểm cân bằng bền</b> của quá trình này.</p>
+
+<div class="widget" id="w-torque">
+  <div class="widget-head"><span class="widget-title">Chỗ phồng đi lệch kéo hành tinh về quay đồng bộ</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Một vệ tinh nhỏ đi quanh hành tinh. Đường tím nối hai tâm, hình elip là chỗ phồng thuỷ triều, chấm xanh là một điểm cố định trên hành tinh. Khi hành tinh quay nhanh hơn vệ tinh, chỗ phồng đi trước và mô men (mũi tên cam) hãm nó lại; khi quay chậm hơn thì ngược lại. Đồ thị ghi tỉ số $\cw/\cn$ theo thời gian.</p>
+  <canvas id="torque-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-w0="4">Bắt đầu quay nhanh</button>
+    <button class="btn" data-w0="-0.5">Bắt đầu quay ngược</button>
+    <button class="btn" data-w0="0.3">Bắt đầu quay chậm</button>
+    <label class="lab" style="--c:var(--c2)">độ mềm (ma sát) <input type="range" id="w3-k" min="0.2" max="3" step="0.1" value="1"><output id="w3-k-out"></output></label>
+  </div>
+</div>
+
+<h3 id="s3-1">3.1 Mất bao lâu?</h3>
+<p>Mô men hãm tỉ lệ với $1/\cd^6$, nên thời gian cần để khoá cũng tỉ lệ với $\cd^6$. Một ước lượng thường dùng là</p>
+<div class="eq"><span class="tag">thời gian khoá</span>
+$$t_{\text{khoá}}\approx\frac{\cw_0\,\cd^6\,I\,Q}{3\,G\,M^2\,k_2\,R^5},$$
+</div>
+<p>trong đó $\cw_0$ là tốc độ quay ban đầu, $I$ là mô men quán tính của thiên thể bị khoá, còn $Q$ đo mức tiêu hao năng lượng (càng lớn thì càng ít ma sát, càng lâu khoá). Các thông số $k_2$, $Q$ khó đo và có thể sai lệch nhiều lần, nên các ước lượng cụ thể chỉ đúng về bậc độ lớn. Nhưng luỹ thừa sáu thì chắc chắn, và nó giải thích vì sao hầu hết các mặt trăng lớn trong Hệ Mặt Trời đều đã bị khoá: chúng ở gần hành tinh mẹ nặng hơn chúng rất nhiều. Đưa một vệ tinh ra xa gấp đôi, thời gian khoá dài ra $2^6=64$ lần.</p>
+
+<p>Trong cặp Trái Đất – Mặt Trăng, Mặt Trăng nhỏ hơn và chịu lực thuỷ triều của Trái Đất mạnh hơn khoảng 80 lần lực ngược lại (tỉ số khối lượng), nên nó bị khoá trước, có lẽ chỉ sau vài chục triệu năm đầu. Trái Đất thì vẫn đang bị hãm.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Bảo toàn mô men động lượng: Mặt Trăng lùi xa</h2>
+
+<p>Mô men hãm làm Trái Đất mất mô men động lượng quay. Nhưng hệ Trái Đất – Mặt Trăng (gần như) cô lập, nên tổng mô men động lượng phải giữ nguyên. Phần bị mất đi đâu? Theo định luật ba Newton, chỗ phồng kéo ngược Mặt Trăng về phía trước trên quỹ đạo, làm nó nhận thêm mô men động lượng quỹ đạo và chuyển lên một quỹ đạo cao hơn:</p>
+<div class="eq"><span class="tag">bảo toàn</span>
+$$L=I\cw+\mu\sqrt{G M_{\text{tổng}}\,\cd}=\text{hằng số},\qquad \cn^2\cd^3=GM_{\text{tổng}},$$
+</div>
+<p>với $I$ là mô men quán tính của Trái Đất, $\mu$ là khối lượng thu gọn và $M_{\text{tổng}}$ là tổng khối lượng hai thiên thể. Số hạng thứ hai là mô men động lượng quỹ đạo, tăng theo $\sqrt{\cd}$. Hôm nay phần quay của Trái Đất chỉ chiếm khoảng 17% tổng mô men động lượng, phần quỹ đạo chiếm 83%.</p>
+
+<p>Từ năm 1969, các phi hành gia Apollo đặt những tấm gương phản xạ trên Mặt Trăng, và người ta bắn laser lên đó rồi đo thời gian ánh sáng đi về. Kết quả: Mặt Trăng lùi xa khoảng 3,8 cm mỗi năm. Đưa con số này vào phương trình bảo toàn, Trái Đất phải mất mô men động lượng quay với tốc độ làm ngày dài thêm khoảng 2 mili giây mỗi thế kỷ. Ghi chép nhật thực cổ cho con số trung bình khoảng 1,8 ms mỗi thế kỷ, vì ngoài thuỷ triều còn có những hiệu ứng khác, chẳng hạn vỏ Trái Đất đang từ từ nảy lên sau khi các tảng băng thời kỳ băng hà tan.</p>
+
+<p>Ngược về quá khứ, Trái Đất quay nhanh hơn. Các lớp trầm tích ghi dấu thuỷ triều cho thấy khoảng 620 triệu năm trước một ngày chỉ dài chừng 22 giờ, và san hô hoá thạch từ kỷ Devon (khoảng 400 triệu năm trước) có những vòng sinh trưởng cho thấy một năm khi đó có khoảng 400 ngày.</p>
+
+<h3 id="s4-1">4.1 Kết cục: một ngày dài 47 ngày</h3>
+<p>Quá trình sẽ dừng khi Trái Đất cũng quay đồng bộ, tức là ngày bằng tháng. Giải đồng thời phương trình bảo toàn với điều kiện $\cw=\cn$ (bỏ qua ảnh hưởng của Mặt Trời), ta được hai nghiệm. Nghiệm ở xa là trạng thái bền: Mặt Trăng cách Trái Đất khoảng 554 000 km, gấp 1,44 lần hiện nay, và cả ngày lẫn tháng đều dài khoảng 47 ngày hiện tại. Khi đó hai thiên thể khoá lẫn nhau, mãi nhìn nhau bằng cùng một mặt, và chỉ một nửa Trái Đất thấy được Mặt Trăng.</p>
+
+<p>Nhưng chuyện đó sẽ không xảy ra. Ở tốc độ hiện nay, quá trình cần hàng chục tỉ năm, trong khi Mặt Trời sẽ phình thành sao khổng lồ đỏ sau khoảng 5 tỉ năm nữa.</p>
+
+<div class="widget" id="w-budget">
+  <div class="widget-head"><span class="widget-title">Ngân sách mô men động lượng Trái Đất – Mặt Trăng</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Kéo thanh trượt để đổi khoảng cách Trái Đất – Mặt Trăng, giữ nguyên tổng mô men động lượng. Đồ thị cho tốc độ tự quay $\cw$ của Trái Đất và tốc độ quỹ đạo $\cn$ của Mặt Trăng; chỗ hai đường cắt nhau là các trạng thái đồng bộ. Thanh ngang bên dưới chia tổng mô men động lượng thành phần quay và phần quỹ đạo.</p>
+  <canvas id="budget-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">khoảng cách <input type="range" id="w4-a" min="0.25" max="1.5" step="0.005" value="1"><output id="w4-a-out"></output></label>
+    <button class="btn" id="w4-now">Hôm nay</button>
+    <button class="btn" id="w4-end">Trạng thái khoá</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Sao Thuỷ và cộng hưởng 3:2</h2>
+
+<p>Suốt gần một thế kỷ, các nhà thiên văn tin rằng Sao Thuỷ cũng bị Mặt Trời khoá, luôn hướng một mặt về Mặt Trời. Năm 1965, Pettengill và Dyce dùng radar ở đài Arecibo đo tốc độ quay của nó và thấy điều khác hẳn: Sao Thuỷ tự quay một vòng hết 58,65 ngày, trong khi đi một vòng quanh Mặt Trời hết 87,97 ngày. Tỉ số đúng bằng</p>
+<div class="eq"><span class="tag">cộng hưởng</span>
+$$\frac{87{,}97}{58{,}65}=1{,}500.$$
+</div>
+<p>Sao Thuỷ quay ba vòng trong lúc đi hai vòng quỹ đạo. Đây vẫn là một kiểu khoá thuỷ triều, gọi là <b>cộng hưởng quay – quỹ đạo 3:2</b>. Lý do nằm ở quỹ đạo rất dẹt của Sao Thuỷ (độ lệch tâm 0,21). Lực thuỷ triều mạnh nhất ở điểm cận nhật, nơi Sao Thuỷ cũng chạy nhanh nhất trên quỹ đạo. Ngoài ra Sao Thuỷ không tròn hoàn toàn mà hơi dài theo một trục cố định. Ở trạng thái 3:2, mỗi lần qua điểm cận nhật, trục dài ấy lại chĩa đúng vào Mặt Trời (lúc thì đầu này, lúc thì đầu kia), và Mặt Trời "giữ" nó ở đó. Các mô phỏng của Correia và Laskar (2004) cho thấy, khi tính cả việc độ lệch tâm của Sao Thuỷ thay đổi hỗn loạn theo thời gian, khả năng Sao Thuỷ rơi vào cộng hưởng 3:2 là khoảng 55%, cao nhất trong các khả năng.</p>
+
+<p>Một hệ quả kỳ lạ: một "ngày mặt trời" trên Sao Thuỷ, từ trưa hôm nay tới trưa hôm sau, kéo dài khoảng 176 ngày Trái Đất, tức là đúng hai năm của Sao Thuỷ.</p>
+
+<div class="widget" id="w-merc">
+  <div class="widget-head"><span class="widget-title">Sao Thuỷ quay ba vòng trong hai năm</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Sao Thuỷ chạy trên quỹ đạo elip theo đúng định luật Kepler (độ lệch tâm phóng đại một chút cho dễ thấy). Thanh màu là trục dài của nó, đầu đỏ được đánh dấu. Ở chế độ 3:2, mỗi lần qua điểm cận nhật trục dài chĩa vào Mặt Trời, đầu đỏ và đầu kia luân phiên. So với chế độ 1:1 để thấy khác biệt.</p>
+  <canvas id="merc-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-res="1.5">3:2 (Sao Thuỷ)</button>
+    <button class="btn" data-res="1">1:1 (như Mặt Trăng)</button>
+    <label class="lab" style="--c:var(--c3)">tốc độ <input type="range" id="w5-v" min="0.2" max="3" step="0.1" value="1"><output id="w5-v-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Khắp Hệ Mặt Trời và xa hơn</h2>
+
+<ul>
+<li><b>Các mặt trăng lớn.</b> Bốn mặt trăng Galileo của Sao Mộc, Titan của Sao Thổ, Triton của Sao Hải Vương đều quay đồng bộ. Phần lớn các mặt trăng đủ gần hành tinh mẹ cũng vậy.</li>
+<li><b>Diêm Vương Tinh và Charon.</b> Charon nặng tới khoảng 12% Diêm Vương Tinh, nên cả hai đã khoá lẫn nhau: mỗi bên quay một vòng hết 6,39 ngày, đúng bằng chu kỳ quỹ đạo. Đứng trên Diêm Vương Tinh, Charon treo bất động trên một góc trời, và chỉ thấy được từ một nửa hành tinh. Đó chính là tương lai xa của cặp Trái Đất – Mặt Trăng.</li>
+<li><b>Phobos rơi dần vào Sao Hoả.</b> Phobos đi một vòng quanh Sao Hoả hết khoảng 7,7 giờ, nhanh hơn cả một ngày trên Sao Hoả. Lúc này $\cn>\cw$, chỗ phồng tụt lại phía sau, và mô men đổi chiều: Phobos mất dần mô men động lượng quỹ đạo và tiến lại gần. Trong vài chục triệu năm nữa nó sẽ bị lực thuỷ triều xé vụn hoặc đâm xuống Sao Hoả.</li>
+<li><b>Hành tinh quanh sao lùn đỏ.</b> Sao lùn đỏ lạnh và mờ, nên vùng có thể có nước lỏng nằm rất gần sao. Ở khoảng cách đó, nhờ luỹ thừa sáu, các hành tinh rất có thể đã bị khoá, với một bán cầu ngày vĩnh viễn và một bán cầu đêm vĩnh viễn. Khí quyển và đại dương có thể dàn đều nhiệt được tới đâu là một câu hỏi lớn khi tìm sự sống ngoài Trái Đất.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Lịch sử một ý tưởng</h2>
+
+<div class="timeline">
+  <div><b>1693</b>: Giovanni Domenico Cassini phát biểu ba định luật về chuyển động quay của Mặt Trăng, định luật đầu tiên là Mặt Trăng quay đồng bộ với chuyển động quỹ đạo.</div>
+  <div><b>1695</b>: Edmond Halley so sánh các nhật thực cổ và nhận thấy Mặt Trăng dường như "tăng tốc" qua nhiều thế kỷ. Ngày nay ta biết phần lớn hiện tượng đó là do Trái Đất quay chậm lại.</div>
+  <div><b>1754</b>: Immanuel Kant, khi còn là một giảng viên trẻ, viết một tiểu luận cho rằng ma sát thuỷ triều phải làm Trái Đất quay chậm dần, và rằng Mặt Trăng chỉ một mặt về phía ta là do chính cơ chế ấy.</div>
+  <div><b>1879 – 1880</b>: George Darwin, con trai của Charles Darwin, xây dựng lý thuyết toán học về sự tiến hoá thuỷ triều của hệ Trái Đất – Mặt Trăng, kể cả việc Mặt Trăng lùi xa và trạng thái khoá cuối cùng.</div>
+  <div><b>1963</b>: John Wells đếm vòng sinh trưởng ngày trên san hô hoá thạch kỷ Devon và suy ra một năm khi đó có khoảng 400 ngày.</div>
+  <div><b>1965</b>: Radar Arecibo cho thấy Sao Thuỷ ở trong cộng hưởng 3:2, không phải 1:1.</div>
+  <div><b>1969</b>: Apollo 11 đặt gương phản xạ laser đầu tiên lên Mặt Trăng. Các phép đo sau đó cho tốc độ lùi xa 3,8 cm mỗi năm.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
+
+<details><summary>Nếu Mặt Trăng ở xa gấp đôi hiện nay, lực hút của nó lên Trái Đất giảm bao nhiêu lần? Thuỷ triều giảm bao nhiêu lần?</summary>
+<p>Lực hút giảm $2^2=4$ lần, thuỷ triều giảm $2^3=8$ lần, còn mô men hãm giảm $2^6=64$ lần.</p></details>
+
+<details><summary>Mặt Trời nặng gấp khoảng 27 triệu lần Mặt Trăng và ở xa hơn khoảng 389 lần. Kiểm tra con số 46%.</summary>
+<p>Tỉ số thuỷ triều là $\dfrac{27\times10^{6}}{389^3}\approx\dfrac{2{,}7\times10^7}{5{,}9\times10^7}\approx0{,}46$.</p></details>
+
+<details><summary>Một vệ tinh nhân tạo đi một vòng quanh Trái Đất trong 90 phút. Nếu nó đủ lớn để tạo thuỷ triều đáng kể, Trái Đất sẽ quay nhanh lên hay chậm đi?</summary>
+<p>Vệ tinh đi nhanh hơn Trái Đất tự quay ($\cn>\cw$), nên chỗ phồng tụt lại sau vệ tinh. Vệ tinh kéo chỗ phồng tới trước, làm Trái Đất quay <b>nhanh</b> lên, còn vệ tinh mất mô men động lượng và rơi dần xuống, giống Phobos.</p></details>
+
+<details><summary>Một ngày mặt trời trên Sao Thuỷ dài bao nhiêu? Dùng chu kỳ quay 58,65 ngày và chu kỳ quỹ đạo 87,97 ngày.</summary>
+<p>Tốc độ quay so với Mặt Trời là hiệu hai tốc độ góc: $\dfrac1{58{,}65}-\dfrac1{87{,}97}=\dfrac1{175{,}9}$ vòng mỗi ngày. Một ngày mặt trời dài khoảng 176 ngày Trái Đất, đúng hai năm Sao Thuỷ.</p></details>
+
+<details><summary>Vì sao Mặt Trăng bị khoá trước Trái Đất, dù hai bên kéo nhau bằng những lực bằng nhau?</summary>
+<p>Lực hút thì bằng nhau, nhưng lực thuỷ triều lên mỗi thiên thể tỉ lệ với khối lượng của <b>thiên thể kia</b>, và mô men hãm tỉ lệ với bình phương khối lượng đó. Trái Đất nặng gấp khoảng 81 lần Mặt Trăng, trong khi Mặt Trăng lại nhỏ và có mô men quán tính nhỏ hơn rất nhiều, nên nó bị hãm nhanh hơn rất nhiều lần.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Mặt Trăng có tự quay, đúng một vòng mỗi vòng quỹ đạo: $\cw=\cn$. Nhờ sự bập bênh, ta thấy được khoảng 59% bề mặt.</li>
+<li>Lực thuỷ triều là chênh lệch hấp dẫn, $\mathbf a=\frac{GM}{\cd^3}(2x,-y)$: kéo dãn theo trục nối, ép vào theo phương vuông góc, giảm theo $1/\cd^3$. Vì thế thuỷ triều của Mặt Trời chỉ bằng khoảng 46% của Mặt Trăng.</li>
+<li>Chỗ phồng bị chuyển động quay mang lệch đi, tạo mô men đưa $\cw$ về $\cn$. Mô men tỉ lệ $1/\cd^6$, nên các vệ tinh gần đều đã bị khoá.</li>
+<li>Bảo toàn mô men động lượng: Trái Đất quay chậm lại (khoảng 2 ms mỗi thế kỷ) thì Mặt Trăng lùi xa (3,8 cm mỗi năm). Trạng thái cuối là ngày bằng tháng bằng khoảng 47 ngày.</li>
+<li>Quỹ đạo dẹt có thể cho trạng thái khoá khác 1:1: Sao Thuỷ quay ba vòng trong hai năm, và một ngày mặt trời trên đó dài 176 ngày.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../pid/index.html"><small>← Bài trước</small>Bộ điều khiển PID</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>C. D. Murray, S. F. Dermott, <em>Solar System Dynamics</em>, Cambridge University Press, 1999, chương 4 và 5. (Lực thuỷ triều, mô men, cộng hưởng quay – quỹ đạo; mục 2–5.)</li>
+<li>B. Gladman và cộng sự, “Synchronous locking of tidally evolving satellites”, <em>Icarus</em> 122 (1996), 166–192. (Thời gian khoá; mục 3.1.)</li>
+<li>G. H. Darwin, “On the secular changes in the elements of the orbit of a satellite revolving about a tidally distorted planet”, <em>Philosophical Transactions of the Royal Society</em> 171 (1880), 713–891. (Mục 4, 7.)</li>
+<li>J. O. Dickey và cộng sự, “Lunar laser ranging: a continuing legacy of the Apollo program”, <em>Science</em> 265 (1994), 482–490. (Mặt Trăng lùi xa 3,8 cm/năm; mục 4.)</li>
+<li>F. R. Stephenson, L. V. Morrison, C. Y. Hohenkerk, “Measurement of the Earth's rotation: 720 BC to AD 2015”, <em>Proceedings of the Royal Society A</em> 472 (2016), 20160404. (Ngày dài thêm 1,8 ms mỗi thế kỷ; mục 4.)</li>
+<li>G. E. Williams, “Geological constraints on the Precambrian history of Earth's rotation and the Moon's orbit”, <em>Reviews of Geophysics</em> 38 (2000), 37–59. (Ngày dài 22 giờ cách đây 620 triệu năm; mục 4.)</li>
+<li>J. W. Wells, “Coral growth and geochronometry”, <em>Nature</em> 197 (1963), 948–950. (Mục 4, 7.)</li>
+<li>G. H. Pettengill, R. B. Dyce, “A radar determination of the rotation of the planet Mercury”, <em>Nature</em> 206 (1965), 1240. (Mục 5.)</li>
+<li>A. C. M. Correia, J. Laskar, “Mercury's capture into the 3/2 spin-orbit resonance as a result of its chaotic dynamics”, <em>Nature</em> 429 (2004), 848–850. (Mục 5.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài (độ cao thuỷ triều cân bằng, tỉ số thuỷ triều Mặt Trời / Mặt Trăng, trạng thái khoá cuối cùng 47 ngày ở 554 000 km, ngày Sao Thuỷ) được tính lại từ các hằng số thiên văn chuẩn. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

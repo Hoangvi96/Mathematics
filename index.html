@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Toán học, một miền thơ">
-<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux.">
+<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Toán học, một miền thơ">
 <meta name="twitter:card" content="summary_large_image">
 <title>Toán ứng dụng · giải thích trực quan</title>
-<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux.">
+<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều.">
 <link rel="stylesheet" href="assets/css/mml.css">
 <style>
   main { padding-top: 56px; }
@@ -129,6 +129,18 @@
     <div class="body"><div class="k">Giải tích · Toán tử</div><h3>Fractional Calculus</h3>
       <p>Đạo hàm cấp ½ nghĩa là gì? Câu hỏi của L'Hôpital năm 1695, tích phân Riemann–Liouville, đạo hàm Caputo, Grünwald–Letnikov, bài toán đẳng thời của Abel và những hệ có trí nhớ dài.</p>
       <div class="tags"><span>5 mô phỏng</span><span>Dᵅ sin như một phép quay</span><span>hàm Mittag-Leffler</span></div></div>
+  </a>
+  <a class="card" data-g="g2" href="pid/index.html">
+    <div class="thumb" data-scene="pid"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 78H116" stroke="#b9b3a8" stroke-width="1"/><path d="M8 34.8H116" stroke="#e0782b" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M8.0 70.7L14.4 70.7L16.5 65.1L18.6 48.5L20.7 29.1L22.8 16.3L25.0 16.2L27.1 28.5L29.2 47.0L31.3 62.6L33.4 67.7L35.6 60.2L37.7 44.0L39.8 27.1L41.9 17.8L44.0 20.4L46.2 33.3L48.3 50.1L50.4 62.5L52.5 64.6L54.6 55.6L56.8 40.2L58.9 26.0L61.0 19.8L63.1 24.4L65.2 37.4L67.4 52.3L69.5 61.7L71.6 61.3L73.7 51.5L75.8 37.2L78.0 25.6L80.1 22.1L82.2 28.2L84.3 40.9L86.4 53.7L88.6 60.5L90.7 58.1L92.8 47.9L94.9 35.0L97.0 25.8L99.2 24.5L101.3 31.8L103.4 43.7L105.5 54.5L107.6 58.9L109.8 54.9L111.9 44.7L114.0 33.4" stroke="#2a78d6" stroke-width="1.6" opacity=".55"/><path d="M8.0 70.7L14.4 70.7L16.5 66.4L18.6 57.2L20.7 48.9L22.8 43.7L25.0 41.1L27.1 40.4L29.2 40.6L31.3 41.1L33.4 41.5L35.6 41.8L37.7 41.9L114.0 41.9" stroke="#8b5cf6" stroke-width="1.8"/><path d="M8.0 63.6L14.4 63.6L16.5 59.2L18.6 49.5L20.7 40.4L22.8 34.2L25.0 30.9L27.1 29.9L29.2 30.1L31.3 30.7L33.4 31.5L35.6 32.1L37.7 32.5L39.8 32.8L44.0 33.1L50.4 33.4L58.9 33.7L67.4 34.0L78.0 34.2L90.7 34.4L103.4 34.6L114.0 34.6" stroke="currentColor" stroke-width="2.4"/></g></svg></div>
+    <div class="body"><div class="k">Điều khiển · Phương trình vi phân</div><h3>Bộ điều khiển PID</h3>
+      <p>Ba số hạng nhìn vào sai số ở hiện tại, quá khứ và tương lai. Sai số dư của khâu P, tích phân tràn, giảm chấn của khâu D, điều kiện ổn định K<sub>d</sub>K<sub>p</sub> &gt; mK<sub>i</sub> và quy tắc Ziegler–Nichols.</p>
+      <div class="tags"><span>5 mô phỏng</span><span>drone giữ độ cao</span><span>bản đồ ổn định</span></div></div>
+  </a>
+  <a class="card" data-g="g2" href="tidal-lock/index.html">
+    <div class="thumb" data-scene="tidal-lock"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round"><circle cx="46" cy="42" r="34" stroke="#b9b3a8" stroke-width="1" stroke-dasharray="3 3"/><ellipse cx="46" cy="42" rx="17" ry="12" transform="rotate(-24 46 42)" fill="#2a78d6" fill-opacity=".16" stroke="#2a78d6" stroke-width="1.4"/><circle cx="46" cy="42" r="11" stroke="currentColor" stroke-width="1.8"/><path d="M46 42L80 42" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="80" cy="42" r="6" stroke="currentColor" stroke-width="1.8"/><circle cx="76.5" cy="42" r="1.8" fill="#d64545" stroke="none"/><path d="M28 22A26 26 0 0 1 52 17" stroke="#e0782b" stroke-width="2"/><path d="M52 17l-5-3.5M52 17l-4.5 4" stroke="#e0782b" stroke-width="2"/><path d="M100 70V14" stroke="#2fa36b" stroke-width="1.4"/><path d="M96 20l4-6 4 6" stroke="#2fa36b" stroke-width="1.4"/></g></svg></div>
+    <div class="body"><div class="k">Cơ học thiên thể</div><h3>Khoá thuỷ triều</h3>
+      <p>Vì sao Mặt Trăng luôn nhìn về một phía. Lực thuỷ triều giảm theo 1/d³, chỗ phồng đi lệch tạo mô men hãm, bảo toàn mô men động lượng đẩy Mặt Trăng ra xa 3,8 cm mỗi năm, và Sao Thuỷ quay ba vòng trong hai năm.</p>
+      <div class="tags"><span>5 mô phỏng</span><span>Trái Đất – Mặt Trăng</span><span>cộng hưởng 3:2</span></div></div>
   </a>
   </div>
 </section>
