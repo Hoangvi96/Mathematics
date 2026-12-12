@@ -55,13 +55,24 @@ const MML = (() => {
     const toc = nav.closest(".toc"), fab = document.createElement("button"), scrim = document.createElement("div");
     fab.type = "button"; fab.className = "toc-fab"; fab.setAttribute("aria-expanded", "false");
     fab.innerHTML = '<span aria-hidden="true">☰</span> Mục lục<span class="cur"></span>';
-    scrim.className = "toc-scrim"; document.body.append(fab, scrim); document.body.classList.add("has-toc-fab");
+    scrim.className = "toc-scrim"; document.body.append(fab); document.body.classList.add("has-toc-fab");
+    // lớp mờ phải cùng tầng xếp chồng với mục lục (.layout có z-index riêng), nếu không nó sẽ đè lên mục lục
+    toc.parentNode.insertBefore(scrim, toc);
     const curEl = fab.querySelector(".cur");
     const open = v => { document.body.classList.toggle("toc-open", v); fab.setAttribute("aria-expanded", v);
       if (v) { const a = nav.querySelector("a.active"); if (a) toc.scrollTop = a.offsetTop - toc.clientHeight / 3; } };
     fab.addEventListener("click", () => open(!document.body.classList.contains("toc-open")));
     scrim.addEventListener("click", () => open(false));
-    toc.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
+    // bấm một mục: đóng ngăn trước (mở khoá cuộn trang), rồi mới cuộn tới mục đó
+    toc.addEventListener("click", e => {
+      const a = e.target.closest("a"); if (!a) return;
+      const wasOpen = document.body.classList.contains("toc-open"); open(false);
+      const id = (a.getAttribute("href") || "").startsWith("#") && a.getAttribute("href").slice(1), el = id && document.getElementById(id);
+      if (!wasOpen || !el) return;
+      e.preventDefault();
+      requestAnimationFrame(() => { el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        history.pushState(null, "", "#" + id); });
+    });
     addEventListener("keydown", e => { if (e.key === "Escape") open(false); });
     let lastCur = null, lastReached = null, ticking = false;
     const onScroll = () => {
