@@ -1,0 +1,13 @@
+/* ==========================================================
+   Hình học vi phân — style riêng của bài
+   Quy ước màu: κ xanh dương · τ tím · K cam · góc xanh lá
+   ========================================================== */
+.sym-k { color: var(--c1); }
+.sym-t { color: var(--c4); }
+.sym-g { color: var(--c2); }
+.sym-a { color: var(--c3); }
+
+.timeline { border-left: 2px solid var(--line); margin: 14px 0 20px 8px; padding-left: 22px; }
+.timeline div { position: relative; margin: 0 0 12px; }
+.timeline div::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c1); box-shadow: 0 0 0 4px var(--bg); }

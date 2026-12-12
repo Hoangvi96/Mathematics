@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -472,6 +472,35 @@
         text(ctx, "w(θ) ≡ a", tx, h / 2 - (wide ? 26 : 14), P.ink, { size: sz, weight: 700, font: serif });
         text(ctx, "chu vi = πa", tx, h / 2 + (wide ? 14 : 10), P.c1, { size: wide ? 19 : 13, weight: 700, font: serif });
         text(ctx, "khoét được 98,77% hình vuông", tx, h / 2 + (wide ? 44 : 30), P.muted, { size: wide ? 14 : 11 });
+      }
+    },
+  };
+
+  /* ---------- Hình học vi phân: tam giác trắc địa trên mặt cầu quay ---------- */
+  SCENES.diffgeo = {
+    still: 1.2,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, TAU = Math.PI * 2;
+      const cx = wide ? w * 0.3 : w / 2, cy = h / 2 + 4, R = Math.min(wide ? w * 0.22 : w * 0.38, h * 0.42);
+      const yaw = -2.2 + Math.sin(t * 0.3) * 0.9, pit = 0.42, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
+      const pr = p => { const x1 = p[0] * cyw - p[1] * syw, y1 = p[0] * syw + p[1] * cyw; return [cx + R * x1, cy - R * (y1 * sp + p[2] * cp), -(y1 * cp - p[2] * sp)]; };
+      const sph = (lo, la) => [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fillStyle = P.faint; ctx.globalAlpha = 0.5; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = P.muted; ctx.lineWidth = 1.2; ctx.stroke();
+      const line = (pts, col, lw) => { let on = false; ctx.beginPath(); pts.forEach(p => { const q = pr(p); if (q[2] > 0) { on ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); on = true; } else on = false; });
+        ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke(); };
+      for (let la = -2; la <= 2; la++) { const pts = []; for (let k = 0; k <= 72; k++) pts.push(sph(k / 72 * TAU, la * Math.PI / 6)); line(pts, P.grid, 1); }
+      for (let lo = 0; lo < 12; lo++) { const pts = []; for (let k = 0; k <= 36; k++) pts.push(sph(lo * Math.PI / 6, -Math.PI / 2 + k / 36 * Math.PI)); line(pts, P.grid, 1); }
+      const V = [sph(0, 0), sph(Math.PI / 2, 0), [0, 0, 1]], arc = (a, b) => { const o = []; for (let i = 0; i <= 30; i++) { const s = i / 30, k = Math.sin((1 - s) * Math.PI / 2), m = Math.sin(s * Math.PI / 2); o.push([a[0] * k + b[0] * m, a[1] * k + b[1] * m, a[2] * k + b[2] * m]); } return o; };
+      const E = [arc(V[0], V[1]), arc(V[1], V[2]), arc(V[2], V[0])];
+      if (pr([0.577, 0.577, 0.577])[2] > 0.3) { ctx.beginPath(); E.flat().forEach((p, i) => { const q = pr(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath();
+        ctx.fillStyle = P.c2; ctx.globalAlpha = 0.18; ctx.fill(); ctx.globalAlpha = 1; }
+      E.forEach(e => line(e, P.c2, 2.6));
+      V.forEach(p => { const q = pr(p); if (q[2] > 0) { ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, TAU); ctx.fillStyle = P.c3; ctx.fill(); text(ctx, "90°", q[0] + 8, q[1] - 6, P.c3, { size: 12, weight: 700 }); } });
+      if (wide) {
+        const x0 = w * 0.58;
+        text(ctx, "90° + 90° + 90° = 270°", x0, h * 0.32, P.c3, { size: 22, weight: 700, font: serif });
+        text(ctx, "α + β + γ − π = ∬ K dA", x0, h * 0.32 + 38, P.ink, { size: 20, weight: 700, font: serif });
+        text(ctx, "độ cong đo được từ bên trong mặt", x0, h * 0.32 + 70, P.muted, { size: 14, weight: 600 });
       }
     },
   };

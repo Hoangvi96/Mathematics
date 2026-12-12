@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="diffgeo" data-page="diffgeo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Hình học vi phân: đo độ cong từ bên trong">
+<meta property="og:description" content="Độ cong của đường và mặt, đường xoắn ốc Euler trên đường cao tốc, khung Frenet, định lý tuyệt diệu của Gauss và miếng pizza, Gauss–Bonnet và tam giác có tổng ba góc 270°, con lắc Foucault. Có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/diffgeo/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/diffgeo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hình học vi phân: đo độ cong từ bên trong">
+<meta name="twitter:card" content="summary_large_image">
+<title>Hình học vi phân: đo độ cong từ bên trong</title>
+<meta name="description" content="Hình học vi phân giải thích bằng mô phỏng: độ cong và vòng tròn mật tiếp, dựng lại đường cong từ độ cong, đường xoắn ốc Euler (clothoid) trong thiết kế đường, khung Frenet–Serret và độ xoắn, độ cong chính và độ cong Gauss, Theorema Egregium, định lý Gauss–Bonnet, vận chuyển song song và con lắc Foucault.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="diffgeo.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="diffgeo.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../cycloid/index.html">Bài liên quan: Đường cycloid →</a>
+  <h4>Hình học vi phân</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Hình học · Giải tích</p>
+  <h1>Hình học vi phân: đo độ cong từ bên trong</h1>
+  <p class="lead">Một con kiến bò trên quả bóng không nhìn thấy quả bóng từ bên ngoài. Nó chỉ đo được độ dài và góc ngay dưới chân mình. Vậy mà chỉ với những phép đo ấy, nó vẫn biết được mặt nó đang sống có cong hay không, và cong bao nhiêu. Hình học vi phân là môn học về chuyện đó: dùng đạo hàm để đo độ cong, từ một khúc cua trên đường cao tốc tới hình dạng của chính Trái Đất.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="diffgeo" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một tam giác vẽ trên mặt cầu bằng các cung tròn lớn. Ba góc của nó cộng lại lớn hơn 180°, và phần dư đúng bằng diện tích tam giác chia cho bình phương bán kính.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Độ cong κ = 1/r của vòng tròn sát nhất</span><span class="arr">→</span>
+    <span class="box">κ(s) xác định cả đường cong</span><span class="arr">→</span>
+    <span class="box">Trong không gian thêm độ xoắn τ</span><span class="arr">→</span>
+    <span class="box">Mặt cong: K = κ₁κ₂</span><span class="arr">→</span>
+    <span class="box">K đo được từ bên trong (Gauss)</span><span class="arr">→</span>
+    <span class="box">Tổng góc − π = ∬K dA</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-k">độ cong κ</span> ·
+<span class="sym sym-t">độ xoắn τ</span> ·
+<span class="sym sym-g">độ cong Gauss K</span> ·
+<span class="sym sym-a">góc</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> đạo hàm, tích phân, vectơ và tích vô hướng. Phần về mặt cong cần đạo hàm riêng ở mức nhận ra $\partial f/\partial x$. Không cần biết trước gì về hình học vi phân.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Độ cong của một đường cong</h2>
+
+<p>Một đường thẳng không cong. Một đường tròn bán kính $r$ cong đều, và càng nhỏ thì càng cong. Vì thế người ta định nghĩa độ cong của đường tròn là $\ck=1/r$. Với một đường cong bất kỳ, tại mỗi điểm ta tìm đường tròn "ôm sát" nó nhất, gọi là <b>vòng tròn mật tiếp</b>, và lấy độ cong của vòng tròn đó.</p>
+
+<p>Một cách nói khác, gọn hơn và dễ đem đi tính: đi dọc đường cong với tốc độ đều, gọi $s$ là quãng đường đã đi và $\theta(s)$ là hướng đi. Độ cong là tốc độ đổi hướng theo quãng đường:</p>
+<div class="eq"><span class="tag">độ cong</span>
+$$\ck=\frac{d\theta}{ds}.$$
+</div>
+<p>Với đường tròn bán kính $r$, đi hết chu vi $2\pi r$ thì hướng quay đủ $2\pi$, nên $\ck=1/r$, khớp với định nghĩa trên. Khi đường cong cho dưới dạng $(x(t),y(t))$ với tham số $t$ bất kỳ, quy đổi ra ta được</p>
+<div class="eq"><span class="tag">công thức tính</span>
+$$\ck=\frac{x'y''-y'x''}{\big(x'^2+y'^2\big)^{3/2}}.$$
+</div>
+<p>Dấu của $\ck$ cho biết đường đang rẽ trái (dương) hay rẽ phải (âm). Điểm $\ck$ đổi dấu là <b>điểm uốn</b>, nơi vòng tròn mật tiếp "lật" sang phía bên kia và bán kính của nó lớn vô hạn.</p>
+
+<div class="widget" id="w-osc">
+  <div class="widget-head"><span class="widget-title">Vòng tròn mật tiếp</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo chấm tròn dọc đường cong (hoặc để nó tự chạy). Vòng tròn là vòng tròn mật tiếp, các vạch nhỏ vuông góc với đường cong có độ dài tỉ lệ với $\ck$, nên chỗ nào cong gắt thì vạch dài. Màu của vạch cho biết rẽ trái hay rẽ phải.</p>
+  <canvas id="osc-cv" class="touch-draw" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-curve="ellipse">Elip</button>
+    <button class="btn" data-curve="lima">Ốc sên Pascal</button>
+    <button class="btn" data-curve="wave">Đường lượn</button>
+    <button class="btn" data-curve="cyc">Cycloid</button>
+    <button class="btn on" id="w1-comb">Vạch độ cong: bật</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Biết độ cong là biết cả đường cong</h2>
+
+<p>Từ $\ck=d\theta/ds$ ta đi ngược lại được: nếu biết độ cong $\ck(s)$ tại mọi điểm, thì hướng đi là $\theta(s)=\theta_0+\int_0^s\ck\,ds$, và vị trí là</p>
+<div class="eq"><span class="tag">dựng lại đường cong</span>
+$$x(s)=x_0+\int_0^s\cos\theta\,ds,\qquad y(s)=y_0+\int_0^s\sin\theta\,ds.$$
+</div>
+<p>Đây là <b>định lý cơ bản của đường cong phẳng</b>: hàm $\ck(s)$ xác định đường cong, chỉ sai khác một phép dời hình (chọn điểm đầu và hướng đầu). Người lái xe làm đúng phép tích phân này: góc đánh lái quyết định độ cong, và cả con đường đi qua chỉ là tích phân của các góc lái.</p>
+
+<h3 id="s2-1">2.1 Đường xoắn ốc Euler trên đường cao tốc</h3>
+<p>Khi xe chạy với tốc độ $v$ trên một đường có độ cong $\ck$, hành khách chịu gia tốc ngang $a=v^2\ck$. Nếu đường thẳng nối thẳng vào một cung tròn, độ cong nhảy từ $0$ lên $1/r$ ngay lập tức, gia tốc ngang cũng nhảy theo, và tài xế phải giật vô lăng một góc ngay tại điểm nối. Ở 80 km/h với cung bán kính 250 m, cú nhảy ấy là khoảng 2 m/s², đủ để người ngồi trong xe bị xô sang một bên.</p>
+
+<p>Cách sửa là cho độ cong tăng dần đều theo quãng đường, $\ck(s)=s/A^2$, trên một đoạn chuyển tiếp. Đường cong có tính chất đó gọi là <b>đường xoắn ốc Euler</b> hay <b>clothoid</b>. Tài xế chỉ cần xoay vô lăng đều tay, gia tốc ngang tăng mượt từ 0. Đường sắt dùng nó từ cuối thế kỷ 19, đường cao tốc dùng nó ở gần như mọi khúc cua và nút giao, và các vòng lặp của tàu lượn siêu tốc cũng được ghép từ những đoạn như vậy.</p>
+
+<div class="widget" id="w-road">
+  <div class="widget-head"><span class="widget-title">Thiết kế một khúc cua</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Ở trên là hình dạng con đường, dựng lại hoàn toàn từ hàm độ cong $\ck(s)$ ở biểu đồ phía dưới. Kéo thanh trượt để đổi độ dài đoạn chuyển tiếp. Bằng 0 là đường thẳng nối thẳng vào cung tròn: độ cong, và cả gia tốc ngang, nhảy bậc.</p>
+  <canvas id="road-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">đoạn chuyển tiếp <input type="range" id="w2-L" min="0" max="120" step="5" value="60"><output id="w2-L-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">tốc độ <input type="range" id="w2-v" min="30" max="120" step="5" value="80"><output id="w2-v-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Đường cong trong không gian: khung Frenet</h2>
+
+<p>Trong không gian ba chiều, một đường cong không chỉ cong mà còn có thể <b>xoắn</b>, tức là rời khỏi mặt phẳng mà nó đang cong trong đó. Lò xo và chuỗi xoắn kép ADN là ví dụ quen thuộc. Để mô tả, tại mỗi điểm ta dựng ba vectơ đơn vị vuông góc nhau:</p>
+<ul>
+<li>$\mathbf T$: vectơ tiếp tuyến, hướng đi.</li>
+<li>$\mathbf N$: vectơ pháp tuyến chính, chỉ về phía đường cong đang rẽ vào.</li>
+<li>$\mathbf B=\mathbf T\times\mathbf N$: vectơ trùng pháp tuyến, vuông góc với mặt phẳng cong tức thời.</li>
+</ul>
+<p>Khi đi dọc đường cong, bộ ba này xoay theo đúng hai đại lượng, độ cong $\ck$ và độ xoắn $\ct$, theo các <b>công thức Frenet–Serret</b>:</p>
+<div class="eq"><span class="tag">Frenet–Serret</span>
+$$\frac{d\mathbf T}{ds}=\ck\,\mathbf N,\qquad \frac{d\mathbf N}{ds}=-\ck\,\mathbf T+\ct\,\mathbf B,\qquad \frac{d\mathbf B}{ds}=-\ct\,\mathbf N.$$
+</div>
+<p>$\ck$ đo tốc độ $\mathbf T$ quay về phía $\mathbf N$; $\ct$ đo tốc độ mặt phẳng cong (mặt phẳng chứa $\mathbf T,\mathbf N$) lật quanh $\mathbf T$. Một đường cong có $\ct=0$ ở mọi điểm là đường cong phẳng. Cũng như trước, hai hàm $\ck(s)$ và $\ct(s)$ xác định hoàn toàn đường cong. Với đường xoắn ốc $(a\cos t,\,a\sin t,\,bt)$, cả hai đều là hằng số:</p>
+<div class="eq"><span class="tag">đường xoắn ốc</span>
+$$\ck=\frac{a}{a^2+b^2},\qquad \ct=\frac{b}{a^2+b^2}.$$
+</div>
+<p>Đường xoắn ốc là đường cong duy nhất có cả $\ck$ và $\ct$ không đổi, và vì thế nó xuất hiện khắp nơi trong tự nhiên: một chuỗi phân tử lặp lại cùng một liên kết, cùng một góc, sẽ tự cuộn thành đường xoắn ốc.</p>
+
+<div class="widget" id="w-frenet">
+  <div class="widget-head"><span class="widget-title">Khung Frenet chạy dọc đường cong</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo để xoay hình. Ba mũi tên là $\mathbf T$ (đen), $\mathbf N$ (xanh dương) và $\mathbf B$ (tím); hình tròn mờ là vòng tròn mật tiếp, nằm trong mặt phẳng của $\mathbf T$ và $\mathbf N$. Với đường xoắn ốc, kéo thanh trượt bước xoắn về 0 để thấy độ xoắn biến mất.</p>
+  <canvas id="frenet-cv" class="touch-draw" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-sc="helix">Đường xoắn ốc</button>
+    <button class="btn" data-sc="knot">Nút ba lá</button>
+    <button class="btn" data-sc="viviani">Đường Viviani</button>
+    <label class="lab" style="--c:var(--c4)">bước xoắn b <input type="range" id="w3-b" min="0" max="0.6" step="0.02" value="0.25"><output id="w3-b-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Mặt cong và độ cong Gauss</h2>
+
+<p>Tại một điểm trên mặt cong, dựng pháp tuyến của mặt. Mỗi mặt phẳng chứa pháp tuyến cắt mặt cong theo một đường cong phẳng, gọi là <b>thiết diện pháp</b>, và đường ấy có độ cong riêng. Xoay mặt phẳng cắt quanh pháp tuyến, độ cong thay đổi. Euler chứng minh năm 1760 rằng nó luôn thay đổi theo một quy luật rất đơn giản:</p>
+<div class="eq"><span class="tag">công thức Euler</span>
+$$\ck(\varphi)=\ck_1\cos^2\varphi+\ck_2\sin^2\varphi,$$
+</div>
+<p>trong đó $\ck_1,\ck_2$ là độ cong lớn nhất và nhỏ nhất, gọi là hai <b>độ cong chính</b>, đạt được theo hai hướng vuông góc nhau. Tích của chúng là <b>độ cong Gauss</b>:</p>
+<div class="eq"><span class="tag">độ cong Gauss</span>
+$$\cK=\ck_1\ck_2.$$
+</div>
+<ul>
+<li>$\cK>0$: hai hướng cong về cùng một phía, như mặt cầu hay vỏ trứng. Mặt cầu bán kính $R$ có $\cK=1/R^2$ ở mọi điểm.</li>
+<li>$\cK<0$: một hướng cong lên, một hướng cong xuống, như yên ngựa hay miếng khoai tây chiên Pringles.</li>
+<li>$\cK=0$: ít nhất một hướng thẳng, như mặt trụ, mặt nón, hay một tờ giấy cuộn lại.</li>
+</ul>
+
+<div class="widget" id="w-surf">
+  <div class="widget-head"><span class="widget-title">Hai độ cong chính và thiết diện pháp</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Mảnh mặt cong $z=\tfrac12(\ck_1x^2+\ck_2y^2)$ quanh gốc. Kéo để xoay. Đổi $\ck_1,\ck_2$ để có mặt cầu, yên ngựa hay mặt trụ. Thanh "hướng cắt" xoay mặt phẳng pháp (đường cam) và đồ thị nhỏ vẽ độ cong của thiết diện theo công thức Euler.</p>
+  <canvas id="surf-cv" class="touch-draw" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">κ₁ <input type="range" id="w4-k1" min="-1.5" max="1.5" step="0.05" value="1"><output id="w4-k1-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">κ₂ <input type="range" id="w4-k2" min="-1.5" max="1.5" step="0.05" value="-0.6"><output id="w4-k2-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">hướng cắt φ <input type="range" id="w4-phi" min="0" max="180" step="1" value="30"><output id="w4-phi-out"></output></label>
+    <button class="btn" data-k="1,1">Mặt cầu</button>
+    <button class="btn" data-k="1,-1">Yên ngựa</button>
+    <button class="btn" data-k="1,0">Mặt trụ</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Định lý tuyệt diệu: miếng pizza và tấm bản đồ</h2>
+
+<p>Hai độ cong chính được định nghĩa bằng cách nhìn mặt cong từ bên ngoài: chúng phụ thuộc vào việc mặt cong được đặt trong không gian ba chiều thế nào. Một tờ giấy phẳng có $\ck_1=\ck_2=0$; cuộn nó thành ống, một độ cong chính thành $1/r$. Nhưng con kiến bò trên tờ giấy không nhận ra sự khác biệt: mọi khoảng cách đo dọc tờ giấy vẫn giữ nguyên.</p>
+
+<p>Năm 1827, Gauss chứng minh một điều làm chính ông ngạc nhiên đến mức đặt tên nó là <b>Theorema Egregium</b>, "định lý tuyệt diệu": dù $\ck_1$ và $\ck_2$ riêng lẻ phụ thuộc vào cách đặt, <b>tích $\cK=\ck_1\ck_2$ chỉ phụ thuộc vào cách đo độ dài trên mặt</b>. Con kiến, chỉ bằng thước dây, tính ra được $\cK$. Một cách đo cụ thể: vẽ đường tròn bán kính $\rho$ (đo dọc mặt) quanh một điểm, rồi đo chu vi $C(\rho)$ của nó. Khi đó</p>
+<div class="eq"><span class="tag">đo K từ bên trong</span>
+$$C(\rho)=2\pi\rho\Big(1-\frac{\cK}{6}\rho^2+\cdots\Big).$$
+</div>
+<p>Trên mặt cầu, chu vi hụt so với $2\pi\rho$; trên yên ngựa, chu vi dư ra, như cổ áo bèo nhún.</p>
+
+<p>Hai hệ quả đời thường:</p>
+<ul>
+<li><b>Cầm miếng pizza.</b> Miếng pizza phẳng có $\cK=0$, và uốn nó (không kéo giãn) thì $\cK$ vẫn bằng 0. Nếu bạn gập nhẹ miếng bánh theo chiều ngang thành hình máng, $\ck_1\neq0$, nên bắt buộc $\ck_2=0$: theo chiều dọc miếng bánh phải thẳng, và đầu bánh không thể rủ xuống được nữa. Vỏ tôn lượn sóng, lá cây gấp gân và mép giấy gấp đôi đều cứng lên theo cùng một nguyên lý.</li>
+<li><b>Không có bản đồ hoàn hảo.</b> Mặt đất có $\cK=1/R^2>0$, mặt giấy có $\cK=0$. Một bản đồ giữ đúng mọi khoảng cách sẽ giữ cả $\cK$, nên không tồn tại. Mỗi phép chiếu bản đồ phải chọn hy sinh: Mercator giữ góc nhưng phóng to Greenland gần bằng châu Phi, phép chiếu diện tích bằng nhau giữ diện tích nhưng làm méo hình dạng.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Gauss–Bonnet: tổng ba góc của một tam giác</h2>
+
+<p>Trên mặt cong, vai trò của đường thẳng thuộc về <b>đường trắc địa</b>: đường đi ngắn nhất giữa hai điểm khi chỉ được đi trên mặt. Trên mặt cầu, đó là các cung tròn lớn, và các chuyến bay đường dài bay theo chúng: chuyến bay từ Hà Nội sang châu Âu vòng lên khá cao về phía bắc, vì trên địa cầu đó mới là đường ngắn nhất.</p>
+
+<p>Một tam giác có ba cạnh là đường trắc địa có tổng ba góc không còn bằng $\pi$. Định lý <b>Gauss–Bonnet</b> cho biết chính xác phần chênh lệch:</p>
+<div class="eq"><span class="tag">Gauss–Bonnet</span>
+$$\ca_1+\ca_2+\ca_3-\pi=\iint_{\text{tam giác}}\cK\,dA.$$
+</div>
+<p>Trên mặt cầu bán kính $R$, vế phải bằng diện tích chia cho $R^2$. Lấy tam giác có một đỉnh ở cực Bắc và hai đỉnh trên xích đạo cách nhau một phần tư vòng: ba góc đều vuông, tổng $270^\circ$, dư $90^\circ=\pi/2$; diện tích của nó đúng bằng một phần tám mặt cầu, $4\pi R^2/8=\pi R^2/2$. Tam giác nối Hà Nội, Paris và cực Bắc có tổng ba góc khoảng $209{,}9^\circ$, phần dư $29{,}9^\circ$ ứng với diện tích khoảng 21 triệu km².</p>
+
+<p>Gauss–Bonnet còn có một dạng toàn cục kỳ lạ. Lấy tích phân $\cK$ trên cả một mặt kín, kết quả chỉ phụ thuộc vào số "lỗ" $g$ của mặt:</p>
+<div class="eq"><span class="tag">dạng toàn cục</span>
+$$\iint_S\cK\,dA=2\pi\,(2-2g).$$
+</div>
+<p>Bóp méo quả bóng thế nào đi nữa, tổng độ cong vẫn là $4\pi$. Mặt xuyến (hình chiếc phao, $g=1$) có tổng độ cong bằng 0: phần cong dương ở vành ngoài bù đúng phần cong âm ở vành trong. Một đại lượng hình học tinh tế hoá ra là một số nguyên đếm được: đó là cầu nối đầu tiên giữa hình học và tô pô.</p>
+
+<div class="widget" id="w-gb">
+  <div class="widget-head"><span class="widget-title">Tam giác trên mặt cầu</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Kéo ba đỉnh tam giác trên mặt cầu (kéo chỗ trống để xoay quả cầu). Ba cạnh là cung tròn lớn. Bảng bên cạnh so tổng ba góc trừ 180° với diện tích chia $R^2$: hai số luôn bằng nhau.</p>
+  <canvas id="gb-cv" class="touch-draw" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w5-oct">Ba góc vuông</button>
+    <button class="btn" id="w5-small">Tam giác nhỏ</button>
+    <button class="btn" id="w5-hn">Hà Nội – Paris – cực Bắc</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Vận chuyển song song và con lắc Foucault</h2>
+
+<p>Trên mặt phẳng, mang một mũi tên đi một vòng mà không xoay nó, khi quay về mũi tên chỉ đúng hướng cũ. Trên mặt cong thì không. "Không xoay" trên mặt cong có nghĩa là mũi tên luôn nằm trong mặt tiếp xúc và không quay quanh pháp tuyến; cách mang như vậy gọi là <b>vận chuyển song song</b>. Đi hết một vòng kín, mũi tên lệch đi một góc, gọi là <b>độ lệch quay vòng</b> (holonomy), và theo Gauss–Bonnet góc đó đúng bằng tổng độ cong bên trong vòng:</p>
+<div class="eq"><span class="tag">holonomy</span>
+$$\Delta\ca=\iint_{\text{bên trong}}\cK\,dA.$$
+</div>
+
+<p>Con lắc Foucault là một mũi tên như thế. Mặt phẳng dao động của con lắc không bị lực nào làm xoay quanh phương thẳng đứng, nên nó được Trái Đất "mang song song" dọc vĩ tuyến mỗi ngày một vòng. Chỏm cầu phía trên vĩ tuyến $\lambda$ có diện tích $2\pi R^2(1-\sin\lambda)$, nên sau một ngày, so với mặt đất, mặt phẳng dao động đã xoay một góc</p>
+<div class="eq"><span class="tag">con lắc Foucault</span>
+$$2\pi(1-\sin\lambda)\equiv-2\pi\sin\lambda \pmod{2\pi}.$$
+</div>
+<p>Nhìn từ mặt đất, con lắc quay $360^\circ\sin\lambda$ mỗi ngày (theo chiều kim đồng hồ ở bắc bán cầu). Ở Paris, nơi Léon Foucault treo con lắc dài 67 m dưới mái vòm điện Panthéon năm 1851, con số là khoảng $271^\circ$ một ngày, quay hết một vòng trong khoảng 32 giờ. Ở Hà Nội ($21^\circ$ Bắc) là khoảng $129^\circ$ một ngày, một vòng mất gần 67 giờ. Ở cực, đúng một vòng mỗi ngày; trên xích đạo thì không quay chút nào.</p>
+
+<div class="widget" id="w-foucault">
+  <div class="widget-head"><span class="widget-title">Mang một mũi tên quanh vĩ tuyến</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Mũi tên cam được vận chuyển song song dọc một vĩ tuyến: ở mỗi bước nó chỉ được chiếu lại vào mặt tiếp xúc, không hề xoay. Mũi tên xám là hướng bắc tại chỗ, mũi tên đen mờ là hướng ban đầu. Sau một vòng, mũi tên lệch $360^\circ\sin\lambda$ so với hướng bắc, tức là một vòng trừ đi diện tích chỏm cầu chia $R^2$. Kéo để xoay quả cầu.</p>
+  <canvas id="fou-cv" class="touch-draw" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c3)">vĩ độ λ <input type="range" id="w6-lat" min="0" max="90" step="1" value="21"><output id="w6-lat-out"></output></label>
+    <button class="btn" data-lat="21">Hà Nội</button>
+    <button class="btn" data-lat="49">Paris</button>
+    <button class="btn" data-lat="0">Xích đạo</button>
+  </div>
+</div>
+
+<p>Ý tưởng "độ cong đo bằng độ lệch khi đi một vòng" chính là cửa ngõ dẫn tới hình học Riemann, và từ đó tới thuyết tương đối rộng: trong lý thuyết của Einstein, lực hấp dẫn là độ cong của không–thời gian, và đồng hồ trên các vệ tinh GPS chạy nhanh hơn đồng hồ dưới mặt đất khoảng 38 micro giây mỗi ngày, phần lớn do chính độ cong đó, và hệ thống phải hiệu chỉnh nếu không muốn sai lệch vị trí cỡ 10 km mỗi ngày.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Lịch sử một ý tưởng</h2>
+
+<div class="timeline">
+  <div><b>1673</b>: Christiaan Huygens, trong cuốn sách về đồng hồ quả lắc, nghiên cứu đường thân khai và tâm của vòng tròn mật tiếp. Newton và Leibniz sau đó đưa ra công thức độ cong bằng giải tích.</div>
+  <div><b>1744</b>: Leonhard Euler nghiên cứu đường cong có độ cong tăng tuyến tính theo độ dài, khi giải bài toán thanh đàn hồi; đó là đường mà ngày nay mang tên ông.</div>
+  <div><b>1760</b>: Euler công bố công thức về độ cong của các thiết diện pháp, đưa ra khái niệm độ cong chính.</div>
+  <div><b>1827</b>: Carl Friedrich Gauss công bố <em>Disquisitiones generales circa superficies curvas</em>, với độ cong Gauss và Theorema Egregium. Ý tưởng đến từ công việc đo đạc vùng Hanover mà ông thực hiện suốt nhiều năm.</div>
+  <div><b>1847 – 1851</b>: Jean Frédéric Frenet và Joseph Serret, độc lập với nhau, công bố các công thức cho khung chuyển động dọc đường cong.</div>
+  <div><b>1848</b>: Pierre Ossian Bonnet mở rộng một kết quả của Gauss thành định lý Gauss–Bonnet cho miền có biên.</div>
+  <div><b>1851</b>: Léon Foucault cho con lắc dao động dưới mái vòm Panthéon ở Paris, chứng minh trực tiếp rằng Trái Đất tự quay.</div>
+  <div><b>1854</b>: Bernhard Riemann trình bày bài giảng nhậm chức "Về các giả thuyết làm nền tảng cho hình học", mở rộng ý tưởng của Gauss sang không gian nhiều chiều.</div>
+  <div><b>1915</b>: Albert Einstein dùng hình học Riemann để xây dựng thuyết tương đối rộng.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>
+
+<details><summary>Một xe đua chạy 180 km/h qua khúc cua bán kính 100 m. Gia tốc ngang bằng bao nhiêu lần gia tốc trọng trường?</summary>
+<p>$v=50$ m/s, $\ck=0{,}01$ m⁻¹, nên $a=v^2\ck=25$ m/s², khoảng $2{,}5g$.</p></details>
+
+<details><summary>Đường xoắn ốc $(\cos t,\sin t,bt)$ có độ cong và độ xoắn bằng bao nhiêu khi $b=0$ và khi $b\to\infty$?</summary>
+<p>Khi $b=0$: $\ck=1,\ \ct=0$, đó là đường tròn đơn vị. Khi $b\to\infty$: cả hai tiến về 0, lò xo bị kéo thẳng thành đường thẳng.</p></details>
+
+<details><summary>Mặt trụ bán kính 2 có hai độ cong chính và độ cong Gauss bằng bao nhiêu?</summary>
+<p>$\ck_1=1/2$ (theo vòng tròn), $\ck_2=0$ (dọc đường sinh), nên $\cK=0$. Đúng như mong đợi: mặt trụ cuộn được từ tờ giấy phẳng.</p></details>
+
+<details><summary>Một tam giác trắc địa trên mặt cầu bán kính 1 có ba góc đều bằng $100^\circ$. Diện tích của nó là bao nhiêu?</summary>
+<p>Phần dư là $300^\circ-180^\circ=120^\circ=2\pi/3$, nên diện tích là $2\pi/3\approx2{,}09$, bằng $1/6$ diện tích mặt cầu.</p></details>
+
+<details><summary>Ở vĩ độ nào con lắc Foucault quay đúng nửa vòng mỗi ngày?</summary>
+<p>Cần $\sin\lambda=1/2$, tức $\lambda=30^\circ$, chẳng hạn ở Cairo hay vùng phía nam Trung Quốc.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Độ cong là tốc độ đổi hướng theo quãng đường, $\ck=d\theta/ds$, bằng $1/r$ của vòng tròn mật tiếp. Biết $\ck(s)$ là dựng lại được cả đường cong.</li>
+<li>Đường xoắn ốc Euler có $\ck$ tăng đều theo $s$, cho gia tốc ngang tăng mượt; nó nằm ở gần như mọi khúc cua đường cao tốc và đường sắt.</li>
+<li>Trong không gian, khung Frenet $\mathbf T,\mathbf N,\mathbf B$ quay theo $\ck$ và $\ct$; hai hàm này xác định đường cong.</li>
+<li>Mặt cong có hai độ cong chính và độ cong Gauss $\cK=\ck_1\ck_2$. Theo Theorema Egregium, $\cK$ đo được từ bên trong, nên không có bản đồ phẳng nào giữ đúng khoảng cách, và miếng pizza gập ngang thì không rủ xuống.</li>
+<li>Gauss–Bonnet: tổng góc tam giác trừ $\pi$ bằng $\iint\cK\,dA$. Cùng một đẳng thức cho góc quay của con lắc Foucault, $360^\circ\sin\lambda$ mỗi ngày.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../tidal-lock/index.html"><small>← Bài trước</small>Khoá thuỷ triều</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>M. P. do Carmo, <em>Differential Geometry of Curves and Surfaces</em>, 2nd ed., Dover, 2016. (Mục 1–7.)</li>
+<li>A. Pressley, <em>Elementary Differential Geometry</em>, 2nd ed., Springer, 2010. (Mục 1–6.)</li>
+<li>T. Needham, <em>Visual Differential Geometry and Forms</em>, Princeton University Press, 2021. (Theorema Egregium, holonomy; mục 5–7.)</li>
+<li>C. F. Gauss, <em>Disquisitiones generales circa superficies curvas</em>, Göttingen, 1827. (Mục 4–5, 8.)</li>
+<li>L. Euler, “Recherches sur la courbure des surfaces”, <em>Mémoires de l'Académie des Sciences de Berlin</em> 16 (1760), 119–143. (Mục 4.)</li>
+<li>R. Levien, <em>The Euler spiral: a mathematical history</em>, Technical Report UCB/EECS-2008-111, University of California, Berkeley, 2008. (Mục 2.1, 8.)</li>
+<li>L. Foucault, “Démonstration physique du mouvement de rotation de la Terre au moyen du pendule”, <em>Comptes rendus de l'Académie des Sciences</em> 32 (1851), 135–138. (Mục 7.)</li>
+<li>N. Ashby, “Relativity in the Global Positioning System”, <em>Living Reviews in Relativity</em> 6 (2003), 1. (Mục 7.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài (gia tốc ngang ở khúc cua, tam giác Hà Nội – Paris – cực Bắc, góc quay của con lắc Foucault) được tính lại bằng mô phỏng số. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

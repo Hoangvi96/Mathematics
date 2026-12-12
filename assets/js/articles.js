@@ -94,6 +94,12 @@
     "k": "Cơ học thiên thể",
     "t": "Khoá thuỷ triều",
     "svg": "<svg viewBox=\"0 0 120 84\"><g fill=\"none\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"42\" r=\"34\" stroke=\"#b9b3a8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><ellipse cx=\"46\" cy=\"42\" rx=\"17\" ry=\"12\" transform=\"rotate(-24 46 42)\" fill=\"#2a78d6\" fill-opacity=\".16\" stroke=\"#2a78d6\" stroke-width=\"1.4\"/><circle cx=\"46\" cy=\"42\" r=\"11\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M46 42L80 42\" stroke=\"#8b5cf6\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><circle cx=\"80\" cy=\"42\" r=\"6\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"76.5\" cy=\"42\" r=\"1.8\" fill=\"#d64545\" stroke=\"none\"/><path d=\"M28 22A26 26 0 0 1 52 17\" stroke=\"#e0782b\" stroke-width=\"2\"/><path d=\"M52 17l-5-3.5M52 17l-4.5 4\" stroke=\"#e0782b\" stroke-width=\"2\"/><path d=\"M100 70V14\" stroke=\"#2fa36b\" stroke-width=\"1.4\"/><path d=\"M96 20l4-6 4 6\" stroke=\"#2fa36b\" stroke-width=\"1.4\"/></g></svg>"
+  },
+  {
+    "slug": "diffgeo",
+    "k": "Hình học · Giải tích",
+    "t": "Hình học vi phân",
+    "svg": "<svg viewBox=\"0 0 120 84\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"60\" cy=\"44\" r=\"34\" stroke=\"#b9b3a8\" stroke-width=\"1.2\"/><ellipse cx=\"60\" cy=\"44\" rx=\"34\" ry=\"10\" stroke=\"#b9b3a8\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M60 14Q46 34 33 49Q60 60 86 49Q74 34 60 14Z\" fill=\"#e0782b\" fill-opacity=\".18\" stroke=\"#e0782b\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"14\" r=\"2.6\" fill=\"#2fa36b\" stroke=\"none\"/><circle cx=\"33\" cy=\"49\" r=\"2.6\" fill=\"#2fa36b\" stroke=\"none\"/><circle cx=\"86\" cy=\"49\" r=\"2.6\" fill=\"#2fa36b\" stroke=\"none\"/><path d=\"M8 78Q30 78 40 68\" stroke=\"#2a78d6\" stroke-width=\"1.6\"/></g></svg>"
   }
 ];
   window.MMLArticles = ARTICLES;

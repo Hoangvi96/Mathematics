@@ -19,6 +19,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Tam giác Reuleaux | [`reuleaux/`](reuleaux/index.html) |
 | Bộ điều khiển PID | [`pid/`](pid/index.html) |
 | Khoá thuỷ triều | [`tidal-lock/`](tidal-lock/index.html) |
+| Hình học vi phân | [`diffgeo/`](diffgeo/index.html) |
 
 ## Cấu trúc
 
