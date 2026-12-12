@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Toán học, một miền thơ">
-<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi.">
+<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Toán học, một miền thơ">
 <meta name="twitter:card" content="summary_large_image">
 <title>Toán ứng dụng · giải thích trực quan</title>
-<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi.">
+<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux.">
 <link rel="stylesheet" href="assets/css/mml.css">
 <style>
   main { padding-top: 56px; }
@@ -135,7 +135,7 @@
 
 <section class="group" data-g="g3">
   <h2 class="sec">Đường cong</h2>
-  <p class="glead">Những đường cong có câu chuyện riêng, từ cơ học thế kỷ 17 tới đồ hoạ máy tính.</p>
+  <p class="glead">Những đường cong có câu chuyện riêng, từ cơ học thế kỷ 17 tới đồ hoạ máy tính, mũi khoan và động cơ ô tô.</p>
   <div class="cards">
   <a class="card" data-g="g3" href="cycloid/index.html">
     <div class="thumb" data-scene="cycloid"><svg viewBox="0 0 120 84"><g fill="none" stroke-width="2.2" stroke-linecap="round">
@@ -158,6 +158,12 @@
     <div class="body"><div class="k">Giải tích · Đồ hoạ máy tính</div><h3>Đường cong Bézier</h3>
       <p>Từ phép nội suy tuyến tính lặp lại đến phông chữ, công cụ "bút" và hoạt hình CSS: lịch sử ở Citroën và Renault, đa thức Bernstein, đạo hàm và tích phân, ghép đoạn trơn, chia đôi.</p>
       <div class="tags"><span>6 mô phỏng</span><span>kéo thả điểm điều khiển</span><span>trình chỉnh cubic-bezier</span></div></div>
+  </a>
+  <a class="card" data-g="g3" href="reuleaux/index.html">
+    <div class="thumb" data-scene="reuleaux"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="7" width="70" height="70" rx="2.5" stroke="#d64545" stroke-width="1.4" opacity=".55"/><path d="M25.3 45.9L25.1 49.0L25.0 52.0L25.1 55.1L25.3 58.1L25.6 61.1L26.1 64.2L26.7 67.2L27.4 70.1L28.3 73.1L29.2 75.9L32.3 76.4L35.3 76.7L38.3 76.9L41.4 77.0L44.5 76.9L47.5 76.7L50.5 76.4L53.6 75.9L56.5 75.3L59.5 74.6L62.4 73.7L65.3 72.8L68.2 71.6L71.0 70.4L73.7 69.1L76.4 67.6L79.0 66.0L81.5 64.3L84.0 62.5L86.4 60.6L88.7 58.6L90.9 56.5L93.0 54.2L95.0 51.9L93.9 49.1L92.7 46.3L91.3 43.6L89.8 40.9L88.2 38.3L86.5 35.7L84.7 33.3L82.8 30.9L80.8 28.6L78.7 26.4L76.5 24.3L74.2 22.3L71.8 20.4L69.3 18.6L66.8 16.9L64.2 15.3L61.5 13.8L58.8 12.5L56.0 11.3L53.1 10.1L50.2 9.2L47.3 8.3L44.3 7.6L41.3 7.0L39.4 9.4L37.6 11.8L35.9 14.4L34.3 17.0L32.9 19.7L31.5 22.4L30.3 25.2L29.2 28.1L28.2 31.0L27.4 33.9L26.6 36.9L26.1 39.9L25.6 42.9Z" fill="rgba(42,120,214,.14)" stroke="#2a78d6" stroke-width="2.4"/><circle cx="60" cy="42" r="5.6" stroke="#8b5cf6" stroke-width="1.2" opacity=".8"/><circle cx="55.8" cy="45.6" r="2.4" fill="#8b5cf6" stroke="none"/></g></svg></div>
+    <div class="body"><div class="k">Hình học · Cơ khí</div><h3>Tam giác Reuleaux: hình tròn không tròn</h3>
+      <p>Ba cung tròn ghép thành một hình có bề rộng không đổi: lăn êm như hình tròn, khoan được lỗ gần vuông, chu vi đúng bằng πa. Định lý Barbier, Blaschke–Lebesgue và động cơ Wankel.</p>
+      <div class="tags"><span>5 mô phỏng</span><span>khoan lỗ vuông</span><span>động cơ Wankel</span></div></div>
   </a>
   </div>
 </section>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="reuleaux" data-page="reuleaux">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tam giác Reuleaux: hình tròn không tròn">
+<meta property="og:description" content="Ba cung tròn ghép thành một hình có bề rộng không đổi: lăn êm như hình tròn, khoan được lỗ gần vuông, có chu vi đúng bằng πa. Định lý Barbier, Blaschke–Lebesgue và động cơ Wankel, có mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/reuleaux/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/reuleaux.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tam giác Reuleaux: hình tròn không tròn">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tam giác Reuleaux: hình tròn không tròn</title>
+<meta name="description" content="Tam giác Reuleaux và các hình có bề rộng không đổi: cách dựng, chứng minh bề rộng không đổi, công thức Cauchy và định lý Barbier (chu vi bằng πa), đa giác Reuleaux, định lý Blaschke–Lebesgue, con lăn và bánh xe, mũi khoan lỗ vuông của Watts, động cơ Wankel, khối Meissner, có mô phỏng tương tác.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="reuleaux.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="reuleaux.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../cycloid/index.html">Bài liên quan: Đường cycloid →</a>
+  <h4>Tam giác Reuleaux</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Hình học · Cơ khí</p>
+  <h1>Tam giác Reuleaux: hình tròn không tròn</h1>
+  <p class="lead">Đặt một tấm ván lên mấy khúc gỗ tròn rồi đẩy, tấm ván trôi đi êm ru, không nhấp nhô. Ta quen nghĩ con lăn phải tròn thì mới được như vậy. Thật ra không cần: một hình giống tam giác với ba cạnh cong cũng làm được y hệt. Hình ấy mang tên kỹ sư người Đức Franz Reuleaux, và từ nó ta đi tới mũi khoan lỗ vuông, đồng xu bảy cạnh, động cơ quay Wankel cùng hai định lý đẹp của hình học.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="reuleaux" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Tam giác Reuleaux quay trong một hình vuông vừa khít và lúc nào cũng chạm đủ bốn cạnh. Tâm của nó chạy theo một vòng gần tròn, ngược chiều quay và nhanh gấp ba.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Bề rộng: khoảng cách giữa hai đường tựa song song</span><span class="arr">→</span>
+    <span class="box">Reuleaux: ba cung tròn tâm ở ba đỉnh</span><span class="arr">→</span>
+    <span class="box">Barbier: chu vi luôn là πa</span><span class="arr">→</span>
+    <span class="box">Blaschke–Lebesgue: diện tích nhỏ nhất</span><span class="arr">→</span>
+    <span class="box">Con lăn, mũi khoan, động cơ Wankel</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-a">bề rộng a</span> ·
+<span class="sym sym-h">hàm tựa h</span> ·
+<span class="sym sym-rho">bán kính cong ρ</span> ·
+<span class="sym sym-th">hướng, góc θ</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đâu khác.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cần biết trước:</b> hình học phẳng phổ thông (cung tròn, diện tích hình quạt, hình chiếu của một đoạn thẳng). Mục 4 và mục 6 có vài tích phân và đạo hàm đơn giản. Bài <a href="../cycloid/index.html">Đường cycloid</a> cũng kể nhiều chuyện về những thứ lăn trên mặt phẳng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Con lăn có cần tròn không?</h2>
+
+<p>Muốn biết một khúc gỗ có làm con lăn được hay không, ta chỉ cần đo một đại lượng: <b>bề rộng</b>. Kẹp hình giữa hai đường thẳng song song sao cho cả hai vừa chạm hình, giống như kẹp một vật giữa hai má thước cặp. Hai đường ấy gọi là hai <b>đường tựa</b>, và khoảng cách giữa chúng là bề rộng của hình theo hướng vuông góc với chúng. Gọi $\uu$ là vector đơn vị theo hướng $\cth$, ta có</p>
+<div class="eq"><span class="tag">bề rộng</span>
+$$w(\cth)=\max_{P}\,P\cdot\uu-\min_{P}\,P\cdot\uu,\qquad \uu=(\cos\cth,\sin\cth),$$
+</div>
+<p>trong đó $P$ chạy khắp các điểm của hình. Nói gọn, $w(\cth)$ là độ dài hình chiếu của hình lên một đường thẳng theo hướng $\cth$.</p>
+
+<p>Con lăn nằm giữa mặt đất và tấm ván thì bị kẹp đúng giữa hai đường tựa nằm ngang. Khi con lăn quay, tấm ván không nhấp nhô khi và chỉ khi bề rộng theo phương thẳng đứng không đổi, tức là $w(\cth)$ là một hằng số $\ca$. Hình như vậy gọi là <b>hình có bề rộng không đổi</b>. Hình tròn đường kính $\ca$ hiển nhiên là một ví dụ. Hình vuông thì không: đo theo cạnh được $s$, đo theo đường chéo được $s\sqrt2$, nên tấm ván đặt trên con lăn vuông sẽ nảy lên xuống tới 41%.</p>
+
+<div class="widget" id="w-caliper">
+  <div class="widget-head"><span class="widget-title">Thước cặp và bề rộng theo từng hướng</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Hình được kẹp giữa hai má thước. Bấm "Chạy" để hình tự quay, hoặc kéo trên hình để xoay bằng tay. Đồ thị ghi lại bề rộng theo góc quay từ 0° đến 180°. Hình nào cho một đường nằm ngang thì có bề rộng không đổi.</p>
+  <canvas id="cal-cv" class="touch-draw" style="height:330px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-shape="reu3">Reuleaux</button>
+    <button class="btn" data-shape="circle">Tròn</button>
+    <button class="btn" data-shape="square">Vuông</button>
+    <button class="btn" data-shape="tri">Tam giác đều</button>
+    <button class="btn" data-shape="ellipse">Elip</button>
+    <button class="btn" data-shape="reu5">Reuleaux 5 cạnh</button>
+    <button class="btn primary" id="w1-play">❚❚ Dừng</button>
+  </div>
+</div>
+
+<p>Ngoài hình tròn, những hình có bề rộng không đổi có nhiều không? Rất nhiều, và đơn giản nhất trong số đó là hình ở nút đầu tiên.</p>
+
+<div class="callout warn"><div class="icon">📏</div><div>
+<b>Đo đường kính không đủ để biết một vật có tròn hay không.</b> Một thanh kim loại tiết diện Reuleaux, đo bằng thước cặp theo hướng nào cũng ra cùng một số, dù nó rõ ràng không tròn. Vì thế trong cơ khí người ta kiểm tra độ tròn bằng khối chữ V hoặc bàn quay chứ không chỉ đo đường kính. Richard Feynman cũng nhắc tới chuyện này trong hồi ký về cuộc điều tra vụ tàu con thoi Challenger (1986): các đoạn thân tên lửa đẩy được kiểm tra độ tròn bằng cách đo vài đường kính, và ông chỉ ra rằng đường kính bằng nhau chưa chắc đã là tròn.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Dựng tam giác Reuleaux</h2>
+
+<p>Vẽ một tam giác đều $ABC$ cạnh $\ca$. Đặt mũi compa ở $A$, mở compa bằng $\ca$ rồi vẽ cung tròn nối $B$ với $C$. Làm tương tự ở $B$ và ở $C$. Ba cung ghép lại thành một tam giác phồng cạnh, đó là <b>tam giác Reuleaux</b>. Nói cách khác, nó là phần chung của ba hình tròn bán kính $\ca$ có tâm ở ba đỉnh.</p>
+
+<p>Diện tích tính khá gọn. Ba hình quạt tâm $A$, $B$, $C$, mỗi hình góc $60^\circ$ và bán kính $\ca$, phủ kín cả hình, nhưng phần tam giác đều ở giữa bị cả ba hình quạt cùng phủ. Lấy tổng ba hình quạt trừ đi hai lần diện tích tam giác:</p>
+<div class="eq"><span class="tag">diện tích</span>
+$$S=3\cdot\frac{\pi \ca^2}{6}-2\cdot\frac{\sqrt3}{4}\ca^2=\frac{\pi-\sqrt3}{2}\,\ca^2\approx0{,}7048\,\ca^2.$$
+</div>
+<p>Hình tròn cùng bề rộng có diện tích $\pi\ca^2/4\approx0{,}7854\,\ca^2$, nên tam giác Reuleaux chỉ chiếm khoảng 89,7% diện tích ấy. Còn chu vi thì gồm ba cung, mỗi cung có góc ở tâm $\pi/3$ và bán kính $\ca$:</p>
+<div class="eq"><span class="tag">chu vi</span>
+$$L=3\cdot \ca\cdot\frac{\pi}{3}=\pi \ca.$$
+</div>
+<p>Đúng bằng chu vi hình tròn đường kính $\ca$. Mục 4 sẽ cho thấy đây không phải chuyện trùng hợp.</p>
+
+<h3 id="s2-1">2.1 Vì sao bề rộng không đổi?</h3>
+<p>Lấy một điểm $P$ bất kỳ trên cung $BC$. Cung này có tâm $A$, nên $AP=\ca$, và đường thẳng qua $P$ vuông góc với $AP$ tiếp xúc với cung tại $P$. Kẻ thêm đường thẳng qua $A$, cũng vuông góc với $AP$. Ta sẽ thấy mọi điểm $Q$ của hình nằm giữa hai đường song song này:</p>
+<ul>
+<li>$Q$ thuộc hình tròn tâm $A$ bán kính $\ca$, nên hình chiếu của $AQ$ lên hướng $AP$ không vượt quá $\ca$. Vậy $Q$ không vượt qua đường thẳng đi qua $P$.</li>
+<li>$Q$ nằm trong góc $60^\circ$ tại đỉnh $A$, tia $AP$ cũng nằm trong góc đó, nên góc giữa $AQ$ và $AP$ không quá $60^\circ$. Hình chiếu của $AQ$ lên hướng $AP$ vì thế không âm, tức $Q$ không vượt sang phía bên kia đường thẳng qua $A$.</li>
+</ul>
+<p>Vậy hai đường ấy là hai đường tựa, và chúng cách nhau đúng $\ca$. Khi $P$ chạy hết cung $BC$, hướng $AP$ quét một góc $60^\circ$. Ba đỉnh cho ba góc như vậy, cộng lại là $180^\circ$, mà một cặp đường tựa theo hướng $\cth$ cũng là cặp đường tựa theo hướng $\cth+180^\circ$. Thế là mọi hướng đều được tính tới, và bề rộng theo hướng nào cũng bằng $\ca$.</p>
+
+<p>Lập luận này còn cho thêm một chi tiết hữu ích: tại mọi thời điểm, một đường tựa chạm hình ở một <b>đỉnh</b>, còn đường kia chạm vào <b>cung đối diện</b>. Ta sẽ dùng nó ở mục 6.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Hình này có từ bao giờ?</h2>
+
+<p>Hình ba cung tròn xuất hiện từ rất lâu trước khi có tên. Kiến trúc Gothic dùng nó cho khung cửa sổ và các hoa văn đá, vì dựng bằng compa rất dễ. Nhưng phải tới thế kỷ 18–19, người ta mới để ý đến tính chất bề rộng không đổi của nó.</p>
+
+<div class="timeline">
+  <div><b>Khoảng 1514</b>: Một bản đồ thế giới trong tập <i>Codex Atlanticus</i> của Leonardo da Vinci chia mặt địa cầu thành tám tam giác cong có dạng này.</div>
+  <div><b>1778</b>: Leonhard Euler nghiên cứu các đường cong có bề rộng không đổi, ông gọi chúng là <i>orbiformes</i>, và chỉ ra cách dựng chúng từ một đường cong có ba điểm lùi.</div>
+  <div><b>1860</b>: Joseph-Émile Barbier chứng minh mọi đường cong có bề rộng không đổi $\ca$ đều có chu vi $\pi\ca$, nhân tiện khi giải bài toán cây kim Buffon.</div>
+  <div><b>1875</b>: Franz Reuleaux, giáo sư ở Berlin, xuất bản <i>Theoretische Kinematik</i>, trong đó dùng hình ba cung tròn để phân tích các cơ cấu máy. Từ đó hình mang tên ông.</div>
+  <div><b>1911 – 1912</b>: Ernst Meissner dựng các khối có bề rộng không đổi trong không gian, và Friedrich Schilling làm mô hình thạch cao của chúng.</div>
+  <div><b>1914 – 1915</b>: Henri Lebesgue và Wilhelm Blaschke, độc lập với nhau, chứng minh tam giác Reuleaux có diện tích nhỏ nhất trong các hình cùng bề rộng.</div>
+  <div><b>1917</b>: Harry J. Watts, một kỹ sư ở Pennsylvania, được cấp bằng sáng chế cho mũi khoan và đầu kẹp khoan lỗ gần vuông.</div>
+  <div><b>1957</b>: Động cơ quay của Felix Wankel chạy lần đầu tại hãng NSU, với rotor ba đỉnh cong quay trong vỏ hình số 8 béo.</div>
+  <div><b>1969</b>: Đồng 50 penny của Anh ra đời với hình thất giác Reuleaux, tức đa giác Reuleaux bảy cạnh. Năm 1982 đến lượt đồng 20 penny.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Chu vi luôn là πa: định lý Barbier</h2>
+
+<p>Hình tròn và tam giác Reuleaux có cùng bề rộng $\ca$ và cùng chu vi $\pi\ca$. Năm 1860 Barbier chứng minh rằng điều đó đúng với <b>mọi</b> hình lồi có bề rộng không đổi $\ca$. Chìa khoá là một công thức đẹp của Cauchy: chu vi của một hình lồi bằng tích phân bề rộng của nó theo mọi hướng.</p>
+<div class="eq"><span class="tag">Cauchy</span>
+$$L=\int_0^{\pi} w(\cth)\,d\cth.$$
+</div>
+
+<p>Để thấy vì sao, bắt đầu với một đoạn thẳng dài $\ell$ nằm theo hướng $\alpha$. Bề rộng của nó theo hướng $\cth$ chính là độ dài hình chiếu, bằng $\ell\,|\cos(\cth-\alpha)|$. Tích phân trên nửa vòng:</p>
+<div class="eq">
+$$\int_0^{\pi}\ell\,|\cos(\cth-\alpha)|\,d\cth=2\ell.$$
+</div>
+<p>Giờ lấy một đa giác lồi có các cạnh dài $\ell_1,\dots,\ell_n$. Chiếu đa giác xuống một đường thẳng, ta được một đoạn, và mỗi điểm của đoạn ấy bị hình chiếu các cạnh phủ đúng hai lần: một lần từ "nửa trên", một lần từ "nửa dưới" của đa giác. Vì thế bề rộng của đa giác bằng nửa tổng hình chiếu các cạnh,</p>
+<div class="eq">
+$$w(\cth)=\frac12\sum_{i=1}^{n}\ell_i\,|\cos(\cth-\alpha_i)|,\qquad \int_0^{\pi}w(\cth)\,d\cth=\frac12\sum_{i=1}^{n}2\ell_i=L.$$
+</div>
+<p>Một đường cong lồi bất kỳ là giới hạn của các đa giác lồi, nên công thức vẫn đúng. Bây giờ, nếu $w(\cth)=\ca$ với mọi $\cth$ thì tích phân chỉ còn là $\pi\ca$:</p>
+<div class="eq"><span class="tag">Barbier</span>
+$$w(\cth)\equiv \ca\quad\Longrightarrow\quad L=\pi \ca.$$
+</div>
+<p>Công thức Cauchy còn cho một hệ quả dễ nhớ với mọi hình lồi: <b>bề rộng trung bình</b> theo các hướng bằng chu vi chia cho $\pi$. Hình nào có bề rộng không đổi thì bề rộng trung bình cũng chính là bề rộng ở mọi hướng.</p>
+
+<h3 id="s4-1">4.1 Đa giác Reuleaux</h3>
+<p>Cách dựng ở mục 2 áp dụng được cho mọi đa giác đều có số cạnh $n$ <b>lẻ</b>. Trong đa giác ấy, mỗi đỉnh có đúng hai đỉnh xa nó nhất, cách nó cùng một khoảng $\ca$ (độ dài đường chéo dài nhất). Từ mỗi đỉnh, vẽ cung tròn bán kính $\ca$ nối hai đỉnh xa nhất. Ta được <b>đa giác Reuleaux</b> $n$ cạnh, cũng có bề rộng không đổi $\ca$. Với $n$ chẵn thì cách này không dùng được: mỗi đỉnh chỉ có một đỉnh xa nhất (đỉnh đối diện), nên không có cung nào để vẽ.</p>
+
+<p>Mỗi cung có góc ở tâm $\pi/n$. Diện tích gồm đa giác đều bán kính ngoại tiếp $R$ cộng với $n$ hình viên phân:</p>
+<div class="eq"><span class="tag">diện tích</span>
+$$S_n=\frac n2R^2\sin\frac{2\pi}{n}+\frac{n\ca^2}{2}\Big(\frac{\pi}{n}-\sin\frac{\pi}{n}\Big),\qquad R=\frac{\ca}{2\cos\frac{\pi}{2n}}.$$
+</div>
+
+<table class="t">
+<tr><th>số cạnh $n$</th><td>3</td><td>5</td><td>7</td><td>9</td><td>$\infty$ (hình tròn)</td></tr>
+<tr><th>diện tích $/\ca^2$</th><td>0,7048</td><td>0,7585</td><td>0,7719</td><td>0,7773</td><td>0,7854</td></tr>
+<tr><th>so với hình tròn</th><td>89,7%</td><td>96,6%</td><td>98,3%</td><td>99,0%</td><td>100%</td></tr>
+<tr><th>chu vi $/\ca$</th><td>$\pi$</td><td>$\pi$</td><td>$\pi$</td><td>$\pi$</td><td>$\pi$</td></tr>
+</table>
+
+<div class="widget" id="w-poly">
+  <div class="widget-head"><span class="widget-title">Dựng đa giác Reuleaux bằng compa</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mũi compa lần lượt đặt ở từng đỉnh và vẽ cung nối hai đỉnh xa nhất. Kéo thanh trượt để đổi số cạnh. Đường nét đứt là hình tròn cùng bề rộng. Chu vi được đo bằng cách cộng độ dài từng đoạn nhỏ trên đường biên, và lần nào cũng ra $\pi\ca$.</p>
+  <canvas id="poly-cv" style="height:330px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">số cạnh <input type="range" id="w2-n" min="3" max="15" step="2" value="3"><output id="w2-n-out"></output></label>
+    <button class="btn" id="w2-diag">Hiện đường chéo</button>
+  </div>
+</div>
+
+<p>Người Anh dùng chính tính chất này cho tiền xu. Đồng 50 penny và 20 penny là thất giác Reuleaux: có bảy góc để dễ nhận ra bằng tay, nhưng bề rộng không đổi nên máy bán hàng đo theo hướng nào cũng ra cùng một số. Cũng không nhất thiết phải là đa giác đều. Có thể dựng hình bề rộng không đổi lệch hẳn sang một bên, hoặc làm tròn các góc bằng cách lấy mọi điểm cách tam giác Reuleaux không quá $r$, ta được một hình trơn có bề rộng $\ca+2r$.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Hình tròn lớn nhất, Reuleaux nhỏ nhất</h2>
+
+<p>Mọi hình có bề rộng không đổi $\ca$ đều có cùng chu vi, nhưng diện tích của chúng khác nhau. Trong các hình có cùng chu vi $\pi\ca$, bất đẳng thức đẳng chu nói rằng hình tròn có diện tích lớn nhất, bằng $\pi\ca^2/4$. Còn diện tích nhỏ nhất thì sao? Năm 1914 Lebesgue, rồi năm 1915 Blaschke, chứng minh rằng câu trả lời là tam giác Reuleaux:</p>
+<div class="eq"><span class="tag">Blaschke–Lebesgue</span>
+$$\frac{\pi-\sqrt3}{2}\,\ca^2\ \le\ S\ \le\ \frac{\pi}{4}\,\ca^2.$$
+</div>
+<p>Như vậy mọi hình có bề rộng không đổi đều có diện tích nằm trong khoảng từ 89,7% đến 100% diện tích hình tròn cùng bề rộng. Tam giác Reuleaux là hình "gầy" nhất có thể. Nó cũng nhọn nhất có thể: góc tại một điểm gãy trên đường biên của hình có bề rộng không đổi không bao giờ nhỏ hơn $120^\circ$, và tam giác Reuleaux đạt đúng $120^\circ$ ở cả ba đỉnh.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Con lăn được, bánh xe thì không</h2>
+
+<h3 id="s6-1">6.1 Con lăn đẩy tấm ván đi bao xa?</h3>
+<p>Tấm ván đặt trên con lăn Reuleaux nằm ngang suốt quá trình lăn, vì nó luôn cách mặt đất đúng $\ca$. Nhưng con lăn đã quay một góc $\varphi$ thì tấm ván đi được bao xa? Để trả lời, ta cần thêm hai khái niệm. <b>Hàm tựa</b> $\ch(\cth)$ là khoảng cách từ một điểm cố định bên trong hình tới đường tựa theo hướng $\cth$. Hai đường tựa ngược hướng cộng lại thành bề rộng:</p>
+<div class="eq">
+$$\ch(\cth)+\ch(\cth+\pi)=w(\cth)=\ca.$$
+</div>
+<p>Một công thức cổ điển cho biết <b>bán kính cong</b> tại điểm tựa theo hướng $\cth$ là $\crho(\cth)=\ch(\cth)+\ch''(\cth)$. Lấy đạo hàm hai lần đẳng thức trên được $\ch''(\cth)+\ch''(\cth+\pi)=0$, nên</p>
+<div class="eq"><span class="tag">hai điểm đối nhau</span>
+$$\crho(\cth)+\crho(\cth+\pi)=\ca.$$
+</div>
+<p>Với tam giác Reuleaux, đẳng thức này nói đúng điều ta đã thấy ở mục 2.1: một bên chạm ở đỉnh, nơi $\crho=0$, bên kia chạm vào cung, nơi $\crho=\ca$.</p>
+
+<p>Khi con lăn quay thêm một góc nhỏ $d\varphi$ mà không trượt, điểm chạm đất lăn đi một đoạn $\crho_{\text{dưới}}\,d\varphi$, còn điểm chạm ván lăn đi $\crho_{\text{trên}}\,d\varphi$. Tấm ván đi so với mặt đất một đoạn bằng tổng hai đoạn đó:</p>
+<div class="eq">
+$$d x_{\text{ván}}=(\crho_{\text{dưới}}+\crho_{\text{trên}})\,d\varphi=\ca\,d\varphi\qquad\Longrightarrow\qquad x_{\text{ván}}=\ca\,\varphi.$$
+</div>
+<p>Con lăn tròn đường kính $\ca$ cũng cho đúng $x_{\text{ván}}=\ca\varphi$. Vậy là về mặt đẩy ván, mọi con lăn có cùng bề rộng đều như nhau, kể cả về tốc độ.</p>
+
+<div class="widget" id="w-roll">
+  <div class="widget-head"><span class="widget-title">Tấm ván trên hai con lăn</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Hai con lăn giống nhau lăn trên mặt đất, tấm ván nằm trên. Khung hình chạy theo con lăn, các vạch trên đất và trên ván cho thấy ai đi nhanh hơn. Đồ thị bên dưới ghi độ cao của tấm ván (màu xanh) và độ cao của tâm con lăn thứ nhất (màu cam). Thử đổi sang hình elip để thấy tấm ván nhấp nhô.</p>
+  <canvas id="roll-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-roll="reu3">Reuleaux</button>
+    <button class="btn" data-roll="circle">Tròn</button>
+    <button class="btn" data-roll="reu5">Reuleaux 5 cạnh</button>
+    <button class="btn" data-roll="ellipse">Elip</button>
+    <button class="btn primary" id="w3-play">❚❚ Dừng</button>
+  </div>
+</div>
+
+<h3 id="s6-2">6.2 Còn bánh xe thì sao?</h3>
+<p>Tấm ván chỉ quan tâm tới hai đường tựa trên và dưới. Bánh xe thì khác: nó có trục cố định ở tâm, và tâm của tam giác Reuleaux không giữ một độ cao cố định khi lăn. Khoảng cách từ tâm tới một đỉnh là $\ca/\sqrt3\approx0{,}577\,\ca$, tới điểm giữa một cung là $\ca-\ca/\sqrt3\approx0{,}423\,\ca$. Khi đỉnh chạm đất thì trục ở cao nhất, khi điểm giữa cung chạm đất thì trục ở thấp nhất. Trục nảy lên xuống một đoạn</p>
+<div class="eq"><span class="tag">độ nảy</span>
+$$\frac{\ca}{\sqrt3}-\Big(\ca-\frac{\ca}{\sqrt3}\Big)=\Big(\frac{2}{\sqrt3}-1\Big)\ca\approx0{,}155\,\ca,$$
+</div>
+<p>ba lần cho mỗi vòng quay. Đường màu cam trong mô phỏng trên chính là độ cao của trục ấy. Một chiếc xe đạp bánh Reuleaux muốn chạy êm sẽ phải có trục tự trượt lên xuống để bù lại, và quả thật đã có người làm những chiếc xe như vậy để trình diễn.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Khoan lỗ vuông</h2>
+
+<p>Vì bề rộng theo mọi hướng đều là $\ca$, hình chữ nhật nhỏ nhất bao quanh tam giác Reuleaux (với cạnh song song hai trục) luôn là một hình vuông $\ca\times\ca$. Nghĩa là tam giác Reuleaux quay trong một hình vuông cạnh $\ca$ thì lúc nào cũng chạm đủ bốn cạnh. Nếu nó là một mũi khoan có lưỡi cắt ở ba đỉnh, nó sẽ khoét ra một lỗ gần như vuông.</p>
+
+<p>Cái khó là tâm của nó không đứng yên. Tâm chạy theo một đường khép kín gồm bốn cung elip, trông gần như một hình tròn bán kính khoảng $0{,}08\,\ca$. Hình quay một vòng thì tâm chạy ba vòng theo chiều ngược lại. Một mũi khoan gắn chặt vào trục máy không làm được như vậy. Phát minh của Watts nằm ở đầu kẹp "thả nổi", cho phép trục khoan lắc nhẹ theo đúng quỹ đạo đó, còn mũi khoan được dẫn bởi một tấm khuôn có lỗ vuông.</p>
+
+<div class="widget" id="w-drill">
+  <div class="widget-head"><span class="widget-title">Tam giác Reuleaux khoét hình vuông</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Phần tô màu là vùng mũi khoan đã quét qua. Đường đỏ là vết của ba đỉnh. Đường tím trong khung nét đứt là quỹ đạo của tâm, đã được phóng to. Để chạy hết một vòng rồi nhìn kỹ bốn góc: chúng hơi tròn chứ không vuông hẳn.</p>
+  <canvas id="drill-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn primary" id="w4-play">❚❚ Dừng</button>
+    <button class="btn" id="w4-reset">Xoá vết</button>
+    <label class="lab" style="--c:var(--c4)">tốc độ <input type="range" id="w4-v" min="0.1" max="2" step="0.1" value="0.6"><output id="w4-v-out"></output></label>
+  </div>
+</div>
+
+<p>Bốn góc bị bo tròn một chút. Tính kỹ thì vùng khoan được chiếm</p>
+<div class="eq"><span class="tag">tỉ lệ phủ</span>
+$$2\sqrt3+\frac{\pi}{6}-3\approx0{,}9877$$
+</div>
+<p>diện tích hình vuông, tức mỗi góc chỉ hụt khoảng 0,3%. Mô phỏng đếm điểm ảnh cũng ra gần đúng con số này. Với một lỗ cạnh 2 cm, phần hụt ở mỗi góc nhỏ hơn một hạt gạo.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Động cơ Wankel</h2>
+
+<p>Động cơ piston biến chuyển động lên xuống của piston thành chuyển động quay nhờ tay quay, và phải đổi chiều piston hàng nghìn lần mỗi phút. Felix Wankel muốn bỏ hẳn bước đó. Trong động cơ của ông, một rotor có ba đỉnh cong quay trong một vỏ hình số 8 béo, ba đỉnh luôn trượt sát vỏ và chia khoang thành ba buồng. Khi rotor quay, thể tích mỗi buồng lúc lớn lúc nhỏ, đủ để lần lượt nạp, nén, nổ và xả.</p>
+
+<p>Tâm rotor chạy trên một vòng tròn nhỏ bán kính $e$ (độ lệch tâm) quanh trục chính, còn bản thân rotor quay chậm bằng một phần ba trục chính. Tỉ lệ này do một cặp bánh răng quyết định: bánh răng cố định bán kính $2e$ ăn khớp với vành răng trong rotor bán kính $3e$. Với $R$ là khoảng cách từ tâm rotor tới mỗi đỉnh, đỉnh rotor vạch ra đường <b>epitrochoid</b></p>
+<div class="eq"><span class="tag">vỏ</span>
+$$x=e\cos3t+R\cos t,\qquad y=e\sin3t+R\sin t,$$
+</div>
+<p>và đó chính là hình dạng của vỏ. Mỗi vòng quay của rotor, mỗi buồng chạy hết một chu trình bốn kỳ, nên trục chính nhận một kỳ nổ cho mỗi vòng của nó.</p>
+
+<p>Rotor Wankel hay được gọi là tam giác Reuleaux, nhưng nói vậy chưa thật chính xác. Ba đỉnh phải chạm vỏ, còn ba cạnh chỉ cần nằm bên trong vỏ. Nếu làm cạnh đúng bằng cung Reuleaux thì rotor chỉ lọt vỏ khi độ lệch tâm nhỏ hơn khoảng $0{,}13R$. Động cơ 13B của Mazda có $R=105$ mm và $e=15$ mm, tức $e\approx0{,}14R$: với cạnh Reuleaux, rotor sẽ cạ vào chỗ thắt của vỏ. Vì thế cạnh rotor thật được làm dẹt hơn cung Reuleaux một chút, và còn khoét một hốc lõm ở giữa làm buồng cháy. Hốc lõm này cũng kéo tỉ số nén xuống mức khoảng 9 đến 10, thấp hơn con số "hình học" mà mô phỏng dưới đây hiển thị.</p>
+
+<div class="widget" id="w-wankel">
+  <div class="widget-head"><span class="widget-title">Rotor Wankel trong vỏ epitrochoid</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Ba buồng được tô ba màu, đồ thị bên dưới ghi diện tích của chúng theo góc quay của trục chính. Chấm đen là trục chính, vòng nhỏ quanh nó là quỹ đạo tâm rotor. Bấm "Cạnh Reuleaux" để thay cạnh rotor bằng cung Reuleaux thật: những chỗ rotor lấn ra ngoài vỏ sẽ hiện màu đỏ. Kéo độ lệch tâm xuống dưới 0,13 thì cung Reuleaux lại lọt.</p>
+  <canvas id="wk-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-flank="real">Cạnh thực tế</button>
+    <button class="btn" data-flank="reu">Cạnh Reuleaux</button>
+    <button class="btn primary" id="w5-play">❚❚ Dừng</button>
+    <label class="lab" style="--c:var(--c2)">độ lệch tâm e/R <input type="range" id="w5-e" min="0.08" max="0.2" step="0.01" value="0.14"><output id="w5-e-out"></output></label>
+  </div>
+</div>
+
+<p>NSU đưa động cơ Wankel lên ô tô vào đầu thập niên 1960, nhưng hãng gắn bó lâu nhất là Mazda: từ chiếc Cosmo Sport năm 1967, qua dòng RX-7, tới RX-8 ngừng sản xuất năm 2012. Năm 1991 chiếc Mazda 787B thắng giải đua 24 giờ Le Mans, đến nay vẫn là xe động cơ quay duy nhất làm được điều đó. Điểm yếu của động cơ là các tấm làm kín ở đỉnh rotor mau mòn và động cơ khá tốn nhiên liệu, nhưng nó nhỏ gọn, ít chi tiết chuyển động và quay rất êm.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Lên không gian ba chiều</h2>
+
+<p>Trong không gian, khối có bề rộng không đổi là khối mà hai mặt phẳng tựa song song bất kỳ luôn cách nhau một khoảng $\ca$. Hình cầu là ví dụ hiển nhiên. Tự nhiên ta sẽ thử bắt chước cách dựng ở mục 2: lấy tứ diện đều cạnh $\ca$, rồi lấy phần chung của bốn hình cầu bán kính $\ca$ có tâm ở bốn đỉnh. Khối thu được gọi là <b>tứ diện Reuleaux</b>, nhưng đáng ngạc nhiên là nó <b>không</b> có bề rộng không đổi. Khoảng cách giữa trung điểm hai cạnh cong đối diện là</p>
+<div class="eq">
+$$\Big(\sqrt3-\frac{\sqrt2}{2}\Big)\ca\approx1{,}0249\,\ca,$$
+</div>
+<p>lớn hơn $\ca$ khoảng 2,5%. Năm 1911 Meissner sửa lại bằng cách mài tròn ba trong sáu cạnh cong, theo hai cách khác nhau, và thu được hai <b>khối Meissner</b> có bề rộng không đổi thật sự.</p>
+
+<p>Câu hỏi tương tự định lý Blaschke–Lebesgue trong không gian thì đến nay vẫn chưa có lời giải: người ta phỏng đoán khối Meissner có thể tích nhỏ nhất trong các khối có cùng bề rộng, nhưng chưa ai chứng minh được. Định lý Barbier cũng không chuyển nguyên sang không gian: các khối cùng bề rộng không có chung diện tích mặt. Thay vào đó, Blaschke chỉ ra một liên hệ cố định giữa thể tích $V$ và diện tích mặt $A$:</p>
+<div class="eq">
+$$V=\frac{\ca}{2}\,A-\frac{\pi}{3}\,\ca^3.$$
+</div>
+<p>Với hình cầu đường kính $\ca$ thì $A=\pi\ca^2$, và công thức cho đúng $V=\pi\ca^3/6$.</p>
+
+<p>Ngoài đời, hình có bề rộng không đổi còn dùng cho nắp cống: một nắp như vậy, nếu lỗ hơi hẹp hơn nắp, xoay thế nào cũng không lọt xuống lỗ, trong khi nắp vuông có thể rơi lọt theo đường chéo. Hình tròn là lựa chọn phổ biến nhất, nhưng ở San Francisco vẫn có những nắp cống hình tam giác Reuleaux.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Tự kiểm tra</h2>
+
+<details><summary>Một tam giác Reuleaux có bề rộng 2 cm. Chu vi và diện tích của nó là bao nhiêu?</summary>
+<p>Chu vi $\pi\cdot2\approx6{,}28$ cm. Diện tích $\dfrac{\pi-\sqrt3}{2}\cdot2^2=2(\pi-\sqrt3)\approx2{,}82$ cm², so với $\pi\approx3{,}14$ cm² của hình tròn đường kính 2 cm.</p></details>
+
+<details><summary>Một hình có bề rộng không đổi $\ca$. Hai điểm xa nhau nhất của nó cách nhau bao nhiêu?</summary>
+<p>Đúng bằng $\ca$. Gọi $P$, $Q$ là hai điểm xa nhau nhất. Mọi điểm của hình cách $P$ không quá $PQ$, nên đường thẳng qua $Q$ vuông góc với $PQ$ là một đường tựa; tương tự với đường qua $P$. Hai đường tựa song song này cách nhau $PQ$, và theo giả thiết khoảng cách đó là $\ca$.</p></details>
+
+<details><summary>Vì sao không có "hình vuông Reuleaux" dựng bằng cách ở mục 4.1?</summary>
+<p>Trong hình vuông, đỉnh xa nhất của mỗi đỉnh là duy nhất (đỉnh đối diện theo đường chéo), nên không có cung nào nối hai đỉnh xa nhất để vẽ. Đa giác Reuleaux đều chỉ dựng được với số cạnh lẻ.</p></details>
+
+<details><summary>Một bánh xe Reuleaux bề rộng 60 cm gắn trục cố định ở tâm. Trục nảy lên xuống bao nhiêu?</summary>
+<p>$\Big(\dfrac{2}{\sqrt3}-1\Big)\cdot60\approx0{,}1547\cdot60\approx9{,}3$ cm, ba lần mỗi vòng quay. Đủ để chiếc xe khó mà đi êm.</p></details>
+
+<details><summary>Hình vuông cạnh 1 có bề rộng trung bình bao nhiêu? Kiểm tra xem con số có hợp lý không.</summary>
+<p>Theo công thức Cauchy, bề rộng trung bình bằng chu vi chia $\pi$: $4/\pi\approx1{,}273$. Bề rộng nhỏ nhất là 1 (đo theo cạnh), lớn nhất là $\sqrt2\approx1{,}414$ (đo theo đường chéo), và 1,273 nằm giữa hai số đó.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Bề rộng theo một hướng là khoảng cách giữa hai đường tựa vuông góc với hướng đó. Con lăn chở ván êm khi và chỉ khi nó có bề rộng không đổi, và hình tròn không phải hình duy nhất như vậy.</li>
+<li>Tam giác Reuleaux là phần chung của ba hình tròn bán kính $\ca$ tâm ở ba đỉnh một tam giác đều cạnh $\ca$. Diện tích $\frac{\pi-\sqrt3}{2}\ca^2$, chu vi $\pi\ca$.</li>
+<li>Công thức Cauchy $L=\int_0^\pi w\,d\cth$ cho định lý Barbier: mọi hình có bề rộng không đổi $\ca$ đều có chu vi $\pi\ca$. Diện tích thì nằm giữa tam giác Reuleaux (nhỏ nhất, Blaschke–Lebesgue) và hình tròn (lớn nhất).</li>
+<li>Vì $\crho(\cth)+\crho(\cth+\pi)=\ca$, con lăn nào có bề rộng $\ca$ cũng đẩy ván đi $\ca\varphi$. Nhưng tâm tam giác Reuleaux nảy $0{,}155\,\ca$, nên nó không làm bánh xe có trục cố định được.</li>
+<li>Quay trong hình vuông cạnh $\ca$, tam giác Reuleaux luôn chạm đủ bốn cạnh và quét được 98,77% diện tích. Rotor Wankel trông giống nó, nhưng cạnh thật được làm dẹt hơn để không cạ vào vỏ.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../fengshui/index.html"><small>← Bài trước</small>Phong thuỷ và tử vi</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>F. Reuleaux, <em>The Kinematics of Machinery: Outlines of a Theory of Machines</em>, bản dịch của A. B. W. Kennedy, Macmillan, 1876. (Bản gốc <em>Theoretische Kinematik</em>, 1875; mục 3.)</li>
+<li>E. Barbier, “Note sur le problème de l'aiguille et le jeu du joint couvert”, <em>Journal de Mathématiques Pures et Appliquées</em> 5 (1860), 273–286. (Mục 4.)</li>
+<li>W. Blaschke, “Konvexe Bereiche gegebener konstanter Breite und kleinsten Inhalts”, <em>Mathematische Annalen</em> 76 (1915), 504–513. (Mục 5.)</li>
+<li>H. Rademacher, O. Toeplitz, <em>The Enjoyment of Mathematics</em>, Princeton University Press, 1957, chương “Curves of constant breadth”. (Mục 1, 2, 4.)</li>
+<li>H. Martini, L. Montejano, D. Oliveros, <em>Bodies of Constant Width: An Introduction to Convex Geometry with Applications</em>, Birkhäuser, 2019. (Mục 4–7, 9.)</li>
+<li>M. Gardner, “Mathematical Games: Curves of constant width, one of which makes it possible to drill square holes”, <em>Scientific American</em> 208(2), 1963, 148–156. (Mục 6, 7.)</li>
+<li>R. F. Ansdale, <em>The Wankel RC Engine: Design and Performance</em>, Iliffe, 1968. (Mục 8.)</li>
+<li>R. P. Feynman, <em>“What Do You Care What Other People Think?”</em>, W. W. Norton, 1988. (Mục 1.)</li>
+</ol>
+
+<footer class="page">
+Mọi con số trong bài (diện tích, chu vi, độ nảy của trục, tỉ lệ phủ của mũi khoan, quỹ đạo tâm gồm các cung elip) đã được kiểm tra lại bằng tính toán số trước khi đưa vào bài. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

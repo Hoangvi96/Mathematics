@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -435,6 +435,43 @@
         for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { ctx.strokeStyle = P.faint; ctx.strokeRect(gx + c * s, gy + r * s, s, s);
           text(ctx, String(L[r][c]), gx + (c + 0.5) * s, gy + (r + 0.5) * s + 5, r === 1 && c === 1 ? P.c4 : P.muted, { size: 14, weight: 700, align: "center", font: serif }); }
         text(ctx, "Lạc thư", gx + 1.5 * s, gy + 3 * s + 18, P.muted, { size: 11, align: "center" });
+      }
+    },
+  };
+
+  /* ---------- Tam giác Reuleaux: quay trong hình vuông, ba đỉnh vạch gần kín bốn cạnh ---------- */
+  const REU = (() => { const S3 = Math.sqrt(3), V = [0, 1, 2].map(k => [Math.cos(PI / 2 + TAU * k / 3) / S3, Math.sin(PI / 2 + TAU * k / 3) / S3]), P = [];
+    for (let k = 0; k < 3; k++) { const c = V[k], a0 = Math.atan2(V[(k + 1) % 3][1] - c[1], V[(k + 1) % 3][0] - c[0]);
+      for (let i = 0; i < 40; i++) { const t = a0 + PI / 3 * i / 40; P.push([c[0] + Math.cos(t), c[1] + Math.sin(t)]); } }
+    const at = a => { const c = Math.cos(a), s = Math.sin(a), R = p => [p[0] * c - p[1] * s, p[0] * s + p[1] * c], Q = P.map(R);
+      let x0 = 9, y0 = 9; Q.forEach(q => { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); });
+      return { Q: Q.map(q => [q[0] - x0, q[1] - y0]), V: V.map(R).map(q => [q[0] - x0, q[1] - y0]), c: [-x0, -y0] }; };
+    return { at }; })();
+  SCENES.reuleaux = {
+    still: 2.2,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, S = Math.min(h * 0.74, wide ? w * 0.3 : w * 0.5);
+      const x0 = wide ? w * 0.08 : (w - S) / 2 - (w < 420 ? 0 : w * 0.12), y0 = (h - S) / 2 + 4, T = ([x, y]) => [x0 + x * S, y0 + (1 - y) * S];
+      const a = t * 0.9, cur = REU.at(a);
+      ctx.fillStyle = rgba(P.muted, 0.06); ctx.fillRect(x0, y0, S, S);
+      ctx.strokeStyle = P.faint; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0, S, S);
+      // vết ba đỉnh trong 1/3 vòng gần nhất
+      ctx.strokeStyle = rgba(P.red, 0.75); ctx.lineWidth = 1.6;
+      for (let k = 0; k < 3; k++) { ctx.beginPath(); for (let i = 0; i <= 90; i++) { const v = REU.at(a - (TAU / 3) * (1 - i / 90)).V[k], [x, y] = T(v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+      // mũi khoan
+      ctx.beginPath(); cur.Q.forEach((q, i) => { const [x, y] = T(q); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath();
+      ctx.fillStyle = rgba(P.c1, 0.16); ctx.fill(); stroke(ctx, P, P.c1, 2.6, true);
+      cur.V.forEach(v => { const [x, y] = T(v); ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(x, y, 4, 0, TAU); ctx.fill(); });
+      // quỹ đạo tâm, phóng to 4 lần quanh tâm hình vuông
+      const [mx, my] = T([0.5, 0.5]), Z = 4;
+      ctx.beginPath(); for (let i = 0; i <= 120; i++) { const c = REU.at(TAU / 3 * i / 120).c, x = mx + (c[0] - 0.5) * S * Z, y = my - (c[1] - 0.5) * S * Z; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.strokeStyle = rgba(P.c4, 0.55); ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = P.c4; ctx.beginPath(); ctx.arc(mx + (cur.c[0] - 0.5) * S * Z, my - (cur.c[1] - 0.5) * S * Z, 3.5, 0, TAU); ctx.fill();
+      if (w >= 420) {
+        const tx = x0 + S + (wide ? w * 0.07 : 20), sz = wide ? 30 : 17;
+        text(ctx, "w(θ) ≡ a", tx, h / 2 - (wide ? 26 : 14), P.ink, { size: sz, weight: 700, font: serif });
+        text(ctx, "chu vi = πa", tx, h / 2 + (wide ? 14 : 10), P.c1, { size: wide ? 19 : 13, weight: 700, font: serif });
+        text(ctx, "khoét được 98,77% hình vuông", tx, h / 2 + (wide ? 44 : 30), P.muted, { size: wide ? 14 : 11 });
       }
     },
   };

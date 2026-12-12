@@ -16,6 +16,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Đẳng cấu | [`isomorphism/`](isomorphism/index.html) |
 | Phương trình vi phân | [`ode/`](ode/index.html) |
 | Phong thuỷ và tử vi dưới góc nhìn đại số | [`fengshui/`](fengshui/index.html) |
+| Tam giác Reuleaux | [`reuleaux/`](reuleaux/index.html) |
 
 ## Cấu trúc
 
