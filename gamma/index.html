@@ -146,7 +146,7 @@ $$\cG(2)=1\cdot\cG(1)=1,\quad \cG(3)=2\cdot\cG(2)=2,\quad\dots,\quad \cG(n+1)=n\
 </div>
 
 <h3 id="s3-3">3.3 Đạo hàm của Γ và hằng số Euler</h3>
-<p>Lấy đạo hàm theo $\cx$ dưới dấu tích phân (được phép vì tích phân hội tụ đều trên mỗi đoạn $[a,b]\subset(0,\infty)$) và dùng $\frac{d}{dx}t^{x-1}=t^{x-1}\ln t$, ta được:</p>
+<p>Lấy đạo hàm theo $\cx$ dưới dấu tích phân (được phép vì tích phân của đạo hàm, $\int_0^\infty t^{x-1}\ln t\,e^{-t}dt$, hội tụ đều theo $x$ trên mỗi đoạn $[a,b]\subset(0,\infty)$) và dùng $\frac{d}{dx}t^{x-1}=t^{x-1}\ln t$, ta được:</p>
 <div class="eq"><span class="tag">đạo hàm</span>
 $$\cG'(\cx)=\int_0^\infty t^{x-1}\ln t\;e^{-t}\,dt,\qquad \cG''(\cx)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\,dt&gt;0$$
 </div>
@@ -177,7 +177,7 @@ $$\Big(\int_{-\infty}^{\infty}e^{-x^2}dx\Big)^2=\iint_{\mathbb R^2}e^{-(x^2+y^2)
 <li>Giữa hai cực liên tiếp, Γ <b>đổi dấu</b>: âm trên $(-1,0)$, dương trên $(-2,-1)$, âm trên $(-3,-2)$, …</li>
 <li>Hàm nghịch đảo $1/\cG$ thì không có điểm kỳ dị nào: nó chỉ bằng 0 tại các số nguyên không dương.</li>
 </ul>
-<p>Hai nửa trục số được nối với nhau bằng một công thức đẹp của Euler, gọi là <b>công thức phản xạ</b>:</p>
+<p>Hai nửa trục số được nối với nhau bằng một công thức đẹp của Euler, gọi là <b>công thức phản xạ</b>, đúng với mọi $\cx$ không nguyên:</p>
 <div class="eq"><span class="tag">công thức phản xạ</span>
 $$\cG(\cx)\,\cG(1-\cx)=\frac{\pi}{\sin(\pi \cx)}$$
 </div>
@@ -205,7 +205,7 @@ $$\cG(\cx)\,\cG(1-\cx)=\frac{\pi}{\sin(\pi \cx)}$$
 <li>$\ln f$ là hàm <b>lồi</b>.</li>
 </ol>
 </div></div>
-<p>Điều kiện 3 nghĩa là $\ln f$ cong lên đều đặn, không lượn sóng. Các đường "giả" trong widget mục 1 đều vi phạm nó: phần $c\sin(\pi x)$ làm $\ln f$ lúc cong lên lúc cong xuống. Với $c$ rất nhỏ, chỗ cong xuống có thể chưa hiện ra trên đoạn $[0,5]$, nhưng độ cong của $\ln\Gamma$ giảm dần về 0 khi $x$ lớn, nên xét trên cả nửa trục dương thì mọi $c\ne0$ đều làm mất tính lồi. Γ thoả điều kiện này vì $(\ln\Gamma)''(x)=\psi'(x)=\sum_{k=0}^\infty\dfrac{1}{(x+k)^2}&gt;0$.</p>
+<p>Điều kiện 3 nghĩa là $\ln f$ cong lên đều đặn, không lượn sóng. Các đường "giả" trong widget mục 1 đều vi phạm nó: phần $c\sin(\pi x)$ làm $\ln f$ lúc cong lên lúc cong xuống. (Chúng cũng không thoả điều kiện 2, vì $\sin\pi(x+1)=-\sin\pi x$. Nhưng kể cả khi thay bằng nhân tử chu kỳ 1 như $1+c\sin(2\pi x)$, vốn giữ nguyên điều kiện 1 và 2, thì điều kiện 3 vẫn bị phá vì cùng lý do dưới đây.) Với $c$ rất nhỏ, chỗ cong xuống có thể chưa hiện ra trên đoạn $[0,5]$, nhưng độ cong của $\ln\Gamma$ giảm dần về 0 khi $x$ lớn, nên xét trên cả nửa trục dương thì mọi $c\ne0$ đều làm mất tính lồi. Γ thoả điều kiện này vì $(\ln\Gamma)''(x)=\psi'(x)=\sum_{k=0}^\infty\dfrac{1}{(x+k)^2}&gt;0$.</p>
 
 <details class="proof"><summary>Ý tưởng chứng minh: lồi logarit ép giá trị vào một khe hẹp</summary>
 <p>Giả sử $f$ thoả ba điều kiện, $0&lt;x\le1$ và $n$ là số nguyên dương. Vì $\ln f$ lồi, độ dốc của các dây cung tăng dần. So sánh dây cung trên các đoạn $[n,n+1]$, $[n+1,n+1+x]$ và $[n+1,n+2]$:</p>
@@ -261,7 +261,7 @@ $$V_n(R)=\frac{\pi^{n/2}}{\cG\!\left(\frac n2+1\right)}\,R^n$$
 </div>
 
 <h3 id="s7-2">7.2 Đạo hàm cấp một nửa</h3>
-<p>Đạo hàm $k$ lần của $x^m$ là $\dfrac{m!}{(m-k)!}x^{m-k}$. Nếu viết giai thừa bằng Γ, công thức này vẫn có nghĩa khi $k$ không nguyên:</p>
+<p>Đạo hàm $k$ lần của $x^m$ là $\dfrac{m!}{(m-k)!}x^{m-k}$. Nếu viết giai thừa bằng Γ, công thức này vẫn có nghĩa khi $k$ không nguyên (với $m&gt;-1$, và hiểu là đạo hàm tính từ gốc $0$):</p>
 <div class="eq"><span class="tag">đạo hàm cấp α</span>
 $$D^{\alpha}x^{m}=\frac{\cG(m+1)}{\cG(m+1-\alpha)}\,x^{m-\alpha}$$
 </div>

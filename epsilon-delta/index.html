@@ -95,7 +95,7 @@ $\dfrac{(x+o)^2-x^2}{o}=2x+o$, rồi "cho $o$ bằng 0" để được $2x$. Nă
 $$\lim_{n\to\infty}a_n=\cL\iff \forall\,\ce>0\ \ \exists\,\cN\ \ \forall\,n\ge\cN:\ \ |a_n-\cL|<\ce.$$
 </div>
 
-<p>Đọc thành lời: <em>với mọi số $\ce$ dương bé tuỳ ý, tồn tại chỉ số $\cN$ sao cho kể từ số hạng thứ $\cN$ trở đi, mọi số hạng đều cách $\cL$ không quá $\ce$.</em> Hình dung bằng hình ảnh: kẻ một <b>dải ngang</b> rộng $2\ce$ quanh đường thẳng $y=\cL$, rộng hay hẹp là do người ra đề chọn. Dãy có giới hạn $\cL$ nếu với <em>bất kỳ</em> dải nào như vậy, kể từ một lúc nào đó <em>tất cả</em> các điểm của dãy đều lọt vào trong dải. Vài điểm đầu nằm ngoài cũng không sao, vì hữu hạn số hạng đầu không ảnh hưởng gì đến giới hạn. Dải càng hẹp thì thường phải đợi càng lâu: với dãy trên, $|a_n-1|=1/n<\ce$ khi $n>1/\ce$, nên $\ce=0{,}1$ thì $\cN=11$, còn $\ce=0{,}01$ thì $\cN=101$.</p>
+<p>Đọc thành lời: <em>với mọi số $\ce$ dương bé tuỳ ý, tồn tại chỉ số $\cN$ sao cho kể từ số hạng thứ $\cN$ trở đi, mọi số hạng đều cách $\cL$ một khoảng nhỏ hơn $\ce$.</em> Hình dung bằng hình ảnh: kẻ một <b>dải ngang</b> rộng $2\ce$ quanh đường thẳng $y=\cL$, rộng hay hẹp là do người ra đề chọn. Dãy có giới hạn $\cL$ nếu với <em>bất kỳ</em> dải nào như vậy, kể từ một lúc nào đó <em>tất cả</em> các điểm của dãy đều lọt vào trong dải. Vài điểm đầu nằm ngoài cũng không sao, vì hữu hạn số hạng đầu không ảnh hưởng gì đến giới hạn. Dải càng hẹp thì thường phải đợi càng lâu: với dãy trên, $|a_n-1|=1/n<\ce$ khi $n>1/\ce$, nên $\ce=0{,}1$ thì $\cN=11$, còn $\ce=0{,}01$ thì $\cN=101$.</p>
 
 <div class="widget" id="w-seq">
   <div class="widget-head"><span class="widget-title">Dải ε và chỉ số N</span><span class="stat" id="w1-stat"></span></div>
@@ -130,7 +130,7 @@ $$\lim_{x\to a}f(x)=\cL\iff \forall\,\ce>0\ \ \exists\,\cd>0\ \ \forall x:\ \ 0<
 
 <div class="widget" id="w-lim">
   <div class="widget-head"><span class="widget-title">Chiếc hộp ε–δ</span><span class="stat" id="w2-stat"></span></div>
-  <p class="widget-hint">Kéo thanh ε. Mô phỏng tự tìm $\cd$ lớn nhất còn dùng được (dải xanh dương) và đặt cạnh $\cd$ mà lời giải trên giấy đưa ra (vạch đứt). Bấm "Thu nhỏ dần" để ε co dần về 0, khung hình phóng to theo: lúc nào cũng tìm được hộp, và phần đồ thị trong hộp ngày càng giống một đoạn thẳng.</p>
+  <p class="widget-hint">Kéo thanh ε. Mô phỏng tự tìm $\cd$ lớn nhất còn dùng được (dải xanh dương) và đặt cạnh $\cd$ mà lời giải trên giấy đưa ra (vạch đứt). Bấm "Thu nhỏ dần" để ε co dần về 0, khung hình phóng to theo: lúc nào cũng tìm được hộp, và với các hàm trơn, phần đồ thị trong hộp ngày càng giống một đoạn thẳng.</p>
   <canvas id="lim-cv" style="height:380px"></canvas>
   <div class="controls">
     <button class="btn on" data-f="sq">x² tại 2</button>
@@ -190,7 +190,7 @@ $$\exists\,\ce>0\ \ \forall\,\cd>0\ \ \exists\,x:\ \ 0<|x-a|<\cd\ \text{ và }\ 
   </div>
 </div>
 
-<p>Với hàm trơn, bạn luôn thắng: càng về sau càng phải chọn $\cd$ nhỏ, nhưng lúc nào cũng chọn được. Với hàm có bước nhảy cao 1 đơn vị, đối thủ chỉ cần ra $\ce\le\tfrac12$ là xong: dải đứng nào quanh 0 cũng chứa điểm của cả hai nhánh, và không có số $\cL$ nào cách cả hai nhánh dưới $\tfrac12$. Đó chính là câu phủ định ở trên, với $\ce=\tfrac12$ là nước hiểm.</p>
+<p>Với hàm trơn, bạn luôn thắng: càng về sau càng phải chọn $\cd$ nhỏ, nhưng lúc nào cũng chọn được. Với hàm có bước nhảy cao 1 đơn vị, đối thủ chỉ cần ra một $\ce<\tfrac12$ là xong: dải đứng nào quanh 0 cũng chứa điểm của cả hai nhánh, giá trị hai bên chênh nhau gần 1 đơn vị, nên không có số $\cL$ nào cách cả hai bên dưới $\ce$. Đó chính là câu phủ định ở trên, với chẳng hạn $\ce=0{,}3$ (vòng thứ ba trong trò chơi) là nước hiểm.</p>
 
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Khi giới hạn không tồn tại: hàm sin(1/x)</h2>
@@ -258,7 +258,7 @@ $$\forall\,\ce>0\ \ \exists\,\cd>0\ \ \forall\,a,x:\ \ |x-a|<\cd\ \Rightarrow\ |
   </div>
 </div>
 
-<p><b>Định lý Heine–Cantor</b> khẳng định: mọi hàm liên tục trên một đoạn $[p,q]$ đều liên tục đều trên đoạn đó. Hàm $1/x$ thoát khỏi định lý vì $(0,2]$ hở ở đầu 0. Hàm $x^2$ liên tục đều trên $[0,2]$ nhưng không liên tục đều trên cả $\mathbb R$, vì càng ra xa nó càng dốc. Tính liên tục đều là điều kiện để tích phân Riemann của một hàm liên tục tồn tại, và để các phương pháp số với bước lưới cố định cho kết quả hội tụ.</p>
+<p><b>Định lý Heine–Cantor</b> khẳng định: mọi hàm liên tục trên một đoạn $[p,q]$ đều liên tục đều trên đoạn đó. Hàm $1/x$ thoát khỏi định lý vì $(0,2]$ hở ở đầu 0. Hàm $x^2$ liên tục đều trên $[0,2]$ nhưng không liên tục đều trên cả $\mathbb R$, vì càng ra xa nó càng dốc. Tính liên tục đều là chìa khoá để chứng minh mọi hàm liên tục trên một đoạn đều khả tích Riemann, và để chứng minh các phương pháp số với bước lưới đủ nhỏ cho kết quả hội tụ.</p>
 
 <!-- ======================================================= -->
 <h2 id="s9"><span class="num">9</span>Hội tụ điểm và hội tụ đều</h2>
@@ -311,7 +311,7 @@ $$\forall\,\ce>0\ \ \exists\,\cN\ \ \forall\,n\ge\cN\ \ \forall\,x:\ \ |f_n(x)-f
 <details><summary>Viết mệnh đề phủ định của "dãy $a_n$ hội tụ về $\cL$".</summary>
 <p>$\exists\ce>0\ \forall\cN\ \exists n\ge\cN:\ |a_n-\cL|\ge\ce$. Nói cách khác: có một dải mà vô số số hạng của dãy nằm ngoài dải đó.</p></details>
 <details><summary>Nếu đảo thứ tự thành "tồn tại $\cd$, với mọi $\ce$" thì định nghĩa giới hạn hàm số sẽ nói gì?</summary>
-<p>Có một khoảng quanh $a$ mà trên đó $|f(x)-\cL|<\ce$ với mọi $\ce>0$, tức là $f(x)=\cL$ trên cả khoảng ấy (trừ điểm $a$). Điều kiện này mạnh hơn nhiều: $f$ phải là hằng số ở gần $a$.</p></details>
+<p>Có một khoảng quanh $a$ mà trên đó $|f(x)-\cL|<\ce$ với mọi $\ce>0$, tức là $f(x)=\cL$ trên cả khoảng ấy (trừ điểm $a$). Điều kiện này mạnh hơn nhiều: ở gần $a$, $f$ phải là hằng số (có thể trừ chính điểm $a$).</p></details>
 <details><summary>Vì sao $f(x)=x^2$ không liên tục đều trên $\mathbb R$?</summary>
 <p>Tại $a>0$, số $\cd$ lớn nhất là $\sqrt{a^2+\ce}-a=\dfrac{\ce}{\sqrt{a^2+\ce}+a}$, dần về 0 khi $a\to\infty$. Vì thế không có $\cd$ dương nào dùng chung được cho mọi $a$.</p></details>
 

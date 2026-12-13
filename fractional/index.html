@@ -87,13 +87,13 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <p>Nếu một phép toán làm hai lần liên tiếp cho ra đạo hàm, nó xứng đáng được gọi là <b>đạo hàm cấp ½</b>. Nói cách khác, ta muốn một toán tử $\cD^{1/2}$ sao cho $\cD^{1/2}\cD^{1/2}f=f'$. Tổng quát hơn, ta muốn một họ toán tử $\cD^{\cA}$ với $\cA$ thực, khớp với đạo hàm thường khi $\cA$ nguyên và thoả <b>luật số mũ</b> $\cD^{\cA}\cD^{\beta}=\cD^{\cA+\beta}$ (ít nhất trong những trường hợp đẹp).</p>
 
 <h3 id="s1-1">1.1 Ba hàm dễ đoán</h3>
-<p><b>Luỹ thừa.</b> Đạo hàm $n$ lần của $x^m$ là $m(m-1)\cdots(m-n+1)\,x^{m-n}=\dfrac{m!}{(m-n)!}x^{m-n}$. Nếu viết giai thừa bằng hàm Gamma, công thức không còn đòi $n$ phải nguyên nữa:</p>
+<p><b>Luỹ thừa.</b> Đạo hàm $n$ lần của $x^m$ là $m(m-1)\cdots(m-n+1)\,x^{m-n}=\dfrac{m!}{(m-n)!}x^{m-n}$. Nếu viết giai thừa bằng hàm Gamma, công thức không còn đòi $n$ phải nguyên nữa (với $m&gt;-1$; khi $m+1-\cA$ là số nguyên không dương thì $1/\Gamma=0$ và kết quả bằng 0):</p>
 <div class="eq"><span class="tag">luỹ thừa</span>
 $$\cD^{\cA}x^m=\frac{\Gamma(m+1)}{\Gamma(m+1-\cA)}\,x^{m-\cA}$$
 </div>
 <p>Euler đã đi đúng bước này năm 1730, và Lacroix cũng vậy năm 1819. Lacroix tính ra $\cD^{1/2}x=\dfrac{\Gamma(2)}{\Gamma(3/2)}x^{1/2}=2\sqrt{x/\pi}$. Thử lại: $\cD^{1/2}\big(2\pi^{-1/2}x^{1/2}\big)=2\pi^{-1/2}\cdot\dfrac{\Gamma(3/2)}{\Gamma(1)}x^{0}=1=\cD x$. Vậy hai lần đạo hàm cấp ½ cho đúng một lần đạo hàm.</p>
 
-<p><b>Hàm mũ.</b> $\cD^n e^{kx}=k^ne^{kx}$, nên rất tự nhiên khi ta đặt $\cD^{\cA}e^{kx}=k^{\cA}e^{kx}$. Liouville đã đi theo con đường này năm 1832.</p>
+<p><b>Hàm mũ.</b> $\cD^n e^{kx}=k^ne^{kx}$, nên rất tự nhiên khi ta đặt $\cD^{\cA}e^{kx}=k^{\cA}e^{kx}$ (với $k&gt;0$). Liouville đã đi theo con đường này năm 1832.</p>
 
 <p><b>Sin và cos.</b> Mỗi lần đạo hàm, $\sin x$ dịch sang trái một phần tư chu kỳ: $\cD\sin x=\cos x=\sin(x+\tfrac\pi2)$. Vì thế, đạo hàm cấp $\cA$ nên là một phép dịch pha $\cA\cdot\tfrac\pi2$:</p>
 <div class="eq"><span class="tag">dịch pha</span>
@@ -189,7 +189,7 @@ $$\cI^{\cA}\cI^{\beta}f=\cI^{\cA+\beta}f\qquad(\cA,\beta&gt;0)$$
 <h2 id="s4"><span class="num">4</span>Đạo hàm cấp phân số: Riemann–Liouville và Caputo</h2>
 
 <h3 id="s4-1">4.1 Tích phân một chút, rồi đạo hàm nguyên</h3>
-<p>Muốn lấy đạo hàm cấp $\tfrac12$, ta lấy tích phân cấp $\tfrac12$ trước rồi đạo hàm một lần. Tổng quát, với $n-1&lt;\cA\le n$ ($n$ nguyên):</p>
+<p>Muốn lấy đạo hàm cấp $\tfrac12$, ta lấy tích phân cấp $\tfrac12$ trước rồi đạo hàm một lần. Tổng quát, với $n-1&lt;\cA&lt;n$ ($n$ nguyên; khi $\cA=n$ thì đó đơn giản là đạo hàm thường $\cD^n$):</p>
 <div class="eq"><span class="tag">Riemann–Liouville</span>
 $$\cD^{\cA}f=\cD^{n}\,\cI^{\,n-\cA}f=\frac{1}{\Gamma(n-\cA)}\frac{d^n}{dx^n}\int_0^x (x-t)^{n-\cA-1}f(t)\,dt$$
 </div>
@@ -265,10 +265,10 @@ $$T(y_0)=\int_0^{y_0}\frac{\varphi(y)\,dy}{\sqrt{2g\,(y_0-y)}}=\sqrt{\frac{\pi}{
 <div class="eq">
 $$\varphi=\sqrt{\frac{2g}{\pi}}\;\cD^{1/2}T$$
 </div>
-<p>Muốn máng là <b>đẳng thời</b> ($T$ không phụ thuộc $y_0$, bằng hằng số $T_0$), ta cần đạo hàm cấp ½ của một hằng số, và mục 4.1 đã tính sẵn: $\cD^{1/2}T_0=T_0/\sqrt{\pi y}$. Vậy $\varphi(y)=\dfrac{T_0\sqrt{2g}}{\pi\sqrt{y}}$, tức $s=\text{const}\cdot\sqrt{y}$. Đó đúng là phương trình độ dài cung của <a href="../cycloid/index.html">đường cycloid</a>: $s=\sqrt{8ry}$, cho $T_0=\pi\sqrt{r/g}$, khớp với chu kỳ con lắc cycloid của Huygens. Cái "nghịch lý" $\cD^{1/2}1\ne0$ hoá ra lại chính là lời giải.</p>
+<p>Muốn máng là <b>đẳng thời</b> ($T$ không phụ thuộc $y_0$, bằng hằng số $T_0$), ta cần đạo hàm cấp ½ của một hằng số, và mục 4.1 đã tính sẵn: $\cD^{1/2}T_0=T_0/\sqrt{\pi y}$. Vậy $\varphi(y)=\dfrac{T_0\sqrt{2g}}{\pi\sqrt{y}}$, tức $s=\text{const}\cdot\sqrt{y}$. Đó đúng là phương trình độ dài cung của <a href="../cycloid/index.html">đường cycloid</a>: $s=\sqrt{8ry}$, cho $T_0=\pi\sqrt{r/g}$, đúng bằng một phần tư chu kỳ $4\pi\sqrt{r/g}$ của con lắc cycloid Huygens. Cái "nghịch lý" $\cD^{1/2}1\ne0$ hoá ra lại chính là lời giải.</p>
 
 <h3 id="s6-2">6.2 Sự tắt dần có trí nhớ và hàm Mittag-Leffler</h3>
-<p>Phương trình $y'=-y$, $y(0)=1$ có nghiệm $y=e^{-t}$, tắt dần theo hàm mũ và quên quá khứ rất nhanh. Giờ ta thay đạo hàm thường bằng đạo hàm Caputo cấp $\cA$:</p>
+<p>Phương trình $y'=-y$, $y(0)=1$ có nghiệm $y=e^{-t}$, tắt dần theo hàm mũ và quên quá khứ rất nhanh. Giờ ta thay đạo hàm thường bằng đạo hàm Caputo cấp $\cA$ (khi $1&lt;\cA\le2$ cần thêm điều kiện $y'(0)=0$):</p>
 <div class="eq"><span class="tag">phương trình tắt dần cấp α</span>
 $${}^{C}\!\cD^{\cA}y=-y,\quad y(0)=1\qquad\Longrightarrow\qquad y(t)=E_{\cA}(-t^{\cA}),\qquad E_{\cA}(z)=\sum_{k=0}^{\infty}\frac{z^k}{\Gamma(\cA k+1)}$$
 </div>

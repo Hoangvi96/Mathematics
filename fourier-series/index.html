@@ -133,7 +133,7 @@ $$y = A\,\sin(\cn\,x + \varphi)$$
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Công thức chuỗi Fourier</h2>
 
-<p>Viết gọn lại, một hàm $f$ tuần hoàn chu kỳ $2\pi$ phân tích được thành:</p>
+<p>Viết gọn lại, một hàm $f$ tuần hoàn chu kỳ $2\pi$ (đủ "tử tế", chẳng hạn trơn từng khúc với hữu hạn bước nhảy trong mỗi chu kỳ) phân tích được thành như sau, trừ tại các điểm nhảy, nơi chuỗi cho giá trị trung bình của hai phía:</p>
 <div class="eq"><span class="tag">chuỗi Fourier</span>
 $$f(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{\infty}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\cn x)\Big)$$
 </div>
@@ -257,7 +257,7 @@ $$f(x)=\sum_{\cn=-\infty}^{\infty} c_{\cn}\,e^{i\cn x},\qquad c_{\cn}=\frac1{2\p
 <div class="eq"><span class="tag">phương trình nhiệt</span>
 $$\frac{\partial u}{\partial t}=\kappa\,\frac{\partial^2 u}{\partial x^2}$$
 </div>
-<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin. Đưa vào phương trình, mỗi sóng $\sin(\cn x)$ chỉ đơn giản <b>tắt dần</b> theo thời gian, nhân với thừa số $e^{-\kappa \cn^2 t}$, và không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy các chỗ gồ ghề bị san phẳng trước, còn hình dạng tổng thể mất đi sau cùng.</p>
+<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin (xét thanh $[0,\pi]$ có hai đầu giữ ở 0°). Đưa vào phương trình, mỗi sóng $\sin(\cn x)$ chỉ đơn giản <b>tắt dần</b> theo thời gian, nhân với thừa số $e^{-\kappa \cn^2 t}$, và không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy các chỗ gồ ghề bị san phẳng trước, còn hình dạng tổng thể mất đi sau cùng.</p>
 <div class="eq"><span class="tag">lời giải</span>
 $$u(x,t)=\sum_{\cn=1}^{\infty}\cb{n}\,e^{-\kappa \cn^2 t}\,\sin(\cn x)$$
 </div>

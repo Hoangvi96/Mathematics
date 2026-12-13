@@ -176,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let s = rank.map((k, i) => `<div class="race-row"><span>${medal[i]}</span><span class="dot" style="background:${COL[k.col]}"></span><span class="nm">${k.name}</span><b>${fmt(k.total, 3)} s</b><span class="ok">${tSim >= k.total ? "✓" : ""}</span></div>`).join("");
       const line = curves[0].total;
       s += `<p class="small" style="margin:8px 0 0">Cycloid nhanh hơn đường thẳng <b>${fmt((1 - cyc.T / line) * 100, 1)}%</b>, dù dài hơn.`;
-      if (2 * cyc.R - by > 0.005) s += ` Nó lặn xuống sâu ${fmt(2 * cyc.R)} m, thấp hơn B ${fmt(2 * cyc.R - by)} m, rồi mới leo lên.`;
+      if (cyc.thB > PI && 2 * cyc.R - by > 0.005) s += ` Nó lặn xuống sâu ${fmt(2 * cyc.R)} m, thấp hơn B ${fmt(2 * cyc.R - by)} m, rồi mới leo lên.`;
       s += "</p>";
       setHTML(read, s);
       setHTML(stat, `r = ${fmt(cyc.R)} m · θ<sub>B</sub> = ${fmt(cyc.thB * 180 / PI, 0)}°`);

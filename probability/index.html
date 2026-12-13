@@ -87,7 +87,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 
 <p>Xác suất ra đời từ những ván bài. Năm 1654, nhà quý tộc Chevalier de Méré hỏi Blaise Pascal nên chia tiền cược thế nào khi một ván bài bị dừng giữa chừng. Pascal và Pierre de Fermat trao đổi thư từ để giải bài toán đó, và lý thuyết xác suất bắt đầu từ những lá thư ấy. Gần ba thế kỷ sau, năm 1933, Andrey Kolmogorov đặt cho nó một nền móng chặt chẽ bằng ba tiên đề. Một <b>xác suất</b> $P$ gán cho mỗi biến cố $A$ một con số sao cho:</p>
 <div class="eq"><span class="tag">tiên đề Kolmogorov</span>
-$$P(A)\ge0,\qquad P(\Omega)=1,\qquad P\Big(\bigcup_i A_i\Big)=\sum_i P(A_i)\ \text{ khi các } A_i \text{ rời nhau.}$$
+$$P(A)\ge0,\qquad P(\Omega)=1,\qquad P\Big(\bigcup_i A_i\Big)=\sum_i P(A_i)\ \text{ khi các } A_i \text{ (hữu hạn hoặc đếm được) đôi một rời nhau.}$$
 </div>
 <p>Chỉ vậy thôi. Mọi định lý trong bài đều suy ra từ ba dòng này. Các tiên đề không trả lời xác suất "là" gì (tần suất trong rất nhiều lần thử, hay mức độ tin tưởng của một người), và đó là chủ ý: cả hai cách hiểu đều tuân theo cùng một bộ quy tắc.</p>
 
@@ -140,7 +140,7 @@ $$P\big(|X-\cmu|\ge k\csig\big)\le\frac1{k^2}.$$
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Luật số lớn</h2>
 
-<p>Tung một con xúc xắc $\cn$ lần và lấy trung bình các mặt: $\cX=\tfrac1{\cn}(X_1+\cdots+X_{\cn})$. Khi $\cn$ lớn, $\cX$ dồn về $3{,}5$. Đây là <b>luật số lớn</b>, định lý đầu tiên của lý thuyết xác suất, được Jacob Bernoulli chứng minh sau 20 năm suy nghĩ và in năm 1713 trong cuốn <em>Ars Conjectandi</em>. Với Chebyshev trong tay, chứng minh chỉ còn hai dòng: các $X_i$ độc lập nên phương sai cộng lại, $\operatorname{Var}(\cX)=\csig^2/\cn$, và</p>
+<p>Tung một con xúc xắc $\cn$ lần và lấy trung bình các mặt: $\cX=\tfrac1{\cn}(X_1+\cdots+X_{\cn})$. Khi $\cn$ lớn, $\cX$ dồn về $3{,}5$. Đây là <b>luật số lớn</b>, định lý giới hạn đầu tiên của lý thuyết xác suất, được Jacob Bernoulli chứng minh sau 20 năm suy nghĩ và in năm 1713 trong cuốn <em>Ars Conjectandi</em>. Với Chebyshev trong tay, chứng minh chỉ còn hai dòng: các $X_i$ độc lập, cùng phân phối, với phương sai $\csig^2$ hữu hạn, nên phương sai cộng lại, $\operatorname{Var}(\cX)=\csig^2/\cn$, và</p>
 <div class="eq"><span class="tag">luật số lớn (yếu)</span>
 $$P\big(|\cX-\cmu|\ge\varepsilon\big)\le\frac{\csig^2}{\cn\,\varepsilon^2}\ \xrightarrow[\cn\to\infty]{}\ 0.$$
 </div>
@@ -148,7 +148,7 @@ $$P\big(|\cX-\cmu|\ge\varepsilon\big)\le\frac{\csig^2}{\cn\,\varepsilon^2}\ \xri
 
 <p>Luật số lớn là lý do sòng bạc luôn thắng. Với cửa đỏ/đen ở bàn roulette châu Âu, người chơi thắng với xác suất $18/37$, nên mỗi đồng cược mất trung bình $1/37\approx2{,}7\%$. Một ván thì ai cũng có thể thắng; một triệu ván thì nhà cái gần như chắc chắn thu về khoảng 2,7% tổng tiền cược.</p>
 
-<p>Luật số lớn cũng có điều kiện. Phân phối <b>Cauchy</b> (tỉ số của hai biến chuẩn) có đuôi dày đến mức kỳ vọng không tồn tại, và trung bình của $\cn$ biến Cauchy lại có đúng phân phối Cauchy, không hề co lại. Lấy trung bình bao nhiêu lần cũng vô ích.</p>
+<p>Luật số lớn cũng có điều kiện. Phân phối <b>Cauchy</b> (tỉ số của hai biến chuẩn tắc độc lập) có đuôi dày đến mức kỳ vọng không tồn tại, và trung bình của $\cn$ biến Cauchy lại có đúng phân phối Cauchy, không hề co lại. Lấy trung bình bao nhiêu lần cũng vô ích.</p>
 
 <div class="widget" id="w-lln">
   <div class="widget-head"><span class="widget-title">Trung bình chạy của nhiều chuỗi thử</span><span class="stat" id="w3-stat"></span></div>
@@ -165,7 +165,7 @@ $$P\big(|\cX-\cmu|\ge\varepsilon\big)\le\frac{\csig^2}{\cn\,\varepsilon^2}\ \xri
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Định lý giới hạn trung tâm</h2>
 
-<p>Luật số lớn nói $\cX$ tiến về $\cmu$. Câu hỏi tiếp theo: các sai lệch $\cX-\cmu$, phóng to lên $\sqrt{\cn}$ lần, có hình dạng gì? Câu trả lời là một trong những kết quả đáng kinh ngạc nhất của toán học: <b>luôn là hình chuông</b>, bất kể phân phối ban đầu ra sao, miễn là nó có phương sai hữu hạn.</p>
+<p>Luật số lớn nói $\cX$ tiến về $\cmu$. Câu hỏi tiếp theo: các sai lệch $\cX-\cmu$, phóng to lên $\sqrt{\cn}$ lần, có hình dạng gì? Câu trả lời là một trong những kết quả đáng kinh ngạc nhất của toán học: <b>luôn là hình chuông</b>, bất kể phân phối ban đầu ra sao, miễn là các $X_i$ độc lập, cùng phân phối và có phương sai hữu hạn.</p>
 <div class="eq"><span class="tag">giới hạn trung tâm</span>
 $$\frac{\sqrt{\cn}\,(\cX-\cmu)}{\csig}\ \xrightarrow{\ \text{phân phối}\ }\ \mathcal N(0,1),\qquad\text{tức}\qquad P\!\left(\frac{\sqrt{\cn}(\cX-\cmu)}{\csig}\le z\right)\to\int_{-\infty}^z\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,dt.$$
 </div>

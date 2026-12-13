@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bindRange("w4-f", v => v.toFixed(1) + " Hz", v => f0 = v);
     pairPlot($("#unc-cv"), () => ({ key: sigma.toFixed(4) + "/" + f0, f: t => Math.exp(-t * t / (2 * sigma * sigma)) * Math.cos(TAU * f0 * t), env: t => Math.exp(-t * t / (2 * sigma * sigma)) }), () => [-4, 4], () => {
       const dtw = sigma / Math.SQRT2, dxw = 1 / (2 * Math.SQRT2 * PI * sigma);
-      $("#w4-stat").textContent = `Δt ≈ ${dtw.toFixed(2)} s · Δξ ≈ ${dxw.toFixed(2)} Hz · tích = ${(dtw * dxw).toFixed(4)} = 1/(4π)`;
+      $("#w4-stat").textContent = `Δt (đường bao) ≈ ${dtw.toFixed(2)} s · Δξ (mỗi đỉnh phổ) ≈ ${dxw.toFixed(2)} Hz · tích = ${(dtw * dxw).toFixed(4)} = 1/(4π)`;
     });
   }
 

@@ -150,7 +150,7 @@ $$\cB(\ct)=(1-\ct)^3\cP0+3\ct(1-\ct)^2\cP1+3\ct^2(1-\ct)\cP2+\ct^3\cP3$$
 <p>Có thể hiểu $\cB(\ct)$ là một <b>trung bình có trọng số</b> của các điểm điều khiển, với trọng số thay đổi theo $\ct$. Ba tính chất của trọng số giải thích gần như mọi thứ về đường cong:</p>
 <ol class="steps">
 <li><b>Không âm:</b> $b_{i,n}(\ct)\ge0$ với mọi $\ct\in[0,1]$.</li>
-<li><b>Tổng bằng 1:</b> $\sum_i b_{i,n}(\ct)=\big((1-\ct)+\ct\big)^n=1$, theo nhị thức Newton. Vì vậy đường cong nằm trọn trong <b>bao lồi</b> của các điểm điều khiển (hình đa giác nhỏ nhất chứa chúng), và khi xoay, co giãn hay tịnh tiến các điểm điều khiển thì đường cong cũng biến đổi theo đúng như vậy.</li>
+<li><b>Tổng bằng 1:</b> $\sum_i b_{i,n}(\ct)=\big((1-\ct)+\ct\big)^n=1$, theo nhị thức Newton. Cùng với tính chất 1, điều này cho thấy đường cong nằm trọn trong <b>bao lồi</b> của các điểm điều khiển (hình đa giác nhỏ nhất chứa chúng), và khi xoay, co giãn hay tịnh tiến các điểm điều khiển thì đường cong cũng biến đổi theo đúng như vậy.</li>
 <li><b>Mỗi trọng số đạt lớn nhất tại $\ct=i/n$:</b> điểm $\cP{i}$ có ảnh hưởng mạnh nhất lên đoạn đường cong quanh vị trí đó.</li>
 </ol>
 
@@ -221,7 +221,7 @@ $$L=\int_0^1\big|\cBd(\ct)\big|\,d\ct=\int_0^1\sqrt{x'(\ct)^2+y'(\ct)^2}\;d\ct$$
 <p>Một đường Bézier bậc cao rất khó điều khiển: kéo một điểm thì cả đường cong đều thay đổi. Vì vậy trong thực tế người ta ghép nhiều đoạn <b>bậc ba</b> nối đuôi nhau, gọi là đường <b>spline</b> Bézier. Chỗ nối giữa đoạn $\cP0\cP1\cP2\cP3$ và đoạn $Q_0Q_1Q_2Q_3$ có ba mức độ trơn:</p>
 <ul>
 <li><b>$C^0$ (liền nét):</b> $Q_0=\cP3$. Hai đoạn chạm nhau nhưng có thể tạo thành góc nhọn.</li>
-<li><b>$G^1$ (liền tiếp tuyến):</b> thêm điều kiện $\cP2,\cP3,Q_1$ thẳng hàng. Nhìn bằng mắt thì đường cong đã trơn. Trong Illustrator, đây là "điểm neo trơn" với hai tay cầm thẳng hàng nhưng có thể dài khác nhau.</li>
+<li><b>$G^1$ (liền tiếp tuyến):</b> thêm điều kiện $\cP2,\cP3,Q_1$ thẳng hàng, với $\cP3$ nằm giữa $\cP2$ và $Q_1$ (nếu $Q_1$ nằm cùng phía với $\cP2$ thì đường cong quay ngược lại, tạo mũi nhọn). Nhìn bằng mắt thì đường cong đã trơn. Trong Illustrator, đây là "điểm neo trơn" với hai tay cầm thẳng hàng nhưng có thể dài khác nhau.</li>
 <li><b>$C^1$ (liền vận tốc):</b> thêm điều kiện $Q_1-Q_0=\cP3-\cP2$, tức hai tay cầm dài bằng nhau. Theo mục 4, vận tốc ở cuối đoạn đầu và đầu đoạn sau bằng nhau, nên một vật chạy dọc đường cong không bị giật.</li>
 </ul>
 <p>Ngoài ra còn mức $C^2$ (liền gia tốc), rất quan trọng với đường ray tàu và mặt xe ô tô, vì phản chiếu ánh sáng trên thân xe chỉ mượt khi độ cong biến thiên liên tục. Đòi hỏi này dẫn tới B-spline, phần mở rộng tự nhiên của Bézier.</p>

@@ -206,7 +206,7 @@ $$\zeta=\frac{\Kd}{2\sqrt{m\Kp}}.$$
 </div>
 <p>$\zeta<1$ thì drone vẫn vọt lố rồi dao động tắt dần, $\zeta=1$ là tắt dần tới hạn (về nhanh nhất mà không vọt lố), $\zeta>1$ thì về chậm như đi trong mật ong. Một cách nhìn khác: khâu D thấy sai số đang giảm nhanh nên đoán trước rằng sắp tới đích, và bớt lực đẩy <b>trước</b> khi tới nơi.</p>
 
-<p>Khâu D vẫn chưa xoá được độ hụt $mg/\Kp$. Việc đó lại là của khâu I. Đủ cả ba, $\Kp=20$, $\Ki=8$, $\Kd=6$ với drone 1 kg cho một lần đổi độ cao vọt lố khoảng 17% và ổn định trong vòng 5 giây.</p>
+<p>Khâu D vẫn chưa xoá được độ hụt $mg/\Kp$. Việc đó lại là của khâu I. Đủ cả ba, $\Kp=20$, $\Ki=8$, $\Kd=6$ với drone 1 kg cho một lần đổi độ cao vọt lố khoảng 18% và ổn định trong vòng 5 giây.</p>
 
 <div class="widget" id="w-drone">
   <div class="widget-head"><span class="widget-title">Drone giữ độ cao</span><span class="stat" id="w3-stat"></span></div>
@@ -286,13 +286,13 @@ $$\Kp,\Ki,\Kd>0\quad\text{và}\quad \Kd\,\Kp>m\,\Ki.$$
 <div class="eq"><span class="tag">Ziegler–Nichols</span>
 $$\Kp=0{,}6\,K_u,\qquad \Ki=\frac{1{,}2\,K_u}{T_u},\qquad \Kd=0{,}075\,K_u T_u.$$
 </div>
-<p>Thử với một đối tượng gồm ba khâu trễ nối tiếp, $y'''+3y''+3y'+y=u$ (chẳng hạn ba bể nước chảy từ bể này sang bể kia). Đa thức đặc trưng của vòng kín với khâu P là $(s+1)^3+\Kp$; nó có nghiệm thuần ảo $s=i\sqrt3$ khi $\Kp=8$. Vậy $K_u=8$ và $T_u=2\pi/\sqrt3\approx3{,}63$, cho $\Kp=4{,}8$, $\Ki\approx2{,}65$, $\Kd\approx2{,}18$.</p>
+<p>Thử với một đối tượng gồm ba khâu quán tính bậc nhất nối tiếp, $y'''+3y''+3y'+y=u$ (chẳng hạn ba bể nước chảy từ bể này sang bể kia). Đa thức đặc trưng của vòng kín với khâu P là $(s+1)^3+\Kp$; nó có nghiệm thuần ảo $s=i\sqrt3$ khi $\Kp=8$. Vậy $K_u=8$ và $T_u=2\pi/\sqrt3\approx3{,}63$, cho $\Kp=4{,}8$, $\Ki\approx2{,}65$, $\Kd\approx2{,}18$.</p>
 
 <p>Kết quả về được đích, nhưng vọt lố hơn 50%. Đó là đặc điểm chung của quy tắc này: Ziegler và Nichols nhắm tới việc dập nhiễu nhanh trong nhà máy chứ không ngại vọt lố, nên các hệ số khá "hung hăng". Ngày nay người ta thường dùng nó làm điểm xuất phát rồi chỉnh tiếp bằng tay, hoặc dùng các quy tắc mềm hơn.</p>
 
 <div class="widget" id="w-zn">
   <div class="widget-head"><span class="widget-title">Thí nghiệm Ziegler–Nichols</span><span class="stat" id="w5-stat"></span></div>
-  <p class="widget-hint">Đối tượng là ba khâu trễ nối tiếp. Bước 1: chỉ dùng P, kéo $\Kp$ tới khi dao động đều (khoảng 8). Bước 2: bấm "Áp dụng Ziegler–Nichols". Đường mờ là lần thử trước để so sánh.</p>
+  <p class="widget-hint">Đối tượng là ba khâu quán tính bậc nhất nối tiếp. Bước 1: chỉ dùng P, kéo $\Kp$ tới khi dao động đều (khoảng 8). Bước 2: bấm "Áp dụng Ziegler–Nichols". Đường mờ là lần thử trước để so sánh.</p>
   <canvas id="zn-cv" style="height:320px"></canvas>
   <div class="controls">
     <label class="lab" style="--c:var(--c1)">K<sub>p</sub> <input type="range" id="w5-kp" min="0.5" max="10" step="0.1" value="4"><output id="w5-kp-out"></output></label>
@@ -344,7 +344,7 @@ $$\int_0^t\ce\,d\tau\approx\sum_k \ce_k\,\Delta t,\qquad \frac{d\ce}{dt}\approx\
 <p>Khi lấy đạo hàm phương trình ở mục 6, mọi nhiễu không đổi biến mất, nên ở trạng thái ổn định sai số bằng 0. Nhiễu dao động thì đạo hàm của nó không bằng 0, vẫn còn trong phương trình và tạo ra sai số dao động theo. Muốn dập nó phải nhờ đến khâu P và D đủ mạnh ở tần số đó.</p></details>
 
 <details><summary>Ziegler–Nichols cho $\Ki=1{,}2K_u/T_u$ và $\Kd=0{,}075K_uT_u$. Tính tỉ số $\Kd\Kp/\Ki$ theo $T_u$.</summary>
-<p>$\dfrac{0{,}075K_uT_u\cdot0{,}6K_u}{1{,}2K_u/T_u}=0{,}0375\,K_uT_u^2$. Với đối tượng ba khâu trễ, $K_u=8$ và $T_u\approx3{,}63$ thì tỉ số này khoảng 3,95. Còn với drone ở mục 6 thì điều kiện ổn định chính là tỉ số này lớn hơn $m$.</p></details>
+<p>$\dfrac{0{,}075K_uT_u\cdot0{,}6K_u}{1{,}2K_u/T_u}=0{,}0375\,K_uT_u^2$. Với đối tượng ba khâu quán tính, $K_u=8$ và $T_u\approx3{,}63$ thì tỉ số này khoảng 3,95. Còn với drone ở mục 6 thì điều kiện ổn định chính là tỉ số này lớn hơn $m$.</p></details>
 
 <div class="summary">
 <h3>5 điều cần nhớ</h3>

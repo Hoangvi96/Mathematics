@@ -145,7 +145,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở nh
 <li><span class="sym sym-visc">Ma sát trong (độ nhớt).</span> Lớp nước phía trên chảy nhanh hơn thì kéo mặt trên đi theo, lớp phía dưới chảy chậm hơn thì níu mặt dưới lại.</li>
 <li><span class="sym sym-f">Lực bên ngoài.</span> Chủ yếu là trọng lực, ngoài ra có thể có lực Coriolis hay lực điện từ.</li>
 </ol>
-<p>Cộng các lực lại rồi cho bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén:</p>
+<p>Cộng các lực lại rồi cho bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén, có khối lượng riêng và độ nhớt không đổi:</p>
 
 <div class="eq big" id="eq-main"><span class="tag">Navier–Stokes</span>
 $$\crho\Big(\cdt+\cconv\Big)=\cp+\cvisc+\cf$$
@@ -452,7 +452,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 
 <p>Kỹ sư dùng Navier–Stokes hằng ngày, vậy mà suốt gần một thế kỷ, các nhà toán học vẫn chưa chắc phương trình này có luôn "cư xử tử tế" hay không.</p>
 <p>Câu hỏi được phát biểu như sau. Cho chất lưu ba chiều, không nén, bắt đầu từ một trạng thái <b>trơn tru</b>. Liệu lời giải có <b>trơn tru mãi mãi</b>, hay sẽ có lúc vận tốc ở một điểm nào đó vọt lên <b>vô cùng</b> sau một khoảng thời gian hữu hạn (hiện tượng <b>"nổ"</b>, hay điểm kỳ dị)?</p>
-<p>Thủ phạm chính là $\cconv$: nó có thể dồn năng lượng vào những xoáy ngày càng nhỏ và quay ngày càng nhanh. $\cvisc$ thì cố dập tắt chúng. Câu hỏi đặt ra là phe nào luôn thắng. Trong <b>hai chiều</b>, câu trả lời đã có từ những năm 1960: lời giải luôn trơn tru. Khó khăn nằm ở <b>ba chiều</b>, khi xoáy có thể bị kéo giãn và xoắn lại, điều không xảy ra được trên mặt phẳng.</p>
+<p>Thủ phạm chính là $\cconv$: nó có thể dồn năng lượng vào những xoáy ngày càng nhỏ và quay ngày càng nhanh. $\cvisc$ thì cố dập tắt chúng. Câu hỏi đặt ra là phe nào luôn thắng. Trong <b>hai chiều</b>, câu trả lời đã có từ lâu (Leray những năm 1930, rồi Ladyzhenskaya cuối thập niên 1950): lời giải luôn trơn tru. Khó khăn nằm ở <b>ba chiều</b>, khi xoáy có thể bị kéo giãn và xoắn lại, điều không xảy ra được trên mặt phẳng.</p>
 
 <div class="timeline">
   <div><b>1822–1845</b>: Navier, rồi Stokes, xây dựng phương trình.</div>
@@ -461,7 +461,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 </div>
 
 <p>Đến nay, Viện Clay chưa công nhận lời giải nào cho bài toán này, và giải thưởng 1 triệu USD vẫn chưa có chủ.</p>
-<p class="small muted">Dù cuối cùng câu trả lời là gì, cách ta dùng Navier–Stokes để thiết kế máy bay hay dự báo thời tiết vẫn sẽ không thay đổi. Các điểm kỳ dị kiểu này, nếu có, xảy ra ở những cấu hình cực kỳ đặc biệt, nhỏ hơn nhiều so với kích thước kỹ sư quan tâm.</p>
+<p class="small muted">Dù cuối cùng câu trả lời là gì, cách ta dùng Navier–Stokes để thiết kế máy bay hay dự báo thời tiết vẫn sẽ không thay đổi. Các điểm kỳ dị kiểu này, nếu có, được cho là chỉ xảy ra ở những cấu hình cực kỳ đặc biệt, nhỏ hơn nhiều so với kích thước kỹ sư quan tâm.</p>
 
 <!-- ======================================================= -->
 <h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>

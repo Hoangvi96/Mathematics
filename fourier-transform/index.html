@@ -101,11 +101,11 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq big"><span class="tag">biến đổi Fourier</span>
 $$\cfh{\cxi}=\int_{-\infty}^{\infty}\cft{t}\;\cker\,dt$$
 </div>
-<p>Ta đọc từng phần của công thức:</p>
+<p>(Tích phân này hội tụ khi, chẳng hạn, $\int_{-\infty}^{\infty}|f(t)|\,dt&lt;\infty$.) Ta đọc từng phần của công thức:</p>
 <ul>
 <li>$\cker$ là một điểm chạy trên vòng tròn đơn vị, quay $\cxi$ vòng mỗi giây (theo chiều kim đồng hồ, vì có dấu trừ).</li>
 <li>Nhân với $\cft{t}$ nghĩa là tại thời điểm $t$, ta kéo điểm đó ra xa tâm một đoạn bằng $\cft{t}$. Nói cách khác, ta <b>quấn đồ thị của tín hiệu quanh tâm</b> với tốc độ $\cxi$ vòng/giây.</li>
-<li>Lấy tích phân (tức là lấy trung bình) cho ta <b>trọng tâm</b> của hình vừa quấn.</li>
+<li>Lấy tích phân (cộng dồn mọi điểm; với tín hiệu kéo dài một đoạn $L$ giây, chia cho $L$ thì thành trung bình) cho ta <b>trọng tâm</b> của hình vừa quấn, sai khác một hệ số.</li>
 </ul>
 <p>Khi tốc độ quấn <b>trùng</b> một tần số có trong tín hiệu, các "múi" lớn của tín hiệu luôn rơi về cùng một phía, nên hình quấn bị lệch và trọng tâm dịch ra xa tâm. Ngược lại, khi không trùng, hình quấn phân bố đều quanh tâm và trọng tâm nằm gần 0.</p>
 
@@ -122,7 +122,7 @@ $$\cfh{\cxi}=\int_{-\infty}^{\infty}\cft{t}\;\cker\,dt$$
   </div>
 </div>
 
-<p>Biến đổi Fourier <b>đảo ngược được</b>: biết phổ thì dựng lại được tín hiệu, và công thức gần như y hệt, chỉ đổi dấu trong số mũ:</p>
+<p>Biến đổi Fourier <b>đảo ngược được</b>: biết phổ thì dựng lại được tín hiệu (với $f$ đủ tốt, chẳng hạn $f$ liên tục và cả $f$ lẫn $\hat f$ đều khả tích), và công thức gần như y hệt, chỉ đổi dấu trong số mũ:</p>
 <div class="eq"><span class="tag">biến đổi ngược</span>
 $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 </div>
@@ -157,12 +157,12 @@ $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 <tr><th>Tín hiệu $f(t)$</th><th>Phổ $\hat f(\xi)$</th><th>Ý nghĩa</th></tr>
 <tr><td>Gauss $e^{-\pi t^2}$</td><td>Gauss $e^{-\pi\xi^2}$</td><td>Hàm Gauss là "điểm cố định" của biến đổi Fourier.</td></tr>
 <tr><td>Xung vuông rộng 1</td><td>$\mathrm{sinc}(\xi)=\frac{\sin\pi\xi}{\pi\xi}$</td><td>Cạnh sắc trong thời gian → gợn kéo dài trong tần số.</td></tr>
-<tr><td>$\cos(2\pi\xi_0 t)$</td><td>hai gai tại $\pm\xi_0$</td><td>Một nốt nhạc thuần tuý = một tần số.</td></tr>
+<tr><td>$\cos(2\pi\xi_0 t)$</td><td>hai gai (hàm delta, hiểu theo nghĩa suy rộng) tại $\pm\xi_0$</td><td>Một nốt nhạc thuần tuý = một tần số.</td></tr>
 <tr><td>Hằng số 1</td><td>một gai tại $\xi=0$</td><td>Không dao động = tần số 0.</td></tr>
 <tr><td>Xung cực ngắn (tiếng "tách")</td><td>phẳng, mọi tần số như nhau</td><td>Tiếng vỗ tay chứa đủ mọi tần số.</td></tr>
 </table>
 
-<p class="small muted">Vì sao phổ có cả tần số âm? Sóng $\cos$, dù là hàm thực, vẫn là tổng của hai kim quay ngược chiều nhau, $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$. Với tín hiệu thực, phổ luôn đối xứng: nửa âm là "bóng gương" của nửa dương.</p>
+<p class="small muted">Vì sao phổ có cả tần số âm? Sóng $\cos$, dù là hàm thực, vẫn là tổng của hai kim quay ngược chiều nhau, $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$. Với tín hiệu thực, độ lớn phổ luôn đối xứng, $|\hat f(-\xi)|=|\hat f(\xi)|$: nửa âm là "bóng gương" của nửa dương.</p>
 
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Nguyên lý bất định</h2>
@@ -171,7 +171,7 @@ $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 
 <div class="widget" id="w-unc">
   <div class="widget-head"><span class="widget-title">Bóp hẹp – giãn rộng</span><span class="stat" id="w4-stat"></span></div>
-  <p class="widget-hint">Một "bó sóng": sóng cos tần số $\xi_0$ nằm trong một đường bao Gauss rộng $\sigma$. Bóp $\sigma$ nhỏ lại và xem phổ phình ra, còn tích hai độ rộng thì luôn giữ nguyên.</p>
+  <p class="widget-hint">Một "bó sóng": sóng cos tần số $\xi_0$ nằm trong một đường bao Gauss rộng $\sigma$. Bóp $\sigma$ nhỏ lại và xem phổ phình ra, còn tích hai độ rộng (của đường bao, và của mỗi đỉnh phổ quanh $\pm\xi_0$) thì luôn giữ nguyên.</p>
   <canvas id="unc-cv" style="height:250px"></canvas>
   <div class="controls">
     <label class="lab">Độ rộng σ <input type="range" id="w4-s" min="0" max="100" value="55"><output id="w4-s-out"></output></label>
@@ -182,6 +182,7 @@ $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 <div class="eq"><span class="tag">bất đẳng thức Heisenberg–Gabor</span>
 $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 </div>
+<p class="small muted">Ở đây $\Delta t$ và $\Delta\xi$ là độ lệch chuẩn của $|f(t)|^2$ và $|\hat f(\xi)|^2$ (coi như hai phân bố xác suất sau khi chuẩn hoá). Dấu bằng xảy ra khi và chỉ khi $f$ là hàm Gauss (có thể dịch theo thời gian và theo tần số).</p>
 <ul class="ex">
 <li><b>Âm nhạc:</b> một nốt nhạc gõ cực nhanh ("tách") nghe không rõ cao độ. Muốn nghe rõ cao độ, nốt phải ngân đủ lâu.</li>
 <li><b>Radar và sonar:</b> xung càng ngắn thì đo khoảng cách càng chính xác, nhưng cần dải tần càng rộng.</li>

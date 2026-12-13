@@ -134,11 +134,12 @@ $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{
 <p>Không có công thức chung cho mọi phương trình cấp 1. Thay vào đó, ta có một bộ sưu tập những dạng giải được, mỗi dạng đi kèm một mẹo riêng. Bốn dạng dưới đây chiếm phần lớn các bài toán thực tế.</p>
 
 <h3 id="s3-1">3.1 Tách biến</h3>
-<p>Nếu vế phải là tích của một hàm theo $x$ và một hàm theo $y$, ta đưa mỗi biến về một phía rồi tích phân hai vế:</p>
+<p>Nếu vế phải là tích của một hàm theo $x$ và một hàm theo $y$, ta đưa mỗi biến về một phía rồi tích phân hai vế (ở những chỗ $h(y)\ne0$):</p>
 <div class="eq"><span class="tag">tách biến</span>
 $$\frac{dy}{dx}=g(x)\,h(y)\quad\Longrightarrow\quad\int\frac{dy}{h(y)}=\int g(x)\,dx+C$$
 </div>
-<p>Ví dụ quan trọng nhất là $\cdy=k\cy$: $\int dy/y=\int k\,dx$ cho $\ln|y|=kx+C$, tức $\cy=\cy_0e^{kx}$. Với $k&gt;0$ đó là <b>tăng trưởng mũ</b> (lãi kép, vi khuẩn), với $k&lt;0$ là <b>phân rã mũ</b>.</p>
+<p>Phép chia cho $h(y)$ làm rơi mất các nghiệm hằng: nếu $h(y_0)=0$ thì $\cy\equiv y_0$ cũng là một nghiệm, cần thêm vào tay.</p>
+<p>Ví dụ quan trọng nhất là $\cdy=k\cy$: $\int dy/y=\int k\,dx$ cho $\ln|y|=kx+C$, tức $\cy=\cy_0e^{kx}$ (giá trị $\cy_0=0$ trả lại nghiệm $\cy\equiv0$ bị mất khi chia cho $y$). Với $k&gt;0$ đó là <b>tăng trưởng mũ</b> (lãi kép, vi khuẩn), với $k&lt;0$ là <b>phân rã mũ</b>.</p>
 
 <div class="callout idea"><div class="icon">💡</div><div>
 <b>Định tuổi bằng carbon-14.</b> Cơ thể sống luôn giữ một tỉ lệ $^{14}\mathrm C$ cố định. Khi chết, lượng $^{14}\mathrm C$ phân rã theo $N'=-\lambda N$, nên $N(t)=N_0e^{-\lambda t}$ với chu kỳ bán rã $\ln2/\lambda\approx5730$ năm. Một mẩu than còn $25\%$ lượng $^{14}\mathrm C$ ban đầu thì đã trải qua hai chu kỳ bán rã, khoảng $11\,460$ năm.
@@ -160,11 +161,11 @@ $$\cy(x)=\frac{1}{\mu(x)}\Big(\int\mu(x)\,\cq(x)\,dx+C\Big),\qquad\mu=e^{\int p\
 <div class="eq"><span class="tag">Bernoulli</span>
 $$\cdy+p(x)\,\cy=\cq(x)\,\cy^{\,n},\qquad n\ne0,1$$
 </div>
-<p>Số hạng $y^n$ khiến phương trình trở thành phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ ta được</p>
+<p>Số hạng $y^n$ khiến phương trình trở thành phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ (ở những chỗ $y\ne0$) rồi nhân với $1-n$, ta được</p>
 <div class="eq">
 $$z'+(1-n)\,p(x)\,z=(1-n)\,\cq(x)$$
 </div>
-<p>là một phương trình <b>tuyến tính</b> theo $z$, giải bằng thừa số tích phân ở mục 3.2.</p>
+<p>là một phương trình <b>tuyến tính</b> theo $z$, giải bằng thừa số tích phân ở mục 3.2. Khi $n&gt;0$, đừng quên nghiệm $\cy\equiv0$ đã bị loại lúc chia.</p>
 <p><b>Ví dụ: mô hình logistic.</b> Một quần thể tăng theo tỉ lệ $r$, nhưng môi trường chỉ nuôi được tối đa $K$ cá thể (Verhulst, 1838):</p>
 <div class="eq"><span class="tag">logistic</span>
 $$\cdy=r\,\cy\Big(1-\frac{\cy}{K}\Big)\qquad\xrightarrow{\ z=1/y\ }\qquad z'=-r\,z+\frac rK$$
@@ -279,7 +280,7 @@ $$m\,x''+c\,x'+k\,x=0,\qquad r=\frac{-c\pm\sqrt{c^2-4mk}}{2m}$$
 <p>Ba trường hợp ở mục 4 giờ đây đều có tên gọi vật lý. Đặt <b>hệ số tắt dần</b> $\zeta=\dfrac{c}{2\sqrt{mk}}$:</p>
 <ul>
   <li><b>$\zeta&lt;1$, dao động tắt dần</b> (nghiệm phức): vật vẫn qua lại, biên độ giảm theo $e^{-ct/2m}$.</li>
-  <li><b>$\zeta=1$, tắt dần tới hạn</b> (nghiệm kép): về vị trí cân bằng <i>nhanh nhất</i> mà không vọt qua.</li>
+  <li><b>$\zeta=1$, tắt dần tới hạn</b> (nghiệm kép): về vị trí cân bằng <i>nhanh nhất</i> mà không vọt qua (khi thả vật từ trạng thái đứng yên; nếu đẩy mạnh về phía cân bằng thì vẫn có thể vọt qua một lần).</li>
   <li><b>$\zeta&gt;1$, quá tắt</b> (hai nghiệm thực âm): bò chậm về cân bằng, không dao động.</li>
 </ul>
 <p>Giảm xóc ô tô, cơ cấu tự đóng cửa hay kim của đồng hồ đo điện đều được kỹ sư chỉnh cho gần mức tới hạn: đủ "mềm" để không giật, đủ "cứng" để không rung mãi.</p>
@@ -369,7 +370,7 @@ $$L\,q''+R\,q'+\frac1C\,q=E(t)$$
 <p>$T-25=65e^{-kt}$. Từ $35=65e^{-10k}$ có $e^{-10k}=7/13$. Cần $15=65e^{-kt}$, tức $e^{-kt}=3/13$, $t=10\cdot\dfrac{\ln(13/3)}{\ln(13/7)}\approx23{,}7$ phút kể từ đầu, tức khoảng 13,7 phút nữa.</p></details>
 
 <details><summary>Đưa $y'+y=xy^3$ về phương trình tuyến tính.</summary>
-<p>Bernoulli với $n=3$: đặt $z=y^{-2}$, $z'=-2y^{-3}y'$. Nhân phương trình với $-2y^{-3}$: $z'-2z=-2x$. Thừa số tích phân $e^{-2x}$ cho $z=x+\tfrac12+Ce^{2x}$, nên $y=\pm\big(x+\tfrac12+Ce^{2x}\big)^{-1/2}$.</p></details>
+<p>Bernoulli với $n=3$: đặt $z=y^{-2}$, $z'=-2y^{-3}y'$. Nhân phương trình với $-2y^{-3}$: $z'-2z=-2x$. Thừa số tích phân $e^{-2x}$ cho $z=x+\tfrac12+Ce^{2x}$, nên $y=\pm\big(x+\tfrac12+Ce^{2x}\big)^{-1/2}$, cùng với nghiệm $y\equiv0$ bị loại khi chia cho $y^3$.</p></details>
 
 <details><summary>Kiểm tra $y_1=1/x$ là một nghiệm của $y'=-y^2$, rồi dùng nó giải $y'=-y^2+\dfrac{2}{x^2}$ biết một nghiệm là $y_1=\dfrac2x$.</summary>
 <p>Câu đầu: $(1/x)'=-1/x^2=-(1/x)^2$. Câu sau là Riccati với $q_0=2/x^2$, $q_2=-1$. Thử $y_1=2/x$: $y_1'=-2/x^2$, còn $-y_1^2+2/x^2=-4/x^2+2/x^2=-2/x^2$. Đúng. Đặt $y=2/x+1/z$: sau khi rút gọn $z'=\tfrac4x z+1$, giải được $z=-\tfrac x3+Cx^4$. Vậy $y=\dfrac2x+\dfrac{1}{Cx^4-x/3}$.</p></details>

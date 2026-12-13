@@ -113,7 +113,7 @@ $$A=\begin{pmatrix} a & b\\ c & d\end{pmatrix},\qquad A\mathbf e_1=\begin{pmatri
 <ol class="steps">
 <li>Elip có một <b>bán trục lớn</b> và một <b>bán trục nhỏ</b>, vuông góc với nhau. Độ dài của chúng là $\csig{1}\ge\csig{2}\ge0$, gọi là các <b>giá trị kỳ dị</b> (singular values).</li>
 <li>Hướng của hai bán trục là hai vector đơn vị $\cu{1}$, $\cu{2}$ ở <b>đầu ra</b>, vuông góc với nhau.</li>
-<li>Trên đường tròn ban đầu có hai hướng $\cv{1}$, $\cv{2}$ (duy nhất khi hai bán trục dài khác nhau), cũng vuông góc với nhau, được ma trận đưa tới đúng hai bán trục đó: $A\cv{1}=\csig{1}\cu{1}$ và $A\cv{2}=\csig{2}\cu{2}$.</li>
+<li>Trên đường tròn ban đầu có hai hướng $\cv{1}$, $\cv{2}$ (duy nhất, chỉ sai khác dấu, khi hai bán trục dài khác nhau), cũng vuông góc với nhau, được ma trận đưa tới đúng hai bán trục đó: $A\cv{1}=\csig{1}\cu{1}$ và $A\cv{2}=\csig{2}\cu{2}$.</li>
 </ol>
 
 <div class="widget" id="w-ellipse">
@@ -273,7 +273,7 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 <details><summary>Ma trận quay 30° có các giá trị kỳ dị bằng bao nhiêu?</summary>
 <p>Cả hai đều bằng 1. Phép quay không kéo giãn gì, nên đường tròn đơn vị biến thành chính nó: $\sigma_1=\sigma_2=1$.</p></details>
 <details><summary>$\sigma_2=0$ nói lên điều gì về ma trận 2×2?</summary>
-<p>Khi đó hướng $\mathbf v_2$ bị ép về vector 0. Ma trận làm dẹt mặt phẳng thành một đường thẳng, có hạng 1, định thức bằng 0 và không khả nghịch.</p></details>
+<p>Khi đó hướng $\mathbf v_2$ bị ép về vector 0. Ma trận làm dẹt mặt phẳng thành một đường thẳng (hoặc một điểm, nếu cả $\sigma_1=0$), có hạng không quá 1, định thức bằng 0 và không khả nghịch.</p></details>
 <details><summary>Tích $\sigma_1\sigma_2$ của ma trận 2×2 liên quan gì đến định thức?</summary>
 <p>$\sigma_1\sigma_2=|\det A|$. $U$ và $V$ là các phép quay hoặc lật, có định thức $\pm1$, nên chỉ $\Sigma$ làm thay đổi diện tích.</p></details>
 <details><summary>Giá trị kỳ dị có phải là trị riêng không?</summary>
