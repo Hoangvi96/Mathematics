@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -497,6 +497,37 @@
         text(ctx, "Nghe được những con số", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
         text(ctx, "3 : 2   ·   (3/2)¹² ≈ 2⁷", x1, h * 0.36 + 38, P.c2, { size: 20, weight: 700, font: serif });
         text(ctx, "Pythagoras, Fourier, Euclid", x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Epsilon-Delta: hộp ε–δ co lại quanh (a, L) ---------- */
+  SCENES["epsilon-delta"] = {
+    still: 1.6,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, l = 16, r = wide ? w * 0.6 : w - 16, tp = 14, b = h - 14;
+      const f = x => 0.18 * x * x * x - 0.9 * x + 0.5 * Math.sin(1.7 * x) + 1.2, a = 1.1, L = f(a);
+      const e = 0.12 + 0.7 * (0.5 + 0.5 * Math.cos(t * 0.9)), sl = Math.abs(0.54 * a * a - 0.9 + 0.85 * Math.cos(1.7 * a)) + 0.2;
+      let d = e / sl; for (let k = 0; k < 40; k++) { let ok = true; for (let i = 1; i <= 30; i++) { const x = d * i / 30; if (Math.abs(f(a + x) - L) >= e || Math.abs(f(a - x) - L) >= e) { ok = false; break; } } if (ok) break; d *= 0.9; }
+      const x0 = a - 2.6, x1 = a + 2.6, y0 = L - 1.9, y1 = L + 1.9, X = x => l + (x - x0) / (x1 - x0) * (r - l), Y = y => b - (y - y0) / (y1 - y0) * (b - tp);
+      ctx.fillStyle = "rgba(224,120,43,0.15)"; ctx.fillRect(l, Y(L + e), r - l, Y(L - e) - Y(L + e));
+      ctx.fillStyle = "rgba(42,120,214,0.15)"; ctx.fillRect(X(a - d), tp, X(a + d) - X(a - d), b - tp);
+      ctx.setLineDash([6, 4]); ctx.strokeStyle = P.c2; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(l, Y(L + e)); ctx.lineTo(r, Y(L + e)); ctx.moveTo(l, Y(L - e)); ctx.lineTo(r, Y(L - e)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = P.c1; ctx.beginPath(); ctx.moveTo(X(a - d), tp); ctx.lineTo(X(a - d), b); ctx.moveTo(X(a + d), tp); ctx.lineTo(X(a + d), b); ctx.stroke();
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 1.8; ctx.strokeRect(X(a - d), Y(L + e), X(a + d) - X(a - d), Y(L - e) - Y(L + e));
+      ctx.beginPath(); for (let i = 0; i <= 200; i++) { const x = x0 + (x1 - x0) * i / 200, y = Y(f(x)); i ? ctx.lineTo(X(x), y) : ctx.moveTo(X(x), y); }
+      ctx.strokeStyle = P.muted; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); for (let i = 0; i <= 60; i++) { const x = a - d + 2 * d * i / 60, y = Y(f(x)); i ? ctx.lineTo(X(x), y) : ctx.moveTo(X(x), y); }
+      ctx.strokeStyle = P.c3; ctx.lineWidth = 3.4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(X(a), Y(L), 4.5, 0, Math.PI * 2); ctx.fillStyle = P.ink; ctx.fill();
+      text(ctx, "ε", r - 6, Y(L + e) - 6, P.c2, { size: 16, weight: 700, align: "right", font: serif });
+      text(ctx, "δ", X(a + d) + 5, b - 6, P.c1, { size: 16, weight: 700, font: serif });
+      if (wide) {
+        const x2 = w * 0.65;
+        text(ctx, "∀ε > 0  ∃δ > 0", x2, h * 0.38, P.ink, { size: 28, weight: 700, font: serif });
+        text(ctx, "0 < |x − a| < δ  ⇒  |f(x) − L| < ε", x2, h * 0.38 + 38, P.c2, { size: 17, weight: 700, font: serif });
+        text(ctx, "Cauchy, Weierstrass, 1821–1861", x2, h * 0.38 + 68, P.muted, { size: 14, weight: 600 });
       }
     },
   };

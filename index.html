@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="Toán học, một miền thơ">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Toán học, một miền thơ">
-<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê, âm nhạc và toán học.">
+<meta property="og:description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê, âm nhạc và toán học, epsilon-delta.">
 <meta property="og:url" content="https://hoangvi96.github.io/Mathematics/">
 <meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Toán học, một miền thơ">
 <meta name="twitter:card" content="summary_large_image">
 <title>Toán ứng dụng · giải thích trực quan</title>
-<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê, âm nhạc và toán học.">
+<meta name="description" content="Những bài viết tiếng Việt giải thích toán học bằng hình vẽ và mô phỏng tương tác: chuỗi và biến đổi Fourier, Navier–Stokes, SVD, quaternion, đường cycloid, đường cong Bézier, hàm Gamma, Fractional Calculus, đẳng cấu, phương trình vi phân, đại số trong phong thuỷ và tử vi, tam giác Reuleaux, bộ điều khiển PID, khoá thuỷ triều, hình học vi phân, chứng minh không dùng lời, xác suất, thống kê, âm nhạc và toán học, epsilon-delta.">
 <link rel="stylesheet" href="assets/css/mml.css">
 <style>
   main { padding-top: 56px; }
@@ -122,6 +122,12 @@
   <h2 class="sec">Giải tích và phương trình</h2>
   <p class="glead">Đạo hàm, tích phân, và những gì xảy ra khi ta đẩy chúng ra xa hơn.</p>
   <div class="cards">
+  <a class="card" data-g="g2" href="epsilon-delta/index.html">
+    <div class="thumb" data-scene="epsilon-delta" data-vw="520"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round"><rect x="4" y="44.9" width="112" height="15.7" fill="#e0782b" fill-opacity=".16" stroke="none"/><rect x="61.3" y="4" width="17.5" height="76" fill="#2a78d6" fill-opacity=".16" stroke="none"/><path d="M4 44.9H116M4 60.7H116" stroke="#e0782b" stroke-width="1" stroke-dasharray="3 2"/><path d="M61.3 4V80M78.7 4V80" stroke="#2a78d6" stroke-width="1"/><rect x="61.3" y="44.9" width="17.5" height="15.7" stroke="currentColor" stroke-width="1.2"/><path d="M10.0 78.0 L11.7 78.0 L13.3 77.9 L15.0 77.8 L16.7 77.7 L18.3 77.5 L20.0 77.3 L21.7 77.0 L23.3 76.8 L25.0 76.4 L26.7 76.1 L28.3 75.6 L30.0 75.2 L31.7 74.7 L33.3 74.2 L35.0 73.6 L36.7 73.0 L38.3 72.4 L40.0 71.7 L41.7 71.0 L43.3 70.2 L45.0 69.4 L46.7 68.6 L48.3 67.7 L50.0 66.8 L51.7 65.8 L53.3 64.9 L55.0 63.8 L56.7 62.8 L58.3 61.6 L60.0 60.5 L61.7 59.3 L63.3 58.1 L65.0 56.8 L66.7 55.5 L68.3 54.2 L70.0 52.8 L71.7 51.4 L73.3 49.9 L75.0 48.4 L76.7 46.9 L78.3 45.3 L80.0 43.7 L81.7 42.0 L83.3 40.4 L85.0 38.6 L86.7 36.9 L88.3 35.0 L90.0 33.2 L91.7 31.3 L93.3 29.4 L95.0 27.4 L96.7 25.4 L98.3 23.4 L100.0 21.3 L101.7 19.2 L103.3 17.0 L105.0 14.8 L106.7 12.6 L108.3 10.3 L110.0 8.0" stroke="#1f9d55" stroke-width="2.2"/></g></svg></div>
+    <div class="body"><div class="k">Giải tích · Nền móng</div><h3>Epsilon-Delta</h3>
+      <p>"Tiến tới" thật ra nghĩa là gì? Định nghĩa giới hạn bằng ε và δ, kể bằng hình động: dải ε, chiếc hộp ε–δ, trò chơi đố nhau, hàm sin(1/x), chia đôi ε, liên tục đều và hội tụ đều.</p>
+      <div class="tags"><span>7 mô phỏng</span><span>đấu trí ε–δ</span><span>hội tụ đều</span></div></div>
+  </a>
   <a class="card" data-g="g2" href="ode/index.html">
     <div class="thumb" data-scene="ode"><svg viewBox="0 0 120 84"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 6H32" stroke="#5d6670" stroke-width="3"/>

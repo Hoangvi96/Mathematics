@@ -24,6 +24,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Xác suất | [`probability/`](probability/index.html) |
 | Thống kê | [`statistics/`](statistics/index.html) |
 | Âm nhạc và Toán học | [`music/`](music/index.html) |
+| Epsilon-Delta | [`epsilon-delta/`](epsilon-delta/index.html) |
 
 ## Cấu trúc
 

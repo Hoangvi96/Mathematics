@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="epsilon-delta" data-page="epsilon-delta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Epsilon-Delta: thế nào là “tiến tới”?">
+<meta property="og:description" content="Định nghĩa giới hạn bằng ε và δ, kể bằng hình động: dải ε quanh giới hạn, chiếc hộp ε–δ, trò chơi đố nhau, hàm sin(1/x) không có giới hạn, kỹ thuật chia đôi ε, liên tục đều và hội tụ đều.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/epsilon-delta/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/epsilon-delta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Epsilon-Delta: thế nào là “tiến tới”?">
+<meta name="twitter:card" content="summary_large_image">
+<title>Epsilon-Delta: thế nào là “tiến tới”?</title>
+<meta name="description" content="Định nghĩa ε–δ của giới hạn, giải thích bằng hình: giới hạn dãy số với ε và N, chiếc hộp ε–δ cho giới hạn hàm số, cách tìm δ khi chứng minh, trò chơi với lượng từ ∀ε ∃δ, hàm sin(1/x) không có giới hạn, kỹ thuật chia đôi ε, liên tục đều, hội tụ điểm và hội tụ đều.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="epsilon-delta.css">
+<link rel="stylesheet" href="../assets/css/themes.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="epsilon-delta.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../ode/index.html">Bài liên quan: Phương trình vi phân →</a>
+  <h4>Epsilon-Delta</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Giải tích · Nền móng</p>
+  <h1>Epsilon-Delta: thế nào là “tiến tới”?</h1>
+  <p class="lead">Học giải tích, ai cũng từng nói "khi $x$ tiến tới $a$ thì $f(x)$ tiến tới $L$" (sách giáo khoa hay viết là "dần tới"). Nhưng "tiến tới" cụ thể là gì? Newton, Leibniz rồi Euler dùng đạo hàm, tích phân rất thành công suốt hơn một trăm năm mà vẫn chưa trả lời được câu hỏi này cho ra lẽ. Lời giải cuối cùng do Cauchy mở đường và Weierstrass hoàn thiện, gói gọn trong hai chữ cái Hy Lạp $\varepsilon$, $\delta$, và không cần đến khái niệm "vô cùng bé". Bài này giải thích định nghĩa ấy bằng hình: một dải nằm ngang, một dải dựng đứng, và một trò chơi đố nhau giữa hai người.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="epsilon-delta" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Dải ngang rộng $2\varepsilon$ quanh giới hạn $L$ cứ hẹp dần; lần nào ta cũng tìm được một dải đứng rộng $2\delta$ quanh $a$ để phần đồ thị bên trong nằm gọn trong hộp.</p>
+
+<div class="summary">
+  <h3>Tóm tắt cả bài</h3>
+  <div class="flow">
+    <span class="box">"Gần bao nhiêu cũng được" = với mọi ε</span><span class="arr">→</span>
+    <span class="box">Dãy số: ∀ε ∃N</span><span class="arr">→</span>
+    <span class="box">Hàm số: ∀ε ∃δ</span><span class="arr">→</span>
+    <span class="box">Một trò chơi hai người</span><span class="arr">→</span>
+    <span class="box">Chia đôi ε</span><span class="arr">→</span>
+    <span class="box">δ dùng chung mọi điểm: tính "đều"</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-e">sai số ε</span> (dải ngang) ·
+<span class="sym sym-d">khoảng δ</span> (dải đứng) ·
+<span class="sym sym-l">giới hạn L</span> ·
+<span class="sym sym-n">chỉ số N</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó còn xuất hiện ở những chỗ nào.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Hồn ma của những đại lượng đã mất</h2>
+
+<p>Muốn tính vận tốc tức thời của $f(x)=x^2$, Newton làm như sau: cho $x$ tăng thêm một lượng rất nhỏ $o$, tính
+$\dfrac{(x+o)^2-x^2}{o}=2x+o$, rồi "cho $o$ bằng 0" để được $2x$. Năm 1734, giám mục George Berkeley chỉ ra chỗ vô lý trong cuốn <em>The Analyst</em>: nếu $o\neq0$ thì chia cho $o$ được, nhưng kết quả là $2x+o$ chứ đâu phải $2x$; còn nếu $o=0$ thì ngay từ đầu đã không được chia. Ông mỉa mai rằng những lượng $o$ lúc thì khác 0, lúc lại bằng 0 ấy chẳng qua là <em>hồn ma của những đại lượng đã mất</em>.</p>
+
+<p>Ai cũng biết đáp số $2x$ là đúng, vì nó tính trúng quỹ đạo của các hành tinh. Thế nhưng phải sang thế kỷ 19 mới có một định nghĩa không cần đến "hồn ma". Ý tưởng then chốt lại rất giản dị: thôi hỏi "$o$ bằng bao nhiêu", mà đổi thành một lời hứa: <b>anh muốn sai số nhỏ đến đâu, tôi cũng đáp ứng được</b>. Không có đại lượng nào "vô cùng bé" cả; chỉ có những số dương bình thường, nhỏ bao nhiêu là tuỳ người ra đề.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Giới hạn của dãy số: ε và N</h2>
+
+<p>Ta bắt đầu với dãy số, nơi mọi thứ gọn gàng nhất. Dãy $a_n=1+\tfrac{(-1)^n}{n}$ nhảy qua nhảy lại quanh số 1: $0;\ 1{,}5;\ 0{,}67;\ 1{,}25;\ 0{,}8;\dots$ Nó không bao giờ bằng 1, nhưng càng về sau càng sát 1. Định nghĩa dưới đây nói chính xác "càng về sau càng sát" nghĩa là gì:</p>
+
+<div class="eq"><span class="tag">giới hạn dãy số</span>
+$$\lim_{n\to\infty}a_n=\cL\iff \forall\,\ce>0\ \ \exists\,\cN\ \ \forall\,n\ge\cN:\ \ |a_n-\cL|<\ce.$$
+</div>
+
+<p>Đọc thành lời: <em>với mọi số $\ce$ dương bé tuỳ ý, tồn tại chỉ số $\cN$ sao cho kể từ số hạng thứ $\cN$ trở đi, mọi số hạng đều cách $\cL$ không quá $\ce$.</em> Hình dung bằng hình ảnh: kẻ một <b>dải ngang</b> rộng $2\ce$ quanh đường thẳng $y=\cL$, rộng hay hẹp là do người ra đề chọn. Dãy có giới hạn $\cL$ nếu với <em>bất kỳ</em> dải nào như vậy, kể từ một lúc nào đó <em>tất cả</em> các điểm của dãy đều lọt vào trong dải. Vài điểm đầu nằm ngoài cũng không sao, vì hữu hạn số hạng đầu không ảnh hưởng gì đến giới hạn. Dải càng hẹp thì thường phải đợi càng lâu: với dãy trên, $|a_n-1|=1/n<\ce$ khi $n>1/\ce$, nên $\ce=0{,}1$ thì $\cN=11$, còn $\ce=0{,}01$ thì $\cN=101$.</p>
+
+<div class="widget" id="w-seq">
+  <div class="widget-head"><span class="widget-title">Dải ε và chỉ số N</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo thanh ε để thu hẹp dải. Điểm xanh lá là những số hạng đã vào hẳn trong dải (từ $\cN$ trở đi), điểm đỏ là những số hạng còn nằm ngoài. Với dãy $(-1)^n$ thì không có $\cN$ nào cả: chọn $\cL$ bằng mấy đi nữa, dải hẹp vẫn bỏ sót vô số điểm.</p>
+  <canvas id="seq-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-s="alt">1 + (−1)ⁿ/n</button>
+    <button class="btn" data-s="sin">1 + sin(n)/n</button>
+    <button class="btn" data-s="sqrt">1 − 1/√n</button>
+    <button class="btn" data-s="div">(−1)ⁿ</button>
+    <label class="lab" style="--c:var(--c2)">ε <input type="range" id="w1-e" min="-2" max="-0.3" step="0.01" value="-1"><output id="w1-e-out"></output></label>
+  </div>
+</div>
+
+<p>Dãy $1-1/\sqrt n$ cho thấy $\cN$ có thể lớn rất nhanh: với $\ce=0{,}01$ phải chờ tới $\cN=10\,001$. Điều đó không thành vấn đề. Định nghĩa không đòi $\cN$ phải nhỏ, chỉ cần nó <em>tồn tại</em>.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Giới hạn của hàm số: chiếc hộp ε–δ</h2>
+
+<p>Với hàm số, thay cho "kể từ chỉ số $\cN$ trở đi" ta nói "khi $x$ đủ gần $a$". Gần đến mức nào thì được đo bằng một số dương thứ hai, ký hiệu là $\cd$:</p>
+
+<div class="eq"><span class="tag">định nghĩa ε–δ</span>
+$$\lim_{x\to a}f(x)=\cL\iff \forall\,\ce>0\ \ \exists\,\cd>0\ \ \forall x:\ \ 0<|x-a|<\cd\ \Rightarrow\ |f(x)-\cL|<\ce.$$
+</div>
+
+<p>Đọc thành lời: <em>với mọi $\ce>0$, tồn tại $\cd>0$ sao cho hễ $x$ cách $a$ một khoảng nhỏ hơn $\cd$ (và $x\neq a$) thì $f(x)$ cách $\cL$ một khoảng nhỏ hơn $\ce$.</em> Lần này có hai dải. <b>Dải ngang</b> $|y-\cL|<\ce$ là mức sai số mà người ra đề cho phép. <b>Dải đứng</b> $|x-a|<\cd$ là câu trả lời của bạn. Hai dải cắt nhau thành một hình chữ nhật, và yêu cầu đặt ra là: phần đồ thị nằm trong dải đứng phải nằm gọn trong hộp, không được lọt ra phía trên hay phía dưới. Có ba điều cần lưu ý:</p>
+<ul>
+<li>Điều kiện $0<|x-a|$ nghĩa là bỏ qua chính điểm $x=a$. Giới hạn chỉ quan tâm đến chuyện <em>xung quanh</em> $a$, không quan tâm <em>tại</em> $a$. Hàm $\tfrac{\sin x}{x}$ không xác định tại 0 nhưng vẫn có giới hạn bằng 1 ở đó.</li>
+<li>$\cd$ được chọn <em>sau khi</em> biết $\ce$, nên nó được phép phụ thuộc vào $\ce$. Toàn bộ nội dung của định nghĩa nằm ở thứ tự "với mọi $\ce$, tồn tại $\cd$" này (xem mục 5).</li>
+<li>Không cần tìm $\cd$ lớn nhất. Hễ $\cd$ dùng được thì mọi số dương nhỏ hơn nó cũng dùng được.</li>
+</ul>
+
+<div class="widget" id="w-lim">
+  <div class="widget-head"><span class="widget-title">Chiếc hộp ε–δ</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Kéo thanh ε. Mô phỏng tự tìm $\cd$ lớn nhất còn dùng được (dải xanh dương) và đặt cạnh $\cd$ mà lời giải trên giấy đưa ra (vạch đứt). Bấm "Thu nhỏ dần" để ε co dần về 0, khung hình phóng to theo: lúc nào cũng tìm được hộp, và phần đồ thị trong hộp ngày càng giống một đoạn thẳng.</p>
+  <canvas id="lim-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-f="sq">x² tại 2</button>
+    <button class="btn" data-f="lin">3x − 1 tại 1</button>
+    <button class="btn" data-f="sinc">sin x / x tại 0</button>
+    <button class="btn" data-f="xsin">x·sin(1/x) tại 0</button>
+    <label class="lab" style="--c:var(--c2)">ε <input type="range" id="w2-e" min="-2" max="0" step="0.01" value="-0.3"><output id="w2-e-out"></output></label>
+    <button class="btn" id="w2-auto">Thu nhỏ dần</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Tìm δ: một lời giải trọn vẹn</h2>
+
+<p>Bài toán: chứng minh $\lim_{x\to2}x^2=4$. Theo định nghĩa, người ra đề cho một số $\ce>0$ bất kỳ, và ta phải chỉ ra được một $\cd$ cụ thể. Cách làm quen thuộc là đi ngược: xuất phát từ biểu thức cần đánh giá, $|x^2-4|$, rồi tìm cách chặn nó bằng $|x-2|$.</p>
+
+<div class="eq"><span class="tag">phân tích</span>
+$$|x^2-4|=|x-2|\cdot|x+2|.$$
+</div>
+
+<p>Thừa số $|x-2|$ thì ta điều khiển được. Thừa số $|x+2|$ cần được chặn trên. Mẹo ở đây là khoanh vùng trước cho dễ: giả sử $|x-2|<1$, khi đó $1<x<3$ nên $|x+2|<5$. Suy ra $|x^2-4|<5|x-2|$, và chỉ cần $5|x-2|<\ce$ là xong. Gộp hai điều kiện lại:</p>
+
+<div class="eq"><span class="tag">chọn δ</span>
+$$\cd=\min\!\left(1,\ \frac{\ce}{5}\right):\qquad 0<|x-2|<\cd\ \Rightarrow\ |x^2-4|<5\cdot\frac{\ce}{5}=\ce.\ \ \blacksquare$$
+</div>
+
+<p>Chẳng hạn với $\ce=0{,}1$, lời giải cho $\cd=0{,}02$, trong khi $\cd$ lớn nhất là $\sqrt{4{,}1}-2\approx0{,}0248$. Lời giải hơi "phí" một chút, nhưng chẳng sao: chỉ cần một $\cd$ đúng là đủ. Ở mô phỏng phía trên, vạch đứt (δ của lời giải) luôn nằm trong dải xanh (δ lớn nhất), với cả bốn hàm. Với $\tfrac{\sin x}{x}$, lời giải dùng bất đẳng thức $1-\tfrac{\sin x}{x}\le\tfrac{x^2}{6}$ và chọn $\cd=\sqrt{6\ce}$; với $x\sin\tfrac1x$, vì $|x\sin\tfrac1x|\le|x|$ nên chọn $\cd=\ce$ là được.</p>
+
+<div class="callout tip"><div class="icon">💡</div><div>
+<b>Nháp một đằng, trình bày một nẻo.</b> Khi nháp, ta đi ngược từ $|f(x)-\cL|<\ce$ về điều kiện của $x$. Khi trình bày, ta viết theo chiều xuôi: "Cho $\ce>0$ tuỳ ý. Chọn $\cd=\dots$ Khi đó với mọi $x$ thoả $0<|x-a|<\cd$, ta có $\dots<\ce$." Người đọc thấy $\cd$ như từ trên trời rơi xuống, nhưng thật ra nó là thành quả của phần nháp.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Một trò chơi đố nhau</h2>
+
+<p>Cách dễ hiểu nhất để đọc cụm "với mọi $\ce$, tồn tại $\cd$" là xem nó như một trò chơi. <b>Đối thủ</b> ra đề bằng một số $\ce>0$. <b>Bạn</b> đáp lại bằng một số $\cd>0$. Sau đó đối thủ được quyền chọn bất kỳ $x$ nào thoả $0<|x-a|<\cd$; nếu $|f(x)-\cL|\ge\ce$ thì đối thủ thắng ván đó. Khẳng định "$\lim_{x\to a}f(x)=\cL$" có nghĩa là: <b>bạn có cách thắng mọi ván</b>, dù đối thủ chọn $\ce$ nhỏ đến mức nào.</p>
+
+<p>Muốn phủ định một câu có nhiều lượng từ, ta đổi từng lượng từ: "với mọi" thành "tồn tại", "tồn tại" thành "với mọi". Vậy câu "$f$ <em>không</em> có giới hạn $\cL$ tại $a$" có nghĩa là</p>
+
+<div class="eq"><span class="tag">phủ định</span>
+$$\exists\,\ce>0\ \ \forall\,\cd>0\ \ \exists\,x:\ \ 0<|x-a|<\cd\ \text{ và }\ |f(x)-\cL|\ge\ce.$$
+</div>
+
+<p>Tức là đối thủ có trong tay một nước $\ce$ "hiểm": bạn chọn $\cd$ nào đi nữa, họ cũng tìm được một điểm $x$ trong dải đứng khiến đồ thị lọt ra ngoài hộp. Thử chơi xem:</p>
+
+<div class="widget" id="w-game">
+  <div class="widget-head"><span class="widget-title">Đấu trí ε–δ</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Máy ra đề một số ε. Bạn kéo ngang trên hình để chọn δ (dải xanh dương) rồi bấm "Kiểm tra": một điểm sẽ chạy dọc dải đứng và dừng lại ở chỗ đồ thị lọt ra ngoài hộp, nếu có. Thắng thì sang vòng sau, với ε nhỏ hơn. Với hàm có bước nhảy hay hàm $\sin\tfrac1x$, thử xem bạn trụ được đến vòng mấy.</p>
+  <canvas id="game-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-g="smooth">Hàm trơn</button>
+    <button class="btn" data-g="jump">Có bước nhảy</button>
+    <button class="btn" data-g="osc">sin(1/x)</button>
+    <button class="btn" id="w3-check">Kiểm tra</button>
+    <button class="btn" id="w3-next">Vòng sau</button>
+    <button class="btn" id="w3-reset">Chơi lại</button>
+  </div>
+</div>
+
+<p>Với hàm trơn, bạn luôn thắng: càng về sau càng phải chọn $\cd$ nhỏ, nhưng lúc nào cũng chọn được. Với hàm có bước nhảy cao 1 đơn vị, đối thủ chỉ cần ra $\ce\le\tfrac12$ là xong: dải đứng nào quanh 0 cũng chứa điểm của cả hai nhánh, và không có số $\cL$ nào cách cả hai nhánh dưới $\tfrac12$. Đó chính là câu phủ định ở trên, với $\ce=\tfrac12$ là nước hiểm.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Khi giới hạn không tồn tại: hàm sin(1/x)</h2>
+
+<p>Hàm $\sin\tfrac1x$ là ví dụ kinh điển về một hàm không có giới hạn tại 0, dù nó bị chặn và chẳng hề có bước nhảy nào. Khi $x$ dần về 0 thì $1/x$ tăng ra vô cùng, nên $\sin\tfrac1x$ dao động giữa $-1$ và $1$ ngày càng dày. Trong <em>bất kỳ</em> khoảng $(0,\cd)$ nào, nó cũng đạt cả giá trị $1$ (tại $x=\tfrac{1}{\pi/2+2k\pi}$) lẫn giá trị $-1$. Với $\ce=\tfrac12$, không hộp nào chứa nổi cả hai giá trị đó, dù chọn $\cL$ bằng bao nhiêu.</p>
+
+<p>Chỉ cần nhân thêm $x$ là mọi chuyện khác hẳn. Hàm $x\sin\tfrac1x$ vẫn dao động vô số lần quanh 0, nhưng bị kẹp giữa hai đường $y=\pm x$, nên biên độ dao động co dần về 0. Đó là <b>nguyên lý kẹp</b>: nếu $|g(x)|\le h(x)$ và $h(x)\to0$ thì $g(x)\to0$, và dùng luôn được $\cd$ của $h$. Hãy phóng to cả hai hàm về điểm 0:</p>
+
+<div class="widget" id="w-zoom">
+  <div class="widget-head"><span class="widget-title">Phóng to về x = 0</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Khung hình tự phóng to quanh gốc toạ độ, mỗi giây khoảng 2,5 lần. Với $\sin\tfrac1x$, phóng đến đâu hình cũng y như cũ: một vùng dao động phủ kín từ −1 đến 1, không bao giờ lọt được vào dải ε = 0,5. Với $x\sin\tfrac1x$, trục đứng phóng to cùng tốc độ, và đồ thị lúc nào cũng nằm giữa hai đường $\pm x$.</p>
+  <canvas id="zoom-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-z="sin">sin(1/x)</button>
+    <button class="btn" data-z="xsin">x·sin(1/x)</button>
+    <button class="btn" id="w4-play">Dừng</button>
+    <button class="btn" id="w4-reset">Về đầu</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Chia đôi ε: giới hạn của một tổng</h2>
+
+<p>Định nghĩa ε–δ không chỉ dùng để kiểm tra từng giới hạn riêng lẻ, mà còn để chứng minh các quy tắc chung. Quy tắc đầu tiên: nếu $f(x)\to\cL$ và $g(x)\to M$ thì $f(x)+g(x)\to\cL+M$. Cả chứng minh gói trong một ý: <b>chia đôi sai số</b>.</p>
+
+<div class="eq"><span class="tag">bất đẳng thức tam giác</span>
+$$|(f+g)(x)-(\cL+M)|\ \le\ |f(x)-\cL|+|g(x)-M|\ <\ \frac{\ce}{2}+\frac{\ce}{2}=\ce.$$
+</div>
+
+<p>Cho trước $\ce$, ta "đặt hàng" mỗi giới hạn kia một mức sai số $\ce/2$. Giới hạn của $f$ cho ta $\cd_1$, giới hạn của $g$ cho ta $\cd_2$. Lấy $\cd=\min(\cd_1,\cd_2)$ để cả hai điều kiện cùng thoả, rồi cộng lại là xong. Mô phỏng dưới đây cho thấy từng bước: hai chiếc hộp mỏng bằng một nửa, và một hộp chung đủ chứa tổng.</p>
+
+<div class="widget" id="w-sum">
+  <div class="widget-head"><span class="widget-title">Hai nửa sai số</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Bên trái là $f(x)=x^2$ và $g(x)=\sin 3x$ quanh điểm $a=1$, mỗi hàm có dải $\ce/2$; bên phải là tổng của chúng với dải $\ce$. Dải đứng chung có $\cd=\min(\cd_1,\cd_2)$. Điểm $x$ chạy qua chạy lại trong dải đứng; thanh dưới cùng xếp nối hai sai số và lúc nào cũng ngắn hơn $\ce$.</p>
+  <canvas id="sum-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">ε <input type="range" id="w5-e" min="-1.6" max="0" step="0.01" value="-0.4"><output id="w5-e-out"></output></label>
+  </div>
+</div>
+
+<p>Lập luận tương tự cho ta giới hạn của tích, của thương, của hàm hợp, và tính liên tục của mọi đa thức. Phần lớn bài tập về giới hạn ở năm nhất đại học đều là biến thể của kỹ thuật này: chia $\ce$ thành nhiều phần, khống chế từng phần, rồi lấy $\min$ của các $\cd$.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Liên tục và liên tục đều</h2>
+
+<p>Hàm $f$ <b>liên tục tại $a$</b> nếu $\lim_{x\to a}f(x)=f(a)$: giới hạn tồn tại và bằng đúng giá trị của hàm tại đó. Viết theo ngôn ngữ ε–δ, số $\cd$ được phép phụ thuộc vào cả $\ce$ lẫn điểm $a$. Câu hỏi đặt ra: liệu có chọn được một $\cd$ dùng chung cho mọi điểm hay không?</p>
+
+<div class="eq"><span class="tag">liên tục đều</span>
+$$\forall\,\ce>0\ \ \exists\,\cd>0\ \ \forall\,a,x:\ \ |x-a|<\cd\ \Rightarrow\ |f(x)-f(a)|<\ce.$$
+</div>
+
+<p>So với định nghĩa liên tục, chỉ có cụm "với mọi $a$" bị chuyển ra sau cụm "tồn tại $\cd$". Thay đổi nhỏ vậy thôi mà ý nghĩa khác hẳn. Với $f(x)=1/x$ trên $(0,2]$, số $\cd$ lớn nhất tại điểm $a$ là $\dfrac{a^2\ce}{1+a\ce}$, và nó co về 0 khi $a\to0$: gần trục tung đồ thị dựng đứng, đòi dải đứng hẹp mãi, nên không có $\cd$ nào dùng chung được. Hàm $\sqrt x$ cũng dựng đứng tại 0 nhưng chỉ lên cao chậm rãi, và $\cd=\ce^2$ dùng được ở mọi điểm.</p>
+
+<div class="widget" id="w-unif">
+  <div class="widget-head"><span class="widget-title">δ thay đổi theo từng điểm</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Phía trên: chiếc hộp ε–δ tại điểm $a$ (kéo thanh $a$ hoặc bấm "Quét"). Phía dưới: đường cong $\cd(a)$, tức $\cd$ lớn nhất tại từng điểm. Hàm liên tục đều khi và chỉ khi đường này không chạm đáy, nghĩa là có một mức dương nằm dưới toàn bộ đường cong.</p>
+  <canvas id="unif-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-u="inv">1/x trên (0, 2]</button>
+    <button class="btn" data-u="sqrt">√x trên [0, 2]</button>
+    <button class="btn" data-u="sq">x² trên [0, 2]</button>
+    <label class="lab" style="--c:var(--c2)">ε <input type="range" id="w6-e" min="0.05" max="0.6" step="0.01" value="0.3"><output id="w6-e-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">a <input type="range" id="w6-a" min="0" max="1" step="0.001" value="0.5"><output id="w6-a-out"></output></label>
+    <button class="btn" id="w6-sweep">Quét</button>
+  </div>
+</div>
+
+<p><b>Định lý Heine–Cantor</b> khẳng định: mọi hàm liên tục trên một đoạn $[p,q]$ đều liên tục đều trên đoạn đó. Hàm $1/x$ thoát khỏi định lý vì $(0,2]$ hở ở đầu 0. Hàm $x^2$ liên tục đều trên $[0,2]$ nhưng không liên tục đều trên cả $\mathbb R$, vì càng ra xa nó càng dốc. Tính liên tục đều là điều kiện để tích phân Riemann của một hàm liên tục tồn tại, và để các phương pháp số với bước lưới cố định cho kết quả hội tụ.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Hội tụ điểm và hội tụ đều</h2>
+
+<p>Chữ "đều" còn xuất hiện một lần nữa, lần này với dãy hàm. Dãy $f_n(x)=x^n$ trên $[0,1]$ hội tụ <b>điểm</b> về hàm $f$ bằng 0 khi $x<1$ và bằng 1 tại $x=1$: cố định mỗi $x$, ta có một dãy số với một $\cN$ riêng. Nhưng $\cN$ cần thiết tăng vô hạn khi $x$ sát 1, vì muốn $x^n<\ce$ thì phải có $n>\ln\ce/\ln x$.</p>
+
+<div class="eq"><span class="tag">hội tụ đều</span>
+$$\forall\,\ce>0\ \ \exists\,\cN\ \ \forall\,n\ge\cN\ \ \forall\,x:\ \ |f_n(x)-f(x)|<\ce.$$
+</div>
+
+<p>Hình dung bằng hình ảnh: một <b>ống</b> dày $2\ce$ bọc quanh đồ thị của $f$. Hội tụ đều nghĩa là kể từ $\cN$ trở đi, toàn bộ đồ thị của $f_n$ nằm trong ống. Với $x^n$ trên $[0,1)$ thì điều này không bao giờ xảy ra: sát $x=1$ luôn có một đoạn đồ thị vọt ra khỏi ống. Trên $[0;0{,}9]$ thì được, vì $\sup|f_n|=0{,}9^n\to0$.</p>
+
+<div class="widget" id="w-fn">
+  <div class="widget-head"><span class="widget-title">Ống ε quanh hàm giới hạn</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Kéo thanh $n$ hoặc bấm "Chạy n". Phần đồ thị $x^n$ vọt ra khỏi ống được tô đỏ. Trên $[0,1)$, phần đỏ co dần về phía $x=1$ nhưng không bao giờ biến mất. Đổi miền sang $[0;0{,}9]$ để thấy ống bọc trọn đồ thị kể từ một $\cN$ nào đó.</p>
+  <canvas id="fn-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-d="1">miền [0, 1)</button>
+    <button class="btn" data-d="0.9">miền [0; 0,9]</button>
+    <label class="lab" style="--c:var(--c4)">n <input type="range" id="w7-n" min="1" max="80" step="1" value="5"><output id="w7-n-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">ε <input type="range" id="w7-e" min="0.02" max="0.4" step="0.01" value="0.1"><output id="w7-e-out"></output></label>
+    <button class="btn" id="w7-run">Chạy n</button>
+  </div>
+</div>
+
+<p>Chuyện này quan trọng vì hội tụ điểm không giữ được tính liên tục: mọi hàm $x^n$ đều liên tục, nhưng hàm giới hạn lại bị gián đoạn tại 1. Năm 1821, Cauchy viết trong <em>Cours d'analyse</em> rằng tổng của một chuỗi hội tụ gồm các hàm liên tục cũng là hàm liên tục. Năm 1826, Abel đưa ra phản ví dụ $\sum(-1)^{n+1}\tfrac{\sin nx}{n}$, chính là chuỗi Fourier của một hàm răng cưa. Cái sai của Cauchy nằm ở chỗ lẫn lộn thứ tự hai lượng từ, và phải đợi Seidel, Stokes (1847) rồi Weierstrass tách bạch khái niệm hội tụ đều thì mới sửa được: <b>giới hạn đều của các hàm liên tục là một hàm liên tục</b>, và chứng minh lại dùng kỹ thuật chia ba $\ce$.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Lịch sử một ý tưởng</h2>
+
+<div class="timeline">
+  <div><b>1687</b>: Trong <em>Principia</em>, Newton nói về "tỉ số cuối cùng của những đại lượng đang tiêu biến", đã gần với khái niệm giới hạn nhưng chưa có định nghĩa.</div>
+  <div><b>1734</b>: Berkeley xuất bản <em>The Analyst</em>, chê các "vô cùng bé" là "hồn ma của những đại lượng đã mất".</div>
+  <div><b>1817</b>: Bernard Bolzano chứng minh định lý giá trị trung gian bằng một định nghĩa liên tục rất gần với ε–δ, nhưng công trình của ông ít người biết đến.</div>
+  <div><b>1821–1823</b>: Augustin-Louis Cauchy, trong <em>Cours d'analyse</em> và <em>Résumé des leçons</em>, định nghĩa giới hạn bằng lời và dùng các chữ $\varepsilon$, $\delta$ trong chứng minh về đạo hàm.</div>
+  <div><b>1826</b>: Niels Henrik Abel chỉ ra một chuỗi hàm liên tục có tổng gián đoạn, bác bỏ một định lý của Cauchy.</div>
+  <div><b>1847</b>: Philipp Ludwig von Seidel và George Stokes, mỗi người một ngả, nhận ra vai trò của sự hội tụ "đều".</div>
+  <div><b>Thập niên 1860</b>: Trong các bài giảng ở Berlin, Karl Weierstrass viết định nghĩa giới hạn và liên tục ở dạng $\forall\varepsilon\,\exists\delta$ như ta dùng ngày nay.</div>
+  <div><b>1872</b>: Eduard Heine công bố định lý về tính liên tục đều trên đoạn (nay gọi là định lý Heine–Cantor); Dedekind và Cantor xây dựng tập số thực, nền móng cho cả lý thuyết.</div>
+  <div><b>1961</b>: Abraham Robinson khai sinh giải tích không chuẩn, dùng logic để đặt các "vô cùng bé" của Leibniz lên một nền móng chặt chẽ, gần 230 năm sau lời chê của Berkeley.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s11"><span class="num">11</span>Tự kiểm tra</h2>
+
+<details><summary>Với dãy $a_n=1-1/\sqrt n$ và $\ce=0{,}05$, chỉ số $\cN$ nhỏ nhất là bao nhiêu?</summary>
+<p>Cần $1/\sqrt n<0{,}05$, tức $\sqrt n>20$, hay $n>400$. Vậy $\cN=401$.</p></details>
+<details><summary>Chứng minh $\lim_{x\to1}(3x-1)=2$. Nên chọn $\cd$ thế nào?</summary>
+<p>$|(3x-1)-2|=3|x-1|$, nên chọn $\cd=\ce/3$ là đủ, và đây cũng là $\cd$ lớn nhất.</p></details>
+<details><summary>Viết mệnh đề phủ định của "dãy $a_n$ hội tụ về $\cL$".</summary>
+<p>$\exists\ce>0\ \forall\cN\ \exists n\ge\cN:\ |a_n-\cL|\ge\ce$. Nói cách khác: có một dải mà vô số số hạng của dãy nằm ngoài dải đó.</p></details>
+<details><summary>Nếu đảo thứ tự thành "tồn tại $\cd$, với mọi $\ce$" thì định nghĩa giới hạn hàm số sẽ nói gì?</summary>
+<p>Có một khoảng quanh $a$ mà trên đó $|f(x)-\cL|<\ce$ với mọi $\ce>0$, tức là $f(x)=\cL$ trên cả khoảng ấy (trừ điểm $a$). Điều kiện này mạnh hơn nhiều: $f$ phải là hằng số ở gần $a$.</p></details>
+<details><summary>Vì sao $f(x)=x^2$ không liên tục đều trên $\mathbb R$?</summary>
+<p>Tại $a>0$, số $\cd$ lớn nhất là $\sqrt{a^2+\ce}-a=\dfrac{\ce}{\sqrt{a^2+\ce}+a}$, dần về 0 khi $a\to\infty$. Vì thế không có $\cd$ dương nào dùng chung được cho mọi $a$.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>"Tiến tới" nghĩa là: với mọi sai số $\ce>0$, tồn tại một ngưỡng ($\cN$ với dãy số, $\cd$ với hàm số) mà vượt qua ngưỡng đó thì sai số luôn nhỏ hơn $\ce$. Không cần đến "vô cùng bé".</li>
+<li>Bằng hình ảnh: dải ngang $2\ce$ do người ra đề chọn, dải đứng $2\cd$ do bạn trả lời; phần đồ thị trong dải đứng phải nằm gọn trong hộp.</li>
+<li>Thứ tự lượng từ quyết định tất cả: "với mọi $\ce$, tồn tại $\cd$" là trò chơi mà bạn luôn thắng. Phủ định thì đổi hết các lượng từ: $\exists\ce\,\forall\cd\,\exists x$.</li>
+<li>Kỹ thuật chính: đi ngược từ $|f(x)-\cL|$ để tìm $\cd$, khoanh vùng trước ($|x-a|<1$), chia nhỏ sai số ($\ce/2$, $\ce/3$) rồi lấy $\min$.</li>
+<li>"Đều" nghĩa là ngưỡng không phụ thuộc vào điểm. Liên tục đều và hội tụ đều là những khái niệm giữ cho giải tích khỏi đổ vỡ khi chuyển qua giới hạn.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../music/index.html"><small>← Bài trước</small>Âm nhạc và Toán học</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>M. Spivak, <em>Calculus</em>, 4th ed., Publish or Perish, 2008. (Chương 5–6, 22; mục 2–4, 8.)</li>
+<li>S. Abbott, <em>Understanding Analysis</em>, 2nd ed., Springer, 2015. (Mục 2, 6–9.)</li>
+<li>T. Tao, <em>Analysis I</em>, 3rd ed., Springer/Hindustan Book Agency, 2016. (Mục 2, 5.)</li>
+<li>J. V. Grabiner, “Who gave you the epsilon? Cauchy and the origins of rigorous calculus”, <em>The American Mathematical Monthly</em> 90 (1983), 185–194. (Mục 1, 10.)</li>
+<li>A.-L. Cauchy, <em>Cours d'analyse de l'École royale polytechnique</em>, Paris, 1821. (Mục 9, 10.)</li>
+<li>G. Berkeley, <em>The Analyst; or, a Discourse Addressed to an Infidel Mathematician</em>, London, 1734. (Mục 1.)</li>
+<li>J. Hintikka, G. Sandu, “Game-theoretical semantics”, trong <em>Handbook of Logic and Language</em>, Elsevier, 1997. (Mục 5.)</li>
+</ol>
+
+<footer class="page">
+Giá trị δ lớn nhất trong các mô phỏng được tính bằng công thức khi có công thức, và bằng cách dò số với các hàm dao động. Đồ thị của sin(1/x) gần 0 được vẽ theo từng cột điểm ảnh: cột nào chứa trọn một chu kỳ thì cả đoạn từ giá trị nhỏ nhất đến lớn nhất được tô kín.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
