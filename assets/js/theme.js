@@ -11,6 +11,20 @@
   try { const s = localStorage.getItem(KEY); if (s && THEMES.some(t => t[0] === s)) cur = s; } catch (e) {}
   root.dataset.theme = cur;
 
+  /* độ nhám giấy của theme Elegant: 0–200%, mặc định 100% */
+  const PKEY = "mml-paper";
+  let paper = 100;
+  try { const v = parseInt(localStorage.getItem(PKEY), 10); if (v >= 0 && v <= 200) paper = v; } catch (e) {}
+  function setPaper(v, save) {
+    paper = Math.max(0, Math.min(200, Math.round(v)));
+    root.style.setProperty("--paper-k", (paper / 100).toFixed(2));
+    if (paper === 0) root.dataset.paper = "off"; else delete root.dataset.paper;
+    if (save) try { localStorage.setItem(PKEY, String(paper)); } catch (e) {}
+    document.querySelectorAll(".grain-pop input").forEach(i => { i.value = paper; });
+    document.querySelectorAll(".grain-pop output").forEach(o => { o.textContent = paper ? paper + "%" : "tắt"; });
+  }
+  setPaper(paper, false);
+
   function set(name) {
     cur = name; root.dataset.theme = name;
     try { localStorage.setItem(KEY, name); } catch (e) {}
@@ -109,7 +123,23 @@
     document.body.prepend(wm);
     const sw = document.createElement("div"); sw.className = "theme-switch"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Chọn giao diện");
     sw.innerHTML = THEMES.map(([k, ic, nm]) => `<button type="button" data-t="${k}" title="Giao diện ${nm}" aria-label="Giao diện ${nm}"><span class="ic" aria-hidden="true">${ic}</span><span class="nm"> ${nm}</span></button>`).join("");
-    sw.addEventListener("click", e => { const b = e.target.closest("button"); if (b) set(b.dataset.t); });
+    // nút chỉnh độ nhám giấy (chỉ hiện ở theme Elegant) + ô bật lên
+    sw.insertAdjacentHTML("beforeend", `<button type="button" class="grain-btn" title="Độ nhám giấy" aria-label="Chỉnh độ nhám giấy" aria-expanded="false"><span class="ic" aria-hidden="true">░</span><span class="nm"> Giấy</span></button>
+      <div class="grain-pop" role="dialog" aria-label="Độ nhám giấy" hidden>
+        <label><span><span class="g-ic" aria-hidden="true">░</span> Độ nhám giấy</span> <output></output></label>
+        <input type="range" min="0" max="200" step="5" aria-label="Độ nhám giấy">
+        <div class="grain-row"><span>phẳng</span><button type="button" class="grain-reset">Mặc định</button><span>nhám</span></div>
+      </div>`);
+    const gb = sw.querySelector(".grain-btn"), gp = sw.querySelector(".grain-pop");
+    const inline = () => gp.classList.contains("inline");
+    const openPop = o => { if (inline()) return; gp.hidden = !o; gb.setAttribute("aria-expanded", String(o)); gb.classList.toggle("on", o); };
+    gp.querySelector("input").addEventListener("input", e => setPaper(+e.target.value, true));
+    gp.querySelector(".grain-reset").addEventListener("click", () => setPaper(100, true));
+    gb.addEventListener("click", () => openPop(gp.hidden));
+    document.addEventListener("pointerdown", e => { if (!inline() && !gp.hidden && !sw.contains(e.target)) openPop(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !inline() && !gp.hidden) { openPop(false); gb.focus(); } });
+    addEventListener("themechange", () => openPop(false));
+    sw.addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (b) set(b.dataset.t); });
     // ưu tiên: thanh trên cùng → mục lục bên trái (màn hình rộng) → nổi ở góc dưới phải (iPad dọc, điện thoại)
     const mq = matchMedia("(min-width: 981px)");
     const place = () => {
@@ -118,10 +148,13 @@
       if (bar) { bar.appendChild(sw); sw.classList.add("in-bar"); }
       else if (toc && mq.matches) { toc.insertBefore(sw, toc.querySelector("h4") || toc.firstChild); sw.classList.add("in-toc"); }
       else document.body.appendChild(sw);
+      // trong cột mục lục: thanh độ nhám là một dòng riêng ngay dưới cụm theme; nơi khác: ô bật lên từ nút "Giấy"
+      if (sw.classList.contains("in-toc")) { gp.classList.add("inline"); gp.hidden = false; gp.removeAttribute("role"); sw.after(gp); }
+      else { gp.classList.remove("inline"); gp.setAttribute("role", "dialog"); sw.appendChild(gp); openPop(false); }
     };
     // chờ các script của trang dựng xong thanh trên cùng / mục lục rồi mới gắn nút
-    setTimeout(() => { place(); set(cur); }, 0);
+    setTimeout(() => { place(); set(cur); setPaper(paper, false); }, 0);
     mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place);
   });
-  window.MMLTheme = { set, get: () => cur };
+  window.MMLTheme = { set, get: () => cur, setPaper: v => setPaper(v, true), getPaper: () => paper };
 })();

@@ -18,11 +18,33 @@
   box-shadow: var(--shadow, 0 4px 16px rgba(0,0,0,.08)); font: 600 12.5px var(--font, var(--font-ui, sans-serif)); }
 .theme-switch button { border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; font: inherit; white-space: nowrap; }
 .theme-switch button:hover { color: var(--ink, var(--text)); }
-.theme-switch.in-bar { position: static; box-shadow: none; margin-left: 6px; }
+.theme-switch.in-bar { position: relative; box-shadow: none; margin-left: 6px; }
 .theme-switch.in-bar button { padding: 3px 9px; font-size: 12.5px; border: 0; }
 .theme-switch button.on { background: var(--accent); color: var(--on-accent); }
 .theme-switch .ic { font-size: 13px; }
-.theme-switch.in-toc { position: static; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 4px 0 20px; box-shadow: none; width: max-content; max-width: 100%; }
+/* nút + ô chỉnh độ nhám giấy (chỉ ở theme Elegant) */
+html:not([data-theme="academia"]) .theme-switch .grain-btn { display: none !important; }
+.theme-switch .grain-btn.on { background: var(--faint); color: var(--ink); }
+.grain-pop { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 70; width: 230px; padding: 12px 14px 10px; border-radius: 12px;
+  background: var(--paper, #fff); border: 1px solid var(--line, #ddd); box-shadow: 0 8px 26px rgba(60,40,10,.18); color: var(--ink); }
+.grain-pop[hidden] { display: none; }
+.theme-switch.in-bar .grain-pop { bottom: auto; top: calc(100% + 8px); }
+.theme-switch.in-toc .grain-btn { display: none !important; }
+/* dạng một dòng trong cột mục lục */
+.grain-pop.inline { position: static; width: auto; max-width: 250px; margin: -12px 0 20px; padding: 7px 4px 2px; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; font: 600 12.5px var(--font, sans-serif); }
+html:not([data-theme="academia"]) .grain-pop.inline { display: none; }
+.grain-pop.inline label { font-size: 12.5px; color: var(--muted); margin-bottom: 0; }
+.grain-pop.inline input[type=range] { margin: 0; height: 18px; }
+.grain-pop.inline .grain-row { font-size: 11px; }
+.grain-pop.inline .grain-reset { padding: 1px 9px; border: 1px solid var(--line); color: var(--ink); background: transparent; cursor: pointer; border-radius: 999px; font: inherit; }
+.grain-pop .g-ic { opacity: .7; }
+.grain-pop label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+.grain-pop output { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.grain-pop input[type=range] { width: 100%; accent-color: var(--accent); margin: 2px 0 4px; }
+.grain-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.theme-switch .grain-row button.grain-reset { padding: 2px 9px; border: 1px solid var(--line); font-size: 11.5px; color: var(--ink); }
+.theme-switch.in-toc { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 4px 0 20px; box-shadow: none; width: max-content; max-width: 100%; }
 .theme-switch.in-toc button { padding: 4px 8px; font-size: 12px; }
 
 body { transition: background-color .3s, color .3s; }
@@ -101,10 +123,12 @@ body { transition: background-color .3s, color .3s; }
   font-variant-numeric: lining-nums;  /* số thẳng hàng: Cormorant mặc định số kiểu cổ, "1" trông như "ı" */
 }
 /* lớp nếp nhàu + lớp hạt nhám, nằm sau nội dung */
+/* --paper-k: hệ số độ nhám do người đọc chỉnh (0–2), đặt trong theme.js */
 [data-theme="academia"] body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: var(--crumple); background-size: 900px 900px; mix-blend-mode: multiply; opacity: .34; }
+  background-image: var(--crumple); background-size: 900px 900px; mix-blend-mode: multiply; opacity: min(1, calc(.34 * var(--paper-k, 1) * var(--paper-k, 1))); filter: contrast(max(1, calc(1 + (var(--paper-k, 1) - 1) * 1.4))); }
 [data-theme="academia"] body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: var(--grain); background-size: 260px 260px; opacity: .55; }
+  background-image: var(--grain); background-size: 260px 260px; opacity: min(1, calc(.55 * var(--paper-k, 1))); filter: brightness(min(1, calc(1 - (var(--paper-k, 1) - 1) * .55))); }
+[data-theme="academia"][data-paper="off"] body::before, [data-theme="academia"][data-paper="off"] body::after { display: none; }
 
 /* watermark: nét bút chì (bộ lọc #wm-pencil trong theme.js) */
 [data-theme="academia"] .math-wm .wm-ink { filter: url(#wm-pencil); }
