@@ -130,6 +130,12 @@
     "k": "Giải tích · Nền móng",
     "t": "Epsilon-Delta",
     "svg": "<svg viewBox=\"0 0 120 84\"><g fill=\"none\" stroke-linecap=\"round\"><rect x=\"4\" y=\"44.9\" width=\"112\" height=\"15.7\" fill=\"#e0782b\" fill-opacity=\".16\" stroke=\"none\"/><rect x=\"61.3\" y=\"4\" width=\"17.5\" height=\"76\" fill=\"#2a78d6\" fill-opacity=\".16\" stroke=\"none\"/><path d=\"M4 44.9H116M4 60.7H116\" stroke=\"#e0782b\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/><path d=\"M61.3 4V80M78.7 4V80\" stroke=\"#2a78d6\" stroke-width=\"1\"/><rect x=\"61.3\" y=\"44.9\" width=\"17.5\" height=\"15.7\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path d=\"M10.0 78.0 L11.7 78.0 L13.3 77.9 L15.0 77.8 L16.7 77.7 L18.3 77.5 L20.0 77.3 L21.7 77.0 L23.3 76.8 L25.0 76.4 L26.7 76.1 L28.3 75.6 L30.0 75.2 L31.7 74.7 L33.3 74.2 L35.0 73.6 L36.7 73.0 L38.3 72.4 L40.0 71.7 L41.7 71.0 L43.3 70.2 L45.0 69.4 L46.7 68.6 L48.3 67.7 L50.0 66.8 L51.7 65.8 L53.3 64.9 L55.0 63.8 L56.7 62.8 L58.3 61.6 L60.0 60.5 L61.7 59.3 L63.3 58.1 L65.0 56.8 L66.7 55.5 L68.3 54.2 L70.0 52.8 L71.7 51.4 L73.3 49.9 L75.0 48.4 L76.7 46.9 L78.3 45.3 L80.0 43.7 L81.7 42.0 L83.3 40.4 L85.0 38.6 L86.7 36.9 L88.3 35.0 L90.0 33.2 L91.7 31.3 L93.3 29.4 L95.0 27.4 L96.7 25.4 L98.3 23.4 L100.0 21.3 L101.7 19.2 L103.3 17.0 L105.0 14.8 L106.7 12.6 L108.3 10.3 L110.0 8.0\" stroke=\"#1f9d55\" stroke-width=\"2.2\"/></g></svg>"
+  },
+  {
+    "slug": "euler-characteristic",
+    "k": "Tô pô · Hình học",
+    "t": "Đặc số Euler",
+    "svg": "<svg viewBox=\"0 0 120 84\"><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 8H98V76H22Z\" fill=\"#2fa36b\" fill-opacity=\".10\" stroke=\"#e0782b\" stroke-width=\"2\"/><path d=\"M45 29H75V55H45Z\" fill=\"#2fa36b\" fill-opacity=\".24\" stroke=\"#e0782b\" stroke-width=\"2\"/><path d=\"M22 8L45 29M98 8L75 29M98 76L75 55M22 76L45 55\" stroke=\"#e0782b\" stroke-width=\"2\"/><g fill=\"#2a78d6\" stroke=\"none\"><circle cx=\"22\" cy=\"8\" r=\"3.2\"/><circle cx=\"98\" cy=\"8\" r=\"3.2\"/><circle cx=\"98\" cy=\"76\" r=\"3.2\"/><circle cx=\"22\" cy=\"76\" r=\"3.2\"/><circle cx=\"45\" cy=\"29\" r=\"3.2\"/><circle cx=\"75\" cy=\"29\" r=\"3.2\"/><circle cx=\"75\" cy=\"55\" r=\"3.2\"/><circle cx=\"45\" cy=\"55\" r=\"3.2\"/></g></g></svg>"
   }
 ];
   window.MMLArticles = ARTICLES;

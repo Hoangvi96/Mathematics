@@ -1,0 +1,22 @@
+/* ==========================================================
+   Đặc số Euler — style riêng của bài
+   Quy ước màu: V xanh dương · E cam · F xanh lá · χ tím
+   ========================================================== */
+.sym-v { color: var(--c1); }
+.sym-ed { color: var(--c2); }
+.sym-f { color: var(--c3); }
+.sym-x { color: var(--c4); }
+
+.num-table td:not(:first-child), .num-table th:not(:first-child) { text-align: center; }
+.num-table td:last-child { font-weight: 700; color: var(--c4); }
+
+#poly-cv, #surf-cv, #gb-cv, #graph-cv, #field-cv { touch-action: none; cursor: grab; }
+#graph-cv, #field-cv { cursor: crosshair; }
+
+.word-lab input[type="text"] { width: 150px; font: 600 14px ui-monospace, Menlo, monospace; padding: 4px 8px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--paper, #fff); color: var(--ink); }
+
+.timeline { border-left: 2px solid var(--line); margin: 14px 0 20px 8px; padding-left: 22px; }
+.timeline div { position: relative; margin: 0 0 12px; }
+.timeline div::before { content: ""; position: absolute; left: -29px; top: 8px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--c4); box-shadow: 0 0 0 4px var(--bg); }

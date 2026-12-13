@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -528,6 +528,36 @@
         text(ctx, "∀ε > 0  ∃δ > 0", x2, h * 0.38, P.ink, { size: 28, weight: 700, font: serif });
         text(ctx, "0 < |x − a| < δ  ⇒  |f(x) − L| < ε", x2, h * 0.38 + 38, P.c2, { size: 17, weight: 700, font: serif });
         text(ctx, "Cauchy, Weierstrass, 1821–1861", x2, h * 0.38 + 68, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Đặc số Euler: khối hai mươi mặt xoay ---------- */
+  const ICO = (() => { const f = (1 + Math.sqrt(5)) / 2;
+    const pts = []; for (const s1 of [1, -1]) for (const s2 of [1, -1]) { pts.push([0, s1, s2 * f], [s1, s2 * f, 0], [s2 * f, 0, s1]); }
+    const r = Math.hypot(1, f), V = pts.map(p => p.map(x => x / r)), E = [], F = [];
+    const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), L = 2 / r;
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (Math.abs(d(V[i], V[j]) - L) < 1e-6) E.push([i, j]);
+    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++)
+      if ([[i, j], [j, k], [i, k]].every(([a, b]) => Math.abs(d(V[a], V[b]) - L) < 1e-6)) F.push([i, j, k]);
+    return { V, E, F }; })();
+  SCENES["euler-characteristic"] = {
+    still: 2.2,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, cx = wide ? w * 0.3 : w / 2, cy = h / 2, R = Math.min(h * 0.4, (wide ? w * 0.25 : w * 0.4));
+      const ya = t * 0.45 + 0.4, pa = -0.35 + 0.15 * Math.sin(t * 0.3), cyw = Math.cos(ya), syw = Math.sin(ya), cp = Math.cos(pa), sp = Math.sin(pa);
+      const Q = ICO.V.map(p => { const x = p[0] * cyw + p[2] * syw, z1 = -p[0] * syw + p[2] * cyw, y = p[1] * cp - z1 * sp, z = p[1] * sp + z1 * cp, k = 5 / (5 - z); return [cx + x * k * R, cy - y * k * R, z]; });
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(P.c2, 0.35); ctx.lineWidth = 1.2; ctx.beginPath(); ICO.E.forEach(([a, b]) => { ctx.moveTo(Q[a][0], Q[a][1]); ctx.lineTo(Q[b][0], Q[b][1]); }); ctx.stroke(); ctx.setLineDash([]);
+      const faces = ICO.F.map(f => { const [a, b, c] = f.map(i => Q[i]); return { f, z: (a[2] + b[2] + c[2]) / 3 }; })
+        .filter(o => o.z > 0.795 * 0.795 / 5).sort((u, v) => u.z - v.z); // mặt quay về phía mắt (mắt ở khoảng cách 5)
+      faces.forEach(({ f, z }) => { ctx.beginPath(); f.forEach((i, k) => k ? ctx.lineTo(Q[i][0], Q[i][1]) : ctx.moveTo(Q[i][0], Q[i][1])); ctx.closePath();
+        ctx.fillStyle = rgba(P.c3, 0.10 + 0.25 * Math.max(0, z)); ctx.fill(); ctx.strokeStyle = P.c2; ctx.lineWidth = 2.2; ctx.lineJoin = "round"; ctx.stroke(); });
+      const vis = new Set(faces.flatMap(o => o.f)); Q.forEach((q, i) => { if (vis.has(i)) { ctx.beginPath(); ctx.arc(q[0], q[1], 4.2, 0, TAU); ctx.fillStyle = P.c1; ctx.fill(); } });
+      if (wide) {
+        const x1 = w * 0.6;
+        text(ctx, "V − E + F = 2", x1, h * 0.36, P.ink, { size: 30, weight: 700, font: serif });
+        text(ctx, "12 − 30 + 20 = 2   ·   χ = 2 − 2g", x1, h * 0.36 + 38, P.c4, { size: 19, weight: 700, font: serif });
+        text(ctx, "Descartes, Euler, Gauss, Poincaré", x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       }
     },
   };

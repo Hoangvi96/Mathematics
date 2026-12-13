@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="euler-characteristic" data-page="euler-characteristic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đặc số Euler: V − E + F = 2 và những gì còn lại khi bóp méo">
+<meta property="og:description" content="Từ khối đa diện tới đồ thị phẳng, mặt xuyến, chai Klein, góc khuyết Descartes, định lý Gauss–Bonnet và định lý quả bóng lông: một con số không đổi dù ta uốn, kéo, chia nhỏ hình đến đâu.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/euler-characteristic/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/euler-characteristic.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Đặc số Euler: V − E + F = 2 và những gì còn lại khi bóp méo">
+<meta name="twitter:card" content="summary_large_image">
+<title>Đặc số Euler: V − E + F = 2 và những gì còn lại khi bóp méo</title>
+<meta name="description" content="Đặc số Euler giải thích bằng hình: công thức V − E + F = 2 cho đa diện và đồ thị phẳng, năm khối Platon, quả bóng 12 ngũ giác, mặt g lỗ có χ = 2 − 2g, dán cạnh đa giác thành xuyến, chai Klein, mặt phẳng xạ ảnh, góc khuyết Descartes, định lý Gauss–Bonnet và Poincaré–Hopf.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="euler-characteristic.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="euler-characteristic.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../diffgeo/index.html">Bài liên quan: Hình học vi phân →</a>
+  <h4>Đặc số Euler</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Tô pô · Hình học</p>
+  <h1>Đặc số Euler: V − E + F = 2 và những gì còn lại khi bóp méo</h1>
+  <p class="lead">Lấy một khối lập phương, đếm số đỉnh, trừ đi số cạnh, cộng thêm số mặt: $8-12+6=2$. Làm lại với khối tứ diện, khối hai mươi mặt hay một quả bóng đá, kết quả vẫn là 2. Năm 1750, Euler viết thư kể với Goldbach về sự trùng hợp này. Phải hơn một thế kỷ sau người ta mới hiểu: con số ấy không liên quan gì đến độ dài hay góc, mà nói về <em>hình dạng</em> theo nghĩa thô nhất, tức là mặt có bao nhiêu lỗ, có hai phía hay chỉ có một phía. Bài này đi từ khối đa diện tới đồ thị phẳng, mặt xuyến, chai Klein, độ cong Gauss và trường vectơ. Đi tới đâu ta cũng gặp lại con số đó.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="euler-characteristic" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Khối hai mươi mặt có 12 đỉnh, 30 cạnh và 20 mặt. Dù quay nó thế nào, hay thay bằng bất kỳ khối đa diện lồi nào khác, $V-E+F$ vẫn bằng 2.</p>
+
+<div class="summary">
+  <h3>Tóm tắt cả bài</h3>
+  <div class="flow">
+    <span class="box">Đa diện: V − E + F = 2</span><span class="arr">→</span>
+    <span class="box">Chứng minh bằng đồ thị phẳng</span><span class="arr">→</span>
+    <span class="box">Hệ quả: 5 khối Platon, 12 ngũ giác</span><span class="arr">→</span>
+    <span class="box">Mặt g lỗ: χ = 2 − 2g</span><span class="arr">→</span>
+    <span class="box">Dán cạnh đa giác, chai Klein</span><span class="arr">→</span>
+    <span class="box">Độ cong: ∫K = 2πχ</span><span class="arr">→</span>
+    <span class="box">Trường vectơ: Σ chỉ số = χ</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-v">số đỉnh V</span> ·
+<span class="sym sym-ed">số cạnh E</span> ·
+<span class="sym sym-f">số mặt F</span> ·
+<span class="sym sym-x">đặc số χ</span>.
+Rê chuột lên một ký hiệu có màu để thấy nó còn xuất hiện ở những chỗ nào.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Một sự trùng hợp trên các khối đa diện</h2>
+
+<p>Một khối đa diện có ba loại "bộ phận" đếm được: <b>đỉnh</b> (vertex), <b>cạnh</b> (edge) và <b>mặt</b> (face). Ta ký hiệu số lượng của chúng là $\cV$, $\cE$, $\cF$ và lập bảng cho vài khối quen thuộc:</p>
+
+<table class="t num-table">
+<tr><th>khối</th><th>$\cV$</th><th>$\cE$</th><th>$\cF$</th><th>$\cV-\cE+\cF$</th></tr>
+<tr><td>tứ diện đều</td><td>4</td><td>6</td><td>4</td><td>2</td></tr>
+<tr><td>lập phương</td><td>8</td><td>12</td><td>6</td><td>2</td></tr>
+<tr><td>bát diện đều</td><td>6</td><td>12</td><td>8</td><td>2</td></tr>
+<tr><td>mười hai mặt đều</td><td>20</td><td>30</td><td>12</td><td>2</td></tr>
+<tr><td>hai mươi mặt đều</td><td>12</td><td>30</td><td>20</td><td>2</td></tr>
+<tr><td>lăng trụ đáy ngũ giác</td><td>10</td><td>15</td><td>7</td><td>2</td></tr>
+<tr><td>quả bóng đá (hai mươi mặt cụt)</td><td>60</td><td>90</td><td>32</td><td>2</td></tr>
+</table>
+
+<p>Số đỉnh, số cạnh, số mặt thay đổi rất khác nhau, nhưng cột cuối lúc nào cũng là 2. Euler nêu nhận xét này trong một bức thư gửi Christian Goldbach năm 1750, rồi công bố cùng một chứng minh vào năm 1758. Ngày nay đại lượng</p>
+
+<div class="eq"><span class="tag">đặc số Euler</span>
+$$\cchi=\cV-\cE+\cF$$
+</div>
+
+<p>được gọi là <b>đặc số Euler</b>, và câu "$\cchi=2$ với mọi khối đa diện lồi" là <b>công thức Euler cho đa diện</b>. Trong mô phỏng dưới đây, các mặt được máy tìm từ tọa độ các đỉnh (bằng cách lấy bao lồi), rồi máy tự đếm ba con số. Chưa vội để ý thanh trượt "nhìn sát một mặt", ta sẽ dùng nó ở mục 3.</p>
+
+<div class="widget" id="w-poly">
+  <div class="widget-head"><span class="widget-title">Đếm đỉnh, cạnh, mặt</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo chuột (hoặc vuốt) để xoay khối. Chọn khối khác và xem bộ ba $\cV$, $\cE$, $\cF$ thay đổi, còn hiệu $\cV-\cE+\cF$ thì không. Dòng thứ hai là tổng các "góc khuyết", sẽ giải thích ở mục 7. "Khung tranh" là một khối có lỗ thủng ở giữa: hãy xem nó cho ra số mấy.</p>
+  <canvas id="poly-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-p="tet">Tứ diện</button>
+    <button class="btn" data-p="cube">Lập phương</button>
+    <button class="btn" data-p="oct">Bát diện</button>
+    <button class="btn" data-p="dod">Mười hai mặt</button>
+    <button class="btn" data-p="ico">Hai mươi mặt</button>
+    <button class="btn" data-p="prism">Lăng trụ</button>
+    <button class="btn" data-p="ball">Bóng đá</button>
+    <button class="btn" data-p="frame">Khung tranh</button>
+    <label class="lab" style="--c:var(--c4)">nhìn sát một mặt <input type="range" id="w1-t" min="0" max="1" step="0.01" value="0"><output id="w1-t-out"></output></label>
+  </div>
+</div>
+
+<p>Chứng minh của Euler cắt dần từng góc của khối đa diện, và không xử lý hết được các trường hợp có thể xảy ra. Adrien-Marie Legendre đưa ra chứng minh chặt chẽ đầu tiên vào năm 1794, dùng diện tích của các đa giác trên mặt cầu. Cách chứng minh ngày nay hay dùng nhất lại đi đường vòng qua một đối tượng đơn giản hơn nhiều: hình vẽ gồm các điểm và đường nối trên một tờ giấy phẳng.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Đồ thị phẳng: một chứng minh gọn gàng</h2>
+
+<p>Một <b>đồ thị phẳng</b> là một hình vẽ trên mặt phẳng gồm hữu hạn điểm (đỉnh) và hữu hạn đường nối (cạnh). Mỗi cạnh là một đường cong không tự cắt, nối hai đỉnh, và hai cạnh bất kỳ không cắt nhau, trừ khi chung đầu mút. Các cạnh chia phần còn lại của mặt phẳng thành những vùng rời nhau, gọi là các <b>mặt</b>. Ta tính cả vùng không bị chặn bao quanh toàn bộ hình vẽ, gọi là <b>mặt ngoài</b>. Đồ thị gọi là <b>liên thông</b> nếu từ một đỉnh bất kỳ có thể đi dọc các cạnh tới mọi đỉnh khác.</p>
+
+<div class="eq"><span class="tag">công thức Euler cho đồ thị phẳng</span>
+$$\text{Đồ thị phẳng liên thông}\ \Longrightarrow\ \cV-\cE+\cF=2.$$
+</div>
+
+<p><b>Chứng minh</b> (quy nạp theo số cạnh $\cE$).</p>
+<ul>
+<li><b>Đồ thị không có chu trình</b>, tức là một <b>cây</b>. Một cây có $\cV$ đỉnh thì có đúng $\cV-1$ cạnh. Lý do: cây có ít nhất hai đỉnh, nên luôn có một <em>lá</em> (đỉnh chỉ có một cạnh); bỏ lá cùng cạnh của nó thì được một cây nhỏ hơn, và cứ thế bỏ dần cho tới khi còn một đỉnh. Một cây không bao quanh vùng nào, nên chỉ có một mặt là mặt ngoài. Vậy $\cV-(\cV-1)+1=2$.</li>
+<li><b>Đồ thị có chu trình.</b> Chọn một cạnh $e$ nằm trên chu trình đó. Theo <b>định lý đường cong Jordan</b>, chu trình (một đường cong khép kín không tự cắt) chia mặt phẳng thành hai miền, miền trong và miền ngoài. Hai bên của $e$ vì thế thuộc về hai mặt khác nhau. Xoá $e$ đi thì đồ thị vẫn liên thông (giữa hai đầu của $e$ vẫn còn phần còn lại của chu trình), $\cE$ giảm 1, còn hai mặt hai bên $e$ nhập làm một nên $\cF$ cũng giảm 1. Hiệu $\cV-\cE+\cF$ giữ nguyên, và theo giả thiết quy nạp nó bằng 2.</li>
+</ul>
+
+<p>Phần khó nhất về mặt kỹ thuật được giấu trong định lý Jordan: nghe thì hiển nhiên, nhưng với đường cong tổng quát thì chứng minh khá vất vả. Camille Jordan phát biểu nó năm 1887, và phải đến năm 1905 Oswald Veblen mới đưa ra chứng minh được coi là chặt chẽ. Với đường gấp khúc (các cạnh là đoạn thẳng, như trong mô phỏng) thì định lý này chứng minh được bằng lập luận sơ cấp.</p>
+
+<p>Nếu đồ thị có $C$ thành phần liên thông rời nhau thì công thức trở thành $\cV-\cE+\cF=1+C$. Muốn thấy vì sao, nối $C$ thành phần bằng $C-1$ cạnh mới (không cắt cạnh cũ, và không bao quanh vùng mới nào): $\cE$ tăng $C-1$, $\cF$ không đổi, và đồ thị mới liên thông nên cho ra 2.</p>
+
+<div class="widget" id="w-graph">
+  <div class="widget-head"><span class="widget-title">Tự vẽ một đồ thị phẳng</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Bấm vào chỗ trống để thêm đỉnh. Kéo từ một đỉnh sang đỉnh khác để nối cạnh; kéo từ một đỉnh ra chỗ trống thì được cả cạnh lẫn đỉnh mới. Cạnh cắt cạnh cũ sẽ bị từ chối. Các mặt được tô màu: máy đi vòng quanh biên từng vùng để đếm chúng, hoàn toàn không dùng công thức Euler. Hãy vẽ hai mảnh rời nhau và xem hiệu số trở thành $1+C$.</p>
+  <canvas id="graph-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" data-g="tree">Cây</button>
+    <button class="btn" data-g="cube">Lập phương trải phẳng</button>
+    <button class="btn" data-g="wheel">Bánh xe</button>
+    <button class="btn" data-g="two">Hai mảnh rời</button>
+    <button class="btn" id="w2-undo">Hoàn tác</button>
+    <button class="btn" id="w2-clear">Xoá hết</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Từ khối đa diện về tờ giấy phẳng</h2>
+
+<p>Quay lại mô phỏng ở mục 1 và kéo thanh "nhìn sát một mặt". Mắt người xem tiến dần tới một mặt của khối đa diện, cho tới khi chỉ còn cách mặt đó một chút ở phía bên ngoài. Từ vị trí ấy, mặt gần nhất to ra thành một khung bao quanh, còn mọi đỉnh và cạnh khác đều lọt vào bên trong khung. Ảnh thu được là một đồ thị phẳng, gọi là <b>biểu đồ Schlegel</b> (Victor Schlegel, 1883).</p>
+
+<p>Với khối đa diện <b>lồi</b>, phép chiếu này đưa các đỉnh, cạnh khác nhau tới các điểm, đoạn thẳng khác nhau, không có hai cạnh nào cắt nhau. Mỗi mặt của khối trở thành một mặt của đồ thị, riêng mặt mà ta nhìn qua trở thành mặt ngoài. Ba con số $\cV$, $\cE$, $\cF$ được giữ nguyên, nên công thức Euler cho đồ thị phẳng kéo theo</p>
+
+<div class="eq"><span class="tag">công thức Euler cho đa diện</span>
+$$\text{Mọi khối đa diện lồi:}\quad \cV-\cE+\cF=2.$$
+</div>
+
+<p>Giả thiết "lồi" có thể nới rộng: chỉ cần bề mặt khối đa diện co giãn được thành mặt cầu mà không phải cắt hay dán. Nhưng không bỏ hẳn nó đi được. "Khung tranh" trong mô phỏng có $16$ đỉnh, $32$ cạnh và $16$ mặt, cho ra $\cchi=0$. Simon Lhuilier đã chỉ ra những khối "ngoại lệ" như vậy từ năm 1813, và nhận thấy mỗi đường hầm xuyên qua khối làm $\cchi$ giảm đi 2. Hơn một thế kỷ rưỡi sau, Imre Lakatos dựng cả cuốn sách <em>Chứng minh và bác bỏ</em> (1976) quanh câu chuyện này: nhiều thế hệ nhà toán học đã phải định nghĩa lại "khối đa diện" là gì để định lý còn đúng. Câu trả lời cuối cùng là: $\cchi$ không phụ thuộc vào khối đa diện, mà phụ thuộc vào <em>loại mặt</em> làm nên bề mặt của nó. Mục 5 sẽ nói rõ điều này.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Những hệ quả bất ngờ</h2>
+
+<p>Công thức Euler chỉ là một đẳng thức giữa ba số nguyên. Nhưng khi kết hợp với những phép đếm đơn giản, nó cho ra những kết luận không hề hiển nhiên.</p>
+
+<h3 id="s4-1">4.1 Chỉ có đúng năm khối đa diện đều</h3>
+<p>Giả sử mọi mặt đều là $p$-giác và mỗi đỉnh có đúng $q$ cạnh đi ra, với $p,q\ge3$. Mỗi cạnh nằm giữa đúng hai mặt và nối đúng hai đỉnh, nên đếm theo hai cách ta có $p\cF=2\cE=q\cV$. Thay $\cV=2\cE/q$ và $\cF=2\cE/p$ vào công thức Euler rồi chia cả hai vế cho $2\cE$:</p>
+<div class="eq"><span class="tag">điều kiện cho khối đều</span>
+$$\frac1p+\frac1q=\frac12+\frac1{\cE}>\frac12.$$
+</div>
+<p>Vì $p,q\ge3$ nên chỉ có năm cặp thoả mãn: $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$, $(5,3)$. Đó lần lượt là tứ diện, bát diện, lập phương, hai mươi mặt và mười hai mặt. Lập luận này chỉ dùng đến tổ hợp (số mặt ở mỗi đỉnh, số cạnh mỗi mặt), nên nó còn cho biết mọi khối đa diện lồi có cấu trúc "đều" như vậy, kể cả khi các mặt không phải đa giác đều, cũng chỉ có thể có một trong năm bộ $(\cV,\cE,\cF)$ của năm khối Platon.</p>
+
+<h3 id="s4-2">4.2 Quả bóng đá có đúng 12 miếng ngũ giác</h3>
+<p>Một quả bóng ghép từ $P$ miếng ngũ giác và $H$ miếng lục giác, mỗi đỉnh là chỗ gặp nhau của đúng ba miếng. Đếm như trên: $2\cE=5P+6H=3\cV$, và $\cF=P+H$. Thay vào công thức Euler:</p>
+<div class="eq"><span class="tag">luôn là 12</span>
+$$\frac{5P+6H}{3}-\frac{5P+6H}{2}+P+H=\frac P6=2\ \Longrightarrow\ P=12.$$
+</div>
+<p>Số lục giác $H$ thì tuỳ ý (trừ $H=1$), nhưng số ngũ giác luôn là 12. Điều này đúng cho quả bóng đá ($H=20$), cho phân tử fullerene $\mathrm{C}_{60}$ và mọi "lồng" carbon cùng kiểu, cho vỏ của nhiều loại virus, và cho mái vòm trắc địa có các đỉnh bậc ba. Muốn uốn một tấm lục giác thành mặt kín thì phải chèn vào đúng 12 "khuyết tật" ngũ giác.</p>
+
+<h3 id="s4-3">4.3 Có những đồ thị không vẽ phẳng được</h3>
+<p>Lấy một đồ thị phẳng liên thông, không có cạnh lặp và không có khuyên, với $\cV\ge3$. Biên của mỗi mặt có ít nhất 3 cạnh, còn mỗi cạnh nằm trên biên của nhiều nhất 2 mặt, nên $3\cF\le2\cE$. Thay vào công thức Euler, ta được</p>
+<div class="eq"><span class="tag">giới hạn số cạnh</span>
+$$\cE\le3\cV-6.$$
+</div>
+<p>Đồ thị đầy đủ $K_5$ (5 đỉnh, mọi cặp đều được nối) có $10$ cạnh, nhiều hơn $3\cdot5-6=9$, nên không thể vẽ trên mặt phẳng mà không có cạnh cắt nhau. Với bài toán "ba nhà, ba giếng" $K_{3,3}$, đồ thị không có tam giác nên mỗi mặt có ít nhất 4 cạnh, do đó $\cE\le2\cV-4=8$, mà $K_{3,3}$ có tới 9 cạnh. Năm 1930, Kazimierz Kuratowski chứng minh rằng hai đồ thị này, theo một nghĩa chính xác, là những vật cản duy nhất cho tính phẳng.</p>
+
+<h3 id="s4-4">4.4 Sáu màu là đủ để tô bản đồ</h3>
+<p>Từ $\cE\le3\cV-6$ suy ra tổng bậc các đỉnh $2\cE\le6\cV-12<6\cV$. Bất đẳng thức này vẫn đúng khi đồ thị không liên thông, vì có thể nối các mảnh lại bằng thêm cạnh. Vậy mọi đồ thị phẳng có một đỉnh bậc không quá 5. Tạm bỏ đỉnh đó, tô màu phần còn lại (quy nạp), rồi trả nó về với một màu khác năm hàng xóm: sáu màu là đủ để tô các đỉnh sao cho hai đỉnh kề nhau khác màu. Áp dụng cho đồ thị có mỗi nước trên bản đồ là một đỉnh, ta được "sáu màu là đủ để tô bản đồ". Percy Heawood (1890) giảm xuống năm màu bằng một lập luận khéo hơn. Bốn màu thì phải đợi đến năm 1976, khi Kenneth Appel và Wolfgang Haken chứng minh được với sự trợ giúp của máy tính.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Mặt cong và số quai: χ = 2 − 2g</h2>
+
+<p>Bây giờ ta quên khối đa diện đi và nhìn vào bề mặt của nó như một mặt cong. Chia một mặt kín (mặt cầu, mặt xuyến…) thành các ô đa giác cong, ghép với nhau dọc theo cạnh, sao cho mỗi cạnh nằm giữa đúng hai ô và mỗi ô là một mảnh "không có lỗ", trông như một hình tròn bị bóp méo. Cách chia như vậy gọi là một <b>phân hoạch ô</b> của mặt. Đếm $\cV$, $\cE$, $\cF$ của nó như với khối đa diện, ta được $\cchi$ của mặt. Có hai sự thật làm cho định nghĩa này có nghĩa:</p>
+<ul>
+<li><b>Chia nhỏ không làm đổi $\cchi$.</b> Thêm một đỉnh vào giữa một cạnh thì $\cV$ và $\cE$ cùng tăng 1. Kẻ một đường chéo chia đôi một ô thì $\cE$ và $\cF$ cùng tăng 1. Mọi cách chia mịn hơn đều là chuỗi các bước như thế.</li>
+<li><b>Hai phân hoạch bất kỳ có một phân hoạch chung mịn hơn cả hai.</b> Nếu các cạnh đủ "tử tế" (chẳng hạn trơn từng khúc) thì chỉ cần chồng hai phân hoạch lên nhau. Trong trường hợp tổng quát, khi các cạnh có thể cắt nhau vô hạn lần, khẳng định này cần những công cụ mạnh hơn: định lý của Tibor Radó (1925) rằng mọi mặt đều chia được thành tam giác, hoặc lý thuyết đồng điều ở mục 9.</li>
+</ul>
+
+<p>Ghép hai điều trên lại: <b>$\cchi$ không phụ thuộc vào cách chia ô</b>, và cũng không đổi khi ta uốn, kéo giãn, bóp méo mặt mà không cắt, không dán (tức là qua một <em>phép đồng phôi</em>). Theo ngôn ngữ của tô pô, $\cchi$ là một <b>bất biến tô pô</b>. Một khối lập phương, một quả bóng và một quả lê đều có bề mặt là "mặt cầu" nên đều có $\cchi=2$. Mặt xuyến (hình chiếc phao bơi) có $\cchi=0$, cũng như chiếc cốc có quai: theo nghĩa này, nhà tô pô học không phân biệt được chiếc cốc với chiếc bánh donut.</p>
+
+<p>Gắn thêm quai cho mặt làm $\cchi$ thay đổi theo một quy luật đơn giản. Khoét một ô trên mỗi mặt rồi dán hai mặt lại dọc theo mép lỗ: mỗi mặt mất một ô ($\cF$ giảm 1), còn mép dán là một vòng có số đỉnh bằng số cạnh, nên bị đếm trùng mà không làm thay đổi hiệu. Kết quả là phép <b>tổng liên thông</b> $M\#N$ thoả mãn $\cchi(M\#N)=\cchi(M)+\cchi(N)-2$. Mặt có $g$ quai là tổng liên thông của $g$ mặt xuyến, nên</p>
+
+<div class="eq"><span class="tag">mặt kín định hướng được, g quai</span>
+$$\cchi=2-2g.$$
+</div>
+
+<div class="widget" id="w-surf">
+  <div class="widget-head"><span class="widget-title">Mặt có g quai, ghép từ các ô vuông</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Bề mặt của một tấm ván đục $g$ lỗ, ghép từ các ô vuông, là một mặt có $g$ quai. Máy đếm từng ô, từng cạnh, từng đỉnh trên bề mặt. Kéo thanh "chia nhỏ" để cắt mỗi ô thành $n\times n$ ô con: ba con số tăng vọt nhưng $\cchi$ vẫn đứng yên. Bật "góc khuyết" để thấy các góc lồi (đỏ) và các góc lõm (xanh) ở mép lỗ; ý nghĩa của chúng sẽ rõ ở mục 7.</p>
+  <canvas id="surf-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-s="0">g = 0</button>
+    <button class="btn on" data-s="1">g = 1</button>
+    <button class="btn" data-s="2">g = 2</button>
+    <button class="btn" data-s="3">g = 3</button>
+    <label class="lab" style="--c:var(--c2)">chia nhỏ <input type="range" id="w3-n" min="1" max="5" step="1" value="1"><output id="w3-n-out"></output></label>
+    <button class="btn" id="w3-def">Góc khuyết</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Dán cạnh một đa giác: xuyến, chai Klein và mặt một phía</h2>
+
+<p>Có một cách gọn hơn để mô tả mặt kín: lấy một đa giác và dán các cạnh của nó với nhau từng đôi một, theo chiều mũi tên. Ghi cạnh bằng chữ cái, chiều mũi tên bằng dấu mũ: chữ "$a\,b\,a^{-1}b^{-1}$" nghĩa là đi quanh hình vuông, ta gặp lần lượt cạnh $a$ (cùng chiều), $b$ (cùng chiều), $a$ (ngược chiều), $b$ (ngược chiều). Dán hai cạnh $a$ với nhau thì hình vuông cuộn thành ống trụ, dán tiếp hai cạnh $b$ (hai vòng tròn ở hai đầu ống) thì được mặt xuyến.</p>
+
+<p>Mặt thu được có một ô duy nhất là phần trong của đa giác. Mỗi cặp cạnh dán với nhau trở thành một cạnh. Các đỉnh của đa giác bị dán thành những lớp, mỗi lớp là một đỉnh. Với xuyến, cả bốn góc hình vuông dồn về một điểm, nên $\cchi=1-2+1=0$, đúng như công thức $2-2g$ với $g=1$.</p>
+
+<p>Đổi chiều một mũi tên là sang một thế giới khác. Chữ "$a\,b\,a\,b^{-1}$" cho ra <b>chai Klein</b> (Felix Klein, 1882): một mặt kín chỉ có <em>một phía</em>, và không thể đặt vào không gian ba chiều mà không tự cắt. Chữ "$a\,b\,a\,b$" cho ra <b>mặt phẳng xạ ảnh</b> với $\cchi=1$. Mặt gọi là <b>định hướng được</b> nếu trên đó không có đường nào biến một vòng tròn nhỏ quay ngược chiều kim đồng hồ thành quay xuôi chiều. Với mặt dán từ một đa giác, điều này xảy ra khi và chỉ khi mỗi chữ cái xuất hiện một lần cùng chiều và một lần ngược chiều. Nếu chỉ dán một cặp cạnh và để hở các cạnh còn lại, ta được mặt <b>có biên</b>, như hình trụ hay <b>dải Möbius</b> (August Möbius và Johann Listing, 1858).</p>
+
+<div class="widget" id="w-glue">
+  <div class="widget-head"><span class="widget-title">Dán cạnh đa giác</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Các cạnh cùng chữ cái được dán với nhau theo chiều mũi tên. Máy lần theo phép dán để tìm xem góc nào trùng góc nào (các góc cùng màu là cùng một đỉnh), rồi tính $\cchi$, kiểm tra tính định hướng và đếm số đường biên. Bạn có thể tự gõ một chữ, chẳng hạn <code>a b c a' b' c'</code> hoặc <code>abcABC</code> (dấu phẩy trên hoặc chữ in hoa nghĩa là ngược chiều), rồi bấm "Dán".</p>
+  <canvas id="glue-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-w="a b b' a'">Mặt cầu</button>
+    <button class="btn on" data-w="a b a' b'">Xuyến</button>
+    <button class="btn" data-w="a b a b'">Chai Klein</button>
+    <button class="btn" data-w="a b a b">Mặt phẳng xạ ảnh</button>
+    <button class="btn" data-w="a b a' b' c d c' d'">Mặt hai quai</button>
+    <button class="btn" data-w="a x a' y">Hình trụ</button>
+    <button class="btn" data-w="a x a y">Dải Möbius</button>
+    <label class="lab word-lab">chữ <input type="text" id="w4-word" value="a b c a' b' c'" spellcheck="false" autocomplete="off"></label>
+    <button class="btn" id="w4-go">Dán</button>
+  </div>
+</div>
+
+<p>Kết quả quan trọng nhất ở đây là <b>định lý phân loại mặt</b>: mọi mặt kín liên thông đồng phôi với đúng một trong các mặt sau:</p>
+<ul>
+<li>mặt cầu, hoặc tổng liên thông của $g\ge1$ mặt xuyến (định hướng được, $\cchi=2-2g$);</li>
+<li>tổng liên thông của $k\ge1$ mặt phẳng xạ ảnh (không định hướng được, $\cchi=2-k$).</li>
+</ul>
+<p>Nói cách khác, <b>tính định hướng và đặc số Euler quyết định hoàn toàn một mặt kín</b>. Hai mặt kín có cùng hai thông tin đó thì biến dạng liên tục được thành nhau, dù trông khác xa nhau đến đâu. Möbius đã phân loại các mặt định hướng được từ khoảng năm 1863, Walther von Dyck bổ sung trường hợp không định hướng được năm 1888, và Max Dehn cùng Poul Heegaard viết lại toàn bộ cho chặt chẽ năm 1907. Mặt có biên cũng được phân loại tương tự, chỉ cần thêm số đường biên $b$: khi đó $\cchi=2-2g-b$ hoặc $\cchi=2-k-b$.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Góc khuyết Descartes và định lý Gauss–Bonnet</h2>
+
+<p>Ở mỗi đỉnh của khối lập phương có ba góc vuông gặp nhau, tổng là $270^\circ$, thiếu $90^\circ$ so với một vòng đầy $360^\circ$. Chính phần thiếu đó làm cho đỉnh "nhô lên" thay vì nằm phẳng. Ta gọi phần thiếu ấy là <b>góc khuyết</b> của đỉnh:</p>
+
+<div class="eq"><span class="tag">góc khuyết tại đỉnh v</span>
+$$\delta(v)=2\pi-(\text{tổng các góc của các mặt tại } v).$$
+</div>
+
+<p>Tám đỉnh của khối lập phương có tổng góc khuyết $8\cdot\tfrac\pi2=4\pi$. Khối tứ diện đều: $4\cdot(2\pi-3\cdot\tfrac\pi3)=4\pi$. Trong một bản thảo viết khoảng năm 1630, René Descartes đã nêu ra rằng tổng góc khuyết của mọi khối đa diện lồi đều bằng $4\pi$ (tám góc vuông). Bản thảo này chỉ còn lại nhờ một bản chép tay của Leibniz năm 1676, và mãi đến năm 1860 mới được tìm thấy và công bố. Thực ra định lý Descartes và công thức Euler là một: tổng các góc trong một mặt $n$ cạnh (một đa giác không tự cắt) là $(n-2)\pi$, và tổng số cạnh của tất cả các mặt bằng $2\cE$ vì mỗi cạnh được đếm hai lần. Do đó</p>
+
+<div class="eq"><span class="tag">Descartes = Euler</span>
+$$\sum_v\delta(v)=2\pi\cV-\sum_{\text{mặt}}(n-2)\pi=2\pi\cV-2\pi\cE+2\pi\cF=2\pi\cchi.$$
+</div>
+
+<p>Lập luận này đúng cho mọi mặt kín ghép từ các đa giác phẳng, không cần lồi. Ở "khung tranh" (mục 1) và ở tấm ván $g$ lỗ (mục 5), các góc lõm ở mép lỗ có góc khuyết <em>âm</em>, bù trừ đúng với các góc lồi để tổng bằng $2\pi\cchi$. Hãy bật nút "góc khuyết" ở mục 5 để thấy điều đó.</p>
+
+<p>Trên một mặt cong trơn, độ cong không dồn vào các đỉnh mà trải đều ra khắp mặt. Đại lượng thay cho góc khuyết là <b>độ cong Gauss</b> $K=k_1k_2$, tích của hai độ cong chính tại mỗi điểm (xem bài <a href="../diffgeo/index.html">Hình học vi phân</a>). $K>0$ ở chỗ mặt cong như quả bóng, $K<0$ ở chỗ mặt cong như yên ngựa, và cộng dồn $K$ trên cả mặt thì được:</p>
+
+<div class="eq"><span class="tag">định lý Gauss–Bonnet</span>
+$$\iint_M K\,dA=2\pi\,\cchi(M)\qquad\text{với mọi mặt trơn } M \text{ kín (compact, không có biên)}.$$
+</div>
+
+<p>Vế trái được tính từ độ dài và góc, tức là từ hình học. Vế phải chỉ phụ thuộc vào tô pô. Bóp méo một mặt cầu tuỳ ý: độ cong chỗ này tăng thì chỗ khác phải giảm, sao cho tổng vẫn là $4\pi$. Trên mặt xuyến, vùng phía ngoài cong như quả bóng, vùng phía trong cong như yên ngựa, và hai phần triệt tiêu nhau đúng hoàn toàn. Gauss chứng minh dạng địa phương cho tam giác trắc địa năm 1827, Pierre Ossian Bonnet mở rộng năm 1848, còn dạng toàn cục với $\cchi$ thường được ghi công cho von Dyck (1888).</p>
+
+<div class="widget" id="w-gb">
+  <div class="widget-head"><span class="widget-title">Bóp méo thế nào, tổng độ cong vẫn vậy</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Màu cam là chỗ $K>0$, màu xanh là chỗ $K<0$, càng đậm thì độ cong càng lớn. Kéo thanh "biến dạng" để bóp méo mặt. Máy tính độ cong tại $240\times120$ điểm rồi cộng lại (tích phân số), và bên phải là kết quả chia cho $2\pi$. Phần dương và phần âm thay đổi liên tục, nhưng tổng thì không.</p>
+  <canvas id="gb-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-m="sph">Mặt cầu</button>
+    <button class="btn" data-m="tor">Mặt xuyến</button>
+    <label class="lab" style="--c:var(--c2)">biến dạng <input type="range" id="w5-a" min="0" max="1" step="0.01" value="0.5"><output id="w5-a-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Trường vectơ và định lý quả bóng lông</h2>
+
+<p>Gắn vào mỗi điểm của một mặt một mũi tên tiếp xúc với mặt, sao cho mũi tên thay đổi liên tục từ điểm này sang điểm bên cạnh: đó là một <b>trường vectơ</b>. Hướng gió trên mặt Trái Đất hay hướng chải của những sợi lông trên một quả bóng là các ví dụ. Những điểm mũi tên co về độ dài 0 gọi là <b>điểm kỳ dị</b>. Đi một vòng nhỏ ngược chiều kim đồng hồ quanh một điểm kỳ dị cô lập và đếm xem mũi tên quay được bao nhiêu vòng, ta được <b>chỉ số</b> của điểm ấy: nguồn, điểm hút và tâm xoáy đều có chỉ số $+1$, còn điểm yên ngựa có chỉ số $-1$ (mũi tên quay ngược chiều với chiều đi).</p>
+
+<div class="eq"><span class="tag">định lý Poincaré–Hopf</span>
+$$\sum_{\text{điểm kỳ dị}}\operatorname{ind}=\cchi(M)\qquad\text{với mọi trường vectơ liên tục có hữu hạn điểm kỳ dị trên mặt kín } M.$$
+</div>
+
+<p>Mặt cầu có $\cchi=2\neq0$, nên mọi trường vectơ liên tục tiếp xúc với mặt cầu đều phải có ít nhất một điểm kỳ dị. Đây là <b>định lý quả bóng lông</b>: không thể chải phẳng lông trên một quả bóng mà không để lại một "xoáy" hay một chỗ "rẽ ngôi". Nếu coi gió theo phương ngang là một trường vectơ liên tục trên mặt Trái Đất, thì lúc nào cũng có ít nhất một điểm hoàn toàn lặng gió. Trái lại, mặt xuyến có $\cchi=0$ và trên đó có những trường không triệt tiêu ở đâu cả, chẳng hạn mũi tên chạy dọc theo vòng lớn của chiếc phao. Henri Poincaré chứng minh định lý cho mặt năm 1885, Heinz Hopf mở rộng lên mọi số chiều năm 1926. Chứng minh cần đến khái niệm bậc của ánh xạ, nên ở đây ta chỉ kiểm tra nó bằng thực nghiệm.</p>
+
+<div class="widget" id="w-field">
+  <div class="widget-head"><span class="widget-title">Đếm vòng quay của mũi tên</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Chọn loại điểm kỳ dị rồi bấm vào mặt phẳng để đặt; kéo để di chuyển. Kéo tâm vòng tròn đỏ (hoặc chỉnh bán kính) để bao quanh một nhóm điểm: máy cộng các góc quay nhỏ của mũi tên dọc theo vòng để tìm chỉ số. Mặt phẳng thêm một điểm ở vô cực thì thành mặt cầu, và điểm vô cực luôn nhận chỉ số $2-n$, với $n$ là tổng chỉ số các điểm đã đặt. Tổng trên cả mặt cầu luôn là $\cchi=2$.</p>
+  <canvas id="field-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-k="src">Nguồn +1</button>
+    <button class="btn" data-k="snk">Điểm hút +1</button>
+    <button class="btn" data-k="vor">Xoáy +1</button>
+    <button class="btn" data-k="sad">Yên ngựa −1</button>
+    <label class="lab" style="--c:var(--c2)">bán kính <input type="range" id="w6-r" min="20" max="240" step="1" value="70"><output id="w6-r-out"></output></label>
+    <button class="btn" id="w6-undo">Hoàn tác</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Nhìn xa hơn: đặc số Euler trong nhiều chiều</h2>
+
+<p>Ý tưởng "đếm có dấu" mở rộng được lên mọi số chiều. Chia một không gian thành các ô: đỉnh (0 chiều), cạnh (1 chiều), mặt (2 chiều), khối (3 chiều)… rồi lấy tổng đan dấu $\cchi=c_0-c_1+c_2-c_3+\cdots$, trong đó $c_k$ là số ô $k$ chiều. Năm 1895, trong công trình <em>Analysis Situs</em>, Poincaré chứng minh rằng tổng này bằng $b_0-b_1+b_2-\cdots$, với $b_k$ là các <b>số Betti</b>, đếm số "lỗ $k$ chiều" độc lập. Mặt cầu có $(b_0,b_1,b_2)=(1,0,1)$ nên $\cchi=2$. Mặt xuyến có $(1,2,1)$ (hai vòng không co được: một vòng quanh thân phao và một vòng quanh lỗ giữa) nên $\cchi=0$. Vài sự thật đáng nhớ:</p>
+<ul>
+<li>Mặt cầu $n$ chiều có $\cchi(S^n)=1+(-1)^n$: bằng 2 khi $n$ chẵn, bằng 0 khi $n$ lẻ.</li>
+<li>Đặc số của tích là tích các đặc số: $\cchi(X\times Y)=\cchi(X)\,\cchi(Y)$. Mặt xuyến là tích của hai đường tròn, mà đường tròn có $\cchi=0$ (một đỉnh, một cạnh), nên $\cchi=0$.</li>
+<li>Khối siêu lập phương 4 chiều có 16 đỉnh, 32 cạnh, 24 mặt vuông và 8 khối lập phương: $16-32+24-8=0$, đúng bằng $\cchi(S^3)$ vì biên của nó là một mặt cầu 3 chiều.</li>
+<li>Mọi đa tạp compact không biên có số chiều lẻ đều có $\cchi=0$.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Lịch sử một con số</h2>
+
+<div class="timeline">
+  <div><b>Khoảng 1630</b>: René Descartes viết <em>De solidorum elementis</em>, nêu định lý về tổng góc khuyết bằng tám góc vuông. Bản thảo thất lạc, chỉ còn bản chép tay của Leibniz (1676), tìm thấy và công bố năm 1860.</div>
+  <div><b>1750</b>: Leonhard Euler viết thư cho Christian Goldbach về hệ thức giữa số đỉnh, cạnh và mặt.</div>
+  <div><b>1758</b>: Euler công bố hai bài báo về "học thuyết khối", kèm một chứng minh chưa đầy đủ.</div>
+  <div><b>1794</b>: Adrien-Marie Legendre đưa ra chứng minh chặt chẽ đầu tiên trong <em>Éléments de géométrie</em>, dùng hình học mặt cầu.</div>
+  <div><b>1813</b>: Augustin-Louis Cauchy chứng minh bằng cách trải phẳng khối đa diện; Simon Lhuilier chỉ ra các khối có đường hầm cho kết quả khác 2.</div>
+  <div><b>1827–1848</b>: Carl Friedrich Gauss rồi Pierre Ossian Bonnet nối độ cong với góc qua định lý Gauss–Bonnet.</div>
+  <div><b>1858</b>: August Möbius và Johann Listing, độc lập với nhau, mô tả dải một phía mang tên Möbius.</div>
+  <div><b>1863–1888</b>: Möbius phân loại các mặt định hướng được; Walther von Dyck bổ sung mặt không định hướng được và phát biểu dạng toàn cục của Gauss–Bonnet.</div>
+  <div><b>1885</b>: Henri Poincaré chứng minh định lý về tổng chỉ số của trường vectơ trên mặt.</div>
+  <div><b>1895</b>: Trong <em>Analysis Situs</em>, Poincaré định nghĩa số Betti và mở rộng công thức Euler lên mọi số chiều.</div>
+  <div><b>1907</b>: Max Dehn và Poul Heegaard viết chứng minh chặt chẽ cho định lý phân loại mặt.</div>
+  <div><b>1926</b>: Heinz Hopf mở rộng định lý về chỉ số của trường vectơ lên đa tạp mọi số chiều.</div>
+  <div><b>1976</b>: Imre Lakatos (xuất bản sau khi mất) kể lại lịch sử công thức Euler trong <em>Proofs and Refutations</em>, một tác phẩm kinh điển về cách toán học phát triển.</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s11"><span class="num">11</span>Tự kiểm tra</h2>
+
+<details><summary>Một lăng trụ có đáy là $n$-giác có bao nhiêu đỉnh, cạnh, mặt? Kiểm tra công thức Euler.</summary>
+<p>$\cV=2n$ (mỗi đáy $n$ đỉnh), $\cE=3n$ ($n$ cạnh ở mỗi đáy và $n$ cạnh bên), $\cF=n+2$ ($n$ mặt bên và hai đáy). Vậy $2n-3n+n+2=2$.</p></details>
+<details><summary>Một quả bóng có 60 đỉnh, mỗi đỉnh là chỗ gặp nhau của ba miếng ngũ giác hoặc lục giác. Có bao nhiêu miếng lục giác?</summary>
+<p>Theo mục 4.2 luôn có $P=12$ ngũ giác. Từ $5P+6H=3\cV=180$ suy ra $6H=120$, tức $H=20$.</p></details>
+<details><summary>Đồ thị Petersen có 10 đỉnh, 15 cạnh, và chu trình ngắn nhất của nó dài 5. Dùng công thức Euler để chứng minh nó không vẽ phẳng được.</summary>
+<p>Giả sử vẽ phẳng được. Đồ thị liên thông và không phải là cây, nên biên của mỗi mặt chứa ít nhất một chu trình, do đó có ít nhất 5 cạnh. Mỗi cạnh nằm trên biên của nhiều nhất 2 mặt, nên $5\cF\le2\cE=30$, tức $\cF\le6$. Nhưng công thức Euler đòi $\cF=2-\cV+\cE=2-10+15=7$. Mâu thuẫn. (Tổng quát: khi mọi chu trình dài ít nhất 5 thì $\cE\le\tfrac53(\cV-2)$, mà $\tfrac53\cdot8\approx13{,}3<15$.)</p></details>
+<details><summary>Dán các cạnh của lục giác theo chữ $a\,b\,c\,a^{-1}b^{-1}c^{-1}$ thì được mặt gì?</summary>
+<p>Lần theo phép dán: các góc chia thành hai lớp, nên $\cV=2$; có $\cE=3$ cặp cạnh và $\cF=1$, do đó $\cchi=0$. Mỗi chữ xuất hiện một lần cùng chiều, một lần ngược chiều nên mặt định hướng được. Theo định lý phân loại, đó là mặt xuyến. Bạn có thể gõ chữ này vào mô phỏng ở mục 6 để kiểm tra.</p></details>
+<details><summary>Mặt có hai quai có đặc số bằng bao nhiêu? Tính bằng hai cách.</summary>
+<p>Theo công thức $\cchi=2-2g$ thì $\cchi=-2$. Theo tổng liên thông: $\cchi(T\#T)=0+0-2=-2$. Trên mặt này, mọi trường vectơ có hữu hạn điểm kỳ dị phải có tổng chỉ số $-2$, chẳng hạn hai điểm yên ngựa.</p></details>
+<details><summary>Vì sao lúc nào trên Trái Đất cũng có ít nhất một điểm lặng gió (theo phương ngang)?</summary>
+<p>Gió theo phương ngang là một trường vectơ tiếp xúc với mặt cầu. Nếu nó liên tục và không triệt tiêu ở đâu thì tổng chỉ số bằng 0, mâu thuẫn với $\cchi(S^2)=2$ theo Poincaré–Hopf. Vậy phải có một điểm vận tốc gió ngang bằng 0. Định lý không nói điểm ấy ở đâu, cũng không nói có bao nhiêu điểm.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Đặc số Euler $\cchi=\cV-\cE+\cF$. Mọi khối đa diện lồi và mọi đồ thị phẳng liên thông đều có $\cchi=2$; chứng minh bằng quy nạp: xoá cạnh trên chu trình cho tới khi chỉ còn một cây.</li>
+<li>Kết hợp với phép đếm hai cách ($p\cF=2\cE=q\cV$), công thức cho ra: chỉ có năm khối đều, quả bóng luôn có 12 ngũ giác, $K_5$ và $K_{3,3}$ không vẽ phẳng được.</li>
+<li>$\cchi$ không phụ thuộc cách chia ô và không đổi khi biến dạng liên tục: nó là bất biến tô pô. Mặt định hướng được có $g$ quai thì $\cchi=2-2g$.</li>
+<li>Tính định hướng và $\cchi$ phân loại hoàn toàn các mặt kín: mặt cầu, các mặt $g$ quai, và các tổng của mặt phẳng xạ ảnh (chai Klein là một trong số đó).</li>
+<li>Tô pô quyết định hình học: tổng góc khuyết bằng $2\pi\cchi$ (Descartes), tổng độ cong Gauss bằng $2\pi\cchi$ (Gauss–Bonnet), tổng chỉ số của trường vectơ bằng $\cchi$ (Poincaré–Hopf).</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../epsilon-delta/index.html"><small>← Bài trước</small>Epsilon-Delta</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>I. Lakatos, <em>Proofs and Refutations: The Logic of Mathematical Discovery</em>, Cambridge University Press, 1976. (Mục 1, 3, 10.)</li>
+<li>D. S. Richeson, <em>Euler's Gem: The Polyhedron Formula and the Birth of Topology</em>, Princeton University Press, 2008. (Toàn bài.)</li>
+<li>M. A. Armstrong, <em>Basic Topology</em>, Springer, 1983. (Mục 5, 6, 9.)</li>
+<li>J. Stillwell, <em>Geometry of Surfaces</em>, Springer, 1992. (Mục 6, 7.)</li>
+<li>M. P. do Carmo, <em>Differential Geometry of Curves and Surfaces</em>, Prentice-Hall, 1976. (Mục 7, 8.)</li>
+<li>J. Milnor, <em>Topology from the Differentiable Viewpoint</em>, University Press of Virginia, 1965. (Mục 8.)</li>
+<li>R. Diestel, <em>Graph Theory</em>, 5th ed., Springer, 2017. (Mục 2, 4.)</li>
+<li>L. Euler, “Elementa doctrinae solidorum” và “Demonstratio nonnullarum insignium proprietatum, quibus solida hedris planis inclusa sunt praedita”, <em>Novi Commentarii Academiae Scientiarum Petropolitanae</em> 4 (1758). (Mục 1, 10.)</li>
+</ol>
+
+<footer class="page">
+Trong các mô phỏng, mặt của khối đa diện lồi được tìm bằng cách thử mọi bộ ba đỉnh (bao lồi). Mặt của đồ thị phẳng được đếm bằng cách đi vòng quanh biên từng vùng. Số đỉnh, cạnh, mặt của tấm ván $g$ lỗ được đếm trực tiếp trên các ô vuông. Tích phân độ cong được tính bằng quy tắc điểm giữa trên lưới $240\times120$, với các đạo hàm lấy bằng sai phân. Chỉ số của vòng tròn được tìm bằng cách cộng góc quay của mũi tên tại 720 điểm trên vòng.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
