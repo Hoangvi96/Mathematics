@@ -23,6 +23,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Chứng minh không dùng lời | [`pww/`](pww/index.html) |
 | Xác suất | [`probability/`](probability/index.html) |
 | Thống kê | [`statistics/`](statistics/index.html) |
+| Markov chain Monte Carlo | [`mcmc/`](mcmc/index.html) |
 | Âm nhạc và Toán học | [`music/`](music/index.html) |
 | Epsilon-Delta | [`epsilon-delta/`](epsilon-delta/index.html) |
 | Đặc số Euler | [`euler-characteristic/`](euler-characteristic/index.html) |

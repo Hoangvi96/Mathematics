@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ch.forEach((c, i) => path(ctx, c.map((v, t) => [A.X(t), A.Y(v)]), rgba(cols[i], 0.8), 1.2));
         label(ctx, "phần bỏ đi", A.L + 6, A.B - 6, { size: 11 });
         const r = T > 40 ? rhat() : NaN;
-        setHTML($("w3-stat"), T > 40 ? `R̂ = ${vn(r, 3)} · ${r < 1.01 ? "tốt" : r < 1.1 ? "chưa đủ, chạy thêm" : "chưa trộn, đừng tin"}` : "");
+        setHTML($("w3-stat"), T > 40 ? `R̂ = ${vn(r, 3)} · ${r < 1.01 ? "tốt" : r < 1.1 ? "chưa đủ, chạy thêm" : "các xích chưa hoà vào nhau, đừng tin"}` : "");
       },
     });
     bindRange("w3-d", v => vn(v, 1), v => { d = v; reset(); });
@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const gap = 12, s = Math.min((w - 4 * gap) / 3, h - 42), x0 = (w - 3 * s - 2 * gap) / 2, m = i => K ? sum[i] / K : x[i];
         [["ảnh gốc", i => truth[i] > 0 ? 1 : 0], ["ảnh nhiễu", i => y[i] > 0 ? 1 : 0], ["trung bình các mẫu", i => (m(i) + 1) / 2]].forEach(([t, f], k) => {
           const X = x0 + k * (s + gap); blit(ctx, f, X, 10, s); label(ctx, t, X + s / 2, s + 28, { align: "center", size: w < 480 ? 10 : 12, weight: 600 }); });
-        setHTML($("w6-stat"), `sai: ${pct(err(i => y[i]), 1)} → ${pct(err(i => m(i) > 0 ? 1 : -1), 1)} số điểm ảnh · ${sweeps} lượt quét`);
+        setHTML($("w6-stat"), `điểm ảnh sai: ${pct(err(i => y[i]), 1)} → ${pct(err(i => m(i) > 0 ? 1 : -1), 1)} · ${sweeps} lượt quét`);
       },
     });
     bindRange("w6-b", v => vn(v, 2), v => { beta = v; start(); });

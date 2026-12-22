@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -612,6 +612,56 @@
         text(ctx, "x̄ ± 1,96 σ/√n", x1, h * 0.36 + 38, P.c2, { size: 22, weight: 700, font: serif });
         text(ctx, `${tot - miss}/${tot} khoảng chứa μ`, x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       }
+    },
+  };
+
+  /* ---------- MCMC: xích Metropolis đi dạo trên phân phối hình quả chuối ---------- */
+  SCENES.mcmc = {
+    still: 16,
+    init() {
+      // xích dựng sẵn một lần, cố định theo hạt giống: vẽ lại ra đúng một đường đi
+      let s = 11; const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+      const gs = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(TAU * rnd());
+      const A = 1.35, B = 0.42, C = 1.1, lp = (x, y) => { const u = x / A, v = y - B * x * x + C; return -(u * u + v * v) / 2; };
+      let x = -2.4, y = 1.2, acc = 0; const ch = [[x, y, 1, x, y]];
+      for (let i = 0; i < 640; i++) {
+        const nx = x + 0.75 * gs(), ny = y + 0.75 * gs(), ok = Math.log(rnd()) < lp(nx, ny) - lp(x, y);
+        if (ok) { x = nx; y = ny; acc++; } ch.push([x, y, ok ? 1 : 0, nx, ny, acc]);
+      }
+      return { ch, A, B, C };
+    },
+    draw(ctx, w, h, t, P, st) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, RATE = 32, N = st.ch.length - 1;
+      const n = Math.min(N, Math.floor((t % (N / RATE + 4)) * RATE));
+      const cx = wide ? w * 0.29 : w / 2, sc = Math.min(wide ? w * 0.05 : w * 0.1, h * 0.1), cy = h / 2 + sc * 0.9;
+      const X = x => cx + x * sc, Y = y => cy - y * sc;
+      // đường đồng mức của π: ảnh của các vòng tròn qua phép uốn y = v + B x² − C
+      [1, 2, 3].forEach(r => {
+        ctx.beginPath();
+        for (let k = 0; k <= 96; k++) { const th = k / 96 * TAU, xx = st.A * r * Math.cos(th), yy = r * Math.sin(th) + st.B * xx * xx - st.C; k ? ctx.lineTo(X(xx), Y(yy)) : ctx.moveTo(X(xx), Y(yy)); }
+        ctx.strokeStyle = rgba(P.c1, 0.55 - r * 0.13); ctx.lineWidth = 1.3; ctx.stroke();
+      });
+      // các nơi xích đã ghé
+      ctx.fillStyle = rgba(P.c3, 0.5);
+      for (let i = 0; i <= n; i++) { const p = st.ch[i]; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 2.3, 0, TAU); ctx.fill(); }
+      // đề xuất vừa bị từ chối
+      const cur = st.ch[n];
+      if (n > 0 && !cur[2]) {
+        ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(X(cur[0]), Y(cur[1])); ctx.lineTo(X(cur[3]), Y(cur[4])); ctx.strokeStyle = rgba(P.red, 0.7); ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]);
+        const qx = X(cur[3]), qy = Y(cur[4]); ctx.beginPath(); ctx.moveTo(qx - 4, qy - 4); ctx.lineTo(qx + 4, qy + 4); ctx.moveTo(qx + 4, qy - 4); ctx.lineTo(qx - 4, qy + 4); ctx.strokeStyle = P.red; ctx.lineWidth = 2; ctx.stroke();
+      }
+      // vệt đi gần đây
+      ctx.beginPath();
+      for (let i = Math.max(0, n - 30); i <= n; i++) { const p = st.ch[i]; i > Math.max(0, n - 30) ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1])); }
+      ctx.lineJoin = "round"; stroke(ctx, P, P.c2, 2.2, true);
+      ctx.beginPath(); ctx.arc(X(cur[0]), Y(cur[1]), 5, 0, TAU); ctx.fillStyle = P.c2; ctx.fill();
+      const rate = n ? Math.round(100 * (cur[5] || 0) / n) : 0;
+      if (wide) {
+        const x1 = w * 0.58;
+        text(ctx, "Đi dạo để lấy mẫu", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
+        text(ctx, "α = min(1, π(x′)/π(x))", x1, h * 0.36 + 38, P.c2, { size: 20, weight: 700, font: serif });
+        text(ctx, `${n} bước · nhận ${rate}% đề xuất`, x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      } else text(ctx, `${n} bước · nhận ${rate}%`, 14, 22, P.muted, { size: 12.5 });
     },
   };
 
