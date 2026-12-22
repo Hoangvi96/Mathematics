@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="counterintuitive" data-page="counterintuitive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Khi trực giác đánh lừa">
+<meta property="og:description" content="Chín bài toán phản trực giác, mỗi bài một mô phỏng để tự kiểm chứng: Monty Hall, nghịch lý ngày sinh, thời gian chờ xe buýt, bài toán thư ký, nghịch lý Bertrand, sợi dây quanh Trái Đất, cái kèn Gabriel, sắp lại chuỗi số và nghịch lý Braess.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/counterintuitive/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/counterintuitive.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khi trực giác đánh lừa">
+<meta name="twitter:card" content="summary_large_image">
+<title>Khi trực giác đánh lừa</title>
+<meta name="description" content="Chín bài toán phản trực giác giải thích bằng mô phỏng: Monty Hall, nghịch lý ngày sinh, nghịch lý thời gian chờ, bài toán thư ký và quy tắc 37%, nghịch lý Bertrand, sợi dây quanh Trái Đất, cái kèn Gabriel, định lý sắp lại chuỗi của Riemann, nghịch lý Braess.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="counterintuitive.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="counterintuitive.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../probability/index.html">Bài liên quan: Xác suất →</a>
+  <h4>Khi trực giác đánh lừa</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Xác suất · Hình học · Vô hạn</p>
+  <h1>Khi trực giác đánh lừa</h1>
+  <p class="lead">Trực giác giúp ta sống sót: đoán nhanh, đúng đủ thường xuyên. Nhưng có những bài toán mà gần như ai cũng đoán sai, kể cả nhà toán học. Bài này gom chín bài như thế. Với mỗi bài, hãy <b>đoán trước</b> rồi mới kéo xuống: mô phỏng sẽ chạy hàng nghìn lần để bạn tự thấy kết quả, không cần tin ai cả.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="counterintuitive" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Ba cánh cửa, một chiếc xe. Bạn chọn một cửa, người dẫn chương trình mở một cửa có dê. Đổi cửa thì thắng 2 lần trong 3; hai thanh bên phải là tỉ lệ thắng sau rất nhiều ván.</p>
+
+<div class="summary">
+  <h3>Chín bài toán</h3>
+  <div class="flow">
+    <span class="box">1. Monty Hall</span>
+    <span class="box">2. Ngày sinh</span>
+    <span class="box">3. Chờ xe buýt</span>
+    <span class="box">4. Chọn thư ký</span>
+    <span class="box">5. Bertrand</span>
+    <span class="box">6. Sợi dây</span>
+    <span class="box">7. Kèn Gabriel</span>
+    <span class="box">8. Sắp lại chuỗi</span>
+    <span class="box">9. Braess</span>
+  </div>
+</div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Cách đọc:</b> mỗi mục mở đầu bằng một câu hỏi trong khung "Đoán trước đi". Hãy chọn câu trả lời trong đầu (hoặc ghi ra giấy), rồi mới đọc tiếp. Phần lớn chỉ cần xác suất phổ thông; nếu muốn ôn lại, xem bài <a href="../probability/index.html">Xác suất</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Monty Hall: có nên đổi cửa?</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Có ba cánh cửa: sau một cửa là chiếc xe hơi, sau hai cửa còn lại là con dê. Bạn chọn cửa số 1. Người dẫn chương trình, <em>biết</em> xe ở đâu, mở cửa số 3: một con dê. Ông hỏi: "Bạn có muốn đổi sang cửa số 2 không?" Đổi hay không đổi thì cơ hội thắng như nhau, đúng không?
+</div></div>
+
+<p>Hầu hết mọi người trả lời "còn hai cửa, mỗi cửa 50%". Năm 1990, khi Marilyn vos Savant trả lời trên tạp chí <em>Parade</em> rằng <b>nên đổi</b>, bà nhận hàng nghìn lá thư phản đối, trong đó có thư của nhiều người có học vị tiến sĩ. Theo lời kể lại, ngay cả Paul Erdős, một trong những nhà toán học viết nhiều nhất thế kỷ 20, cũng không tin cho đến khi xem mô phỏng máy tính.</p>
+
+<div class="widget" id="w-monty">
+  <div class="widget-head"><span class="widget-title">Tự chơi, rồi để máy chơi</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Bấm vào một cửa để chọn. Người dẫn chương trình mở các cửa có dê, chỉ chừa lại một cửa. Sau đó bấm "Giữ" hoặc "Đổi". Hai thanh bên dưới đếm tỉ lệ thắng của từng chiến lược. Nút "Máy chơi" cho máy chơi thật nhanh, nửa giữ nửa đổi. Thử cả 10 cửa.</p>
+  <canvas id="monty-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w1-keep">Giữ</button>
+    <button class="btn" id="w1-switch">Đổi</button>
+    <button class="btn" id="w1-auto">Máy chơi</button>
+    <button class="btn on" data-n="3">3 cửa</button>
+    <button class="btn" data-n="10">10 cửa</button>
+    <button class="btn" id="w1-reset">Xoá thống kê</button>
+  </div>
+</div>
+
+<p><b>Lời giải.</b> Lúc chọn, bạn đúng với xác suất $1/3$. Người dẫn chương trình <em>luôn</em> mở được một cửa có dê, dù bạn chọn đúng hay sai, nên hành động của ông không làm thay đổi con số $1/3$ đó. Phần $2/3$ còn lại, vốn chia cho hai cửa kia, giờ dồn hết vào cửa duy nhất ông chừa lại. Nói cách khác: <b>đổi cửa thắng đúng khi lựa chọn ban đầu sai</b>, và điều đó xảy ra 2 lần trong 3. Với $n$ cửa, đổi thắng với xác suất $(n-1)/n$.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Ta coi việc mở cửa như một sự kiện ngẫu nhiên, trong khi người dẫn chương trình <em>có thông tin</em> và hành động theo nó. Nếu ông mở bừa một cửa và tình cờ thấy dê, thì đổi hay giữ mới thật sự là 50–50. Cùng một cảnh tượng, nhưng cách nó được tạo ra quyết định xác suất.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Nghịch lý ngày sinh</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Một lớp học cần có bao nhiêu người để khả năng có hai bạn trùng ngày sinh (cùng ngày, cùng tháng) vượt quá 50%? Một năm có 365 ngày, nên chắc phải cỡ 180 người?
+</div></div>
+
+<p>Câu trả lời là <b>23 người</b>. Với 57 người, xác suất đã là 99%. Cách tính dễ nhất là đi đường vòng: tính xác suất <em>không</em> có ai trùng. Người thứ hai khác ngày người thứ nhất với xác suất $364/365$, người thứ ba khác cả hai người trước với xác suất $363/365$, và cứ thế:</p>
+<div class="eq"><span class="tag">xác suất có người trùng ngày sinh</span>
+$$P(n)=1-\frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365-n+1}{365}\ \approx\ 1-e^{-n(n-1)/730}.$$
+</div>
+
+<div class="widget" id="w-bday">
+  <div class="widget-head"><span class="widget-title">Lịch sinh nhật của cả lớp</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi ô là một ngày trong năm, mỗi chấm là một người. Ô đỏ là ngày có từ hai người trở lên. Kéo số người, bấm "Xếp lại" vài lần, và so với đường cong lý thuyết bên dưới.</p>
+  <canvas id="bday-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">số người <input type="range" id="w2-n" min="2" max="80" step="1" value="23"><output id="w2-n-out"></output></label>
+    <button class="btn" id="w2-re">Xếp lại</button>
+    <button class="btn" id="w2-many">Thử 1.000 lớp</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Ta vô thức hỏi "có ai trùng ngày sinh với <em>tôi</em> không?", và câu đó cần cỡ 253 người mới đạt 50%. Nhưng câu hỏi thật là về <b>mọi cặp</b>. 23 người tạo ra $23\cdot22/2=253$ cặp, và mỗi cặp là một cơ hội trùng. Số cặp tăng theo bình phương số người, nhanh hơn trực giác nhiều. Ý này chính là nền tảng của "tấn công ngày sinh" trong mật mã: tìm hai thông điệp có cùng mã băm dễ hơn nhiều so với tìm một thông điệp khớp một mã băm cho trước.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Vì sao bạn luôn phải chờ xe buýt lâu?</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Trung bình cứ 10 phút có một chuyến xe buýt. Bạn ra trạm vào một thời điểm ngẫu nhiên. Trung bình bạn phải chờ bao lâu? Năm phút, vì trung bình bạn đến vào giữa hai chuyến?
+</div></div>
+
+<p>Nếu xe chạy <b>đều đặn</b> đúng 10 phút một chuyến, câu trả lời là 5 phút. Nhưng nếu xe đến <b>ngẫu nhiên</b> (kẹt xe, đèn đỏ, xe dồn cục), trung bình vẫn 10 phút một chuyến, thì thời gian chờ trung bình có thể lên tới <b>10 phút</b>, bằng cả khoảng cách trung bình giữa hai xe.</p>
+
+<div class="widget" id="w-bus">
+  <div class="widget-head"><span class="widget-title">Một buổi sáng ở trạm xe buýt</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mỗi dòng là một tiếng đồng hồ; vạch đứng là lúc xe đến. Khách (chấm) ra trạm vào thời điểm ngẫu nhiên và chờ chuyến kế tiếp (đoạn ngang). Khoảng trống càng dài thì càng "hứng" được nhiều khách. Biểu đồ bên dưới tính trên 500 tiếng đồng hồ. Hai chế độ có cùng trung bình 10 phút giữa hai xe.</p>
+  <canvas id="bus-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-bus="reg">Xe đều đặn</button>
+    <button class="btn" data-bus="rand">Xe ngẫu nhiên</button>
+    <button class="btn" id="w3-re">Buổi sáng khác</button>
+  </div>
+</div>
+
+<p><b>Lời giải.</b> Khả năng bạn rơi vào một khoảng trống tỉ lệ với <em>độ dài</em> của nó: khoảng 20 phút "hứng" khách gấp đôi khoảng 10 phút. Trong khoảng mình rơi vào, bạn chờ trung bình nửa độ dài. Gộp lại, với $G$ là độ dài một khoảng giữa hai xe:</p>
+<div class="eq"><span class="tag">thời gian chờ trung bình</span>
+$$\mathbb E[\text{chờ}]=\frac{\mathbb E[G^2]}{2\,\mathbb E[G]}=\frac{\mathbb E[G]}{2}\left(1+\frac{\operatorname{Var}G}{\mathbb E[G]^2}\right).$$
+</div>
+<p>Xe đều đặn thì $\operatorname{Var}G=0$ và ta được 5 phút. Xe đến hoàn toàn ngẫu nhiên (khoảng cách có phân phối mũ) thì $\operatorname{Var}G=\mathbb E[G]^2$ và ta được 10 phút. Độ lệch càng lớn, chờ càng lâu.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Ta lấy mẫu một cách <b>thiên lệch</b> mà không hay biết: thời điểm ngẫu nhiên rơi vào khoảng dài nhiều hơn khoảng ngắn. Hiện tượng này gọi là <b>nghịch lý kiểm tra</b> (inspection paradox), và nó có ở khắp nơi. Lớp học bạn ngồi thường đông hơn sĩ số trung bình của trường (vì lớp đông chứa nhiều học sinh). Chuyến bay bạn đi thường đông hơn trung bình. Bạn bè của bạn trung bình có nhiều bạn hơn bạn.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Bài toán thư ký và quy tắc 37%</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Bạn phỏng vấn 100 ứng viên theo thứ tự ngẫu nhiên. Sau mỗi buổi phải quyết định ngay: nhận (và dừng) hoặc từ chối (không gọi lại được). Bạn chỉ so được người này hơn hay kém những người đã gặp. Với 100 người, khả năng chọn trúng người giỏi nhất chắc chỉ cỡ 1%?
+</div></div>
+
+<p>Có một chiến lược đơn giản đạt khoảng <b>37%</b>, dù có 100 hay một triệu ứng viên: <b>bỏ qua 37% số người đầu tiên</b> (chỉ để biết mặt bằng), sau đó nhận ngay người đầu tiên giỏi hơn tất cả những người đã gặp. Con số 37% chính là $1/e\approx0{,}368$.</p>
+
+<div class="widget" id="w-sec">
+  <div class="widget-head"><span class="widget-title">Phỏng vấn 100 ứng viên</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Trên: một lượt phỏng vấn, chiều cao cột là năng lực thật (bạn không biết trước). Vùng xám là những người bị bỏ qua để "học". Cột cam là người được chọn, cột viền đỏ là người giỏi nhất. Dưới: xác suất chọn trúng người giỏi nhất theo ngưỡng bỏ qua. Bấm "Chạy 1.000 lượt" để thấy tỉ lệ thực tế khớp với đường cong.</p>
+  <canvas id="sec-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">bỏ qua <input type="range" id="w4-k" min="0" max="99" step="1" value="37"><output id="w4-k-out"></output></label>
+    <button class="btn" id="w4-one">Một lượt</button>
+    <button class="btn" id="w4-many">Chạy 1.000 lượt</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Vì sao lại là 1/e?</summary>
+<p>Gọi $n$ là số ứng viên và $k$ là số người bỏ qua. Ta chọn trúng người giỏi nhất khi người đó đứng ở vị trí $i>k$ và người giỏi nhất trong $i-1$ người trước đó nằm trong nhóm $k$ người đầu (nếu không, ta đã dừng sớm ở người khác). Xác suất người giỏi nhất ở vị trí $i$ là $1/n$, xác suất có điều kiện còn lại là $k/(i-1)$:</p>
+$$P(k)=\sum_{i=k+1}^{n}\frac1n\cdot\frac{k}{i-1}=\frac kn\sum_{i=k}^{n-1}\frac1i\ \approx\ x\ln\frac1x,\qquad x=\frac kn.$$
+<p>Đạo hàm của $x\ln(1/x)$ là $\ln(1/x)-1$, bằng 0 khi $x=1/e$, và khi đó $P=1/e$.</p></details>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Ta nghĩ "nhiều lựa chọn hơn thì khó chọn đúng hơn" và nhân xác suất lên như những lần đoán độc lập. Nhưng thông tin tích luỹ: mỗi người gặp qua giúp ta biết "giỏi" nghĩa là gì. Một chiến lược tốt biến bài toán đoán mò thành bài toán dừng đúng lúc, và xác suất thành công <b>không giảm về 0</b> khi số ứng viên tăng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Nghịch lý Bertrand: "ngẫu nhiên" là thế nào?</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Vẽ một tam giác đều nội tiếp một đường tròn. Chọn ngẫu nhiên một dây cung của đường tròn. Xác suất dây cung dài hơn cạnh tam giác là bao nhiêu? Bài toán đơn giản thế này hẳn chỉ có một đáp án?
+</div></div>
+
+<p>Joseph Bertrand đưa ra câu hỏi này năm 1889 và chỉ ra ba cách giải, cả ba đều hợp lý, cho ba đáp án khác nhau:</p>
+<ul class="ex">
+<li><b>Chọn hai đầu mút ngẫu nhiên trên đường tròn.</b> Cố định một đầu; dây dài hơn cạnh tam giác khi đầu kia rơi vào cung $120^\circ$ đối diện. Xác suất $1/3$.</li>
+<li><b>Chọn một bán kính ngẫu nhiên, rồi một điểm ngẫu nhiên trên bán kính đó làm trung điểm.</b> Dây dài hơn khi trung điểm cách tâm dưới $R/2$. Xác suất $1/2$.</li>
+<li><b>Chọn trung điểm ngẫu nhiên đều trong hình tròn.</b> Trung điểm phải nằm trong đường tròn bán kính $R/2$, có diện tích bằng $1/4$. Xác suất $1/4$.</li>
+</ul>
+
+<div class="widget" id="w-bert">
+  <div class="widget-head"><span class="widget-title">Ba cách vẽ dây cung "ngẫu nhiên"</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Dây cung đậm là dây dài hơn cạnh tam giác. Hình bên phải là vị trí trung điểm các dây đã vẽ: cùng là "ngẫu nhiên", nhưng mỗi cách rải trung điểm theo một kiểu khác hẳn.</p>
+  <canvas id="bert-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-b="0">Hai đầu mút</button>
+    <button class="btn" data-b="1">Bán kính</button>
+    <button class="btn" data-b="2">Trung điểm</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Chữ "ngẫu nhiên" nghe như đã rõ nghĩa, nhưng với vô hạn khả năng, nó chỉ có nghĩa khi ta nói rõ <b>phân phối</b>. Ba cách trên là ba phân phối khác nhau trên cùng tập các dây cung. Năm 1973, Edwin Jaynes lập luận rằng nếu đòi hỏi đáp án không đổi khi dời hay phóng to hình (ví dụ khi ném que lên một vòng tròn vẽ trên sàn), thì cách thứ hai là cách "tự nhiên", cho $1/2$. Nhưng đó là một lựa chọn thêm vào, không có sẵn trong đề bài.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Sợi dây quanh Trái Đất</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Một sợi dây ôm sát Trái Đất dọc theo xích đạo, dài khoảng 40.000 km. Nối thêm <b>đúng 1 mét</b> rồi nâng đều sợi dây lên khỏi mặt đất ở mọi chỗ. Khe hở cao bao nhiêu? Một mét chia cho 40.000 km thì chắc mỏng hơn sợi tóc?
+</div></div>
+
+<p>Khe hở cao khoảng <b>16 cm</b>, đủ để luồn cả bàn tay qua. Và điều lạ hơn: con số này <b>không phụ thuộc</b> vào kích thước quả cầu. Với một quả bóng tennis hay Mặt Trời, nối thêm 1 m dây vẫn cho khe hở 16 cm. Lý do chỉ là một dòng:</p>
+<div class="eq"><span class="tag">khe hở</span>
+$$2\pi(R+h)=2\pi R+1\quad\Longrightarrow\quad h=\frac{1}{2\pi}\ \text{m}\approx15{,}9\ \text{cm}.$$
+</div>
+
+<div class="widget" id="w-rope">
+  <div class="widget-head"><span class="widget-title">Từ quả bóng tới Mặt Trời</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Bên trái: quả cầu và sợi dây đã nối thêm (khe hở vẽ phóng to để nhìn thấy). Bên phải: nhìn sát mặt đất, đúng tỉ lệ thật, cạnh một bàn tay. Kéo kích thước quả cầu từ quả bóng tennis tới Mặt Trời: khe hở đứng yên.</p>
+  <canvas id="rope-cv" style="height:330px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">bán kính <input type="range" id="w6-r" min="-1.5" max="8.85" step="0.01" value="6.8"><output id="w6-r-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">nối thêm <input type="range" id="w6-d" min="0.1" max="3" step="0.1" value="1"><output id="w6-d-out"></output></label>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Ta nghĩ theo <b>tỉ lệ</b> ("1 m so với 40.000 km là chẳng đáng gì"), trong khi chu vi là hàm <b>tuyến tính</b> của bán kính: thêm 1 m chu vi luôn tương ứng thêm $1/(2\pi)$ m bán kính, bất kể bắt đầu từ đâu. Kích thước khổng lồ của Trái Đất chỉ đánh lạc hướng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Cái kèn Gabriel: đổ đầy được, sơn không xong</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Quay đường cong $y=1/x$ (với $x\ge1$) quanh trục hoành, ta được một chiếc kèn dài vô tận, càng xa càng hẹp. Một vật dài vô tận thì hẳn thể tích cũng vô hạn?
+</div></div>
+
+<p>Thể tích của nó <b>hữu hạn</b>, đúng bằng $\pi$. Nhưng diện tích mặt ngoài thì <b>vô hạn</b>. Evangelista Torricelli phát hiện điều này năm 1641, và nó làm các nhà toán học đương thời bối rối: làm sao một vật chứa được một lượng sơn hữu hạn, mà sơn bao nhiêu cũng không phủ kín mặt ngoài?</p>
+<div class="eq"><span class="tag">thể tích và diện tích</span>
+$$V=\pi\int_1^\infty\frac{dx}{x^2}=\pi,\qquad S=2\pi\int_1^\infty\frac1x\sqrt{1+\frac1{x^4}}\,dx\ \ge\ 2\pi\int_1^\infty\frac{dx}{x}=\infty.$$
+</div>
+
+<div class="widget" id="w-horn">
+  <div class="widget-head"><span class="widget-title">Cắt kèn ở độ dài X</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Trên: chiếc kèn cắt tới $x=X$ (trục ngang dùng thang logarit để thấy được phần xa). Dưới: thể tích và diện tích của phần đã cắt. Kéo $X$ tới một triệu: thể tích chững lại ở $\pi\approx3{,}14$, diện tích vẫn tăng đều mỗi khi $X$ gấp mười.</p>
+  <canvas id="horn-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$X$ <input type="range" id="w7-x" min="0" max="6" step="0.01" value="2"><output id="w7-x-out"></output></label>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Nghịch lý "sơn" đặt một lớp sơn có <b>độ dày cố định</b> lên mặt ngoài, nhưng đổ đầy kèn thì lớp sơn bên trong mỏng dần theo bán kính kèn. Một lớp sơn dày đều trên mặt vô hạn đúng là cần thể tích vô hạn; còn "sơn" bằng cách đổ đầy thì không phải là lớp dày đều. Trong toán học, diện tích và thể tích là hai đại lượng khác nhau, và một thứ hữu hạn không kéo theo thứ kia hữu hạn. Bài <a href="../epsilon-delta/index.html">Epsilon-Delta</a> giải thích "tổng vô hạn hội tụ" nghĩa là gì.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Đổi thứ tự cộng, đổi luôn kết quả</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Phép cộng có tính giao hoán: $a+b=b+a$. Vậy nếu sắp xếp lại thứ tự các số hạng của một tổng vô hạn, kết quả có đổi không?
+</div></div>
+
+<p>Xét chuỗi điều hoà đan dấu:</p>
+<div class="eq"><span class="tag">chuỗi điều hoà đan dấu</span>
+$$1-\frac12+\frac13-\frac14+\frac15-\cdots=\ln2\approx0{,}693.$$
+</div>
+<p>Năm 1854, Bernhard Riemann chứng minh một điều kỳ lạ: chỉ bằng cách <b>sắp lại thứ tự</b> các số hạng, không thêm không bớt, ta làm cho chuỗi này hội tụ về <b>bất kỳ số nào</b> ta muốn, hay thậm chí tiến ra vô cùng. Ví dụ, lấy hai số dương rồi một số âm, lặp lại: $1+\frac13-\frac12+\frac15+\frac17-\frac14+\cdots$, ta được $\frac32\ln2\approx1{,}040$.</p>
+
+<div class="widget" id="w-riem">
+  <div class="widget-head"><span class="widget-title">Chọn đích, máy tự sắp lại chuỗi</span><span class="stat" id="w8-stat"></span></div>
+  <p class="widget-hint">Máy làm theo cách của Riemann: khi tổng còn dưới đích thì cộng thêm số dương kế tiếp ($1, \frac13, \frac15,\dots$), khi vượt đích thì trừ số âm kế tiếp ($\frac12, \frac14,\dots$). Đường mờ là thứ tự gốc, hội tụ về $\ln 2$. Kéo đích đi đâu, tổng cũng theo tới đó.</p>
+  <canvas id="riem-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">đích <input type="range" id="w8-t" min="-2" max="3" step="0.01" value="1.5"><output id="w8-t-out"></output></label>
+  </div>
+</div>
+
+<details class="proof"><summary>Vì sao cách này luôn thành công?</summary>
+<p>Ba điều kiện: (1) các số hạng dương $1+\frac13+\frac15+\cdots$ có tổng vô hạn, nên luôn đủ "đạn" để vượt lên trên bất kỳ đích nào; (2) các số hạng âm $\frac12+\frac14+\cdots$ cũng có tổng vô hạn, nên luôn kéo xuống được; (3) các số hạng tiến về 0, nên mỗi lần vượt đích chỉ vượt một lượng ngày càng nhỏ. Vì vậy tổng dao động quanh đích với biên độ tiến về 0. Mọi số hạng đều được dùng đúng một lần, vì cả hai phía đều phải được dùng vô hạn lần.</p>
+<p>Điều này xảy ra với mọi chuỗi <b>hội tụ có điều kiện</b> (hội tụ, nhưng tổng các giá trị tuyệt đối thì vô hạn). Với chuỗi <b>hội tụ tuyệt đối</b>, như $1-\frac14+\frac19-\cdots$, sắp lại thế nào tổng cũng không đổi (Dirichlet).</p></details>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Tính giao hoán chỉ được chứng minh cho <b>hữu hạn</b> số hạng. "Tổng vô hạn" thật ra là giới hạn của các tổng riêng, và thứ tự quyết định các tổng riêng nào xuất hiện. Đem quy tắc của cái hữu hạn áp sang cái vô hạn là một trong những cái bẫy lâu đời nhất của toán học.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Nghịch lý Braess: thêm đường, thêm kẹt</h2>
+
+<div class="callout key"><div class="icon">🤔</div><div>
+<b>Đoán trước đi.</b> Một thành phố mở thêm một con đường mới, không ai bị cấm đi đường cũ. Mỗi tài xế tự chọn đường nhanh nhất cho mình. Thời gian đi của mọi người chắc chắn không thể tệ hơn, đúng không?
+</div></div>
+
+<p>Năm 1968, Dietrich Braess chỉ ra rằng nó <b>có thể</b> tệ hơn, cho tất cả mọi người. Xét mạng đường dưới đây, với 4.000 xe đi từ S tới E. Hai con đường S→A và B→E hẹp: đi mất $T/100$ phút nếu có $T$ xe cùng đi. Hai đường A→E và S→B rộng: luôn mất 45 phút.</p>
+<ul class="ex">
+<li><b>Không có đường tắt.</b> Hai lộ trình S→A→E và S→B→E đối xứng, nên xe chia đôi: mỗi bên 2.000 xe, mất $20+45=65$ phút.</li>
+<li><b>Mở đường tắt A→B</b>, đi mất 0 phút. Lộ trình S→A→B→E chỉ mất $T_{SA}/100+T_{BE}/100\le40+40$ phút, luôn nhanh hơn 45 phút của đường rộng, nên ai cũng chọn nó. Kết quả: 4.000 xe dồn vào cả hai đường hẹp, mỗi người mất $40+40=80$ phút.</li>
+</ul>
+<p>Không ai muốn đổi lộ trình (đổi sang đường rộng mất $40+45=85$ phút), nên đây là một <b>trạng thái cân bằng</b>. Nhưng ai cũng chậm hơn 15 phút so với trước khi có đường tắt.</p>
+
+<div class="widget" id="w-braess">
+  <div class="widget-head"><span class="widget-title">Bật, tắt đường tắt</span><span class="stat" id="w9-stat"></span></div>
+  <p class="widget-hint">Chấm là dòng xe, chạy càng chậm khi đường càng đông. Bật đường tắt A→B và xem thời gian của mọi người. Kéo số xe xuống dưới 3.000: lúc này đường tắt lại giúp ích. Nghịch lý chỉ xuất hiện khi đủ đông.</p>
+  <canvas id="braess-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-br="0">Không có đường tắt</button>
+    <button class="btn" data-br="1">Mở đường tắt A→B</button>
+    <label class="lab" style="--c:var(--c1)">số xe <input type="range" id="w9-n" min="1000" max="4000" step="100" value="4000"><output id="w9-n-out"></output></label>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Trực giác sai ở đâu?</b> Ta mặc nhiên cho rằng khi mỗi người tự chọn điều tốt nhất cho mình thì cả tập thể cũng được lợi. Nhưng mỗi xe đi vào đường hẹp làm chậm tất cả những xe khác, và không ai tính chi phí đó vào lựa chọn của mình. Đây cùng họ với "thế lưỡng nan của người tù" trong lý thuyết trò chơi. Hiện tượng này được ghi nhận cả ngoài đời: một số thành phố đóng bớt đường (như Seoul khi dỡ đường cao tốc trên cao để khôi phục suối Cheonggyecheon năm 2003) mà giao thông không tệ đi như lo ngại.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Trực giác sai theo những kiểu nào?</h2>
+
+<p>Chín bài toán, nhưng chỉ vài kiểu sai lặp đi lặp lại:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Kiểu sai</th><th>Bài toán</th><th>Cách tự kiểm tra</th></tr>
+<tr><td>Quên rằng thông tin không đến ngẫu nhiên</td><td>Monty Hall</td><td>Hỏi: ai tạo ra sự kiện này, và họ biết gì?</td></tr>
+<tr><td>Đếm cá thể thay vì đếm cặp</td><td>Ngày sinh</td><td>Số cặp tăng theo $n^2$</td></tr>
+<tr><td>Lấy mẫu thiên lệch mà không biết</td><td>Chờ xe buýt</td><td>Hỏi: cái gì lớn thì dễ được chọn hơn không?</td></tr>
+<tr><td>Bỏ qua thông tin tích luỹ</td><td>Chọn thư ký</td><td>Mỗi quan sát dạy ta điều gì?</td></tr>
+<tr><td>Dùng chữ "ngẫu nhiên" không định nghĩa</td><td>Bertrand</td><td>Viết rõ phân phối ra</td></tr>
+<tr><td>Nghĩ theo tỉ lệ khi quan hệ là tuyến tính</td><td>Sợi dây</td><td>Viết công thức trước khi đoán</td></tr>
+<tr><td>Đem quy tắc hữu hạn sang vô hạn</td><td>Kèn Gabriel, sắp lại chuỗi</td><td>Viết rõ giới hạn ra</td></tr>
+<tr><td>Tưởng lợi ích riêng cộng lại thành lợi ích chung</td><td>Braess</td><td>Ai gánh chi phí của lựa chọn này?</td></tr>
+</table></div>
+
+<p>Trên site còn vài nghịch lý khác: <b>xét nghiệm dương tính giả</b> và <b>người say rượu của Pólya</b> trong bài <a href="../probability/index.html">Xác suất</a>, <b>nghịch lý Simpson</b> trong bài <a href="../statistics/index.html">Thống kê</a>, đường xuống dốc nhanh nhất không phải đường thẳng trong bài <a href="../cycloid/index.html">Đường cycloid</a>, và một khối có thể lăn êm như hình tròn mà không tròn trong bài <a href="../reuleaux/index.html">Tam giác Reuleaux</a>. Xa hơn còn có khách sạn Hilbert (khách sạn kín phòng vẫn nhận thêm vô hạn khách) và nghịch lý Banach–Tarski (cắt một quả cầu thành năm mảnh, ghép lại được hai quả cầu như cũ).</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Monty Hall với 100 cửa: bạn chọn một cửa, người dẫn chương trình mở 98 cửa có dê. Đổi cửa thì thắng với xác suất bao nhiêu?</summary>
+<p>$99/100$. Bạn chỉ đúng từ đầu với xác suất $1/100$; mọi trường hợp còn lại, cửa duy nhất được chừa lại chính là cửa có xe.</p></details>
+
+<details><summary>Một năm có 365 ngày. Cần bao nhiêu người để xác suất có <em>người trùng ngày sinh với bạn</em> vượt 50%?</summary>
+<p>Cần $1-(364/365)^n>1/2$, tức $n\ge253$. So với 23 người cho câu hỏi "có hai người bất kỳ trùng nhau", đây là khác biệt giữa đếm cá thể và đếm cặp.</p></details>
+
+<details><summary>Một trường có hai lớp: một lớp 10 học sinh, một lớp 50 học sinh. Sĩ số trung bình của trường là bao nhiêu, và sĩ số trung bình mà một học sinh "trải nghiệm" là bao nhiêu?</summary>
+<p>Trung bình theo lớp: $(10+50)/2=30$. Trung bình theo học sinh: $(10\cdot10+50\cdot50)/60\approx43{,}3$. Đây là nghịch lý kiểm tra của mục 3.</p></details>
+
+<details><summary>Trong bài toán thư ký với 1.000 ứng viên, nên bỏ qua bao nhiêu người, và xác suất chọn trúng người giỏi nhất là bao nhiêu?</summary>
+<p>Khoảng $1000/e\approx368$ người, xác suất khoảng $1/e\approx37\%$, gần như không đổi so với 100 ứng viên.</p></details>
+
+<details><summary>Một sợi dây ôm sát quả bóng tennis. Muốn nâng đều dây lên cách mặt bóng 1 m thì phải nối thêm bao nhiêu dây? Còn với Trái Đất?</summary>
+<p>Cả hai đều là $2\pi\cdot1\approx6{,}28$ m.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Khi có người biết nhiều hơn bạn hành động, xác suất phụ thuộc vào cách họ hành động, không chỉ vào điều bạn nhìn thấy (Monty Hall).</li>
+<li>Số cặp tăng theo bình phương: 23 người đã có 253 cặp (ngày sinh).</li>
+<li>Thời điểm ngẫu nhiên rơi vào khoảng dài nhiều hơn: ta chờ lâu hơn, thấy lớp đông hơn trung bình (nghịch lý kiểm tra).</li>
+<li>"Ngẫu nhiên" chỉ có nghĩa khi nói rõ phân phối (Bertrand); quy tắc của cái hữu hạn không tự động đúng cho cái vô hạn (Gabriel, Riemann).</li>
+<li>Mỗi người tối ưu cho mình không có nghĩa tập thể được tối ưu (Braess).</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../jerk/index.html"><small>← Bài trước</small>Độ giật</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>S. Selvin, “A problem in probability” (thư gửi toà soạn), <em>The American Statistician</em> 29 (1975), 67. (Mục 1.)</li>
+<li>J. P. Rosenhouse, <em>The Monty Hall Problem: The Remarkable Story of Math's Most Contentious Brain Teaser</em>, Oxford University Press, 2009. (Mục 1.)</li>
+<li>W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. 2, 2nd ed., Wiley, 1971. (Nghịch lý thời gian chờ, mục 3.)</li>
+<li>T. S. Ferguson, “Who solved the secretary problem?”, <em>Statistical Science</em> 4 (1989), 282–296. (Mục 4.)</li>
+<li>J. Bertrand, <em>Calcul des probabilités</em>, Gauthier-Villars, 1889. (Mục 5.)</li>
+<li>E. T. Jaynes, “The well-posed problem”, <em>Foundations of Physics</em> 3 (1973), 477–492. (Mục 5.)</li>
+<li>B. Riemann, “Über die Darstellbarkeit einer Function durch eine trigonometrische Reihe”, <em>Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen</em> 13 (1867). (Mục 8.)</li>
+<li>D. Braess, “Über ein Paradoxon aus der Verkehrsplanung”, <em>Unternehmensforschung</em> 12 (1968), 258–268. (Mục 9.)</li>
+<li>T. Roughgarden, <em>Selfish Routing and the Price of Anarchy</em>, MIT Press, 2005. (Mục 9.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng dùng bộ sinh số ngẫu nhiên của trình duyệt và chạy trực tiếp trên máy bạn; mỗi lần tải trang sẽ cho kết quả hơi khác, nhưng tỉ lệ dài hạn thì luôn như lý thuyết.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

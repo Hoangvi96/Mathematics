@@ -28,6 +28,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Epsilon-Delta | [`epsilon-delta/`](epsilon-delta/index.html) |
 | Đặc số Euler | [`euler-characteristic/`](euler-characteristic/index.html) |
 | Độ giật và đạo hàm bậc cao | [`jerk/`](jerk/index.html) |
+| Khi trực giác đánh lừa | [`counterintuitive/`](counterintuitive/index.html) |
 
 ## Cấu trúc
 

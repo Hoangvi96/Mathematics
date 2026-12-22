@@ -1,0 +1,5 @@
+/* ==========================================================
+   Khi trực giác đánh lừa — style riêng của bài
+   ========================================================== */
+.callout.key > div > b:first-child { letter-spacing: .01em; }
+#monty-cv { cursor: pointer; }

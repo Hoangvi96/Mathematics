@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -691,6 +691,36 @@
         text(ctx, "Sau gia tốc là gì?", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
         text(ctx, "j = da/dt = d³x/dt³", x1, h * 0.36 + 38, P.red, { size: 21, weight: 700, font: serif });
         text(ctx, "độ giật · đơn vị m/s³", x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Khi trực giác đánh lừa: Monty Hall, ba cửa và hai thanh tỉ lệ thắng ---------- */
+  SCENES.counterintuitive = {
+    still: 5.2,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, c = t % 9;
+      const areaW = wide ? w * 0.52 : w - 24, x0 = wide ? w * 0.04 : 12, gap = areaW * 0.05, dw = Math.min((areaW - 2 * gap) / 3, h * 0.42), dh = Math.min(dw * 1.45, h * 0.52);
+      const dx0 = x0 + (areaW - (3 * dw + 2 * gap)) / 2, dy = h * 0.1;
+      const pick = c < 4 ? 0 : 1, goatOpen = c >= 2.3, reveal = c >= 5.6;
+      for (let i = 0; i < 3; i++) {
+        const x = dx0 + i * (dw + gap), open = (i === 2 && goatOpen) || reveal;
+        ctx.beginPath(); ctx.roundRect(x, dy, dw, dh, 8); ctx.fillStyle = open ? P.faint : rgba(P.c1, 0.16); ctx.fill(); ctx.strokeStyle = P.ink; ctx.lineWidth = 1.5; ctx.stroke();
+        if (open) text(ctx, i === 1 ? "🚗" : "🐐", x + dw / 2, dy + dh / 2 + dw * 0.14, P.ink, { size: dw * 0.42, align: "center" });
+        else text(ctx, String(i + 1), x + dw / 2, dy + dh / 2 + 8, P.c1, { size: Math.min(24, dw * 0.3), weight: 700, align: "center", font: serif });
+        if (c >= 1 && i === pick) { ctx.beginPath(); ctx.roundRect(x - 4, dy - 4, dw + 8, dh + 8, 10); ctx.strokeStyle = P.c2; ctx.lineWidth = 3.5; ctx.stroke(); }
+      }
+      if (c >= 4 && c < 5.6) { const xa = dx0 + dw * 0.5, xb = dx0 + dw + gap + dw * 0.5, yy = dy + dh + 12; ctx.strokeStyle = P.c4; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xa, yy); ctx.quadraticCurveTo((xa + xb) / 2, yy + 14, xb, yy); ctx.stroke(); }
+      const by = dy + dh + 34, bw = areaW, f = Math.min(1, Math.max(0, (c - 0.5) / 6));
+      [["giữ", 1 / 3, P.c2], ["đổi", 2 / 3, P.c4]].forEach(([nm, v, col], k) => {
+        const y = by + k * 26; ctx.fillStyle = P.faint; ctx.fillRect(x0 + 40, y, bw - 40, 12); ctx.fillStyle = col; ctx.fillRect(x0 + 40, y, (bw - 40) * v * f, 12);
+        text(ctx, nm, x0, y + 11, col, { size: 14, weight: 700 }); if (f > 0.95) text(ctx, k ? "2/3" : "1/3", x0 + 44 + (bw - 40) * v, y + 11, col, { size: 13, weight: 700 });
+      });
+      if (wide) {
+        const x1 = w * 0.62;
+        text(ctx, "Khi trực giác đánh lừa", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
+        text(ctx, "đổi cửa thắng 2 ván trong 3", x1, h * 0.36 + 38, P.c4, { size: 20, weight: 700, font: serif });
+        text(ctx, "chín bài toán, chín mô phỏng", x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       }
     },
   };

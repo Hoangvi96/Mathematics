@@ -39,7 +39,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -77,6 +77,8 @@
       "R̂ ≈ 1", "H(q, p) = U(q) + ½|p|²", "p(θ|D) ∝ p(D|θ) p(θ)", "π(x) = e^{−E(x)} / Z", "σ / √n"],
     jerk: ["j = da/dt = d³x/dt³", "x(t) = x₀ + vt + at²/2 + jt³/6", "j = (1/m) dF/dt", "aₙ = v²κ", "jₙ = v³ dκ/ds",
       "κ(s) = s/(R Lₛ)", "x = D(10τ³ − 15τ⁴ + 6τ⁵)", "∫ j² dt → min", "x^{(6)} = 0", "F = q² ȧ / (6πε₀c³)"],
+    counterintuitive: ["P(đổi thắng) = 2/3", "P(n) = 1 − 365!/((365−n)! 365ⁿ)", "E[chờ] = E[G²]/(2E[G])", "k/n ≈ 1/e", "h = 1/(2π)", "V = π, S = ∞", "1 − 1/2 + 1/3 − … = ln 2",
+      "1 + 1/3 − 1/2 + … = (3/2) ln 2", "23 người, 253 cặp", "1/3 · 1/2 · 1/4"],
     pww: ["1 + 3 + 5 + … = n²", "1 + 2 + … + n = n(n+1)/2", "c² = a² + b²", "(a+b)² ≥ 4ab", "¼ + ¹⁄₁₆ + ¹⁄₆₄ + … = ⅓",
       "1³ + 2³ + … + n³ = (1 + … + n)²", "S = πr · r", "arctan ½ + arctan ⅓ = π/4", "3/8 ≠ 2/5", "Hãy nhìn!"],
     diffgeo: ["κ = dθ/ds", "κ = 1/r", "dT/ds = κN", "dB/ds = −τN", "K = κ₁κ₂", "κ(φ) = κ₁cos²φ + κ₂sin²φ",
