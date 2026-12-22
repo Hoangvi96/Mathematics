@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -662,6 +662,36 @@
         text(ctx, "α = min(1, π(x′)/π(x))", x1, h * 0.36 + 38, P.c2, { size: 20, weight: 700, font: serif });
         text(ctx, `${n} bước · nhận ${rate}% đề xuất`, x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       } else text(ctx, `${n} bước · nhận ${rate}%`, 14, 22, P.muted, { size: 12.5 });
+    },
+  };
+
+  /* ---------- Độ giật: bốn đồ thị x, v, a, j của một lần khởi hành theo biên dạng chữ S ---------- */
+  SCENES.jerk = {
+    still: 2.6,
+    init() {
+      const TT = 6, N = 600, J = t => (t >= 0.75 && t < 1.25) ? 2 : (t >= 2.75 && t < 3.25) ? -4 : (t >= 4.75 && t < 5.25) ? 2 : 0;
+      const R = [[], [], [], []]; let a = 0, v = 0, x = 0; const dt = TT / N;
+      for (let i = 0; i <= N; i++) { const t = i * dt; R[0].push(x); R[1].push(v); R[2].push(a); R[3].push(J(t)); const j = J(t + dt / 2); a += j * dt; v += a * dt; x += v * dt; }
+      return { R, N, TT, mx: R.map(r => Math.max(...r.map(Math.abs))) };
+    },
+    draw(ctx, w, h, t, P, st) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560, cols = [P.c1, P.c3, P.c2, P.red], names = ["x", "v", "a", "j"];
+      const L = 38, Rt = wide ? w * 0.55 : w - 14, top = 14, rh = (h - top - 10) / 4, tc = (t % (st.TT + 1.5)), ic = Math.min(st.N, Math.round(Math.min(tc, st.TT) / st.TT * st.N));
+      const X = i => L + i / st.N * (Rt - L);
+      st.R.forEach((r, k) => {
+        const mid = top + k * rh + rh / 2, half = rh * 0.36, Y = val => k === 0 ? top + k * rh + rh - 6 - val / st.mx[k] * (rh - 12) : mid - val / st.mx[k] * half;
+        ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, k === 0 ? Y(0) : mid); ctx.lineTo(Rt, k === 0 ? Y(0) : mid); ctx.stroke();
+        ctx.strokeStyle = rgba(cols[k], 0.28); ctx.lineWidth = 2; ctx.beginPath(); r.forEach((val, i) => i ? ctx.lineTo(X(i), Y(val)) : ctx.moveTo(X(i), Y(val))); ctx.stroke();
+        ctx.beginPath(); for (let i = 0; i <= ic; i++) i ? ctx.lineTo(X(i), Y(r[i])) : ctx.moveTo(X(i), Y(r[i])); ctx.lineJoin = "round"; stroke(ctx, P, cols[k], 2.6, true);
+        ctx.beginPath(); ctx.arc(X(ic), Y(r[ic]), 4.5, 0, TAU); ctx.fillStyle = cols[k]; ctx.fill();
+        text(ctx, names[k], 12, mid + 7, cols[k], { size: 20, weight: 700, font: serif });
+      });
+      if (wide) {
+        const x1 = w * 0.61;
+        text(ctx, "Sau gia tốc là gì?", x1, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
+        text(ctx, "j = da/dt = d³x/dt³", x1, h * 0.36 + 38, P.red, { size: 21, weight: 700, font: serif });
+        text(ctx, "độ giật · đơn vị m/s³", x1, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
     },
   };
 

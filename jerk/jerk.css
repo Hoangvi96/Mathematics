@@ -1,0 +1,13 @@
+/* ==========================================================
+   Độ giật — style riêng của bài
+   Quy ước màu: x xanh dương · v xanh lá · a cam · j đỏ · s tím
+   ========================================================== */
+.sym-x { color: var(--c1); }
+.sym-v { color: var(--c3); }
+.sym-a { color: var(--c2); }
+.sym-j { color: var(--red); }
+.sym-s { color: var(--c4); }
+
+.deriv-table td:first-child, .deriv-table th:first-child { text-align: center; }
+.phase-table td, .phase-table th { text-align: center; }
+.phase-table td:first-child { text-align: left; white-space: nowrap; }

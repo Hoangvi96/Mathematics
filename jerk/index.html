@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="jerk" data-page="jerk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Sau gia tốc là gì? Độ giật và những đạo hàm bậc cao">
+<meta property="og:description" content="Vị trí, vận tốc, gia tốc, rồi độ giật, snap: vì sao thang máy khởi hành êm, đường ray cần đường clothoid, bàn tay đi theo quỹ đạo giật cực tiểu, drone bay theo quỹ đạo snap cực tiểu, và vì sao định luật Newton dừng ở cấp hai.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/jerk/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/jerk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sau gia tốc là gì? Độ giật và những đạo hàm bậc cao">
+<meta name="twitter:card" content="summary_large_image">
+<title>Sau gia tốc là gì? Độ giật và những đạo hàm bậc cao</title>
+<meta name="description" content="Các cấp đạo hàm trong cơ học giải thích bằng mô phỏng: độ giật và cảm giác khi tàu khởi hành, biên dạng chữ S, đường clothoid trên đường ray và tàu lượn, quỹ đạo giật cực tiểu của bàn tay, snap và drone, đạo hàm khuếch đại nhiễu, lực Abraham–Lorentz và định lý Ostrogradsky.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="jerk.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="jerk.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../ode/index.html">Bài liên quan: Phương trình vi phân →</a>
+  <h4>Độ giật</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Giải tích · Cơ học</p>
+  <h1>Sau gia tốc là gì? Độ giật và những đạo hàm bậc cao</h1>
+  <p class="lead">Đạo hàm của vị trí là vận tốc, đạo hàm của vận tốc là gia tốc. Sách vật lý thường dừng ở đó, vì định luật Newton chỉ cần tới cấp hai. Nhưng cơ thể ta lại nhạy nhất với cấp ba: không phải gia tốc, mà là gia tốc <em>thay đổi nhanh đến đâu</em>. Bài này đi tiếp lên những bậc thang ít người nhắc tới, và xem chúng nằm ở đâu trong thang máy, đường ray, bàn tay và chiếc drone.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="jerk" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một chiếc xe khởi hành rồi dừng theo biên dạng chữ S. Bốn đường từ trên xuống là vị trí, vận tốc, gia tốc và độ giật: càng xuống dưới, đồ thị càng "gãy góc".</p>
+
+<div class="summary">
+  <h3>Tóm tắt cả bài</h3>
+  <div class="flow">
+    <span class="box">x → v → a → j → s</span><span class="arr">→</span>
+    <span class="box">Newton chỉ cần tới cấp 2</span><span class="arr">→</span>
+    <span class="box">Cơ thể cảm nhận độ giật</span><span class="arr">→</span>
+    <span class="box">Biên dạng chữ S, đường clothoid</span><span class="arr">→</span>
+    <span class="box">Quỹ đạo giật, snap cực tiểu</span><span class="arr">→</span>
+    <span class="box">Đạo hàm khuếch đại nhiễu</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-x">vị trí x</span> ·
+<span class="sym sym-v">vận tốc v</span> ·
+<span class="sym sym-a">gia tốc a</span> ·
+<span class="sym sym-j">độ giật j</span> ·
+<span class="sym sym-s">snap s</span>.
+Dấu chấm trên đầu là đạo hàm theo thời gian: $\dot x=\dfrac{dx}{dt}$, $\ddot x=\dfrac{d^2x}{dt^2}$, $\dddot x=\dfrac{d^3x}{dt^3}$.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Nên đọc trước:</b> bài <a href="../ode/index.html">Phương trình vi phân</a> (dao động, cộng hưởng). Mục 6 dùng khái niệm độ cong trong bài <a href="../diffgeo/index.html">Hình học vi phân</a>, mục 9 dùng một ý của bài <a href="../fourier-transform/index.html">Biến đổi Fourier</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Những bậc thang phía trên gia tốc</h2>
+
+<p>Đứng trên tàu điện, lúc tàu đang tăng tốc đều ta chỉ thấy hơi bị kéo về phía sau, đứng vững được. Cái làm ta loạng choạng là <b>khoảnh khắc tàu bắt đầu tăng tốc</b> và khoảnh khắc nó thôi tăng tốc. Ở đó gia tốc không lớn hơn, mà nó <b>thay đổi</b>. Đại lượng đo sự thay đổi ấy là đạo hàm của gia tốc, gọi là <b>độ giật</b> (tiếng Anh: <em>jerk</em>). Lấy đạo hàm tiếp, ta được cả một bậc thang:</p>
+
+<div class="tscroll"><table class="t deriv-table">
+<tr><th>Cấp</th><th>Đại lượng</th><th>Tiếng Anh</th><th>Ký hiệu</th><th>Đơn vị</th></tr>
+<tr><td>0</td><td>vị trí</td><td>position</td><td>$\cx$</td><td>m</td></tr>
+<tr><td>1</td><td>vận tốc</td><td>velocity</td><td>$\cv=\dot x$</td><td>m/s</td></tr>
+<tr><td>2</td><td>gia tốc</td><td>acceleration</td><td>$\ca=\ddot x$</td><td>m/s²</td></tr>
+<tr><td>3</td><td>độ giật</td><td>jerk</td><td>$\cj=\dddot x$</td><td>m/s³</td></tr>
+<tr><td>4</td><td>—</td><td>snap (jounce)</td><td>$\cs=x^{(4)}$</td><td>m/s⁴</td></tr>
+<tr><td>5</td><td>—</td><td>crackle</td><td>$x^{(5)}$</td><td>m/s⁵</td></tr>
+<tr><td>6</td><td>—</td><td>pop</td><td>$x^{(6)}$</td><td>m/s⁶</td></tr>
+</table></div>
+
+<p>Ba cái tên snap, crackle, pop là cách gọi đùa, mượn tên ba nhân vật quảng cáo của một hãng ngũ cốc. Từ cấp bốn trở đi tiếng Việt chưa có tên thông dụng, nên bài này giữ nguyên chữ <em>snap</em>.</p>
+
+<p>Có một cách nhìn cả bậc thang cùng lúc: <b>khai triển Taylor</b>. Nếu chuyển động đủ trơn, vị trí ở thời điểm $t$ gần $0$ là</p>
+<div class="eq"><span class="tag">khai triển Taylor</span>
+$$\cx(t)=x_0+\cv_0\,t+\frac{\ca_0}{2}t^2+\frac{\cj_0}{6}t^3+\frac{\cs_0}{24}t^4+\cdots$$
+</div>
+<p>Mỗi bậc là một số hạng sửa nhỏ hơn bậc trước khi $t$ nhỏ. Vận tốc cho biết đi về đâu; gia tốc cho biết đường đi cong ra sao; độ giật cho biết độ cong ấy đang thay đổi thế nào. Nhưng "nhỏ" chỉ đúng khi chuyển động trơn tru. Khi một bậc nào đó <b>nhảy</b> đột ngột, bậc kế tiếp sẽ vô hạn, và đó chính là những cú giật ta cảm thấy.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Đạo hàm càng cao, đồ thị càng gãy</h2>
+
+<p>Lấy đạo hàm làm đồ thị "xấu" đi: chỗ gãy góc của bậc này thành chỗ nhảy của bậc sau, chỗ nhảy thành một xung cao vô hạn. Ngược lại, lấy tích phân làm đồ thị đẹp lên. Vì thế muốn một chuyển động êm, người ta <b>thiết kế từ bậc cao</b> (chọn độ giật hay snap cho gọn gàng) rồi tích phân dần xuống vị trí.</p>
+
+<div class="widget" id="w-ladder">
+  <div class="widget-head"><span class="widget-title">Bậc thang đạo hàm</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Năm hàng từ trên xuống là $\cx$, $\cv$, $\ca$, $\cj$, $\cs$ của cùng một chuyển động. Mỗi hàng tự co giãn theo chiều dọc. Mũi tên kèm dấu ∞ là một xung: đại lượng ấy vô hạn trong một khoảnh khắc. Chọn lần lượt bốn chuyển động và xem xung xuất hiện từ hàng nào.</p>
+  <canvas id="ladder-cv" style="height:460px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-m="bang">Gia tốc bật tắt</button>
+    <button class="btn" data-m="scurve">Biên dạng chữ S</button>
+    <button class="btn" data-m="snap">Snap cực tiểu</button>
+    <button class="btn" data-m="sine">Dao động lò xo</button>
+  </div>
+</div>
+
+<p>Dao động lò xo $\cx=A\sin\omega t$ là trường hợp đẹp nhất: đạo hàm cấp nào cũng là một sóng sin, chỉ lệch pha một phần tư chu kỳ và có biên độ nhân thêm $\omega$. Biên độ độ giật là $A\omega^3$, của snap là $A\omega^4$. Với dao động nhanh, các bậc cao lớn lên rất nhanh; đây là lý do máy rung tần số cao gây cảm giác "giật" mạnh dù biên độ rất nhỏ.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Vì sao định luật Newton dừng ở cấp hai?</h2>
+
+<p>Định luật thứ hai của Newton liên hệ lực với gia tốc:</p>
+<div class="eq"><span class="tag">định luật II Newton</span>
+$$m\,\ca=F(\cx,\cv,t).$$
+</div>
+<p>Đây là một phương trình vi phân cấp hai, nên chỉ cần biết <b>vị trí và vận tốc</b> ở hiện tại là tính được toàn bộ tương lai. Gia tốc ban đầu không phải dữ kiện, vì lực đã quyết định nó. Độ giật cũng vậy: lấy đạo hàm hai vế (với khối lượng không đổi),</p>
+<div class="eq"><span class="tag">độ giật là tốc độ thay đổi lực</span>
+$$\cj=\frac{1}{m}\,\frac{dF}{dt}.$$
+</div>
+<p>Vậy độ giật không phải là một đại lượng "mới" trong vật lý cơ bản; nó chỉ cho biết <b>lực đang thay đổi nhanh đến đâu</b>. Nhưng chính điều này làm nó quan trọng với kỹ thuật. Cơ thể người, cốc nước trên bàn, cánh tay robot đều có phần mềm, phần lỏng, phần đàn hồi. Khi lực tác dụng đổi đột ngột, những phần ấy không kịp theo và bị rung. Khi lực đổi từ từ, chúng có thời gian thích nghi.</p>
+
+<p>Còn câu hỏi sâu hơn, vì sao tự nhiên không có định luật cấp ba, sẽ được bàn ở mục 10.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Tàu điện và sợi dây treo tay nắm</h2>
+
+<p>Hãy xem tay nắm treo trên trần toa tàu. Nó là một con lắc dài khoảng 25 cm, dao động riêng khoảng một lần mỗi giây. Khi tàu tăng tốc đều với gia tốc $a$, vị trí cân bằng mới của dây nghiêng một góc $\arctan(a/g)$ về phía sau. Câu hỏi là: dây có <em>lắc qua lắc lại</em> quanh vị trí mới đó không?</p>
+
+<p>Nếu gia tốc bật lên ngay lập tức (độ giật vô hạn), dây bị bỏ lại ở góc cũ và lắc với biên độ bằng đúng góc nghiêng $a/g$ (tính bằng radian, với góc nhỏ). Nếu gia tốc tăng dần trong thời gian $T$, tức độ giật bằng $a/T$, thì biên độ lắc còn lại sau đó là</p>
+<div class="eq"><span class="tag">lắc dư sau khi tăng gia tốc</span>
+$$\theta_{\text{dư}}=\frac{a}{g}\left|\frac{\sin(\omega T/2)}{\omega T/2}\right|,\qquad \omega=\sqrt{g/L}.$$
+</div>
+<p>Thừa số bên phải luôn nhỏ hơn 1 và giảm dần khi $T$ dài ra. Điều bất ngờ là nó bằng <b>đúng 0</b> khi $\omega T/2=\pi$, tức khi $T$ bằng đúng một chu kỳ dao động: dây nghiêng sang vị trí mới mà không lắc chút nào.</p>
+
+<div class="widget" id="w-train">
+  <div class="widget-head"><span class="widget-title">Tàu khởi hành và dừng lại</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Tàu tăng tốc tới 1,2 m/s², chạy đều, rồi phanh lại. Thanh trượt chọn thời gian $T$ để gia tốc tăng hoặc giảm. Với $T=0$, độ giật vô hạn và dây lắc mạnh. Thử $T$ bằng đúng một chu kỳ lắc (nút thứ hai): dây nghiêng sang rồi dựng lại mà gần như không lắc. Con số ở góc phải đo biên độ lắc trong lúc tàu đang tăng tốc đều (vùng tô tím) và so với công thức ở trên.</p>
+  <canvas id="train-cv" style="height:430px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$T$ <input type="range" id="w2-T" min="0" max="2.5" step="0.01" value="0"><output id="w2-T-out"></output></label>
+    <button class="btn" data-T="0">Bật ngay</button>
+    <button class="btn" data-T="1.003">T = 1 chu kỳ lắc</button>
+    <button class="btn" data-T="0.5">T = nửa chu kỳ</button>
+    <button class="btn" id="w2-re">Chạy lại</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Chứng minh công thức lắc dư</summary>
+<p>Với góc nhỏ, góc lệch $\theta$ của dây so với phương thẳng đứng trong toa tàu thoả $\ddot\theta+\omega^2\theta=-\ca(t)/L$. Cho gia tốc tăng đều: $\ca(t)=a\,t/T$ trên $[0,T]$, xuất phát từ $\theta=\dot\theta=0$. Nghiệm là</p>
+$$\theta(t)=-\frac{a}{gT}\left(t-\frac{\sin\omega t}{\omega}\right),\qquad 0\le t\le T,$$
+<p>(kiểm tra bằng cách thay vào, nhớ $\omega^2L=g$). Sau thời điểm $T$, vị trí cân bằng mới là $\theta^*=-a/g$. Độ lệch khỏi đó và vận tốc góc tại $t=T$ là</p>
+$$\theta(T)-\theta^*=\frac{a}{g}\cdot\frac{\sin\omega T}{\omega T},\qquad \dot\theta(T)=-\frac{a}{gT}\,(1-\cos\omega T).$$
+<p>Biên độ dao động sau đó là $\sqrt{(\theta-\theta^*)^2+(\dot\theta/\omega)^2}$, bằng $\dfrac{a}{g\,\omega T}\sqrt{\sin^2\omega T+(1-\cos\omega T)^2}=\dfrac{a}{g\,\omega T}\sqrt{2-2\cos\omega T}=\dfrac{a}{g}\cdot\dfrac{2\,|\sin(\omega T/2)|}{\omega T}$.</p></details>
+
+<p>Thừa số $\left|\frac{\sin u}{u}\right|$ này chính là phổ Fourier của một xung chữ nhật, và không phải ngẫu nhiên: một sườn dốc của gia tốc tương đương một xung chữ nhật của độ giật. Kỹ sư điều khiển dùng ý tưởng này dưới tên <b>input shaping</b>: chọn hình dạng lệnh điều khiển sao cho nó không kích thích tần số riêng của máy. Cần cẩu, ổ cứng, cánh tay robot đều dùng cách này để chở vật đi mà không làm vật lắc.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Biên dạng chữ S: bảy giai đoạn của một lần di chuyển</h2>
+
+<p>Một động cơ servo đưa đầu dao máy CNC, hay một thang máy đưa khách từ tầng 1 lên tầng 10, đều phải đi từ đứng yên tới đứng yên. Cách đơn giản nhất là biên dạng <b>hình thang</b> của vận tốc: tăng tốc đều, chạy đều, giảm tốc đều. Gia tốc của nó nhảy bậc bốn lần (lúc bắt đầu và lúc kết thúc giai đoạn tăng tốc, rồi giai đoạn giảm tốc), nên độ giật có bốn xung vô hạn.</p>
+
+<p>Biên dạng <b>chữ S</b> sửa điều đó bằng cách giới hạn cả độ giật. Một lần di chuyển gồm bảy giai đoạn:</p>
+<div class="tscroll"><table class="t phase-table">
+<tr><th>Giai đoạn</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>độ giật $\cj$</td><td>$+J$</td><td>0</td><td>$-J$</td><td>0</td><td>$-J$</td><td>0</td><td>$+J$</td></tr>
+<tr><td>gia tốc $\ca$</td><td>tăng</td><td>$a_{\max}$</td><td>giảm về 0</td><td>0</td><td>giảm</td><td>$-a_{\max}$</td><td>về 0</td></tr>
+<tr><td>vận tốc $\cv$</td><td colspan="3">tăng theo hình chữ S</td><td>$v_{\max}$</td><td colspan="3">giảm theo hình chữ S</td></tr>
+</table></div>
+<p>Bộ điều khiển chỉ cần ba con số: $v_{\max}$, $a_{\max}$ và $J$. Đổi lại, lần di chuyển kéo dài thêm một chút so với biên dạng hình thang, cỡ $a_{\max}/J$. Đây là sự đánh đổi quen thuộc trong máy móc: <b>nhanh hơn một chút hay êm hơn nhiều</b>. Với thang máy, độ giật ảnh hưởng tới cảm giác của khách không kém gì gia tốc, nên luôn bị giới hạn.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Đường cong trên mặt đất: đường clothoid</h2>
+
+<p>Độ giật không chỉ có theo phương chạy. Một chiếc xe đi với tốc độ $v$ không đổi trên một đường có độ cong $\kappa$ (nghịch đảo bán kính cong) chịu gia tốc <b>hướng tâm</b> $a_n=v^2\kappa$. Nếu độ cong thay đổi dọc theo quãng đường $\sigma$, thì gia tốc ngang thay đổi theo thời gian, và độ giật ngang là</p>
+<div class="eq"><span class="tag">độ giật ngang</span>
+$$j_n=\frac{d}{dt}\big(v^2\kappa\big)=v^3\,\frac{d\kappa}{d\sigma}.$$
+</div>
+<p>Một đoạn thẳng ($\kappa=0$) nối thẳng vào cung tròn ($\kappa=1/R$) thì độ cong nhảy bậc, gia tốc ngang nhảy bậc, độ giật ngang vô hạn: hành khách bị xô sang một bên ngay lúc vào cua. Cách chữa là chèn giữa hai đoạn một đường có <b>độ cong tăng tuyến tính</b> theo độ dài cung:</p>
+<div class="eq"><span class="tag">đường clothoid (xoắn ốc Euler)</span>
+$$\kappa(\sigma)=\frac{\sigma}{R\,L_s},\qquad 0\le\sigma\le L_s.$$
+</div>
+<p>Trên đoạn chuyển tiếp dài $L_s$ này, độ giật ngang là hằng số $v^3/(R L_s)$, hữu hạn. Đường cong có tính chất đó gọi là <b>clothoid</b>, hay xoắn ốc Euler, xoắn ốc Cornu. Euler đã gặp nó năm 1744 khi nghiên cứu thanh đàn hồi; Fresnel gặp lại nó năm 1818 trong bài toán nhiễu xạ ánh sáng. Ngành đường sắt dùng nó làm <b>đường cong chuyển tiếp</b> từ thế kỷ 19, và Arthur Talbot viết hẳn một cuốn sách về nó năm 1890. Ngày nay đường cao tốc cũng vậy.</p>
+
+<div class="widget" id="w-road">
+  <div class="widget-head"><span class="widget-title">Vào cua có và không có đoạn chuyển tiếp</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Bản đồ: đường nhìn từ trên xuống. Xe đi đoạn thẳng, rẽ 90° với bán kính 150 m, rồi đi thẳng tiếp. Đoạn tím là clothoid, đoạn cam là cung tròn, mũi tên cam là gia tốc ngang. Ô vuông: tay nắm trong xe nhìn từ phía sau. Phía dưới: gia tốc ngang, độ giật ngang và góc tay nắm theo thời gian. Kéo $L_s$ về 0 để thấy độ giật thành xung vô hạn và tay nắm lắc mạnh.</p>
+  <canvas id="road-cv" style="height:470px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$L_s$ <input type="range" id="w3-L" min="0" max="110" step="1" value="60"><output id="w3-L-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$v$ <input type="range" id="w3-v" min="8" max="22" step="0.5" value="18"><output id="w3-v-out"></output></label>
+  </div>
+</div>
+
+<p>Đặc điểm của đường clothoid cũng giải thích vì sao <b>vòng nhào lộn của tàu lượn</b> không tròn mà có hình giọt nước. Với vòng tròn bán kính $R$, muốn xe không rơi ở đỉnh thì tốc độ ở đỉnh phải thoả $v_{\text{đỉnh}}^2\ge gR$. Bảo toàn năng lượng cho $v_{\text{đáy}}^2=v_{\text{đỉnh}}^2+4gR\ge5gR$, nên ở đáy hành khách bị ép xuống ghế với lực ít nhất $m(g+v^2/R)=6mg$, gấp sáu lần trọng lượng. Đó là lý do một số vòng tròn đời đầu gây chấn thương cổ. Vòng hình giọt nước ghép từ các đoạn clothoid: cong gắt ở đỉnh (nơi xe chậm), thoải ở đáy (nơi xe nhanh), và độ cong không bao giờ nhảy bậc. Từ giữa những năm 1970, gần như mọi tàu lượn có vòng nhào lộn đều dùng dạng này.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Liên hệ với đường cong Bézier.</b> Trong thiết kế đồ hoạ, hai đường cong nối nhau "liền mạch" theo nghĩa vị trí và hướng tiếp tuyến khớp nhau vẫn có thể có độ cong nhảy bậc, và mắt nhìn thấy chỗ nối như một vết gợn. Muốn độ cong cũng liên tục (gọi là nối $G^2$) thì phải ràng buộc thêm. Đây là cùng một chuyện với đường ray, xem bài <a href="../bezier/index.html">Đường cong Bézier</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Quỹ đạo giật cực tiểu: bàn tay đã biết từ lâu</h2>
+
+<p>Đặt ra bài toán: đi một đoạn $D$ trong thời gian $T$, xuất phát và dừng lại ở trạng thái đứng yên, sao cho chuyển động "êm nhất". Nếu êm nghĩa là độ giật nhỏ, ta tìm $\cx(t)$ làm cực tiểu</p>
+<div class="eq"><span class="tag">tiêu chí giật cực tiểu</span>
+$$\int_0^T \cj(t)^2\,dt,\qquad \cx(0)=0,\ \cx(T)=D,\ \cv=\ca=0\ \text{ở hai đầu}.$$
+</div>
+<p>Lời giải là một đa thức bậc năm. Đặt $\tau=t/T$:</p>
+<div class="eq"><span class="tag">quỹ đạo giật cực tiểu</span>
+$$\cx(t)=D\,\big(10\tau^3-15\tau^4+6\tau^5\big).$$
+</div>
+<p>Năm 1985, Tamar Flash và Neville Hogan đo chuyển động của bàn tay người khi với tới một điểm trên mặt bàn và thấy nó khớp rất sát với quỹ đạo này: đường đi gần như thẳng, và vận tốc có dạng một quả chuông cân đối. Bộ não, theo một nghĩa nào đó, đang giải một bài toán biến phân.</p>
+
+<details class="proof"><summary>Vì sao lời giải là đa thức? (phương trình Euler–Lagrange)</summary>
+<p>Giả sử $\cx$ là cực tiểu và $\eta(t)$ là một hàm nhỏ bất kỳ thoả $\eta=\dot\eta=\ddot\eta=0$ ở hai đầu, để $\cx+\varepsilon\eta$ vẫn thoả điều kiện biên. Đạo hàm của $\int(\dddot x+\varepsilon\dddot\eta)^2dt$ theo $\varepsilon$ tại $\varepsilon=0$ phải bằng 0:</p>
+$$\int_0^T\dddot x\,\dddot\eta\,dt=0.$$
+<p>Tích phân từng phần ba lần (các số hạng biên triệt tiêu nhờ điều kiện của $\eta$) được $-\int_0^T x^{(6)}\eta\,dt=0$ với mọi $\eta$, nên $x^{(6)}\equiv0$ (nếu $x$ đủ trơn): $x$ là đa thức bậc không quá 5. Sáu hệ số được xác định bởi sáu điều kiện biên, và ta được đúng đa thức ở trên. Hàm cần cực tiểu là bình phương nên lồi, vì vậy điểm dừng này đúng là cực tiểu.</p>
+<p>Tổng quát: cực tiểu hoá $\int(x^{(n)})^2dt$ với $n$ điều kiện ở mỗi đầu cho $x^{(2n)}=0$, một đa thức bậc $2n-1$.</p></details>
+
+<p>Đổi bậc đạo hàm trong tiêu chí, ta được cả một họ quỹ đạo:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Cực tiểu hoá</th><th>Đa thức (với $\tau=t/T$)</th><th>Vận tốc đỉnh</th><th>Cái gì còn nhảy ở hai đầu</th></tr>
+<tr><td>$\int\cv^2$</td><td>$\tau$</td><td>$1\cdot D/T$</td><td>vận tốc (gia tốc là xung)</td></tr>
+<tr><td>$\int\ca^2$</td><td>$3\tau^2-2\tau^3$</td><td>$1{,}5\,D/T$</td><td>gia tốc (độ giật là xung)</td></tr>
+<tr><td>$\int\cj^2$</td><td>$10\tau^3-15\tau^4+6\tau^5$</td><td>$1{,}875\,D/T$</td><td>độ giật</td></tr>
+<tr><td>$\int\cs^2$</td><td>$35\tau^4-84\tau^5+70\tau^6-20\tau^7$</td><td>$2{,}19\,D/T$</td><td>snap</td></tr>
+</table></div>
+<p>Càng lên bậc cao, chuyển động càng êm ở hai đầu, nhưng phải bù lại bằng vận tốc đỉnh lớn hơn ở giữa. Không có bữa trưa miễn phí.</p>
+
+<div class="widget" id="w-min">
+  <div class="widget-head"><span class="widget-title">Bốn cách đi cùng một đoạn đường</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Bốn chiếc xe đẩy cùng đi 30 cm trong thời gian $T$, mỗi xe theo một tiêu chí, và mỗi xe treo một con lắc ngắn có chu kỳ 0,4 s. Con số bên phải là biên độ con lắc còn lắc khi xe đã dừng. Chọn đại lượng muốn xem ở đồ thị. Thử $T$ = 2,5 s, rồi giảm dần $T$, và thử cả $T$ = 2 s.</p>
+  <canvas id="min-cv" style="height:470px"></canvas>
+  <div class="controls">
+    <button class="btn" data-k="0">vị trí</button>
+    <button class="btn on" data-k="1">vận tốc</button>
+    <button class="btn" data-k="2">gia tốc</button>
+    <button class="btn" data-k="3">độ giật</button>
+    <label class="lab" style="--c:var(--c2)">$T$ <input type="range" id="w4-T" min="0.5" max="3" step="0.05" value="2.5"><output id="w4-T-out"></output></label>
+  </div>
+</div>
+
+<p>Khi $T$ dài hơn nhiều so với chu kỳ con lắc, xe càng êm thì con lắc lắc dư càng ít: biên độ còn lại giảm cỡ $1/T$, $1/T^2$, $1/T^3$, $1/T^4$ cho bốn xe. Lý do giống mục 4: biên độ lắc dư tỉ lệ với thành phần tần số $\omega$ của gia tốc, và một hàm càng trơn thì phổ Fourier của nó càng tắt nhanh ở tần số cao. Nhưng khi $T$ ngắn, thứ tự đó có thể đảo, và có những giá trị đặc biệt của $T$ (như $T$ = 2 s, đúng 5 chu kỳ) mà ngay cả chiếc xe thô nhất cũng dừng lại không để lại dao động nào.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Snap và chiếc drone bốn cánh</h2>
+
+<p>Snap ít khi xuất hiện, nhưng có một nơi nó là nhân vật chính: điều khiển drone bốn cánh. Năm 2011, Daniel Mellinger và Vijay Kumar chỉ ra rằng toàn bộ trạng thái của drone có thể suy ra từ quỹ đạo vị trí và các đạo hàm của nó:</p>
+<ul class="ex">
+<li><b>Gia tốc</b> quyết định <b>tổng lực đẩy</b> và <b>hướng nghiêng</b> của drone: drone chỉ đẩy được theo trục thân, nên muốn có gia tốc $\ca$ thì thân phải hướng theo $\ca+g$.</li>
+<li><b>Độ giật</b> là tốc độ thay đổi của hướng ấy, tức <b>vận tốc góc</b>.</li>
+<li><b>Snap</b> quyết định <b>gia tốc góc</b>, tức chênh lệch lực giữa các cánh quạt.</li>
+</ul>
+<p>Cánh quạt không thể đổi tốc độ quay tức thì, nên một quỹ đạo có snap lớn hay nhảy bậc sẽ đòi các động cơ làm điều không thể. Mellinger và Kumar vì vậy chọn quỹ đạo <b>snap cực tiểu</b>, ghép từ các đa thức bậc bảy giống dòng cuối của bảng ở mục 7, và cách làm này trở thành tiêu chuẩn trong lập kế hoạch bay.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Đo độ giật: đạo hàm khuếch đại nhiễu</h2>
+
+<p>Đo vị trí thì dễ, nhưng muốn có độ giật thì phải lấy đạo hàm ba lần, và đây là chỗ khó. Theo bài <a href="../fourier-transform/index.html">Biến đổi Fourier</a>, lấy đạo hàm một sóng $e^{2\pi i f t}$ là nhân nó với $2\pi i f$. Tín hiệu chuyển động thường chậm (tần số thấp), còn nhiễu của cảm biến trải lên tới tần số cao. Mỗi lần đạo hàm, thành phần tần số cao bị nhân lên nhiều hơn hẳn thành phần tần số thấp. Ba lần đạo hàm, nhiễu có thể lấn át hoàn toàn tín hiệu.</p>
+
+<div class="widget" id="w-noise">
+  <div class="widget-head"><span class="widget-title">Lấy đạo hàm một tín hiệu đo</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Vị trí thật là $\sin(\pi t)$ (mét), đo 100 lần mỗi giây với sai số ngẫu nhiên. Đường mờ là giá trị thật, đường đậm là ước lượng bằng sai phân. Chỉ cần sai số 0,1 mm cũng đủ làm hỏng độ giật. Thanh "làm trơn" lấy trung bình trượt trước mỗi lần đạo hàm: nhiễu giảm, nhưng các chỗ thay đổi nhanh bị nhoè.</p>
+  <canvas id="noise-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--red)">sai số <input type="range" id="w5-n" min="0" max="1" step="0.01" value="0.1"><output id="w5-n-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">làm trơn <input type="range" id="w5-w" min="0" max="20" step="1" value="0"><output id="w5-w-out"></output></label>
+    <button class="btn" id="w5-re">Đo lại</button>
+  </div>
+</div>
+
+<p>Vì vậy, trong thực tế người ta tránh đạo hàm số trực tiếp khi có thể. Gia tốc kế đo thẳng gia tốc (nên chỉ cần đạo hàm một lần để có độ giật), và bộ lọc Kalman kết hợp mô hình chuyển động với dữ liệu đo để ước lượng các đạo hàm mà không khuếch đại nhiễu quá mức.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Vật lý cơ bản: vì sao tự nhiên ưa cấp hai</h2>
+
+<p>Gần như mọi định luật cơ bản của vật lý (Newton, Maxwell, Schrödinger, Einstein) đều là phương trình cấp hai theo thời gian, hoặc thấp hơn. Có một lý do toán học sâu cho điều đó: <b>định lý Ostrogradsky</b> (1850). Nếu một hệ được mô tả bằng hàm Lagrange phụ thuộc thật sự vào gia tốc (không thể khử đi bằng tích phân từng phần), thì năng lượng của nó <b>không bị chặn dưới</b>: có những trạng thái có năng lượng âm tuỳ ý. Một hệ như thế, khi tương tác với thứ khác, có thể vừa tự tăng tốc mãi vừa đẩy năng lượng cho bên kia. Lý thuyết cơ bản nào có đạo hàm cấp cao thường phải trả giá bằng sự bất ổn định này.</p>
+
+<p>Ngoại lệ nổi tiếng nhất là <b>lực Abraham–Lorentz</b>. Một điện tích $q$ khi gia tốc thì phát xạ sóng điện từ, mất năng lượng, nên chịu một lực hãm tỉ lệ với chính <em>độ giật</em> của nó:</p>
+<div class="eq"><span class="tag">lực phản xạ bức xạ</span>
+$$F_{\text{bx}}=\frac{q^2}{6\pi\varepsilon_0c^3}\,\cj.$$
+</div>
+<p>Phương trình chuyển động mới, $m\ca=F_{\text{ngoài}}+m\tau\,\cj$ với $\tau=\frac{q^2}{6\pi\varepsilon_0mc^3}\approx6\times10^{-24}$ s cho electron, là phương trình cấp ba, và nó lập tức sinh chuyện. Khi không có lực ngoài, nó có nghiệm $\ca(t)=\ca_0e^{t/\tau}$: electron tự tăng tốc tới vô hạn. Loại bỏ nghiệm đó bằng cách đặt điều kiện ở tương lai xa thì lại có <b>tiền gia tốc</b>: electron bắt đầu chuyển động một khoảng cỡ $\tau$ <em>trước khi</em> lực tới. Thời gian ấy quá ngắn để đo được, và trong thực hành người ta dùng một phiên bản gần đúng (của Landau và Lifshitz) không có các nghiệm kỳ quặc này. Nhưng cách đúng để hiểu lực tự tác dụng của một hạt điểm vẫn còn được bàn luận đến nay.</p>
+
+<div class="callout info"><div class="icon">⬇️</div><div>
+<b>Đi xuống thì sao?</b> Lấy tích phân của vị trí theo thời gian cũng được một đại lượng, có người đặt tên là <em>absement</em> (đơn vị m·s). Nó đo "đã lệch bao xa và lệch bao lâu", và có mặt trong thành phần tích phân của <a href="../pid/index.html">bộ điều khiển PID</a> khi sai số là một vị trí.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Thang máy tăng gia tốc từ 0 lên 1 m/s² trong 0,5 s, đều đặn. Độ giật bằng bao nhiêu?</summary>
+<p>$\cj=1/0{,}5=2$ m/s³ trong suốt nửa giây đó, và bằng 0 trước và sau.</p></details>
+
+<details><summary>Một vật dao động $\cx=A\sin\omega t$. Biên độ độ giật là bao nhiêu?</summary>
+<p>$\cj=-A\omega^3\cos\omega t$, nên biên độ là $A\omega^3$. Tăng tần số lên gấp đôi thì độ giật tăng gấp tám.</p></details>
+
+<details><summary>Ở mô phỏng tàu điện, $T$ bằng một chu kỳ thì dây không lắc dư. Còn giá trị nào khác của $T$ cũng cho kết quả đó?</summary>
+<p>Thừa số $\sin(\omega T/2)$ bằng 0 khi $\omega T/2=k\pi$, tức $T=k\cdot2\pi/\omega$: mọi bội nguyên của chu kỳ.</p></details>
+
+<details><summary>Quỹ đạo giật cực tiểu có độ giật bằng 0 ở lúc xuất phát không?</summary>
+<p>Không. $\cj(0)=60D/T^3$: độ giật nhảy từ 0 lên giá trị này. Vị trí, vận tốc, gia tốc đều liên tục, nhưng độ giật thì không. Muốn cả độ giật liên tục thì dùng quỹ đạo snap cực tiểu.</p></details>
+
+<details><summary>Xe đi 72 km/h vào một đoạn clothoid dài 60 m dẫn tới cung tròn bán kính 150 m. Độ giật ngang trên đoạn đó là bao nhiêu?</summary>
+<p>$v=20$ m/s, nên $j_n=v^3/(RL_s)=8000/(150\cdot60)\approx0{,}89$ m/s³. Không có đoạn clothoid thì độ giật ngang là một xung vô hạn.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Sau gia tốc là độ giật $\cj=\dddot x$ (m/s³), rồi snap $\cs=x^{(4)}$. Mỗi lần đạo hàm, chỗ gãy thành chỗ nhảy, chỗ nhảy thành xung vô hạn.</li>
+<li>Định luật Newton là cấp hai, nên độ giật chỉ là tốc độ thay đổi lực: $\cj=\dot F/m$. Nhưng cơ thể và máy móc nhạy với chính sự thay đổi đó.</li>
+<li>Giới hạn độ giật làm chuyển động êm: biên dạng chữ S trong máy, đường clothoid trên đường ray, vòng giọt nước trên tàu lượn.</li>
+<li>Cực tiểu hoá $\int(x^{(n)})^2dt$ cho đa thức bậc $2n-1$; bàn tay người đi theo quỹ đạo giật cực tiểu, drone theo quỹ đạo snap cực tiểu.</li>
+<li>Đạo hàm khuếch đại nhiễu tần số cao, nên đo độ giật khó hơn đo vị trí rất nhiều.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../euler-characteristic/index.html"><small>← Bài trước</small>Đặc số Euler</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>D. Eager, A.-M. Pendrill, N. Reistad, “Beyond velocity and acceleration: jerk, snap and higher derivatives”, <em>European Journal of Physics</em> 37 (2016), 065008. (Mục 1, 4, 6.)</li>
+<li>T. Flash, N. Hogan, “The coordination of arm movements: an experimentally confirmed mathematical model”, <em>Journal of Neuroscience</em> 5 (1985), 1688–1703. (Mục 7.)</li>
+<li>D. Mellinger, V. Kumar, “Minimum snap trajectory generation and control for quadrotors”, <em>IEEE International Conference on Robotics and Automation</em> (2011), 2520–2525. (Mục 8.)</li>
+<li>N. C. Singer, W. P. Seering, “Preshaping command inputs to reduce system vibration”, <em>Journal of Dynamic Systems, Measurement, and Control</em> 112 (1990), 76–82. (Mục 4.)</li>
+<li>A. N. Talbot, <em>The Railway Transition Spiral</em>, 1890. (Mục 6.)</li>
+<li>R. Levien, “The Euler spiral: a mathematical history”, Technical Report UCB/EECS-2008-111, University of California, Berkeley, 2008. (Mục 6.)</li>
+<li>R. P. Woodard, “Ostrogradsky's theorem on Hamiltonian instability”, <em>Scholarpedia</em> 10(8) (2015), 32243. (Mục 10.)</li>
+<li>J. D. Jackson, <em>Classical Electrodynamics</em>, 3rd ed., Wiley, 1999, chương 16. (Mục 10.)</li>
+</ol>
+
+<footer class="page">
+Các mô phỏng giải phương trình con lắc bằng bước thời gian nhỏ ngay trong trình duyệt. Con lắc dài 25 cm (chu kỳ khoảng 1 s) được chọn cho dễ nhìn; các con số gia tốc, tốc độ, bán kính cua là ví dụ minh hoạ, không phải tiêu chuẩn thiết kế.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
