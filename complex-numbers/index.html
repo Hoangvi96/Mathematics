@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="complex-numbers" data-page="complex-numbers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Số phức: khi căn của −1 biết xoay">
+<meta property="og:description" content="Số phức không sinh ra để giải x² + 1 = 0 mà để giải một phương trình bậc ba có nghiệm thực. Từ Cardano và Bombelli tới mặt phẳng phức, phép nhân là phép quay, công thức Euler, căn của đơn vị, định lý cơ bản của đại số, tô màu miền, mạch xoay chiều và tập Mandelbrot, kèm bảy mô phỏng.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/complex-numbers/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/complex-numbers.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Số phức: khi căn của −1 biết xoay">
+<meta name="twitter:card" content="summary_large_image">
+<title>Số phức: khi căn của −1 biết xoay</title>
+<meta name="description" content="Số phức giải thích bằng hình học và mô phỏng: lịch sử Cardano và Bombelli, mặt phẳng phức, phép nhân là quay và co giãn, công thức Euler, De Moivre và căn của đơn vị, định lý cơ bản của đại số qua số vòng quấn, tô màu miền, phasor trong mạch xoay chiều, tập Mandelbrot.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="complex-numbers.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="complex-numbers.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../quaternion/index.html">Bài liên quan: Quaternion →</a>
+  <h4>Số phức</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Đại số · Giải tích</p>
+  <h1>Số phức: khi căn của −1 biết xoay</h1>
+  <p class="lead">Người ta hay kể rằng số phức được "phát minh" để phương trình $x^2+1=0$ có nghiệm. Thật ra không ai cần nghiệm của phương trình đó cả. Số phức buộc phải ra đời vì một phương trình bậc ba có nghiệm thực hẳn hoi, nhưng công thức giải lại đi xuyên qua căn của số âm. Bài này kể lại câu chuyện ấy, rồi chỉ ra điều làm số phức trở nên tự nhiên: <b>nhân với $i$ chính là quay một góc vuông</b>. Từ một ý đó mọc ra công thức Euler, định lý cơ bản của đại số, mạch điện xoay chiều và tập Mandelbrot.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="complex-numbers" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một điểm chạy trên đường tròn đơn vị: $e^{i\theta}$ với $\theta$ tăng dần. Phần ảo của nó, kéo sang phải theo thời gian, vẽ ra đường sin. Bốn mũi tên mờ $1, i, -1, -i$: mỗi lần nhân với $i$ là quay thêm một góc vuông.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Phương trình bậc ba</span><span class="arrow">→</span>
+    <span class="box">Mặt phẳng phức</span><span class="arrow">→</span>
+    <span class="box">Nhân = quay</span><span class="arrow">→</span>
+    <span class="box">$e^{i\theta}$</span><span class="arrow">→</span>
+    <span class="box">Căn bậc $n$</span><span class="arrow">→</span>
+    <span class="box">Định lý cơ bản</span><span class="arrow">→</span>
+    <span class="box">Hàm phức</span><span class="arrow">→</span>
+    <span class="box">Ứng dụng</span>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Một phương trình bậc ba buộc ta tin vào $\sqrt{-1}$</h2>
+
+<p>Gặp $x^2=-1$, các nhà toán học thế kỷ 16 chỉ nói "vô nghiệm" rồi bỏ qua, giống như ta nói đường thẳng không cắt đường tròn. Không có gì phải lo. Rắc rối thật sự đến từ phương trình bậc ba.</p>
+
+<p>Năm 1545, Gerolamo Cardano công bố trong cuốn <em>Ars Magna</em> công thức giải phương trình $x^3=px+q$ (công thức này vốn của del Ferro và Tartaglia):</p>
+<div class="eq"><span class="tag">công thức Cardano</span>
+$$x=\sqrt[3]{\frac q2+\sqrt{\frac{q^2}{4}-\frac{p^3}{27}}}\;+\;\sqrt[3]{\frac q2-\sqrt{\frac{q^2}{4}-\frac{p^3}{27}}}.$$
+</div>
+
+<details class="proof"><summary>Công thức này từ đâu ra?</summary>
+<p>Đặt $x=u+v$. Khai triển: $x^3=u^3+v^3+3uv(u+v)=u^3+v^3+3uv\,x$. So với $x^3=px+q$, chỉ cần chọn $u,v$ sao cho</p>
+$$3uv=p,\qquad u^3+v^3=q.$$
+<p>Khi đó $u^3$ và $v^3$ có tổng $q$, tích $p^3/27$, nên chúng là hai nghiệm của phương trình bậc hai $t^2-qt+p^3/27=0$, tức $t=\tfrac q2\pm\sqrt{q^2/4-p^3/27}$. Lấy căn bậc ba rồi cộng lại là ra công thức.</p></details>
+
+<p>Bây giờ thử với $x^3=15x+4$. Ta có $p=15$, $q=4$, và biểu thức dưới căn bậc hai là $4-125=-121$. Công thức cho ra</p>
+<div class="eq"><span class="tag">một nghiệm "không tồn tại"?</span>
+$$x=\sqrt[3]{2+\sqrt{-121}}+\sqrt[3]{2-\sqrt{-121}}.$$
+</div>
+<p>Nhưng phương trình này rõ ràng có nghiệm: $4^3=64=15\cdot4+4$. Hai nghiệm còn lại là $-2\pm\sqrt3$, cũng thực. Cả ba nghiệm đều thực, vậy mà công thức lại đi qua căn của số âm. Không thể nói "vô nghiệm" được nữa.</p>
+
+<p>Khoảng năm 1572, Rafael Bombelli (trong cuốn <em>L'Algebra</em>) có một ý táo bạo: cứ coi $\sqrt{-1}$ là một con số, tính toán theo đúng quy tắc thông thường cộng thêm $\left(\sqrt{-1}\right)^2=-1$, xem điều gì xảy ra. Ông đoán căn bậc ba của $2+\sqrt{-121}=2+11\sqrt{-1}$ có dạng $2+\sqrt{-1}$, và kiểm tra:</p>
+<div class="eq"><span class="tag">phép thử của Bombelli</span>
+$$(2+i)^3=8+12i+6i^2+i^3=8+12i-6-i=2+11i.$$
+</div>
+<p>Tương tự $(2-i)^3=2-11i$. Vậy $x=(2+i)+(2-i)=4$. Phần "ảo" triệt tiêu hoàn toàn, để lại đúng nghiệm thực. Số phức xuất hiện không phải như một nghiệm mới, mà như một <b>công cụ trung gian</b> không thể thiếu để đi tới một đáp số thực.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Không thể né được.</b> Có thể bạn nghĩ chỉ cần một công thức khéo hơn là tránh được căn số âm. Không phải vậy. Năm 1891 Otto Hölder chứng minh: nếu một đa thức bậc ba hệ số hữu tỉ, bất khả quy trên $\mathbb Q$, có ba nghiệm thực, thì <em>không có cách nào</em> viết các nghiệm chỉ bằng căn thức của số thực. Trường hợp này được gọi là <em>casus irreducibilis</em>. Muốn viết nghiệm bằng căn, bắt buộc phải đi qua số phức.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Mặt phẳng phức</h2>
+
+<p>Suốt hơn hai trăm năm sau Bombelli, người ta vẫn dùng $\sqrt{-1}$ một cách ngượng ngùng; chính chữ "ảo" (imaginary, do Descartes đặt) đã nói lên điều đó. Thứ giúp số phức được chấp nhận là một bức tranh. Caspar Wessel (1799), Jean-Robert Argand (1806) rồi Gauss đề xuất: số phức $z=a+bi$ là <b>điểm $(a,b)$ trong mặt phẳng</b>.</p>
+
+<div class="eq"><span class="tag">dạng đại số và dạng lượng giác</span>
+$$z=a+bi=r(\cos\varphi+i\sin\varphi),\qquad r=|z|=\sqrt{a^2+b^2},\quad \varphi=\arg z.$$
+</div>
+<ul class="ex">
+<li>$a=\operatorname{Re}z$ là <b>phần thực</b>, $b=\operatorname{Im}z$ là <b>phần ảo</b> (một số thực!).</li>
+<li>$|z|$ là <b>mô-đun</b>: khoảng cách từ $z$ tới gốc. $\varphi$ là <b>acgumen</b>: góc từ chiều dương trục thực tới $z$, xác định sai khác bội của $2\pi$.</li>
+<li>$\bar z=a-bi$ là <b>số phức liên hợp</b>: đối xứng của $z$ qua trục thực. Ta có $z\bar z=a^2+b^2=|z|^2$, nhờ đó chia được: $\dfrac1z=\dfrac{\bar z}{|z|^2}$ khi $z\ne0$.</li>
+</ul>
+
+<p>Năm 1833 William Rowan Hamilton làm cho mọi thứ hết "bí ẩn": số phức chỉ là cặp số thực $(a,b)$ với phép cộng theo từng thành phần và phép nhân được <em>định nghĩa</em> là</p>
+<div class="eq"><span class="tag">phép nhân theo Hamilton</span>
+$$(a,b)\cdot(c,d)=(ac-bd,\ ad+bc).$$
+</div>
+<p>Khi đó $(0,1)\cdot(0,1)=(-1,0)$. Đặt $i=(0,1)$ và đồng nhất số thực $a$ với $(a,0)$, ta có $i^2=-1$ mà không cần tin vào điều gì huyền bí. Các luật quen thuộc (giao hoán, kết hợp, phân phối) kiểm tra trực tiếp được từ công thức trên.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Cái giá phải trả: không còn "lớn hơn, nhỏ hơn".</b> Không thể sắp thứ tự số phức sao cho các quy tắc của bất đẳng thức vẫn đúng. Nếu $i>0$ thì nhân hai vế với $i$ được $i^2=-1>0$, vô lý. Nếu $i<0$ thì $-i>0$, và $(-i)^2=-1>0$, cũng vô lý. Vì vậy câu "số phức nào lớn hơn" không có nghĩa; chỉ so sánh được các mô-đun.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Cộng là tịnh tiến, nhân là quay và co giãn</h2>
+
+<p>Phép cộng dễ hiểu: $z+w$ là cộng vectơ theo quy tắc hình bình hành. Cộng thêm $w$ vào mọi điểm là <b>tịnh tiến</b> cả mặt phẳng theo vectơ $w$.</p>
+
+<p>Phép nhân mới là điều kỳ diệu. Viết ở dạng lượng giác rồi dùng công thức cộng góc của sin và cos:</p>
+<div class="eq"><span class="tag">quy tắc nhân</span>
+$$r_1(\cos\varphi_1+i\sin\varphi_1)\cdot r_2(\cos\varphi_2+i\sin\varphi_2)=r_1r_2\big(\cos(\varphi_1+\varphi_2)+i\sin(\varphi_1+\varphi_2)\big).$$
+</div>
+<p>Nói bằng lời: <b>mô-đun nhân với nhau, góc cộng với nhau</b>. Vậy nhân mọi điểm với $w$ là phép biến hình "quay một góc $\arg w$ quanh gốc, rồi phóng to $|w|$ lần". Đặc biệt:</p>
+<ul class="ex">
+<li>Nhân với $i$ (mô-đun 1, góc $90^\circ$) là <b>quay một góc vuông</b> ngược chiều kim đồng hồ.</li>
+<li>Nhân với $i$ hai lần là quay $180^\circ$, tức là đổi dấu. Đó là toàn bộ ý nghĩa của $i^2=-1$.</li>
+<li>Nhân với $-1$ là quay nửa vòng; vì thế "âm nhân âm ra dương" chỉ là quay nửa vòng hai lần.</li>
+</ul>
+
+<details class="proof"><summary>Kiểm tra quy tắc nhân</summary>
+<p>Khai triển tích $(\cos\varphi_1+i\sin\varphi_1)(\cos\varphi_2+i\sin\varphi_2)$ với $i^2=-1$:</p>
+$$(\cos\varphi_1\cos\varphi_2-\sin\varphi_1\sin\varphi_2)+i(\sin\varphi_1\cos\varphi_2+\cos\varphi_1\sin\varphi_2)=\cos(\varphi_1+\varphi_2)+i\sin(\varphi_1+\varphi_2).$$
+<p>Nhân thêm $r_1r_2$ là xong. Nhìn ngược lại, đây cũng là cách nhanh nhất để <em>nhớ</em> công thức cộng góc: chúng chỉ là phần thực và phần ảo của một phép nhân.</p></details>
+
+<div class="widget" id="w-mul">
+  <div class="widget-head"><span class="widget-title">Kéo $z$ và $w$</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo hai chấm $z$ (xanh) và $w$ (cam). Ở chế độ "Nhân", lưới mờ là ảnh của lưới ô vuông qua phép $u\mapsto w\cdot u$: cả mặt phẳng quay và co giãn mà các ô vẫn vuông. Hai tam giác tô màu $(0,1,z)$ và $(0,w,zw)$ luôn đồng dạng. Thử đặt $w=i$.</p>
+  <canvas id="mul-cv" class="drag" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" data-op="add">Cộng</button>
+    <button class="btn on" data-op="mul">Nhân</button>
+    <button class="btn" id="w1-i">Đặt $w=i$</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Vì sao lại là quay?</b> Nhìn tam giác: phép nhân với $w$ đưa $0\mapsto0$, $1\mapsto w$ và $z\mapsto zw$. Một phép quay và co giãn quanh gốc giữ nguyên hình dạng, nên tam giác $(0,1,z)$ đồng dạng với tam giác $(0,w,zw)$. Đây chính là cách Wessel <em>định nghĩa</em> phép nhân vectơ năm 1799, trước cả khi có công thức đại số.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Công thức Euler: $e^{i\theta}=\cos\theta+i\sin\theta$</h2>
+
+<p>Quy tắc "góc cộng nhau khi nhân" giống hệt quy tắc của hàm mũ: $e^{a}e^{b}=e^{a+b}$. Điều đó gợi ý rằng điểm $\cos\theta+i\sin\theta$ trên đường tròn đơn vị phải là một loại hàm mũ của $\theta$. Euler (1748) chỉ ra đúng như vậy:</p>
+<div class="eq"><span class="tag">công thức Euler</span>
+$$e^{i\theta}=\cos\theta+i\sin\theta,\qquad\text{đặc biệt}\quad e^{i\pi}+1=0.$$
+</div>
+
+<p>Nhưng "$e$ mũ một số ảo" nghĩa là gì? Một cách định nghĩa tự nhiên là dùng giới hạn quen thuộc $e^{x}=\lim_{n\to\infty}(1+x/n)^n$ và thay $x$ bằng $i\theta$. Hãy xem phép nhân $(1+i\theta/n)$ làm gì:</p>
+<ul class="ex">
+<li>Số $1+i\theta/n$ có góc $\arctan(\theta/n)\approx\theta/n$ và mô-đun $\sqrt{1+\theta^2/n^2}$, rất gần 1.</li>
+<li>Nhân $n$ lần là quay $n$ bước nhỏ, tổng cộng $n\arctan(\theta/n)\to\theta$.</li>
+<li>Mô-đun tích là $(1+\theta^2/n^2)^{n/2}\le e^{\theta^2/(2n)}\to1$.</li>
+</ul>
+<p>Vậy giới hạn là điểm trên đường tròn đơn vị ở góc $\theta$, đúng bằng $\cos\theta+i\sin\theta$. Với $\theta=\pi$: $n=10$ cho $-1{,}593+0{,}156i$, $n=100$ cho $-1{,}051+0{,}001i$, $n=1000$ cho $-1{,}005$. Chúng tiến dần về $-1$.</p>
+
+<div class="widget" id="w-euler">
+  <div class="widget-head"><span class="widget-title">$(1+i\theta/n)^n$ tiến về $e^{i\theta}$</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi bước nhân với $1+i\theta/n$ dựng một tam giác vuông nhỏ: quay một chút, dài ra một chút. Tăng $n$ để đường gấp khúc ôm sát cung tròn và điểm cuối tiến về $e^{i\theta}$ (chấm rỗng). Đặt $\theta=\pi$ để thấy $e^{i\pi}=-1$.</p>
+  <canvas id="euler-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w2-n" min="1" max="200" step="1" value="6"><output id="w2-n-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$\theta$ <input type="range" id="w2-t" min="0" max="6.2832" step="0.0001" value="3.14159"><output id="w2-t-out"></output></label>
+    <button class="btn" id="w2-pi">$\theta=\pi$</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Cách khác: chuỗi Taylor</summary>
+<p>Thay $x=i\theta$ vào chuỗi $e^x=\sum x^k/k!$ (chuỗi này hội tụ tuyệt đối với mọi số phức), rồi tách số hạng chẵn và lẻ, nhớ $i^2=-1$, $i^3=-i$, $i^4=1$:</p>
+$$e^{i\theta}=\Big(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\Big)+i\Big(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\Big)=\cos\theta+i\sin\theta.$$
+<p>Từ đây $e^{z}e^{w}=e^{z+w}$ đúng với mọi số phức (nhân hai chuỗi hội tụ tuyệt đối, dùng nhị thức Newton), nên mọi số phức khác 0 viết được gọn là $z=re^{i\varphi}$, và quy tắc nhân ở mục 3 trở thành $r_1e^{i\varphi_1}\cdot r_2e^{i\varphi_2}=r_1r_2e^{i(\varphi_1+\varphi_2)}$.</p></details>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Một cách nhìn vật lý.</b> Xét $z(t)=e^{it}$. Đạo hàm của nó là $z'(t)=ie^{it}=i\,z(t)$: vận tốc luôn bằng vị trí quay đi một góc vuông. Một điểm luôn chuyển động vuông góc với bán kính, với tốc độ bằng bán kính 1, thì phải chạy đều trên đường tròn đơn vị, một radian mỗi đơn vị thời gian. Đó là chuyển động tròn đều, và hai toạ độ của nó là $\cos t$, $\sin t$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>De Moivre và căn bậc $n$ của đơn vị</h2>
+
+<p>Lũy thừa một số phức là lặp lại phép quay. Từ $(e^{i\varphi})^n=e^{in\varphi}$ ta được công thức De Moivre:</p>
+<div class="eq"><span class="tag">công thức De Moivre</span>
+$$(\cos\varphi+i\sin\varphi)^n=\cos n\varphi+i\sin n\varphi.$$
+</div>
+<p>Khai triển vế trái rồi so phần thực là ra ngay các công thức góc bội. Chẳng hạn với $n=3$: $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$.</p>
+
+<p>Ngược lại, giải $z^n=w$ (với $w=\rho e^{i\alpha}\ne0$) là tìm những điểm mà quay $n$ lần thì tới $w$. Mô-đun phải là $\rho^{1/n}$; góc $\varphi$ phải thoả $n\varphi=\alpha+2\pi k$. Có <b>đúng $n$ nghiệm</b> khác nhau:</p>
+<div class="eq"><span class="tag">căn bậc n</span>
+$$z_k=\rho^{1/n}\,e^{i(\alpha+2\pi k)/n},\qquad k=0,1,\dots,n-1.$$
+</div>
+<p>Chúng là $n$ đỉnh của một đa giác đều tâm $0$. Với $w=1$ ta được các <b>căn bậc $n$ của đơn vị</b> $1,\zeta,\zeta^2,\dots,\zeta^{n-1}$ với $\zeta=e^{2\pi i/n}$; tổng của chúng bằng 0 (với $n\ge2$), vì $\zeta\ne1$ và $(1-\zeta)(1+\zeta+\dots+\zeta^{n-1})=1-\zeta^n=0$.</p>
+
+<div class="widget" id="w-roots">
+  <div class="widget-head"><span class="widget-title">Căn bậc $n$ của $w$</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo $w$ (cam) và đổi $n$. Các căn bậc $n$ (xanh) luôn là đỉnh một đa giác đều. Khi $w$ đi một vòng quanh gốc, mỗi căn chỉ đi $1/n$ vòng và cả đa giác xoay sang đúng một đỉnh: không có cách nào chọn "căn chính" liên tục trên toàn mặt phẳng.</p>
+  <canvas id="roots-cv" class="drag" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w3-n" min="2" max="12" step="1" value="5"><output id="w3-n-out"></output></label>
+    <button class="btn" id="w3-one">Đặt $w=1$</button>
+    <button class="btn" id="w3-spin">Cho $w$ quay một vòng</button>
+  </div>
+</div>
+
+<div class="callout ok"><div class="icon">🔁</div><div>
+<b>Quay lại với Bombelli.</b> Căn bậc ba của $2+11i$ có ba giá trị, ứng với ba góc cách nhau $120^\circ$. Số $2+i$ có mô-đun $\sqrt5$ và góc $\arctan\frac12\approx26{,}57^\circ$, nên ba nghiệm của $x^3=15x+4$ là $x=2\sqrt5\cos\big(26{,}57^\circ+120^\circ k\big)$, tức $4$, $-2-\sqrt3\approx-3{,}732$ và $-2+\sqrt3\approx-0{,}268$. Lời giải lượng giác của phương trình bậc ba chỉ là công thức Cardano được đọc bằng hình học.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Định lý cơ bản của đại số</h2>
+
+<p>Ta thêm $i$ vào để $x^2+1=0$ có nghiệm. Liệu rồi có phải thêm số mới cho $z^2=i$, cho $z^5=z-1$, và cứ thế mãi? Không. Mục trước đã cho thấy $z^2=i$ có nghiệm $\pm\frac{1+i}{\sqrt2}$ ngay trong số phức. Tổng quát hơn nhiều:</p>
+<div class="eq"><span class="tag">định lý cơ bản của đại số</span>
+$$\text{Mọi đa thức } p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0,\ n\ge1,\ a_k\in\mathbb C\ \text{ đều có nghiệm trong }\mathbb C.$$
+</div>
+<p>Chia dần cho $z-z_1$, $z-z_2$, … ta được $p(z)=(z-z_1)(z-z_2)\cdots(z-z_n)$: đa thức bậc $n$ có đúng $n$ nghiệm, kể cả bội. Một lần mở rộng từ $\mathbb R$ sang $\mathbb C$ là đủ cho mọi phương trình đa thức. Gauss đưa ra chứng minh đầu tiên được chấp nhận rộng rãi năm 1799 (về sau người ta thấy nó vẫn còn một lỗ hổng tô pô nhỏ); ngày nay có hàng chục cách chứng minh. Dưới đây là cách trực quan nhất, dùng <b>số vòng quấn</b> (winding number).</p>
+
+<p>Cho $z$ chạy một vòng trên đường tròn $|z|=r$ và theo dõi điểm $p(z)$. Nó vẽ ra một đường cong khép kín. Nếu đường cong không đi qua $0$, ta đếm được nó quấn quanh $0$ bao nhiêu vòng; gọi số đó là $W(r)$.</p>
+<ul class="ex">
+<li><b>$r$ rất nhỏ:</b> $p(z)\approx p(0)=a_0$. Nếu $a_0\ne0$, đường cong là một vòng tí hon quanh $a_0$, không bao quanh $0$, nên $W=0$.</li>
+<li><b>$r$ rất lớn:</b> $p(z)=z^n\big(1+\tfrac{a_{n-1}}{z}+\dots\big)$, ngoặc gần bằng 1, nên $p(z)$ đi gần như $z^n$, mà $z^n$ quấn quanh $0$ đúng $n$ vòng. Vậy $W=n$.</li>
+<li><b>Ở giữa:</b> khi $r$ thay đổi liên tục, đường cong biến dạng liên tục. Số vòng quấn là số nguyên nên chỉ có thể nhảy khi đường cong <em>đi qua</em> $0$, tức là khi có $z$ trên đường tròn với $p(z)=0$.</li>
+</ul>
+<p>Từ $0$ lên $n\ge1$ thì phải nhảy ít nhất một lần, nên $p$ phải có nghiệm. Thực ra còn hơn: $W(r)$ đúng bằng số nghiệm (kể cả bội) nằm trong hình tròn $|z|&lt;r$. Đây là <b>nguyên lý acgumen</b> trong giải tích phức.</p>
+
+<div class="widget" id="w-fta">
+  <div class="widget-head"><span class="widget-title">Ảnh của đường tròn $|z|=r$ qua $p$</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Trái: mặt phẳng $z$, đường tròn bán kính $r$ và ba nghiệm của $p(z)=(z-z_1)(z-z_2)(z-z_3)$ (kéo được). Phải: đường cong $p(z)$ khi $z$ đi một vòng; mũi tên chỉ chiều. Tăng $r$ dần: mỗi khi đường tròn quét qua một nghiệm, đường cong bên phải quét qua gốc và số vòng quấn tăng 1. Bên phải được co theo bán kính (giữ nguyên góc) để luôn vừa khung.</p>
+  <canvas id="fta-cv" class="drag" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$r$ <input type="range" id="w4-r" min="0.05" max="2.5" step="0.01" value="0.6"><output id="w4-r-out"></output></label>
+    <button class="btn" id="w4-hide">Ẩn nghiệm</button>
+    <button class="btn" id="w4-play">Quét $r$</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Vì sao số vòng quấn của $z^n$ là $n$, và vì sao "gần như $z^n$" là đủ?</summary>
+<p>Với $z=re^{it}$, $t\in[0,2\pi]$, ta có $z^n=r^ne^{int}$: góc tăng $2\pi n$, đúng $n$ vòng. Bây giờ chọn $r$ đủ lớn để $|a_{n-1}z^{n-1}+\dots+a_0|&lt;|z|^n$ trên $|z|=r$ (được, vì vế trái chỉ tăng như $r^{n-1}$). Khi đó đoạn thẳng nối $z^n$ và $p(z)$ không bao giờ chứa $0$ (độ dài đoạn nhỏ hơn khoảng cách từ $z^n$ tới $0$). Biến dạng $z^n$ thành $p(z)$ dọc các đoạn thẳng đó không đi qua $0$, nên số vòng quấn không đổi: $W=n$. Lập luận "biến dạng mà không chạm $0$ thì số vòng quấn giữ nguyên" chính là phần tô pô mà chứng minh 1799 của Gauss còn thiếu.</p></details>
+
+<div class="callout tip"><div class="icon">🎯</div><div>
+<b>Hệ quả cho đa thức hệ số thực.</b> Nếu hệ số đều thực thì $\overline{p(z)}=p(\bar z)$, nên nghiệm không thực đi thành cặp liên hợp $z,\bar z$. Ghép mỗi cặp lại được $(z-z_k)(z-\bar z_k)=z^2-2\operatorname{Re}z_k\,z+|z_k|^2$, một tam thức bậc hai hệ số thực. Vậy mọi đa thức thực phân tích được thành các thừa số bậc nhất và bậc hai thực, và đa thức thực bậc lẻ luôn có ít nhất một nghiệm thực.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Nhìn một hàm phức: tô màu miền</h2>
+
+<p>Đồ thị của hàm thực $y=f(x)$ cần hai chiều. Hàm phức $w=f(z)$ đưa một điểm của mặt phẳng tới một điểm của mặt phẳng, nên "đồ thị" của nó cần bốn chiều. Một mẹo rất hiệu quả là <b>tô màu miền</b> (domain coloring): tại mỗi điểm $z$, tô một màu biểu diễn giá trị $f(z)$.</p>
+<ul class="ex">
+<li><b>Sắc màu</b> cho biết góc $\arg f(z)$: đỏ là số thực dương, vàng–lục quanh góc $90^\circ$–$120^\circ$, xanh lơ là số thực âm, rồi lam, tím, trở về đỏ.</li>
+<li><b>Các vòng sáng tối</b> cho biết $|f(z)|$: mỗi lần mô-đun tăng gấp đôi lại có một vạch, như đường đồng mức trên bản đồ. Thêm vào đó, các <b>tia mảnh</b> đánh dấu những nơi $\arg f(z)$ là bội của $30^\circ$.</li>
+</ul>
+<p>Cách đọc quan trọng nhất: đi một vòng ngược chiều kim đồng hồ quanh một điểm. Quanh một <b>không điểm cấp $k$</b>, các màu lặp lại $k$ lần theo thứ tự đỏ, vàng, lục, lam, tím. Quanh một <b>cực điểm</b> (chỗ $f\to\infty$), màu đi theo thứ tự ngược lại. Đó chính là số vòng quấn ở mục 6, giờ hiện ra thành màu.</p>
+
+<div class="widget" id="w-dc">
+  <div class="widget-head"><span class="widget-title">Tô màu miền</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Chọn một hàm. Di chuột (hoặc chạm) lên hình để đọc $z$ và $f(z)$. Với $z^2$: mỗi màu xuất hiện hai lần quanh gốc. Với $1/z$: màu quay ngược. Với $\frac{z^2-1}{z^2+1}$: tìm hai không điểm $\pm1$ và hai cực điểm $\pm i$. Vòng tròn nhỏ ở góc là bảng màu theo góc.</p>
+  <canvas id="dc-cv" class="drag" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" data-f="id">$z$</button>
+    <button class="btn on" data-f="sq">$z^2$</button>
+    <button class="btn" data-f="inv">$1/z$</button>
+    <button class="btn" data-f="mob">$\frac{z^2-1}{z^2+1}$</button>
+    <button class="btn" data-f="cub">$z^3-1$</button>
+    <button class="btn" data-f="exp">$e^z$</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Hàm phức khả vi rất "cứng".</b> Ở những nơi $f'(z_0)\ne0$, gần $z_0$ hàm $f$ hành xử như phép nhân với số phức $f'(z_0)$: quay và co giãn. Do đó nó <b>bảo toàn góc</b> (ánh xạ bảo giác, conformal): các vòng đồng mức của $|f|$ và các tia đồng mức của $\arg f$ cắt nhau vuông góc ở những vùng đó (trừ tại không điểm và cực điểm), giống như lưới bị quay ở mục 3. Một điều kiện nhỏ như "khả vi theo biến phức" kéo theo cả một chuỗi tính chất mạnh: khả vi vô hạn lần, khai triển được thành chuỗi luỹ thừa, và giá trị bên trong một đường cong được quyết định hoàn toàn bởi giá trị trên đường cong.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Mạch điện xoay chiều: đạo hàm thành phép nhân</h2>
+
+<p>Kỹ sư điện dùng số phức hằng ngày, thường với chữ $j$ thay cho $i$ (vì $i$ đã dành cho dòng điện). Ý tưởng, do Charles Steinmetz phổ biến năm 1893, là coi một tín hiệu hình sin như <b>hình chiếu của một vectơ quay</b>:</p>
+<div class="eq"><span class="tag">phasor</span>
+$$v(t)=V\cos(\omega t+\varphi)=\operatorname{Re}\big(\underbrace{Ve^{i\varphi}}_{\hat V}\,e^{i\omega t}\big).$$
+</div>
+<p>Số phức $\hat V$ gọi là <b>phasor</b>: nó gói cả biên độ lẫn pha. Phép màu là đạo hàm: $\frac{d}{dt}e^{i\omega t}=i\omega\,e^{i\omega t}$, nên lấy đạo hàm chỉ là <b>nhân với $i\omega$</b> (quay $90^\circ$ và phóng $\omega$ lần). Các phương trình vi phân của mạch biến thành phép tính đại số, và mỗi linh kiện có một <b>trở kháng</b> phức:</p>
+<div class="eq"><span class="tag">trở kháng</span>
+$$Z_R=R,\qquad Z_L=i\omega L,\qquad Z_C=\frac{1}{i\omega C},\qquad \hat V=Z\,\hat I.$$
+</div>
+<p>Mắc nối tiếp thì trở kháng cộng lại, giống điện trở. Ví dụ $R=100\,\Omega$, $L=0{,}5$ H, $C=10\,\mu$F ở $f=50$ Hz: $\omega L\approx157{,}1\,\Omega$, $1/(\omega C)\approx318{,}3\,\Omega$, nên $Z\approx100-161{,}2i\ \Omega$, $|Z|\approx189{,}7\,\Omega$, và dòng điện <b>sớm pha</b> hơn điện áp $58{,}2^\circ$. Ở tần số cộng hưởng $f_0=\frac{1}{2\pi\sqrt{LC}}\approx71{,}2$ Hz, hai phần ảo triệt tiêu, trở kháng chỉ còn $R$ và dòng điện lớn nhất.</p>
+
+<div class="widget" id="w-ac">
+  <div class="widget-head"><span class="widget-title">Mạch RLC nối tiếp</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Trái: phasor điện áp $\hat V$ (cam) và dòng điện $\hat I$ (xanh) cùng quay với tốc độ góc $\omega$ (vẽ chậm lại cho dễ nhìn). Phải: hình chiếu của chúng lên trục thực theo thời gian, chính là $v(t)$ và $i(t)$. Độ dài của $\hat I$ được vẽ so với dòng điện lớn nhất (lúc cộng hưởng). Kéo tần số: dưới $71$ Hz dòng điện sớm pha (tụ điện chiếm ưu thế), trên $71$ Hz trễ pha (cuộn cảm chiếm ưu thế), ở cộng hưởng thì cùng pha.</p>
+  <canvas id="ac-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$f$ <input type="range" id="w6-f" min="10" max="200" step="1" value="50"><output id="w6-f-out"></output></label>
+  </div>
+</div>
+
+<p>Cùng ý tưởng ấy là xương sống của <a href="../fourier-series/index.html">chuỗi Fourier</a>: thay vì làm việc với $\cos nx$ và $\sin nx$ riêng rẽ, ta dùng $e^{inx}$. Mỗi số hạng là một vectơ quay đều với tần số $n$, và một hàm tuần hoàn là tổng của những vòng quay như vậy. Đạo hàm $e^{inx}$ là nhân với $in$, nên phương trình vi phân tuyến tính hệ số hằng được giải bằng cách chia cho một đa thức của $in$.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tập Mandelbrot: lặp một phép bình phương</h2>
+
+<p>Bình phương một số phức là bình phương mô-đun và nhân đôi góc. Lấy một số phức $c$, bắt đầu từ $z_0=0$ và lặp</p>
+<div class="eq"><span class="tag">phép lặp</span>
+$$z_{k+1}=z_k^2+c.$$
+</div>
+<p>Có hai khả năng: dãy $z_k$ bị chặn, hoặc nó chạy ra vô cực. <b>Tập Mandelbrot</b> $M$ là tập các $c$ mà dãy bị chặn. Một kiểm tra đơn giản giúp vẽ được nó: nếu có lúc $|z_k|&gt;2$ thì dãy chắc chắn ra vô cực (xem chứng minh dưới đây). Vì vậy ta chỉ cần lặp một số bước và đánh dấu những $c$ chưa vượt quá 2.</p>
+
+<div class="widget" id="w-mand">
+  <div class="widget-head"><span class="widget-title">Bấm chọn $c$, xem quỹ đạo</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Màu tối là $M$ (sau tối đa 60 bước lặp); vùng ngoài được tô theo số bước để vượt quá 2. Bấm (hoặc kéo) để chọn $c$: đường gấp khúc là quỹ đạo $0, c, c^2+c,\dots$ Trong "thân tim" lớn, quỹ đạo xoắn vào một điểm; trong hình tròn bên trái nó nhảy qua lại giữa hai điểm; ra ngoài thì vọt đi.</p>
+  <canvas id="mand-cv" class="drag" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-c="-0.2,0.3">$c=-0{,}2+0{,}3i$</button>
+    <button class="btn" data-c="-1,0">$c=-1$</button>
+    <button class="btn" data-c="-0.12,0.75">$c=-0{,}12+0{,}75i$</button>
+    <button class="btn" data-c="0.3,0">$c=0{,}3$</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Vì sao $|z_k|&gt;2$ thì chắc chắn thoát?</summary>
+<p><b>Trường hợp $|c|\le2$.</b> Giả sử $|z_k|=2+\delta$ với $\delta&gt;0$. Khi đó</p>
+$$|z_{k+1}|\ge|z_k|^2-|c|\ge(2+\delta)^2-2=2+4\delta+\delta^2&gt;2+4\delta.$$
+<p>Phần vượt quá 2 tăng ít nhất 4 lần mỗi bước, nên $|z_k|\to\infty$.</p>
+<p><b>Trường hợp $|c|&gt;2$.</b> Ta có $z_1=c$. Nếu $|z_k|\ge|c|$ thì $|z_{k+1}|\ge|z_k|^2-|c|\ge|z_k|(|z_k|-1)\ge(|c|-1)|z_k|$, với $|c|-1&gt;1$. Quy nạp cho $|z_k|\ge(|c|-1)^{k-1}|c|\to\infty$. Do đó $M$ nằm trong hình tròn $|c|\le2$, và bán kính thoát 2 là đủ cho thuật toán.</p></details>
+
+<p>Biên của $M$ phức tạp vô cùng: phóng to tới đâu cũng thấy những bản sao thu nhỏ của chính nó. Thế nhưng toàn bộ hình ấy sinh ra chỉ từ phép "bình phương rồi cộng", tức là "nhân đôi góc, bình phương độ dài, rồi tịnh tiến". Năm 1982, Adrien Douady và John Hubbard chứng minh $M$ <b>liên thông</b> (là một khối liền), dù trên hình vẽ thô ta thấy nhiều mẩu tưởng như rời ra.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Có số "phức ba chiều" không?</h2>
+
+<p>Mặt phẳng có số phức, vậy không gian ba chiều có một loại "số" mà phép nhân là quay trong không gian không? Hamilton đã mất nhiều năm tìm kiếm bộ ba $(a,b,c)$ như thế và thất bại, vì điều đó là không thể. Năm 1843 ông nhảy lên bốn chiều và tìm ra <a href="../quaternion/index.html">quaternion</a> $a+bi+cj+dk$ với $i^2=j^2=k^2=ijk=-1$. Cái giá là mất tính giao hoán: $ij=k$ nhưng $ji=-k$.</p>
+<p>Định lý Frobenius (1877) cho biết đó là tất cả: các đại số chia kết hợp hữu hạn chiều trên $\mathbb R$ chỉ có $\mathbb R$ (1 chiều), $\mathbb C$ (2 chiều) và quaternion $\mathbb H$ (4 chiều). Nếu chấp nhận bỏ cả tính kết hợp thì còn octonion $\mathbb O$ 8 chiều; định lý Hurwitz (1898) cho biết các đại số chia có chuẩn trên $\mathbb R$ chỉ có đúng bốn loại này. Mỗi bước đi lên lại mất đi một tính chất:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Hệ số</th><th>Số chiều</th><th>Mất đi điều gì</th><th>Ứng dụng tiêu biểu</th></tr>
+<tr><td>$\mathbb R$</td><td>1</td><td>(không)</td><td>đo lường</td></tr>
+<tr><td>$\mathbb C$</td><td>2</td><td>thứ tự</td><td>quay phẳng, dao động, đa thức</td></tr>
+<tr><td>$\mathbb H$</td><td>4</td><td>giao hoán</td><td>quay 3D, đồ hoạ, tàu vũ trụ</td></tr>
+<tr><td>$\mathbb O$</td><td>8</td><td>kết hợp</td><td>vật lý lý thuyết</td></tr>
+</table></div>
+<p>Trong số đó, $\mathbb C$ là điểm cân bằng hiếm có: vẫn giao hoán và kết hợp, lại "đóng đại số" (mọi đa thức đều có nghiệm). Đó là lý do nó có mặt khắp nơi.</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Tính $(1+i)^8$ mà không khai triển.</summary>
+<p>$1+i=\sqrt2\,e^{i\pi/4}$, nên $(1+i)^8=(\sqrt2)^8e^{2\pi i}=16$.</p></details>
+
+<details><summary>$i^i$ là số thực hay số phức?</summary>
+<p>Với $i=e^{i\pi/2}$, ta được $i^i=e^{i\cdot i\pi/2}=e^{-\pi/2}\approx0{,}2079$, một số thực. Nói chặt chẽ, vì $i=e^{i(\pi/2+2\pi k)}$, biểu thức $i^i$ có vô số giá trị $e^{-\pi/2-2\pi k}$, tất cả đều thực; $e^{-\pi/2}$ là giá trị chính.</p></details>
+
+<details><summary>Tìm cả ba căn bậc ba của $-8$.</summary>
+<p>$-8=8e^{i\pi}$, nên các căn là $2e^{i(\pi+2\pi k)/3}$: $1+i\sqrt3$, $-2$, $1-i\sqrt3$. Chúng là ba đỉnh của một tam giác đều tâm $0$.</p></details>
+
+<details><summary>Nhân mọi điểm của mặt phẳng với $1+i$ thì hình vuông đơn vị biến thành gì?</summary>
+<p>$1+i$ có mô-đun $\sqrt2$ và góc $45^\circ$. Hình vuông bị quay $45^\circ$ và phóng to $\sqrt2$ lần thành hình vuông có các đỉnh $0$, $1+i$, $2i$, $-1+i$, diện tích 2.</p></details>
+
+<details><summary>Một đa thức bậc 5 hệ số thực có thể không có nghiệm thực nào không?</summary>
+<p>Không. Theo định lý cơ bản nó có 5 nghiệm phức (kể cả bội); nghiệm không thực đi thành cặp liên hợp, nên số nghiệm không thực là chẵn, và phải còn lại ít nhất một nghiệm thực.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Số phức ra đời từ phương trình bậc ba có nghiệm thực: công thức Cardano buộc phải đi qua $\sqrt{-1}$ (Bombelli, 1572).</li>
+<li>Số phức là điểm của mặt phẳng. Cộng là tịnh tiến; nhân là quay và co giãn: mô-đun nhân nhau, góc cộng nhau. $i^2=-1$ nghĩa là quay hai góc vuông.</li>
+<li>$e^{i\theta}=\cos\theta+i\sin\theta$: hàm mũ với số mũ ảo là chuyển động tròn đều; $(1+i\theta/n)^n$ là $n$ phép quay nhỏ.</li>
+<li>$z^n=w$ có đúng $n$ nghiệm, là đỉnh một đa giác đều; mọi đa thức bậc $n$ có đúng $n$ nghiệm phức (định lý cơ bản của đại số, chứng minh bằng số vòng quấn).</li>
+<li>Vì đạo hàm của $e^{i\omega t}$ là nhân với $i\omega$, số phức biến dao động, mạch điện và Fourier thành đại số; lặp $z^2+c$ sinh ra tập Mandelbrot.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../counterintuitive/index.html"><small>← Bài trước</small>Trực giác đánh lừa</a>
+  <a href="../conics/index.html" style="text-align:right"><small>Bài sau →</small>Ba đường conic</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>G. Cardano, <em>Ars Magna</em> (1545); bản dịch tiếng Anh <em>The Great Art, or the Rules of Algebra</em>, T. R. Witmer dịch, MIT Press, 1968. (Mục 1.)</li>
+<li>R. Bombelli, <em>L'Algebra</em>, Bologna, 1572. (Mục 1.)</li>
+<li>P. J. Nahin, <em>An Imaginary Tale: The Story of $\sqrt{-1}$</em>, Princeton University Press, 1998. (Mục 1, 2, 4.)</li>
+<li>T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997. (Mục 2, 3, 6, 7.)</li>
+<li>L. Euler, <em>Introductio in analysin infinitorum</em>, Lausanne, 1748. (Mục 4.)</li>
+<li>B. Fine, G. Rosenberger, <em>The Fundamental Theorem of Algebra</em>, Springer, 1997. (Mục 6.)</li>
+<li>E. Wegert, <em>Visual Complex Functions: An Introduction with Phase Portraits</em>, Birkhäuser, 2012. (Mục 7.)</li>
+<li>C. P. Steinmetz, “Complex quantities and their use in electrical engineering”, <em>Proceedings of the International Electrical Congress</em>, Chicago, 1893. (Mục 8.)</li>
+<li>A. Douady, J. H. Hubbard, “Itération des polynômes quadratiques complexes”, <em>Comptes Rendus de l'Académie des Sciences Paris</em> 294 (1982), 123–126. (Mục 9.)</li>
+<li>H.-D. Ebbinghaus và cộng sự, <em>Numbers</em>, Graduate Texts in Mathematics 123, Springer, 1991. (Mục 10.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng chạy trực tiếp trên máy bạn, không dùng thư viện ngoài. Hình tô màu miền và tập Mandelbrot được tính ở độ phân giải thấp để chạy nhanh trên điện thoại.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

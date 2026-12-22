@@ -1,0 +1,6 @@
+/* ==========================================================
+   Số phức — style riêng của bài
+   ========================================================== */
+.widget canvas.drag { touch-action: none; cursor: grab; user-select: none; }
+.widget canvas.drag:active { cursor: grabbing; }
+#dc-cv, #mand-cv { cursor: crosshair; }

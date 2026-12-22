@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="conics" data-page="conics">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ba đường conic: elip, parabol, hyperbol">
+<meta property="og:description" content="Cắt một mặt nón bằng mặt phẳng, ta được elip, parabol hoặc hyperbol. Bài này đi từ lát cắt của Apollonius tới tiêu điểm, tâm sai, quả cầu Dandelin, gương phản xạ, quỹ đạo Kepler và định vị bằng hyperbol, với bảy mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/conics/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/conics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ba đường conic: elip, parabol, hyperbol">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ba đường conic: elip, parabol, hyperbol</title>
+<meta name="description" content="Ba đường conic giải thích bằng mô phỏng: lát cắt mặt nón, định nghĩa bằng tiêu điểm, tâm sai và đường chuẩn, quả cầu Dandelin, tính chất phản xạ, phương trình bậc hai tổng quát và biệt thức, quỹ đạo Kepler, định vị LORAN và GPS.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="conics.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="conics.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../cycloid/index.html">Bài liên quan: Đường cycloid →</a>
+  <h4>Ba đường conic</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Hình học · Đường cong</p>
+  <h1>Ba đường conic: elip, parabol, hyperbol</h1>
+  <p class="lead">Lấy một cây kem ốc quế, cắt ngang bằng một nhát dao: mặt cắt là hình tròn. Nghiêng dao một chút, nó thành elip. Nghiêng thêm cho đến khi dao song song với thành ốc quế, ta được parabol. Nghiêng nữa thì ra hyperbol. Ba đường cong này được người Hy Lạp nghiên cứu từ hơn hai nghìn năm trước như một trò chơi hình học thuần tuý. Mười tám thế kỷ sau, Kepler phát hiện các hành tinh chạy theo đúng chúng. Bài này kể vì sao ba lát cắt ấy lại là một họ, và vì sao chúng có mặt khắp nơi: trong chảo ăng-ten, máy tán sỏi thận, và hệ thống định vị.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="conics" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Cùng một tiêu điểm $F$, tâm sai $e$ tăng từ 0 tới 1,6 rồi lùi lại: đường tròn dẹt dần thành elip, thành parabol khi $e=1$, rồi mở ra thành nhánh hyperbol. Đường đứt là đường chuẩn; ba đường mờ ứng với $e = 0{,}5$, $1$ và $1{,}5$.</p>
+
+<div class="summary">
+  <h3>Tóm tắt cả bài</h3>
+  <div class="flow">
+    <span class="box">Cắt mặt nón</span><span class="arr">→</span>
+    <span class="box">Tổng, hiệu khoảng cách tới hai tiêu điểm</span><span class="arr">→</span>
+    <span class="box">Một họ: tâm sai $e$</span><span class="arr">→</span>
+    <span class="box">Quả cầu Dandelin nối hai cách nhìn</span><span class="arr">→</span>
+    <span class="box">Phản xạ, phương trình bậc hai</span><span class="arr">→</span>
+    <span class="box">Kepler, LORAN, GPS</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🧭</div><div>
+<b>Cần biết gì trước?</b> Hình học giải tích phổ thông: toạ độ, khoảng cách giữa hai điểm, phương trình đường thẳng và đường tròn. Mục 6 dùng một chút ma trận $2\times2$, mục 8 dùng phương pháp Newton để giải phương trình. Mỗi mục chính có một mô phỏng; hãy kéo thử trước khi đọc chứng minh.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Cắt một mặt nón</h2>
+
+<p>Lấy một <b>mặt nón tròn xoay đôi</b>: hai cái phễu úp đỉnh vào nhau, kéo dài vô hạn. Gọi $\alpha$ là nửa góc ở đỉnh, tức góc giữa trục và một đường sinh. Cắt mặt nón bằng một mặt phẳng <em>không đi qua đỉnh</em>, và gọi $\varphi$ là góc nghiêng của mặt phẳng so với phương nằm ngang (vuông góc với trục). Chỉ có ba khả năng:</p>
+<ul class="ex">
+<li>$\varphi&lt;90^\circ-\alpha$: mặt phẳng nghiêng ít hơn đường sinh, cắt hết một vòng quanh một nhánh nón. Lát cắt là một đường cong kín: <b>elip</b> (với $\varphi=0$ là hình tròn).</li>
+<li>$\varphi=90^\circ-\alpha$: mặt phẳng song song với đúng một đường sinh. Lát cắt chạy ra xa vô tận nhưng chỉ trên một nhánh: <b>parabol</b>.</li>
+<li>$\varphi&gt;90^\circ-\alpha$: mặt phẳng cắt cả hai nhánh nón, được hai đường cong rời nhau: <b>hyperbol</b>.</li>
+</ul>
+
+<div class="widget" id="w-cone">
+  <div class="widget-head"><span class="widget-title">Nghiêng mặt phẳng cắt</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Bên trái là mặt nón đôi (nửa góc đỉnh 30°) và mặt phẳng cắt, xoay chậm để bạn thấy không gian. Bên phải là hình dạng thật của lát cắt, nhìn thẳng góc vào mặt phẳng; nét liền là phần nằm trong đoạn nón được vẽ, nét đứt là phần kéo dài. Kéo góc nghiêng $\varphi$ hoặc bấm các nút. Bật "Quả cầu Dandelin" để thấy hai quả cầu tiếp xúc, và chạm vào mặt phẳng đúng tại hai tiêu điểm (mục 4).</p>
+  <canvas id="cone-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$\varphi$ <input type="range" id="w1-phi" min="0" max="85" step="0.5" value="40"><output id="w1-phi-out"></output></label>
+    <button class="btn" data-phi="0">Tròn</button>
+    <button class="btn" data-phi="40">Elip</button>
+    <button class="btn" data-phi="60">Parabol</button>
+    <button class="btn" data-phi="75">Hyperbol</button>
+    <button class="btn" id="w1-dand">Quả cầu Dandelin</button>
+    <button class="btn on" id="w1-rot">Xoay</button>
+  </div>
+</div>
+
+<p>Người ta thường kể Menaechmus (thế kỷ 4 TCN) là người đầu tiên nghiên cứu các lát cắt này, khi tìm cách nhân đôi khối lập phương. Nhưng người làm nên lý thuyết là <b>Apollonius ở Perga</b> (khoảng 200 TCN), với bộ <em>Conics</em> tám quyển. Chính ông đặt ba cái tên, và các tên ấy kể lại một phép so sánh diện tích: <em>parabolē</em> là "đặt cạnh, vừa khít", <em>elleipsis</em> là "thiếu hụt", <em>hyperbolē</em> là "vượt quá". Bằng ngôn ngữ hôm nay, đó là so sánh tâm sai $e$ với 1, đúng như ta sẽ thấy ở mục 3: elip có $e&lt;1$, parabol $e=1$, hyperbol $e&gt;1$. Mô phỏng ở trên đo đúng con số đó:</p>
+<div class="eq"><span class="tag">tâm sai của lát cắt (chứng minh ở mục 4)</span>
+$$e=\frac{\sin\varphi}{\cos\alpha}.$$
+</div>
+<p>Với $\alpha=30^\circ$: $\varphi=0$ cho $e=0$ (hình tròn), $\varphi=45^\circ$ cho $e\approx0{,}82$, $\varphi=60^\circ$ cho đúng $e=1$, $\varphi=75^\circ$ cho $e\approx1{,}12$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Còn các lát cắt qua đỉnh thì sao?</b> Nếu mặt phẳng đi qua đỉnh, ta được một điểm, một đường thẳng (mặt phẳng tiếp xúc với nón dọc một đường sinh) hoặc hai đường thẳng cắt nhau. Đó là các <b>conic suy biến</b>. Chúng sẽ xuất hiện lại ở mục 6, khi một phương trình bậc hai không cho ra đường cong "thật".
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Hai cái đinh và một sợi dây</h2>
+
+<p>Định nghĩa bằng lát cắt đẹp, nhưng khó tính toán. Thợ mộc và người làm vườn có cách vẽ elip đơn giản hơn nhiều: đóng hai cái đinh, buộc một vòng dây lỏng vào, căng dây bằng đầu bút rồi đi một vòng. Vì độ dài dây không đổi, đầu bút luôn thoả:</p>
+<div class="eq"><span class="tag">elip: tổng khoảng cách tới hai tiêu điểm không đổi</span>
+$$|P\Fa|+|P\Fb|=2a.$$
+</div>
+<p>Hai cái đinh $\Fa,\Fb$ là hai <b>tiêu điểm</b> (foci), cách nhau $2c$ với $c&lt;a$. Đặt hai tiêu điểm tại $(\pm c,0)$, biến đổi đại số (xem phần chứng minh) cho ra phương trình quen thuộc</p>
+<div class="eq"><span class="tag">phương trình chính tắc của elip</span>
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad b^2=a^2-c^2.$$
+</div>
+<p>Thay "tổng" bằng "hiệu" ta được hyperbol: tập các điểm mà <em>hiệu</em> khoảng cách tới hai tiêu điểm có trị tuyệt đối không đổi,</p>
+<div class="eq"><span class="tag">hyperbol</span>
+$$\bigl|\,|P\Fa|-|P\Fb|\,\bigr|=2a\quad(a&lt;c),$$
+$$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad b^2=c^2-a^2.$$
+</div>
+<p>Dấu trị tuyệt đối giải thích vì sao hyperbol có hai nhánh: nhánh phải là nơi $P$ gần $\Fb$ hơn, nhánh trái là nơi $P$ gần $\Fa$ hơn. Khi $P$ ra xa, hyperbol bám sát hai <b>đường tiệm cận</b> $y=\pm\frac{b}{a}x$.</p>
+
+<div class="widget" id="w-string">
+  <div class="widget-head"><span class="widget-title">Vẽ bằng đinh và dây</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Chế độ elip: đầu bút căng sợi dây quanh hai đinh và vạch ra đường cong; con số ở góc phải cho thấy tổng hai đoạn dây luôn bằng $2a$. Chế độ hyperbol: điểm chạy dọc hai nhánh, và hiệu hai khoảng cách luôn bằng $\pm2a$. Kéo thanh trượt để đổi khoảng cách giữa hai đinh (tức tâm sai $e=c/a$).</p>
+  <canvas id="string-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-sm="ell">Elip</button>
+    <button class="btn" data-sm="hyp">Hyperbol</button>
+    <label class="lab" style="--c:var(--c2)">$e$ <input type="range" id="w2-e" min="0" max="0.95" step="0.01" value="0.6"><output id="w2-e-out"></output></label>
+  </div>
+</div>
+
+<details class="proof"><summary>Từ "tổng khoảng cách bằng $2a$" tới phương trình chính tắc</summary>
+<p>Với $\Fa=(-c,0)$, $\Fb=(c,0)$, điều kiện là $\sqrt{(x+c)^2+y^2}=2a-\sqrt{(x-c)^2+y^2}$. Bình phương hai vế:</p>
+$$(x+c)^2+y^2=4a^2-4a\sqrt{(x-c)^2+y^2}+(x-c)^2+y^2\ \Longleftrightarrow\ a\sqrt{(x-c)^2+y^2}=a^2-cx.$$
+<p>Bình phương lần nữa: $a^2(x^2-2cx+c^2+y^2)=a^4-2a^2cx+c^2x^2$, tức $(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2)$. Chia cho $a^2(a^2-c^2)$ và đặt $b^2=a^2-c^2&gt;0$ được $x^2/a^2+y^2/b^2=1$.</p>
+<p>Chiều ngược lại cần cẩn thận vì bình phương có thể sinh nghiệm thừa. Nếu $x^2/a^2+y^2/b^2=1$ thì $|x|\le a$, và tính trực tiếp $|P\Fb|^2=(x-c)^2+b^2(1-x^2/a^2)=(a-cx/a)^2$. Vì $|cx/a|\le c&lt;a$ nên $|P\Fb|=a-\frac{c}{a}x$, tương tự $|P\Fa|=a+\frac{c}{a}x$, cộng lại bằng $2a$. Với hyperbol làm y hệt, chỉ đổi dấu: $b^2=c^2-a^2$ và $|P\Fa|-|P\Fb|=\pm2a$ tuỳ nhánh.</p>
+<p>Hai công thức $|P\Fb|=a-ex$, $|P\Fa|=a+ex$ (với $e=c/a$) gọi là <b>bán kính qua tiêu</b>. Chúng là cầu nối sang mục sau.</p></details>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Tiêu điểm, đường chuẩn và tâm sai</h2>
+
+<p>Parabol chỉ có một tiêu điểm, nên định nghĩa "tổng/hiệu khoảng cách" không áp dụng được. Nó có định nghĩa riêng: tập các điểm cách đều một điểm $F$ (tiêu điểm) và một đường thẳng $d$ (<b>đường chuẩn</b>, directrix). Điều bất ngờ là chỉ cần thay chữ "cách đều" bằng "tỉ lệ", ta được cả ba đường trong một định nghĩa duy nhất:</p>
+<div class="eq"><span class="tag">định nghĩa thống nhất</span>
+$$\frac{|PF|}{\operatorname{dist}(P,d)}=e.$$
+</div>
+<p>Hằng số $e\ge0$ là <b>tâm sai</b> (eccentricity), nghĩa đen là "độ lệch khỏi tâm". $e&lt;1$ cho elip, $e=1$ cho parabol, $e&gt;1$ cho hyperbol. Hình tròn là trường hợp giới hạn $e\to0$, khi đường chuẩn lùi ra xa vô cùng.</p>
+
+<p>Đặt tiêu điểm ở gốc toạ độ, đường chuẩn là đường thẳng đứng $x=p/e$ ở bên phải. Nếu $P$ có toạ độ cực $(r,\theta)$ thì $|PF|=r$ và khoảng cách tới đường chuẩn là $p/e-r\cos\theta$. Điều kiện $r=e\,(p/e-r\cos\theta)$ rút gọn thành</p>
+<div class="eq"><span class="tag">phương trình cực, tiêu điểm tại gốc</span>
+$$r(\theta)=\frac{p}{1+e\cos\theta}.$$
+</div>
+<p>Số $p$ là <b>nửa tham số</b> (semi-latus rectum): bán kính tại $\theta=90^\circ$, nửa độ dài dây cung đi qua tiêu điểm và vuông góc với trục. Với elip và hyperbol, $p=b^2/a$. Một công thức, một tham số $e$ quyết định hình dạng: đó là lý do Newton có thể nói "quỹ đạo dưới lực hấp dẫn là một conic" mà không cần chia trường hợp.</p>
+
+<div class="widget" id="w-ecc">
+  <div class="widget-head"><span class="widget-title">Kéo tâm sai từ 0 lên 2,5</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Tiêu điểm $F$ cố định ở gốc, nửa tham số $p=1$ cố định, đường chuẩn là đường thẳng đứng $x=1/e$. Điểm $P$ chạy trên đường cong, với đoạn $PF$ (cam) và đoạn tới đường chuẩn (tím); tỉ số của chúng luôn bằng $e$. Các đường mờ phía sau là $e=0;\ 0{,}5;\ 1;\ 2$ để so sánh. Khi $e&gt;1$, nhánh thứ hai của hyperbol xuất hiện bên kia đường chuẩn.</p>
+  <canvas id="ecc-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$e$ <input type="range" id="w3-e" min="0" max="2.5" step="0.01" value="0.6"><output id="w3-e-out"></output></label>
+    <button class="btn" data-e="0">e = 0</button>
+    <button class="btn" data-e="0.6">e = 0,6</button>
+    <button class="btn" data-e="1">e = 1</button>
+    <button class="btn" data-e="1.6">e = 1,6</button>
+  </div>
+</div>
+
+<p>Với elip, liên hệ giữa các đại lượng là $e=c/a$ và đường chuẩn nằm ở $x=\pm a/e$ (tính từ tâm). Có thể kiểm tra ngay bằng bán kính qua tiêu ở mục 2: $|P\Fb|=a-ex=e\,(a/e-x)$, đúng bằng $e$ nhân khoảng cách từ $P$ tới đường thẳng $x=a/e$. Mỗi tiêu điểm có một đường chuẩn đi kèm, nằm cùng phía.</p>
+
+<div class="tscroll"><table class="t">
+<tr><th></th><th>Elip</th><th>Parabol</th><th>Hyperbol</th></tr>
+<tr><td>Tâm sai</td><td>$0\le e&lt;1$</td><td>$e=1$</td><td>$e&gt;1$</td></tr>
+<tr><td>Phương trình chính tắc</td><td>$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$</td><td>$y^2=4fx$</td><td>$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$</td></tr>
+<tr><td>Tiêu điểm</td><td>$(\pm c,0)$, $c^2=a^2-b^2$</td><td>$(f,0)$</td><td>$(\pm c,0)$, $c^2=a^2+b^2$</td></tr>
+<tr><td>Đường chuẩn</td><td>$x=\pm a/e$</td><td>$x=-f$</td><td>$x=\pm a/e$</td></tr>
+<tr><td>Nửa tham số $p$</td><td>$b^2/a$</td><td>$2f$</td><td>$b^2/a$</td></tr>
+<tr><td>Định nghĩa hai tiêu điểm</td><td>$|P\Fa|+|P\Fb|=2a$</td><td>(không có)</td><td>$\bigl||P\Fa|-|P\Fb|\bigr|=2a$</td></tr>
+</table></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Quả cầu Dandelin: vì sao lát cắt có tiêu điểm?</h2>
+
+<p>Đến đây ta có hai định nghĩa hoàn toàn khác nhau: lát cắt mặt nón (mục 1) và tính chất tiêu điểm (mục 2, 3). Không có lý do hiển nhiên nào để chúng là cùng một thứ. Apollonius đã chứng minh được điều này bằng những lập luận tỉ lệ dài và khó. Năm 1822, nhà toán học Bỉ Germinal Pierre Dandelin tìm ra một chứng minh ngắn đến mức có thể kể bằng lời.</p>
+
+<p><b>Ý tưởng.</b> Thả vào trong mặt nón một quả cầu, cho nó to dần cho tới khi vừa chạm vào mặt nón (dọc theo một đường tròn nằm ngang) và vừa chạm vào mặt phẳng cắt (tại một điểm). Với elip, có đúng hai quả cầu như vậy: một quả nhỏ nằm giữa đỉnh nón và mặt phẳng, một quả to nằm phía bên kia mặt phẳng. Bật nút "Quả cầu Dandelin" trong mô phỏng mục 1 để xem chúng.</p>
+
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Định lý (Dandelin, 1822).</b> Hai điểm mà các quả cầu chạm vào mặt phẳng cắt chính là hai tiêu điểm của elip. Hơn nữa, giao tuyến của mặt phẳng cắt với mặt phẳng chứa đường tròn tiếp xúc của mỗi quả cầu chính là đường chuẩn tương ứng.
+</div></div>
+
+<details class="proof" open><summary>Chứng minh: tổng khoảng cách không đổi</summary>
+<p>Gọi $\Fa,\Fb$ là hai điểm tiếp xúc với mặt phẳng, $C_1,C_2$ là hai đường tròn tiếp xúc với mặt nón. Lấy một điểm $P$ bất kỳ trên lát cắt. Đường sinh đi qua $P$ (đoạn thẳng từ đỉnh nón qua $P$) cắt $C_1$ tại $Q_1$ và $C_2$ tại $Q_2$.</p>
+<p>Sự kiện then chốt: <b>từ một điểm nằm ngoài quả cầu, mọi đoạn tiếp tuyến tới quả cầu đều dài bằng nhau</b> (chúng là các cạnh huyền của những tam giác vuông bằng nhau, có chung cạnh nối tới tâm và một cạnh là bán kính). Đoạn $P\Fa$ tiếp xúc quả cầu thứ nhất (nằm trong mặt phẳng cắt, mà mặt phẳng này tiếp xúc quả cầu tại $\Fa$), và đoạn $PQ_1$ cũng tiếp xúc quả cầu đó (nằm trên mặt nón). Vậy $|P\Fa|=|PQ_1|$. Tương tự $|P\Fb|=|PQ_2|$. Do đó</p>
+$$|P\Fa|+|P\Fb|=|PQ_1|+|PQ_2|=|Q_1Q_2|.$$
+<p>Nhưng $|Q_1Q_2|$ là khoảng cách đo dọc đường sinh giữa hai đường tròn nằm ngang $C_1$ và $C_2$, và nó như nhau với mọi đường sinh. Vậy tổng $|P\Fa|+|P\Fb|$ không phụ thuộc $P$: lát cắt là elip với tiêu điểm $\Fa,\Fb$. $\square$</p></details>
+
+<details class="proof"><summary>Chứng minh: đường chuẩn và công thức $e=\sin\varphi/\cos\alpha$</summary>
+<p>Gọi $\Pi_1$ là mặt phẳng nằm ngang chứa $C_1$, và $d_1$ là giao tuyến của $\Pi_1$ với mặt phẳng cắt $\pi$. Lấy $P$ trên lát cắt và gọi $h$ là khoảng cách theo phương thẳng đứng từ $P$ tới $\Pi_1$.</p>
+<ul class="ex">
+<li>Đoạn $PQ_1$ nằm trên đường sinh, mà đường sinh hợp với trục (thẳng đứng) góc $\alpha$. Vậy $|PQ_1|=h/\cos\alpha$.</li>
+<li>Khoảng cách từ $P$ tới $d_1$, đo trong mặt phẳng $\pi$, chạy theo đường dốc nhất của $\pi$, đường này hợp với phương ngang góc $\varphi$. Vậy $\operatorname{dist}(P,d_1)=h/\sin\varphi$.</li>
+</ul>
+<p>Kết hợp với $|P\Fa|=|PQ_1|$ ở trên:</p>
+$$\frac{|P\Fa|}{\operatorname{dist}(P,d_1)}=\frac{h/\cos\alpha}{h/\sin\varphi}=\frac{\sin\varphi}{\cos\alpha}.$$
+<p>Tỉ số này không phụ thuộc $P$, nên $d_1$ là đường chuẩn và tâm sai là $e=\sin\varphi/\cos\alpha$. Lập luận chỉ dùng <b>một</b> quả cầu, nên nó cũng đúng cho parabol, nơi chỉ có một quả cầu Dandelin (quả thứ hai đã "trôi ra vô cực"), và cho ta $e=1$ đúng khi $\varphi=90^\circ-\alpha$. Với hyperbol, hai quả cầu nằm ở hai nhánh nón, đường sinh qua $P$ đi qua đỉnh nằm giữa $Q_1$ và $Q_2$, và lập luận như trên cho $\bigl||P\Fa|-|P\Fb|\bigr|=|Q_1Q_2|$. $\square$</p></details>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Một ví dụ quanh bạn.</b> Một quả bóng nằm trên sàn dưới ngọn đèn. Các tia sáng sượt qua quả bóng tạo thành một mặt nón có đỉnh là bóng đèn, và bóng đổ trên sàn là lát cắt của mặt nón ấy. Quả bóng chạm cả mặt nón lẫn mặt sàn: nó chính là một quả cầu Dandelin. Vì vậy <b>điểm quả bóng chạm sàn là một tiêu điểm của bóng đổ</b>, chứ không phải tâm của nó.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Gương conic: chảo ăng-ten và máy tán sỏi</h2>
+
+<p>Ứng dụng nổi tiếng nhất của conic đến từ <b>tính chất phản xạ</b>. Tia sáng (hoặc sóng âm, sóng vô tuyến) phản xạ trên gương theo luật "góc tới bằng góc phản xạ", đo so với pháp tuyến của gương.</p>
+<ul class="ex">
+<li><b>Parabol:</b> mọi tia song song với trục, sau khi phản xạ, đều đi qua tiêu điểm. Chiều ngược lại: nguồn sáng đặt tại tiêu điểm cho chùm tia song song. Đó là chảo ăng-ten vệ tinh, kính thiên văn phản xạ, đèn pha, bếp năng lượng mặt trời.</li>
+<li><b>Elip:</b> mọi tia xuất phát từ một tiêu điểm, sau khi phản xạ, đều đi qua tiêu điểm kia.</li>
+<li><b>Hyperbol:</b> tia nhắm tới một tiêu điểm, phản xạ trên mặt ngoài của nhánh, sẽ đi về phía tiêu điểm còn lại. Gương phụ lồi của kính thiên văn Cassegrain dùng đúng tính chất này.</li>
+</ul>
+
+<div class="widget" id="w-mirror">
+  <div class="widget-head"><span class="widget-title">Tia sáng trong gương conic</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Mỗi chấm là một "hạt" sóng chạy với cùng tốc độ, phản xạ trên gương theo đúng luật phản xạ (máy tính pháp tuyến tại điểm chạm, không "biết" trước tiêu điểm ở đâu). Để ý: các chấm không chỉ đi qua tiêu điểm, mà còn <b>đến đó cùng một lúc</b>. Ở chế độ elip, kéo thanh trượt để đổi tâm sai.</p>
+  <canvas id="mirror-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-mm="par">Gương parabol</button>
+    <button class="btn" data-mm="ell">Gương elip</button>
+    <label class="lab" style="--c:var(--c2)">$e$ <input type="range" id="w4-e" min="0.2" max="0.9" step="0.01" value="0.7"><output id="w4-e-out"></output></label>
+  </div>
+</div>
+
+<details class="proof"><summary>Chứng minh tính chất phản xạ của elip</summary>
+<p>Lấy $P$ trên elip và $\ell$ là tiếp tuyến tại $P$. Mọi điểm $X\ne P$ trên $\ell$ đều nằm ngoài elip (elip là đường cong lồi), nên $|X\Fa|+|X\Fb|&gt;2a=|P\Fa|+|P\Fb|$. Nghĩa là trong mọi đường gấp khúc đi từ $\Fa$, chạm $\ell$, rồi tới $\Fb$, đường qua $P$ là ngắn nhất.</p>
+<p>Bài toán "đường ngắn nhất chạm một đường thẳng" đã được Heron ở Alexandria giải: lấy đối xứng $\Fb$ qua $\ell$ thành $\Fb'$, đường ngắn nhất là đoạn thẳng $\Fa\Fb'$, và tại điểm chạm, hai đoạn hợp với $\ell$ các góc bằng nhau. Vậy $P\Fa$ và $P\Fb$ hợp với tiếp tuyến các góc bằng nhau: đó chính là luật phản xạ. $\square$</p>
+<p><b>Parabol.</b> Với $y=x^2/(4f)$, tiêu điểm $F=(0,f)$, đường chuẩn $y=-f$. Lấy $P$ trên parabol và $H$ là chân đường vuông góc từ $P$ xuống đường chuẩn, thì $|PF|=|PH|$. Tiếp tuyến tại $P$ là trung trực của $FH$ (mọi điểm khác trên tiếp tuyến cách $F$ xa hơn cách đường chuẩn), nên nó là phân giác của góc $FPH$. Tia tới song song với trục đi theo hướng ngược của $PH$, nên phản xạ thành tia $PF$. $\square$</p></details>
+
+<p><b>Vì sao lại đến cùng lúc?</b> Với elip, mọi đường đi $\Fa\to P\to\Fb$ đều dài đúng $2a$. Với parabol, mọi đường đi từ một mặt phẳng vuông góc với trục, xuống gương, rồi về tiêu điểm, cũng dài như nhau (vì $|PF|$ bằng khoảng cách tới đường chuẩn). Một xung sóng phát ra vì thế không chỉ hội tụ về một điểm mà còn hội tụ <b>đồng pha</b>: năng lượng dồn lại tại đúng một chỗ, đúng một thời điểm.</p>
+
+<div class="callout ok"><div class="icon">🩺</div><div>
+<b>Tán sỏi thận bằng sóng xung kích.</b> Máy tán sỏi ngoài cơ thể đầu tiên (thử lâm sàng ở Munich năm 1980) đặt một tia lửa điện tại một tiêu điểm của một gương hình nửa elipxoit chứa đầy nước. Bệnh nhân được đặt sao cho viên sỏi nằm đúng tiêu điểm thứ hai. Sóng xung kích đi qua mô mềm, tản ra trên đường đi nên không gây hại, rồi hội tụ đồng loạt tại viên sỏi và làm nó vỡ vụn. Cùng nguyên lý ấy cho ra các "phòng thì thầm" có trần cong gần elip (sảnh Statuary Hall ở Điện Capitol, Mỹ, là ví dụ hay được nhắc tới): đứng ở một tiêu điểm thì thầm, người ở tiêu điểm kia nghe rõ.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Phương trình bậc hai tổng quát</h2>
+
+<p>Mọi conic, đặt ở vị trí bất kỳ trong mặt phẳng, đều có phương trình dạng</p>
+<div class="eq"><span class="tag">phương trình bậc hai hai biến</span>
+$$Ax^2+Bxy+Cy^2+Dx+Ey+F=0.$$
+</div>
+<p>Ngược lại, mọi phương trình như vậy (với $A,B,C$ không đồng thời bằng 0) đều là một conic, có thể suy biến. Câu hỏi tự nhiên: nhìn sáu hệ số, làm sao biết đó là đường nào? Câu trả lời gọn đến bất ngờ: chỉ cần ba hệ số bậc hai, qua <b>biệt thức</b></p>
+<div class="eq"><span class="tag">phân loại bằng biệt thức</span>
+$$\Delta=B^2-4AC.$$
+</div>
+<ul class="ex">
+<li>$\Delta&lt;0$: elip (hoặc suy biến thành một điểm, hoặc tập rỗng).</li>
+<li>$\Delta=0$: parabol (hoặc suy biến thành một đường thẳng kép, hai đường thẳng song song, hoặc tập rỗng).</li>
+<li>$\Delta&gt;0$: hyperbol (hoặc suy biến thành hai đường thẳng cắt nhau).</li>
+</ul>
+<p>Trường hợp suy biến xảy ra đúng khi định thức của ma trận $3\times3$ đối xứng $\begin{pmatrix}A&amp;B/2&amp;D/2\\B/2&amp;C&amp;E/2\\D/2&amp;E/2&amp;F\end{pmatrix}$ bằng 0.</p>
+
+<div class="widget" id="w-quad">
+  <div class="widget-head"><span class="widget-title">Sáu hệ số, một đường cong</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Kéo sáu hệ số; máy vẽ tập nghiệm của $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$ và cho biết loại đường. Các nét đứt là hai trục chính (khi conic có tâm), xoay một góc $\theta$ với $\cot2\theta=(A-C)/B$. Thử giữ $A=C=1$ rồi kéo $B$ qua $\pm2$: elip phình dần rồi vỡ thành hai đường thẳng song song (một trường hợp suy biến), sau đó thành hyperbol. Lưu ý: đường thẳng kép ($\Delta=0$, hai vế là bình phương) không đổi dấu nên không hiện trên hình.</p>
+  <canvas id="quad-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$A$ <input type="range" id="w5-A" min="-3" max="3" step="0.1" value="1"><output id="w5-A-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">$B$ <input type="range" id="w5-B" min="-3" max="3" step="0.1" value="1"><output id="w5-B-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$C$ <input type="range" id="w5-C" min="-3" max="3" step="0.1" value="1"><output id="w5-C-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$D$ <input type="range" id="w5-D" min="-3" max="3" step="0.1" value="0"><output id="w5-D-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$E$ <input type="range" id="w5-E" min="-3" max="3" step="0.1" value="0"><output id="w5-E-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$F$ <input type="range" id="w5-F" min="-3" max="3" step="0.1" value="-3"><output id="w5-F-out"></output></label>
+  </div>
+  <div class="controls">
+    <button class="btn" data-q="1,1,1,0,0,-3">Elip xoay</button>
+    <button class="btn" data-q="0,1,0,0,0,-1">xy = 1</button>
+    <button class="btn" data-q="1,-2,1,-2,-2,0">Parabol xoay</button>
+    <button class="btn" data-q="1,0,-1,0,0,0">Hai đường cắt nhau</button>
+    <button class="btn" data-q="1,0,1,0,0,1">Rỗng</button>
+  </div>
+</div>
+
+<p><b>Vì sao chỉ cần $B^2-4AC$?</b> Số hạng $Bxy$ chỉ nói rằng conic đang bị xoay. Viết phần bậc hai dưới dạng ma trận:</p>
+$$Ax^2+Bxy+Cy^2=\begin{pmatrix}x&amp;y\end{pmatrix}\underbrace{\begin{pmatrix}A&amp;B/2\\B/2&amp;C\end{pmatrix}}_{Q}\begin{pmatrix}x\\y\end{pmatrix},\qquad \det Q=AC-\tfrac{B^2}{4}=-\tfrac{\Delta}{4}.$$
+<p>Xoay hệ trục một góc $\theta$ biến $Q$ thành $R^{\mathsf T}QR$ với $R$ là ma trận quay, và vì $\det R=1$ nên định thức không đổi: <b>$\Delta$ là bất biến qua phép quay</b>. Phép tịnh tiến chỉ làm thay đổi $D,E,F$, không đụng tới $A,B,C$. Chọn $\theta$ sao cho $\cot2\theta=(A-C)/B$ (đó là hướng các vectơ riêng của $Q$), số hạng chéo biến mất và còn lại $\lambda_1u^2+\lambda_2v^2+\dots$, với $\lambda_1\lambda_2=\det Q=-\Delta/4$. Hai trị riêng cùng dấu ($\Delta&lt;0$): elip. Trái dấu ($\Delta&gt;0$): hyperbol. Một trị riêng bằng 0 ($\Delta=0$): chỉ còn một bình phương, tức parabol.</p>
+
+<details class="proof"><summary>Ba ví dụ tính tay</summary>
+<p><b>$x^2+xy+y^2=3$.</b> $\Delta=1-4=-3&lt;0$: elip. $A=C$ nên $\theta=45^\circ$. Đặt $x=(u-v)/\sqrt2$, $y=(u+v)/\sqrt2$ được $\frac32u^2+\frac12v^2=3$, tức $\frac{u^2}{2}+\frac{v^2}{6}=1$: bán trục $\sqrt2\approx1{,}41$ và $\sqrt6\approx2{,}45$, trục lớn nằm dọc đường $y=-x$.</p>
+<p><b>$xy=1$.</b> $\Delta=1&gt;0$: hyperbol. Xoay $45^\circ$: $\frac{u^2}{2}-\frac{v^2}{2}=1$. Đây là hyperbol vuông (hai tiệm cận vuông góc, chính là hai trục toạ độ), tâm sai $\sqrt2$. Đồ thị quen thuộc $y=1/x$ là một hyperbol thật sự.</p>
+<p><b>$x^2-2xy+y^2-2x-2y=0$.</b> $\Delta=4-4=0$, định thức $3\times3$ bằng $-4\ne0$: parabol thật. Viết lại $(x-y)^2=2(x+y)$; với $u=(x+y)/\sqrt2$, $v=(x-y)/\sqrt2$ được $v^2=\sqrt2\,u$, parabol có trục là đường $y=x$.</p></details>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Dạng tham số, diện tích và chu vi</h2>
+
+<p>Để vẽ hay mô phỏng chuyển động, dạng <b>tham số</b> tiện hơn phương trình ẩn:</p>
+<div class="eq"><span class="tag">ba dạng tham số</span>
+$$\text{elip: }(a\cos t,\ b\sin t),\qquad \text{parabol } y^2=4fx\text{: }(ft^2,\ 2ft),$$
+$$\text{hyperbol: }(\pm a\cosh t,\ b\sinh t).$$
+</div>
+<p>Hai điều đáng để ý. Thứ nhất, $t$ của elip <em>không</em> phải góc cực của điểm $P$ nhìn từ tâm, trừ khi $a=b$. Nó là góc của điểm tương ứng trên <b>đường tròn phụ</b> bán kính $a$; elip chính là đường tròn ấy bị nén theo chiều dọc với tỉ số $b/a$. Ở mục 8 góc này mang tên "dị thường tâm sai" và là chìa khoá của phương trình Kepler. Thứ hai, hệ thức $\cosh^2t-\sinh^2t=1$ là lý do các hàm $\cosh,\sinh$ được gọi là hàm <b>hyperbolic</b>: chúng tham số hoá hyperbol giống như $\cos,\sin$ tham số hoá đường tròn.</p>
+
+<p><b>Diện tích elip</b> có ngay từ phép nén: nén đường tròn bán kính $a$ theo tỉ số $b/a$ thì mọi diện tích nhân với $b/a$, nên</p>
+<div class="eq"><span class="tag">diện tích elip</span>
+$$S=\pi a^2\cdot\frac{b}{a}=\pi ab.$$
+</div>
+<p><b>Chu vi</b> thì khác hẳn: không có công thức sơ cấp. Chu vi là $4a\int_0^{\pi/2}\sqrt{1-e^2\sin^2t}\,dt$, một <b>tích phân elliptic</b>, và chính những tích phân này (cùng với việc nghịch đảo chúng) đã mở ra lý thuyết hàm elliptic của thế kỷ 19. Một xấp xỉ nổi tiếng của Ramanujan:</p>
+<div class="eq"><span class="tag">xấp xỉ Ramanujan (1914)</span>
+$$L\approx\pi\Bigl[3(a+b)-\sqrt{(3a+b)(a+3b)}\Bigr].$$
+</div>
+<p>Với $a=2$, $b=1$: giá trị đúng là $9{,}68845$, công thức Ramanujan cho $9{,}68842$, sai chưa tới ba phần triệu.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Quỹ đạo Kepler</h2>
+
+<p>Năm 1609, sau nhiều năm vật lộn với số liệu quan sát Sao Hoả của Tycho Brahe, Kepler công bố trong <em>Astronomia Nova</em> hai định luật đầu tiên:</p>
+<ul class="ex">
+<li><b>Định luật 1:</b> hành tinh chuyển động trên một elip, Mặt Trời nằm ở <em>một tiêu điểm</em> (không phải ở tâm).</li>
+<li><b>Định luật 2:</b> đoạn thẳng nối Mặt Trời với hành tinh quét những diện tích bằng nhau trong những khoảng thời gian bằng nhau.</li>
+</ul>
+<p>Định luật 2 nói rằng hành tinh chạy nhanh khi ở gần Mặt Trời và chậm khi ở xa. Newton sau đó chứng minh cả hai định luật là hệ quả của luật hấp dẫn tỉ lệ nghịch với bình phương khoảng cách: định luật 2 chính là bảo toàn mô men động lượng, còn quỹ đạo tổng quát là một conic $r=p/(1+e\cos\theta)$ đúng như mục 3. Vật có đủ năng lượng để thoát (một số sao chổi, tàu thăm dò) đi theo parabol hoặc hyperbol.</p>
+
+<p><b>Bài toán ngược khó hơn bạn tưởng.</b> Biết thời điểm $t$, hành tinh ở đâu? Gọi $T$ là chu kỳ, $M=2\pi t/T$ là "dị thường trung bình" (góc của một hành tinh tưởng tượng chạy đều), và $E$ là góc $t$ trong dạng tham số ở mục 7, đo từ cận điểm. Diện tích quét được từ tiêu điểm tính ra là $\frac{ab}{2}(E-e\sin E)$, và định luật 2 nói nó tỉ lệ với thời gian. Ta được</p>
+<div class="eq"><span class="tag">phương trình Kepler</span>
+$$M=E-e\sin E,\qquad r=a(1-e\cos E).$$
+</div>
+<p>Tính $M$ từ $E$ thì dễ, nhưng tính $E$ từ $M$ thì không có công thức đóng. Đây là một trong những phương trình siêu việt được nghiên cứu nhiều nhất lịch sử. Ngày nay ta giải bằng <b>phương pháp Newton</b>:</p>
+<div class="eq"><span class="tag">lặp Newton cho phương trình Kepler</span>
+$$E_{k+1}=E_k-\frac{E_k-e\sin E_k-M}{1-e\cos E_k},\qquad E_0=\begin{cases}M,&amp;e&lt;0{,}8\\ \pi,&amp;e\ge0{,}8.\end{cases}$$
+</div>
+<p>Ví dụ $e=0{,}5$, $M=1$: $E_0=1$, $E_1\approx1{,}5765$, $E_2\approx1{,}50021$, $E_3\approx1{,}4987017$, $E_4\approx1{,}4987011$; số chữ số đúng gần như gấp đôi sau mỗi bước. Với cách chọn $E_0$ như trên, mọi $e\le0{,}97$ đều hội tụ tới sai số $10^{-12}$ trong tối đa khoảng 10 bước.</p>
+
+<div class="widget" id="w-kepler">
+  <div class="widget-head"><span class="widget-title">Diện tích bằng nhau, thời gian bằng nhau</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Hành tinh chạy theo đúng phương trình Kepler, mỗi khung hình giải lại bằng Newton. Quỹ đạo được chia thành 12 hình quạt, mỗi hình quạt ứng với $1/12$ chu kỳ: chúng có diện tích bằng nhau dù hình dạng rất khác. Kéo tâm sai hoặc chọn một thiên thể thật. Mũi tên là vận tốc.</p>
+  <canvas id="kepler-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$e$ <input type="range" id="w6-e" min="0" max="0.97" step="0.001" value="0.5"><output id="w6-e-out"></output></label>
+    <button class="btn" data-ke="0.0167">Trái Đất</button>
+    <button class="btn" data-ke="0.0934">Sao Hoả</button>
+    <button class="btn" data-ke="0.2056">Sao Thuỷ</button>
+    <button class="btn" data-ke="0.967">Sao chổi Halley</button>
+  </div>
+</div>
+
+<p>Với Trái Đất, $e\approx0{,}0167$ và bán trục lớn $a\approx149{,}6$ triệu km. Khoảng cách tới Mặt Trời dao động giữa $a(1-e)\approx147{,}1$ và $a(1+e)\approx152{,}1$ triệu km, quỹ đạo gần như tròn. (Mùa không do khoảng cách: Trái Đất gần Mặt Trời nhất vào đầu tháng Giêng, giữa mùa đông của bán cầu Bắc.) Sao chổi Halley thì khác hẳn: $e\approx0{,}967$, nó dành khoảng 81% thời gian ở xa Mặt Trời hơn bán trục lớn và lướt qua cận điểm rất nhanh.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Tỉ số tốc độ.</b> Bảo toàn mô men động lượng cho $r_{\min}v_{\max}=r_{\max}v_{\min}$, nên $v_{\max}/v_{\min}=(1+e)/(1-e)$. Trái Đất chạy nhanh hơn khoảng 3,4% ở cận nhật so với viễn nhật; Sao Thuỷ nhanh hơn khoảng 52%.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Hyperbol định vị: LORAN và GPS</h2>
+
+<p>Một ứng dụng ít ai biết của hyperbol là <b>định vị bằng hiệu thời gian đến</b> (time difference of arrival, TDOA). Hai đài phát A và B phát xung vô tuyến cùng lúc (hoặc lệch nhau một khoảng đã biết). Con tàu không biết chính xác giờ phát, nhưng đo được <em>hiệu</em> thời gian nhận hai xung, $\Delta t$. Sóng đi với tốc độ ánh sáng $c\approx0{,}3$ km/μs, nên</p>
+<div class="eq"><span class="tag">một phép đo hiệu thời gian cho một nhánh hyperbol</span>
+$$|PA|-|PB|=c\,\Delta t.$$
+</div>
+<p>Đây đúng là định nghĩa hyperbol ở mục 2 với tiêu điểm A, B, và dấu của $\Delta t$ cho biết nhánh nào. Một cặp đài cho một đường cong; thêm đài thứ ba C, cặp A–C cho một nhánh hyperbol nữa, và con tàu ở giao điểm. Hệ thống <b>LORAN</b> (Long Range Navigation) hoạt động theo nguyên lý này từ Thế chiến II; hải đồ in sẵn các họ hyperbol cho từng cặp đài. Mỹ chỉ tắt hệ thống Loran-C vào năm 2010.</p>
+
+<div class="widget" id="w-loran">
+  <div class="widget-head"><span class="widget-title">Tìm con tàu từ hai hiệu thời gian</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Ba đài A (đài chính), B, C. Kéo hoặc chạm để đặt con tàu. Máy đo hai hiệu thời gian $\Delta t_{AB}$, $\Delta t_{AC}$, rồi vẽ hai nhánh hyperbol tương ứng (cam và tím); con tàu nằm ở giao điểm của chúng. Các đường mờ là "hải đồ LORAN": họ hyperbol cách nhau 50 km hiệu khoảng cách. Bật "Sai số đo" để tô vùng có thể chứa con tàu khi mỗi hiệu thời gian sai lệch tới ±50 μs (phóng đại để dễ thấy, ứng với ±15 km hiệu khoảng cách): giữa ba đài vùng này nhỏ, còn ra xa phía sau một đài thì nó dài ra rất nhanh.</p>
+  <canvas id="loran-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w7-err">Sai số đo (phóng đại)</button>
+    <button class="btn" id="w7-grid">Ẩn hải đồ</button>
+  </div>
+</div>
+
+<p><b>GPS</b> làm ngược lại: vệ tinh là nguồn phát, máy thu là người nghe. Đồng hồ trong điện thoại không đủ chính xác để biết thời gian bay của tín hiệu, nên máy thu coi độ lệch đồng hồ của chính mình là một ẩn số thứ tư, bên cạnh ba toạ độ không gian, và cần ít nhất bốn vệ tinh. Lấy hiệu các "giả khoảng cách" (pseudorange) để khử độ lệch đồng hồ, mỗi hiệu cho một mặt <b>hyperboloid</b> tròn xoay, hình ba chiều của hyperbol. Trong thực tế, máy thu giải trực tiếp hệ phương trình phi tuyến bằng bình phương tối thiểu và lặp Newton, nhưng hình học bên dưới vẫn là giao của các hyperboloid.</p>
+
+<div class="callout warn"><div class="icon">📐</div><div>
+<b>Độ chính xác hình học.</b> Hai hyperbol gần như song song tại giao điểm thì một sai số đo nhỏ làm giao điểm trượt đi rất xa. Ở phía sau một đài, các hyperbol của cặp đó thưa ra và gần như song song với nhau, nên sai số lớn. Trong GPS hiện tượng này được đo bằng hệ số <b>DOP</b> (dilution of precision): vệ tinh tụ lại một góc trời thì DOP lớn, vị trí kém chính xác.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Một elip có bán trục lớn $a=5$ và bán trục nhỏ $b=3$. Hai đinh cần cách nhau bao xa, sợi dây dài bao nhiêu (vòng dây ôm cả hai đinh), và tâm sai bằng bao nhiêu?</summary>
+<p>$c=\sqrt{a^2-b^2}=4$, nên hai đinh cách nhau $2c=8$. Đầu bút cách hai đinh tổng cộng $2a=10$, cộng thêm đoạn dây giữa hai đinh thì vòng dây dài $2a+2c=18$. Tâm sai $e=c/a=0{,}8$.</p></details>
+
+<details><summary>Phương trình $3x^2+2xy+3y^2=8$ là đường gì? Tìm các bán trục.</summary>
+<p>$\Delta=4-36=-32&lt;0$: elip. $A=C$ nên xoay $45^\circ$; ma trận $\begin{pmatrix}3&amp;1\\1&amp;3\end{pmatrix}$ có trị riêng $4$ và $2$, nên $4u^2+2v^2=8$, tức $\frac{u^2}{2}+\frac{v^2}{4}=1$. Bán trục là $\sqrt2$ (dọc đường $y=x$) và $2$ (dọc đường $y=-x$).</p></details>
+
+<details><summary>Quả bóng bán kính $R$ nằm trên sàn, bóng đèn treo cao $h$. Khi nào bóng đổ của quả bóng là elip, parabol, hyperbol?</summary>
+<p>Mặt nón tiếp xúc có đỉnh tại bóng đèn. Nếu $h&gt;2R$, mặt phẳng ngang qua bóng đèn nằm trên quả bóng, mọi tia tiếp xúc đều đi xuống và cắt sàn: elip. Nếu $h=2R$, có một tia tiếp xúc nằm ngang, song song với sàn: parabol. Nếu $h&lt;2R$, một số tia tiếp xúc đi lên, mặt nón cắt sàn theo một nhánh hyperbol (nhánh kia nằm ở nửa nón phía sau bóng đèn). Trong cả ba trường hợp, điểm bóng chạm sàn là một tiêu điểm.</p></details>
+
+<details><summary>Trái Đất chạy nhanh hơn bao nhiêu phần trăm ở cận nhật so với ở viễn nhật?</summary>
+<p>$v_{\max}/v_{\min}=(1+e)/(1-e)=1{,}0167/0{,}9833\approx1{,}034$, tức nhanh hơn khoảng 3,4%. Đây là lý do mùa đông ở bán cầu Bắc ngắn hơn mùa hè vài ngày.</p></details>
+
+<details><summary>Trong LORAN trên mặt phẳng, vì sao cần ít nhất ba đài? Nếu chỉ có hai đài thì biết được gì?</summary>
+<p>Hai đài cho một phép đo hiệu thời gian, tức một nhánh hyperbol: con tàu nằm đâu đó trên một đường cong. Cần thêm một cặp đài (chung đài A cũng được) để có đường cong thứ hai; giao điểm cho vị trí. Đôi khi hai nhánh cắt nhau tại hai điểm, khi đó cần thêm thông tin (vị trí ước lượng, đài thứ tư) để chọn.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Cắt mặt nón bằng mặt phẳng không qua đỉnh cho đúng ba loại đường: elip, parabol, hyperbol, tuỳ mặt phẳng nghiêng ít hơn, bằng hay nhiều hơn đường sinh.</li>
+<li>Một định nghĩa cho cả ba: $|PF|=e\cdot\operatorname{dist}(P,d)$; trong toạ độ cực, $r=p/(1+e\cos\theta)$. Tâm sai $e$ so với 1 quyết định loại đường.</li>
+<li>Quả cầu Dandelin chứng minh lát cắt và định nghĩa tiêu điểm là một: điểm tiếp xúc của quả cầu với mặt phẳng chính là tiêu điểm.</li>
+<li>Gương parabol gom chùm song song về tiêu điểm; gương elip gom sóng từ tiêu điểm này sang tiêu điểm kia, và đến cùng lúc.</li>
+<li>Biệt thức $B^2-4AC$ phân loại mọi phương trình bậc hai hai biến; nó bất biến qua phép quay.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../complex-numbers/index.html"><small>← Bài trước</small>Số phức</a>
+  <a href="../moments/index.html" style="text-align:right"><small>Bài sau →</small>Các số đặc trưng của phân phối</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>Apollonius of Perga, <em>Conics, Books I–III</em>, bản dịch của R. Catesby Taliaferro, Green Lion Press, 1998. (Mục 1.)</li>
+<li>G. P. Dandelin, “Mémoire sur quelques propriétés remarquables de la focale parabolique”, <em>Nouveaux Mémoires de l'Académie Royale des Sciences et Belles-Lettres de Bruxelles</em> 2 (1822). (Mục 4.)</li>
+<li>D. Hilbert, S. Cohn-Vossen, <em>Geometry and the Imagination</em>, Chelsea, 1952 (bản gốc tiếng Đức 1932). (Quả cầu Dandelin, mục 4.)</li>
+<li>D. A. Brannan, M. F. Esplen, J. J. Gray, <em>Geometry</em>, Cambridge University Press, 1999. (Mục 2, 3, 6.)</li>
+<li>G. Glaeser, H. Stachel, B. Odehnal, <em>The Universe of Conics: From the Ancient Greeks to 21st Century Developments</em>, Springer Spektrum, 2016. (Mục 3, 5, 6.)</li>
+<li>C. Chaussy, W. Brendel, E. Schmiedt, “Extracorporeally induced destruction of kidney-stones by shock waves”, <em>The Lancet</em> 316 (1980), 1265–1268. (Mục 5.)</li>
+<li>S. Ramanujan, “Modular equations and approximations to π”, <em>Quarterly Journal of Mathematics</em> 45 (1914), 350–372. (Mục 7.)</li>
+<li>J. Kepler, <em>Astronomia Nova</em>, Praha, 1609. (Mục 8.)</li>
+<li>H. D. Curtis, <em>Orbital Mechanics for Engineering Students</em>, Elsevier Butterworth-Heinemann, 2005. (Phương trình Kepler và phương pháp Newton, mục 8.)</li>
+<li>E. D. Kaplan, C. J. Hegarty (chủ biên), <em>Understanding GPS: Principles and Applications</em>, 2nd ed., Artech House, 2006. (Mục 9.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng vẽ trực tiếp từ công thức trong bài, chạy hoàn toàn trên máy bạn. Tia phản xạ ở mục 5 được tính bằng luật phản xạ tại từng điểm chạm; vị trí hành tinh ở mục 8 được giải lại bằng phương pháp Newton ở mỗi khung hình.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

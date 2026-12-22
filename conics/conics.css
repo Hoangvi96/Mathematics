@@ -1,0 +1,6 @@
+/* ==========================================================
+   Ba đường conic — style riêng của bài
+   ========================================================== */
+#loran-cv { cursor: crosshair; touch-action: pan-y; }
+#w-quad .lab input[type=range] { width: 110px; }
+#w-quad .lab output { min-width: 38px; }

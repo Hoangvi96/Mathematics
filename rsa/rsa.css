@@ -1,0 +1,32 @@
+/* ==========================================================
+   Mã hoá RSA — style riêng của bài
+   Quy ước màu: công khai xanh dương (c1) · bí mật đỏ (red)
+   ========================================================== */
+.sym-pub { color: var(--c1); }
+.sym-sec { color: var(--red); }
+
+.rsa-steps td:first-child, .rsa-steps th:first-child { text-align: center; }
+.rsa-steps td:last-child { white-space: nowrap; }
+
+.rsa-sel select, .rsa-text input[type="text"] {
+  font: 600 14px var(--mono); padding: 4px 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--paper, #fff); color: var(--ink);
+}
+.rsa-text input[type="text"] { width: 190px; font-family: var(--font); }
+#w4-crack-out { font-size: 14.5px; }
+.rsa-blocks { font-size: 14px; }
+.rsa-blocks td, .rsa-blocks th { text-align: center; padding: 4px 8px; }
+.rsa-blocks td.num { font-family: var(--mono); font-size: 13px; }
+.rsa-blocks td.ch { font-weight: 700; }
+.rsa-blocks td.rep { border-radius: 6px; }
+.rsa-blocks td.ok { color: var(--c3); font-weight: 700; }
+.rsa-blocks tr.cont td.ch { color: var(--muted); font-weight: 400; font-size: 12px; }
+.rsa-blocks th { white-space: nowrap; }
+@media (max-width: 520px) { .rsa-text input[type="text"] { width: 150px; } .rsa-blocks .wide { display: none; } }
+table.t.rsa-blocks td, table.t.rsa-blocks th { padding: 3px 8px; line-height: 1.35; }
+.rsa-blocks td.rep0 { background: color-mix(in srgb, var(--c1) 22%, transparent); }
+.rsa-blocks td.rep1 { background: color-mix(in srgb, var(--c2) 24%, transparent); }
+.rsa-blocks td.rep2 { background: color-mix(in srgb, var(--c3) 24%, transparent); }
+.rsa-blocks td.rep3 { background: color-mix(in srgb, var(--c4) 22%, transparent); }
+.rsa-blocks td.rep4 { background: color-mix(in srgb, var(--red) 20%, transparent); }
+#w4-table { margin-top: 10px; }

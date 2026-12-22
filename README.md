@@ -29,6 +29,11 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Đặc số Euler | [`euler-characteristic/`](euler-characteristic/index.html) |
 | Độ giật và đạo hàm bậc cao | [`jerk/`](jerk/index.html) |
 | Khi trực giác đánh lừa | [`counterintuitive/`](counterintuitive/index.html) |
+| Số phức | [`complex-numbers/`](complex-numbers/index.html) |
+| Ba đường conic | [`conics/`](conics/index.html) |
+| Các số đặc trưng của phân phối | [`moments/`](moments/index.html) |
+| Mã hoá RSA | [`rsa/`](rsa/index.html) |
+| Độ phức tạp của thuật toán | [`complexity/`](complexity/index.html) |
 
 ## Cấu trúc
 

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="complexity" data-page="complexity">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Độ phức tạp của thuật toán: nhanh là nhanh thế nào?">
+<meta property="og:description" content="Đo tốc độ thuật toán bằng số bước theo kích thước đầu vào: ký hiệu O, Ω, Θ, thang tăng trưởng, tìm kiếm nhị phân, sắp xếp và cận dưới n log n, định lý thợ, phân tích khấu hao, bùng nổ tổ hợp và bài toán P với NP.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/complexity/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/complexity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Độ phức tạp của thuật toán">
+<meta name="twitter:card" content="summary_large_image">
+<title>Độ phức tạp của thuật toán: nhanh là nhanh thế nào?</title>
+<meta name="description" content="Độ phức tạp thuật toán giải thích bằng mô phỏng: ký hiệu O lớn, Omega, Theta; thang tăng trưởng log n, n log n, n², 2ⁿ, n!; tìm kiếm nhị phân; sắp xếp nổi bọt, chèn, trộn; cận dưới Ω(n log n); định lý thợ; quicksort; mảng động và phân tích khấu hao; người bán hàng; P và NP; Fibonacci và quy hoạch động.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="complexity.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="complexity.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../epsilon-delta/index.html">Bài liên quan: Epsilon-Delta →</a>
+  <h4>Độ phức tạp của thuật toán</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Thuật toán · Giải tích</p>
+  <h1>Độ phức tạp của thuật toán: nhanh là nhanh thế nào?</h1>
+  <p class="lead">Hai chương trình cùng giải một bài toán. Với 100 dữ liệu, cả hai xong trong chớp mắt. Với một triệu dữ liệu, chương trình thứ nhất mất 20 mili giây, chương trình thứ hai mất 17 phút. Không phải vì máy chậm, mà vì <b>cách số bước tăng theo kích thước đầu vào</b>. Bài này dạy bạn đọc "tốc độ tăng" ấy bằng ngôn ngữ của giới hạn, rồi dùng nó để hiểu vì sao tìm kiếm nhị phân thần tốc, vì sao không thể sắp xếp nhanh hơn $n\log n$, và vì sao một bài toán nhỏ xíu có thể cần lâu hơn tuổi vũ trụ.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="complexity" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Bảy đường $1$, $\log n$, $n$, $n\log n$, $n^2$, $2^n$, $n!$ cùng xuất phát gần gốc khi $n$ tăng dần. Lúc đầu chúng gần như chồng lên nhau; chỉ vài bước sau, $2^n$ và $n!$ đã vọt khỏi khung hình.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Đếm bước</span><span class="arrow">→</span>
+    <span class="box">$O,\ \Omega,\ \Theta$</span><span class="arrow">→</span>
+    <span class="box">Thang tăng trưởng</span><span class="arrow">→</span>
+    <span class="box">Tìm kiếm, sắp xếp</span><span class="arrow">→</span>
+    <span class="box">Cận dưới $n\log n$</span><span class="arrow">→</span>
+    <span class="box">Chia để trị</span><span class="arrow">→</span>
+    <span class="box">Trung bình, khấu hao</span><span class="arrow">→</span>
+    <span class="box">P và NP</span>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Đếm bước, không đếm giây</h2>
+
+<p>Đo thời gian chạy bằng đồng hồ thì tiện, nhưng con số đó phụ thuộc vào máy, ngôn ngữ, trình biên dịch, thậm chí nhiệt độ phòng. Muốn so sánh <em>thuật toán</em> chứ không phải so sánh <em>máy</em>, ta làm hai việc:</p>
+<ul class="ex">
+<li><b>Chọn một thước đo cho kích thước đầu vào</b>, gọi là $n$: số phần tử cần sắp xếp, số chữ số của một số, số thành phố cần ghé.</li>
+<li><b>Đếm số bước cơ bản</b> (phép so sánh, phép cộng, một lần đọc ô nhớ), mỗi bước coi như tốn một đơn vị thời gian. Kết quả là một hàm $T(n)$.</li>
+</ul>
+<p>Ví dụ: tính tổng $n$ số bằng một vòng lặp cần $n$ phép cộng, nên $T(n)=n$. Kiểm tra trong $n$ số có hai số nào bằng nhau bằng cách so mọi cặp cần $\binom n2=\tfrac{n(n-1)}2$ phép so sánh. Hai con số này nói lên điều mà đồng hồ không nói được: nếu dữ liệu tăng gấp 10, cách thứ nhất chậm đi 10 lần, cách thứ hai chậm đi khoảng 100 lần, <b>trên mọi máy</b>.</p>
+
+<div class="callout info"><div class="icon">📏</div><div>
+<b>Mô hình tính toán.</b> Giả định "mỗi bước cơ bản tốn hằng số thời gian" chỉ hợp lý khi các số nằm gọn trong một từ máy (64 bit chẳng hạn). Khi số rất lớn, như các số hàng nghìn chữ số trong mật mã, ta phải đếm cả số phép tính trên <em>từng chữ số</em>, và kích thước đầu vào là số chữ số chứ không phải giá trị của số.
+</div></div>
+
+<p>Ta cũng hầu như không quan tâm $T(n)$ chính xác bằng $3n^2+5n+7$ hay $2{,}5n^2+40$. Hằng số nhân phụ thuộc vào chi tiết cài đặt, còn số hạng bậc thấp bị lấn át khi $n$ lớn. Điều đáng giữ lại là <b>dáng tăng</b>: "cỡ $n^2$". Mục tiếp theo nói chính xác "cỡ" nghĩa là gì.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Ký hiệu $O$, $\Omega$, $\Theta$</h2>
+
+<p>Cho $f,g$ là các hàm dương xác định trên số tự nhiên. Ba định nghĩa dưới đây đều có dạng "<em>từ một lúc nào đó trở đi, sai khác một hằng số nhân</em>", rất giống cách định nghĩa giới hạn bằng $\varepsilon$ và $N$.</p>
+
+<div class="eq"><span class="tag">chặn trên</span>
+$$f(n)=O\big(g(n)\big)\iff \exists\,c>0,\ \exists\,n_0:\ \ f(n)\le c\,g(n)\quad \forall n\ge n_0.$$
+</div>
+<div class="eq"><span class="tag">chặn dưới</span>
+$$f(n)=\Omega\big(g(n)\big)\iff \exists\,c>0,\ \exists\,n_0:\ \ f(n)\ge c\,g(n)\quad \forall n\ge n_0.$$
+</div>
+<div class="eq"><span class="tag">cùng bậc</span>
+$$f(n)=\Theta\big(g(n)\big)\iff f=O(g)\ \text{ và }\ f=\Omega(g).$$
+</div>
+
+<p><b>Ví dụ.</b> $3n^2+5n+7=\Theta(n^2)$. Chặn trên: với $n\ge1$ thì $5n\le5n^2$ và $7\le7n^2$, nên $3n^2+5n+7\le15n^2$; chọn $c=15$, $n_0=1$. Chặn dưới: hiển nhiên $3n^2+5n+7\ge3n^2$; chọn $c=3$. Ngược lại, $n^2\ne O(n)$: nếu có $n^2\le cn$ với mọi $n\ge n_0$ thì $n\le c$ với mọi $n$ đủ lớn, vô lý.</p>
+
+<p>Trong thực hành, cách nhanh nhất là dùng giới hạn của tỉ số:</p>
+<div class="eq"><span class="tag">tiêu chuẩn giới hạn</span>
+$$\lim_{n\to\infty}\frac{f(n)}{g(n)}=L\ \Longrightarrow\ \begin{cases}f=\Theta(g) & \text{nếu } 0&lt;L&lt;\infty,\\[2pt] f=O(g)\ \text{nhưng}\ f\ne\Omega(g) & \text{nếu } L=0,\\[2pt] f=\Omega(g)\ \text{nhưng}\ f\ne O(g) & \text{nếu } L=\infty.\end{cases}$$
+</div>
+
+<details class="proof"><summary>Chứng minh tiêu chuẩn giới hạn (và vì sao chiều ngược lại sai)</summary>
+<p>Giả sử $f/g\to L$ với $0&lt;L&lt;\infty$. Lấy $\varepsilon=L/2$ trong định nghĩa giới hạn: có $n_0$ sao cho $|f(n)/g(n)-L|&lt;L/2$ với mọi $n\ge n_0$, tức là $\tfrac L2\,g(n)&lt;f(n)&lt;\tfrac{3L}2\,g(n)$. Đó chính là $f=\Omega(g)$ với $c=L/2$ và $f=O(g)$ với $c=3L/2$.</p>
+<p>Nếu $L=0$: lấy $\varepsilon=1$ được $f\le g$ từ một lúc nào đó, nên $f=O(g)$. Nếu đồng thời $f\ge c\,g$ với $c>0$ thì $f/g\ge c$ không thể dần về $0$, vậy $f\ne\Omega(g)$. Trường hợp $L=\infty$ làm tương tự.</p>
+<p>Chiều ngược lại không đúng: $f(n)=n\,(2+\sin n)$ thoả $n\le f(n)\le3n$, nên $f=\Theta(n)$, nhưng $f(n)/n=2+\sin n$ dao động mãi, không có giới hạn. Định nghĩa bằng $c,n_0$ là định nghĩa gốc; giới hạn chỉ là công cụ tiện lợi khi nó tồn tại.</p>
+</details>
+
+<p>Áp dụng: vì $\log n/n^{\varepsilon}\to0$ và $n^k/a^n\to0$ (với mọi $\varepsilon>0$, $k$ cố định, $a>1$, có thể kiểm bằng quy tắc L'Hôpital), ta có <b>mọi lôgarit thua mọi luỹ thừa, mọi luỹ thừa thua mọi hàm mũ</b>. Còn cơ số của lôgarit không quan trọng: $\log_2n=\log_{10}n/\log_{10}2$ chỉ khác một hằng số nhân, nên ta viết gọn $O(\log n)$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Ba cách đọc sai hay gặp.</b> (1) Dấu "$=$" trong $f=O(g)$ không phải đẳng thức: $n=O(n^2)$ đúng nhưng $n^2=O(n)$ sai. Chính xác hơn, $O(g)$ là một <em>tập hàm</em> và ta đang nói $f\in O(g)$. (2) $O$ chỉ là chặn trên: nói "thuật toán này $O(n^2)$" không loại trừ việc nó thật ra chạy $\Theta(n)$. Muốn nói "đúng cỡ $n^2$" phải dùng $\Theta$. (3) $O$ không nói gì về $n$ nhỏ: một thuật toán $1000n$ thua một thuật toán $n^2$ cho đến tận $n=1000$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Thang tăng trưởng</h2>
+
+<p>Bảy hàm sau xuất hiện nhiều đến mức đáng thuộc lòng, xếp theo thứ tự hàm sau thắng hàm trước khi $n\to\infty$:</p>
+<div class="eq"><span class="tag">thang tăng trưởng</span>
+$$1\ \ll\ \log n\ \ll\ n\ \ll\ n\log n\ \ll\ n^2\ \ll\ 2^n\ \ll\ n!$$
+</div>
+<p>(ở đây $f\ll g$ nghĩa là $f/g\to0$). Bảng dưới đổi số bước ra thời gian, giả sử máy làm $10^9$ bước mỗi giây, khoảng sức của một nhân CPU hiện đại với các phép tính đơn giản.</p>
+
+<div class="tscroll"><table class="t growth-table">
+<tr><th>$n$</th><th>$\log_2 n$</th><th>$n$</th><th>$n\log_2 n$</th><th>$n^2$</th><th>$2^n$</th><th>$n!$</th></tr>
+<tr><td>10</td><td>3 ns</td><td>10 ns</td><td>33 ns</td><td>0,1 µs</td><td>1 µs</td><td>3,6 ms</td></tr>
+<tr><td>20</td><td>4 ns</td><td>20 ns</td><td>86 ns</td><td>0,4 µs</td><td>1 ms</td><td>77 năm</td></tr>
+<tr><td>50</td><td>6 ns</td><td>50 ns</td><td>0,3 µs</td><td>2,5 µs</td><td>13 ngày</td><td>$10^{48}$ năm</td></tr>
+<tr><td>100</td><td>7 ns</td><td>0,1 µs</td><td>0,7 µs</td><td>10 µs</td><td>$4\cdot10^{13}$ năm</td><td>$3\cdot10^{141}$ năm</td></tr>
+<tr><td>$10^6$</td><td>20 ns</td><td>1 ms</td><td>20 ms</td><td>17 phút</td><td>vô vọng</td><td>vô vọng</td></tr>
+</table></div>
+
+<p>Tuổi vũ trụ khoảng $1{,}4\cdot10^{10}$ năm. Thuật toán $2^n$ với $n=100$ cần gấp gần 3.000 lần con số đó. Và máy nhanh hơn cũng không cứu được: máy nhanh gấp 1.000 lần chỉ cho phép thuật toán $2^n$ xử lý thêm khoảng 10 phần tử ($2^{10}\approx1000$), trong khi thuật toán $n$ xử lý được dữ liệu lớn gấp 1.000 lần.</p>
+
+<div class="widget" id="w-growth">
+  <div class="widget-head"><span class="widget-title">Cuộc đua của bảy hàm</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo $n$ và xem số bước của từng hàm, cùng thời gian tương ứng ở $10^9$ bước mỗi giây. Ở trục thường, các hàm chậm dính sát đáy; chuyển sang trục lôgarit để thấy cả bảy cùng lúc (mỗi vạch ngang là gấp $10^5$ lần; các đường nét đứt đánh dấu một giây, một năm và tuổi vũ trụ).</p>
+  <canvas id="growth-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w1-n" min="2" max="100" step="1" value="20"><output id="w1-n-out"></output></label>
+    <button class="btn on" data-gs="log">Trục lôgarit</button>
+    <button class="btn" data-gs="lin">Trục thường</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Tìm kiếm: tuyến tính hay nhị phân</h2>
+
+<p>Cần tìm một số trong danh sách $n$ số. Nếu danh sách lộn xộn, không có cách nào hơn là xem lần lượt từng phần tử: trường hợp xấu nhất mất $n$ lần so sánh, tức $\Theta(n)$. Lý do rất đơn giản: phần tử nào chưa xem cũng có thể là phần tử cần tìm.</p>
+<p>Nhưng nếu danh sách đã <b>sắp xếp</b>, ta chơi trò "đoán số": so với phần tử chính giữa; nếu nhỏ hơn thì bỏ nửa phải, lớn hơn thì bỏ nửa trái. Mỗi câu hỏi loại một nửa số ứng viên còn lại.</p>
+
+<div class="eq"><span class="tag">tìm kiếm nhị phân</span>
+$$\text{số lần so sánh trong trường hợp xấu nhất}=\lfloor\log_2n\rfloor+1=\lceil\log_2(n+1)\rceil.$$
+</div>
+<p>Với một triệu phần tử chỉ cần 20 lần; với một tỉ phần tử, 30 lần. Mỗi lần dữ liệu tăng gấp đôi, ta chỉ tốn thêm <b>một</b> câu hỏi.</p>
+
+<div class="widget" id="w-guess">
+  <div class="widget-head"><span class="widget-title">Máy nghĩ một số, bạn đoán</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Máy giấu một số từ 1 đến $N$. Bấm vào dải số để đoán; máy trả lời "lớn hơn" hay "nhỏ hơn", và dải số tự phóng to vào phần còn lại. Muốn chắc thắng nhanh nhất thì luôn đoán chính giữa (nút "Đoán giữa"). So số lần đoán của bạn với số lần mà cách dò từ 1 trở lên phải dùng.</p>
+  <canvas id="guess-cv" style="height:250px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-gn="100">$N=100$</button>
+    <button class="btn" data-gn="1000">$N=1.000$</button>
+    <button class="btn" data-gn="1000000">$N=10^6$</button>
+    <button class="btn" id="w2-mid">Đoán giữa</button>
+    <button class="btn" id="w2-auto">Máy tự giải</button>
+    <button class="btn" id="w2-new">Ván mới</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Chứng minh: $\lceil\log_2(n+1)\rceil$ câu hỏi là đủ, và cũng là cần</summary>
+<p><b>Đủ.</b> Nếu còn $m$ ứng viên và ta hỏi phần tử thứ $\lceil m/2\rceil$, thì sau câu trả lời "lớn hơn" hay "nhỏ hơn" còn lại nhiều nhất $\lfloor m/2\rfloor$ ứng viên. Bắt đầu từ $m=n$, sau $k$ câu hỏi còn nhiều nhất $\lfloor n/2^k\rfloor$. Với $k=\lfloor\log_2n\rfloor+1$ thì $2^k>n$ nên không còn ứng viên nào: nghĩa là ta đã trúng trước đó, hoặc trúng đúng ở câu này.</p>
+<p><b>Cần.</b> Mọi chiến lược hỏi đều vẽ được thành một cây: mỗi nút là một lần đoán, có tối đa hai nhánh con ("lớn hơn", "nhỏ hơn"). Mỗi số từ 1 đến $n$ phải xuất hiện ở ít nhất một nút, vì muốn thắng thì phải đoán đúng nó. Cây có $k$ tầng chứa nhiều nhất $1+2+\cdots+2^{k-1}=2^k-1$ nút. Vậy $2^k-1\ge n$, tức $k\ge\log_2(n+1)$. Cuối cùng, $\lceil\log_2(n+1)\rceil=\lfloor\log_2n\rfloor+1$ vì cả hai đều là số $k$ nhỏ nhất thoả $2^k>n$.</p>
+</details>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Cái giá ẩn.</b> Tìm kiếm nhị phân chỉ chạy được trên dữ liệu đã sắp xếp. Nếu chỉ tìm một lần, sắp xếp trước rồi tìm còn chậm hơn dò tuần tự. Nhưng nếu tìm hàng triệu lần trên cùng dữ liệu, chi phí sắp xếp chỉ trả một lần. Đó là lý do cơ sở dữ liệu luôn xây "chỉ mục" (index).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Sắp xếp: $n^2$ đối đầu $n\log n$</h2>
+
+<p>Ba cách sắp xếp một dãy $n$ số, mỗi cách chỉ dùng phép so sánh hai phần tử:</p>
+<ul class="ex">
+<li><b>Nổi bọt</b> (bubble sort): đi dọc dãy, đổi chỗ hai phần tử kề nhau nếu sai thứ tự; lặp lại cho đến khi không còn gì để đổi. Sau mỗi lượt, phần tử lớn nhất còn lại "nổi" về cuối.</li>
+<li><b>Chèn</b> (insertion sort): như xếp bài trên tay, lấy từng phần tử và chèn nó vào đúng chỗ trong phần đầu đã xếp.</li>
+<li><b>Trộn</b> (merge sort): chia dãy làm đôi, sắp xếp từng nửa (bằng chính cách này), rồi trộn hai nửa đã xếp bằng cách liên tục so hai phần tử đầu và lấy phần tử nhỏ hơn.</li>
+</ul>
+<p>Trong trường hợp xấu nhất (dãy ngược), nổi bọt và chèn đều cần $1+2+\cdots+(n-1)=\tfrac{n(n-1)}2=\Theta(n^2)$ phép so sánh. Sắp xếp trộn chỉ cần</p>
+<div class="eq"><span class="tag">số so sánh tối đa của sắp xếp trộn</span>
+$$C(n)=n\lceil\log_2n\rceil-2^{\lceil\log_2n\rceil}+1\ \le\ n\log_2n,$$
+</div>
+<p>tức $\Theta(n\log n)$. Với $n=64$: nổi bọt có thể cần $2.016$ phép so sánh, trộn tối đa $321$. Với $n=10^6$, tỉ lệ ấy là khoảng $26.000$ lần.</p>
+
+<div class="widget" id="w-sort">
+  <div class="widget-head"><span class="widget-title">Ba thuật toán chạy song song</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mỗi nhịp, cả ba thuật toán cùng thực hiện <b>một</b> phép so sánh (cặp cột được tô sáng). Như vậy, ai về đích trước là ai dùng ít phép so sánh hơn. Thử dãy "gần đúng thứ tự": sắp xếp chèn bỗng thắng cả sắp xếp trộn.</p>
+  <canvas id="sort-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <button class="btn" data-sn="16">$n=16$</button>
+    <button class="btn on" data-sn="32">$n=32$</button>
+    <button class="btn" data-sn="64">$n=64$</button>
+    <button class="btn on" data-sk="rand">Ngẫu nhiên</button>
+    <button class="btn" data-sk="near">Gần đúng thứ tự</button>
+    <button class="btn" data-sk="rev">Ngược</button>
+    <label class="lab" style="--c:var(--c2)">tốc độ <input type="range" id="w3-sp" min="1" max="20" step="1" value="3"><output id="w3-sp-out"></output></label>
+    <button class="btn" id="w3-go">Chạy lại</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Vì sao sắp xếp trộn tốn $\Theta(n\log n)$</summary>
+<p>Trộn hai dãy đã xếp có tổng độ dài $m$ cần nhiều nhất $m-1$ phép so sánh: mỗi phép so sánh đưa đúng một phần tử ra dãy kết quả, và phần tử cuối cùng không cần so. Vậy với $n=2^k$:</p>
+$$C(n)\le2\,C(n/2)+n-1,\qquad C(1)=0.$$
+<p>Hình dung cây đệ quy: tầng thứ $j$ có $2^j$ bài toán con, mỗi bài kích thước $n/2^j$, tổng chi phí trộn ở mỗi tầng chưa tới $n$. Có $k=\log_2n$ tầng, nên tổng chưa tới $n\log_2n$. Giải chính xác: $C(n)=n\log_2n-n+1$ khi $n=2^k$ (thử lại bằng quy nạp: $2\big(\tfrac n2(k-1)-\tfrac n2+1\big)+n-1=nk-n+1$).</p>
+</details>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Không thể sắp xếp nhanh hơn $n\log n$</h2>
+
+<p>Sắp xếp trộn đạt $n\log n$. Liệu có ai đó, một ngày nào đó, nghĩ ra cách sắp xếp chỉ bằng $O(n)$ phép so sánh? Câu trả lời là <b>không</b>, và đây là một trong những chứng minh đẹp nhất của tin học: nó nói về <em>mọi</em> thuật toán, kể cả những thuật toán chưa ai nghĩ ra.</p>
+
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Định lý.</b> Mọi thuật toán sắp xếp chỉ dựa trên phép so sánh hai phần tử đều cần ít nhất $\lceil\log_2 n!\rceil$ phép so sánh trong trường hợp xấu nhất, và $\log_2 n!=\Theta(n\log n)$.
+</div></div>
+
+<p>Ý tưởng: cố định $n$, cố định thuật toán. Ta vẽ mọi diễn biến có thể của nó thành một <b>cây quyết định</b>: mỗi nút trong là một câu hỏi "$a_i&lt;a_j$?", hai nhánh là hai câu trả lời, mỗi lá là một kết luận "thứ tự đúng là…". Chạy thuật toán trên một đầu vào cụ thể là đi một đường từ gốc tới lá, và số phép so sánh chính là độ dài đường đi.</p>
+
+<div class="widget" id="w-tree">
+  <div class="widget-head"><span class="widget-title">Cây quyết định sắp xếp ba phần tử</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Đây là cây của sắp xếp chèn với ba phần tử $a,b,c$. Bấm một lá (hoặc nút "Hoán vị ngẫu nhiên") để xem đường đi tương ứng. Có $3!=6$ thứ tự có thể, nên cây phải có ít nhất 6 lá, và một cây nhị phân cao 2 chỉ có tối đa 4 lá: ít nhất một đầu vào phải tốn 3 phép so sánh.</p>
+  <canvas id="tree-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w4-rand">Hoán vị ngẫu nhiên</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Chứng minh định lý</summary>
+<p><b>Bước 1: cây có ít nhất $n!$ lá.</b> Xét $n!$ đầu vào là các hoán vị của $1,2,\dots,n$. Hai hoán vị khác nhau cần hai cách sắp lại khác nhau, nên thuật toán đúng không thể kết thúc ở cùng một lá cho cả hai (cùng một lá thì cùng một cách sắp lại, sẽ sai cho ít nhất một trong hai).</p>
+<p><b>Bước 2: cây nhị phân cao $h$ có nhiều nhất $2^h$ lá</b> (quy nạp: gốc có hai cây con, mỗi cây cao tối đa $h-1$). Vậy $2^h\ge n!$, tức $h\ge\log_2n!$. Chiều cao $h$ chính là số phép so sánh trong trường hợp xấu nhất.</p>
+<p><b>Bước 3: $\log_2 n!=\Theta(n\log n)$.</b> Chặn trên: $n!\le n^n$ nên $\log_2n!\le n\log_2n$. Chặn dưới: trong tích $n!=1\cdot2\cdots n$, có ít nhất $n/2$ thừa số lớn hơn hoặc bằng $n/2$, nên $n!\ge(n/2)^{n/2}$ và</p>
+$$\log_2 n!\ \ge\ \frac n2\log_2\frac n2\ =\ \frac n2\log_2n-\frac n2\ \ge\ \frac n4\log_2 n\quad\text{khi } n\ge4.$$
+<p>Vậy $\log_2n!=\Omega(n\log n)$, và cùng với chặn trên ta có $\Theta(n\log n)$. (Công thức Stirling cho chính xác hơn: $\log_2n!=n\log_2n-n\log_2e+O(\log n)$.)</p>
+</details>
+
+<p>Đối chiếu số liệu: với $n=10$, cận dưới là $\lceil\log_2 10!\rceil=22$, sắp xếp trộn dùng tối đa 25; với $n=1000$, cận dưới là $8.530$, trộn dùng tối đa $8.977$. Sắp xếp trộn chỉ hơn cận lý thuyết vài phần trăm. Chứng minh trên còn mở rộng được cho trường hợp trung bình: độ sâu trung bình của các lá cũng ít nhất $\log_2 n!$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Đọc kỹ giả thiết.</b> Định lý chỉ nói về thuật toán <em>chỉ dùng phép so sánh</em>. Nếu biết thêm về dữ liệu, chẳng hạn là các số nguyên từ 0 đến $k$, thì "sắp xếp đếm" (counting sort) chạy trong $O(n+k)$: nó không so sánh, mà dùng giá trị làm chỉ số mảng. Không mâu thuẫn gì cả; chỉ là một mô hình tính toán khác.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Chia để trị và định lý thợ</h2>
+
+<p>Sắp xếp trộn là ví dụ của chiến lược <b>chia để trị</b>: chia bài toán kích thước $n$ thành $a$ bài toán con kích thước $n/b$, giải chúng (đệ quy), rồi ghép lại với chi phí $f(n)$. Thời gian chạy thoả hệ thức truy hồi</p>
+<div class="eq"><span class="tag">hệ thức chia để trị</span>
+$$T(n)=a\,T(n/b)+f(n),\qquad a\ge1,\ b>1,$$
+</div>
+<p>trong đó $n/b$ có thể hiểu là $\lfloor n/b\rfloor$ hay $\lceil n/b\rceil$ mà không đổi kết luận. Mẹo là so $f(n)$ với hàm "đầu nguồn" $n^{\log_ba}$: đó là số lá của cây đệ quy, vì cây có $\log_bn$ tầng và mỗi tầng nhân số bài toán lên $a$ lần, nên có $a^{\log_bn}=n^{\log_ba}$ lá.</p>
+
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Định lý thợ</b> (master theorem, theo cách phát biểu của Cormen và cộng sự). Đặt $p=\log_ba$.
+<ol style="margin:6px 0 0;padding-left:20px">
+<li>Nếu $f(n)=O(n^{p-\varepsilon})$ với một $\varepsilon>0$ nào đó, thì $T(n)=\Theta(n^{p})$. <em>Các lá áp đảo.</em></li>
+<li>Nếu $f(n)=\Theta(n^{p})$, thì $T(n)=\Theta(n^{p}\log n)$. <em>Mỗi tầng tốn như nhau, nhân với số tầng.</em></li>
+<li>Nếu $f(n)=\Omega(n^{p+\varepsilon})$ với một $\varepsilon>0$ nào đó, <b>và</b> có hằng số $c&lt;1$ sao cho $a\,f(n/b)\le c\,f(n)$ với mọi $n$ đủ lớn, thì $T(n)=\Theta(f(n))$. <em>Gốc áp đảo.</em></li>
+</ol>
+</div></div>
+
+<div class="tscroll"><table class="t">
+<tr><th>Thuật toán</th><th>Hệ thức</th><th>$p=\log_ba$</th><th>Trường hợp</th><th>Kết quả</th></tr>
+<tr><td>Tìm kiếm nhị phân</td><td>$T(n/2)+1$</td><td>$0$</td><td>2</td><td>$\Theta(\log n)$</td></tr>
+<tr><td>Sắp xếp trộn</td><td>$2T(n/2)+n$</td><td>$1$</td><td>2</td><td>$\Theta(n\log n)$</td></tr>
+<tr><td>Nhân số Karatsuba</td><td>$3T(n/2)+n$</td><td>$\log_23\approx1{,}585$</td><td>1</td><td>$\Theta(n^{1{,}585})$</td></tr>
+<tr><td>Nhân ma trận Strassen</td><td>$7T(n/2)+n^2$</td><td>$\log_27\approx2{,}807$</td><td>1</td><td>$\Theta(n^{2{,}807})$</td></tr>
+<tr><td>Ví dụ gốc áp đảo</td><td>$2T(n/2)+n^2$</td><td>$1$</td><td>3</td><td>$\Theta(n^2)$</td></tr>
+</table></div>
+
+<p>Karatsuba (1960) là một bất ngờ thật sự: nhân hai số $n$ chữ số theo cách học ở trường cần $n^2$ phép nhân chữ số, và Kolmogorov khi ấy cho rằng không thể làm tốt hơn. Karatsuba nhận ra chỉ cần <em>ba</em> phép nhân nửa kích thước thay vì bốn, nhờ đẳng thức $(x_1+x_0)(y_1+y_0)-x_1y_1-x_0y_0=x_1y_0+x_0y_1$. Bớt một phép nhân mỗi tầng, cộng dồn qua $\log_2n$ tầng, số mũ giảm từ 2 xuống $1{,}585$.</p>
+
+<details class="proof"><summary>Phác thảo chứng minh định lý thợ (khi $n$ là luỹ thừa của $b$)</summary>
+<p>Mở hệ thức ra: tầng $j$ của cây đệ quy có $a^j$ bài toán con, mỗi bài kích thước $n/b^j$, nên</p>
+$$T(n)=\Theta(n^{p})+\sum_{j=0}^{\log_bn-1}a^j f\!\left(\frac n{b^j}\right).$$
+<p>(Số hạng đầu là chi phí ở $n^p$ lá.) <b>Trường hợp 2:</b> mỗi số hạng của tổng bằng $a^j\,\Theta\big((n/b^j)^p\big)=\Theta(n^p)$ vì $a^j/b^{jp}=1$. Có $\log_bn$ số hạng nên tổng là $\Theta(n^p\log n)$. <b>Trường hợp 1:</b> các số hạng tạo thành một cấp số nhân tăng dần (công bội $b^{\varepsilon}>1$), nên tổng bị chi phối bởi số hạng cuối, cỡ $n^p$. <b>Trường hợp 3:</b> điều kiện $af(n/b)\le cf(n)$ cho thấy số hạng thứ $j$ không vượt $c^jf(n)$, một cấp số nhân giảm dần, nên tổng là $\Theta(f(n))$. Chi tiết với $\lfloor\cdot\rfloor$, $\lceil\cdot\rceil$ xem Cormen và cộng sự, Mục 4.6.</p>
+</details>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Định lý thợ có khe hở.</b> Ba trường hợp không phủ hết mọi khả năng. Ví dụ $T(n)=2T(n/2)+n\log n$: ở đây $p=1$, $f(n)=n\log n$ lớn hơn $n$ nhưng không lớn hơn $n^{1+\varepsilon}$ với bất kỳ $\varepsilon>0$ nào, nên rơi vào khe giữa trường hợp 2 và 3. Mở cây đệ quy trực tiếp sẽ ra $T(n)=\Theta(n\log^2n)$. Định lý tổng quát hơn của Akra và Bazzi (1998) xử lý được cả những trường hợp này.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Tốt, xấu, trung bình, và khấu hao</h2>
+
+<p>Một thuật toán thường không có "một" thời gian chạy: nó tuỳ đầu vào. Vì thế ta phân biệt <b>trường hợp xấu nhất</b> (giá trị lớn nhất của số bước trên mọi đầu vào kích thước $n$), <b>trường hợp tốt nhất</b>, và <b>trường hợp trung bình</b> (kỳ vọng số bước, với một phân phối xác suất được nói rõ trên đầu vào, hoặc trên các lựa chọn ngẫu nhiên của thuật toán).</p>
+
+<p><b>Quicksort</b> (Hoare, 1961) là ví dụ kinh điển. Chọn một phần tử làm "chốt", chia dãy thành phần nhỏ hơn chốt và phần lớn hơn chốt, rồi sắp xếp đệ quy hai phần. Nếu chốt luôn rơi vào chính giữa, ta có $T(n)=2T(n/2)+n$, tức $n\log n$. Nếu chốt luôn là phần tử nhỏ nhất (chẳng hạn chọn phần tử đầu tiên trên một dãy đã sắp xếp), mỗi lượt chỉ bớt được một phần tử và tổng số so sánh là $\tfrac{n(n-1)}2=\Theta(n^2)$. Nhưng nếu chọn chốt <b>ngẫu nhiên</b>, với <em>mọi</em> đầu vào gồm các phần tử phân biệt:</p>
+<div class="eq"><span class="tag">kỳ vọng số so sánh của quicksort ngẫu nhiên</span>
+$$\mathbb E[C_n]=2(n+1)H_n-4n\ \approx\ 2n\ln n\ \approx\ 1{,}39\,n\log_2n,\qquad H_n=1+\tfrac12+\cdots+\tfrac1n.$$
+</div>
+
+<details class="proof"><summary>Chứng minh gọn bằng biến chỉ báo</summary>
+<p>Gọi $z_1&lt;z_2&lt;\cdots&lt;z_n$ là các phần tử theo thứ tự đúng. Hai phần tử $z_i,z_j$ ($i&lt;j$) được so sánh với nhau <em>nhiều nhất một lần</em>, và điều đó xảy ra khi và chỉ khi trong nhóm $\{z_i,z_{i+1},\dots,z_j\}$, phần tử đầu tiên được chọn làm chốt là $z_i$ hoặc $z_j$. (Nếu chốt đầu tiên rơi vào giữa, $z_i$ và $z_j$ bị tách sang hai phía và không bao giờ gặp nhau.) Vì chốt chọn đều, xác suất đó là $\frac2{j-i+1}$. Theo tính tuyến tính của kỳ vọng,</p>
+$$\mathbb E[C_n]=\sum_{i&lt;j}\frac2{j-i+1}=\sum_{d=1}^{n-1}(n-d)\frac2{d+1}=2(n+1)H_n-4n.$$
+<p>(Với $k=d+1$: $\sum_{k=2}^{n}\frac{2(n+1-k)}{k}=2(n+1)(H_n-1)-2(n-1)$, bằng biểu thức trên.)</p>
+</details>
+
+<p>Chú ý: tính ngẫu nhiên ở đây nằm trong <em>thuật toán</em>, không trong dữ liệu. Không có đầu vào "xấu" nào; trường hợp $n^2$ vẫn có thể xảy ra nhưng chỉ khi gieo phải chuỗi chốt cực kỳ xui.</p>
+
+<h3>Phân tích khấu hao: mảng động</h3>
+<p>Một danh sách có thể tự lớn lên (như <code>list</code> của Python hay <code>vector</code> của C++) được cài đặt bằng một mảng có sức chứa cố định. Khi đầy, nó xin một mảng mới lớn hơn theo một hệ số cố định (ở đây lấy <b>gấp đôi</b> cho dễ tính) và chép toàn bộ phần tử cũ sang. Lần thêm phần tử gây ra việc chép có thể tốn rất nhiều, $\Theta(n)$. Thế nhưng nếu tính <em>tổng</em> chi phí của $n$ lần thêm liên tiếp, bắt đầu từ sức chứa 1:</p>
+<div class="eq"><span class="tag">tổng chi phí n lần thêm</span>
+$$\underbrace{n}_{\text{ghi}}+\underbrace{1+2+4+\cdots+2^{\lceil\log_2n\rceil-1}}_{\text{chép khi mở rộng}}\ &lt;\ n+2n=3n.$$
+</div>
+<p>Trung bình mỗi lần thêm tốn chưa tới 3 bước, dù thỉnh thoảng có một lần rất đắt. Ta nói thao tác thêm có <b>chi phí khấu hao</b> (amortized cost) $O(1)$. Khác với trường hợp trung bình, ở đây không có xác suất nào: đây là cam kết cho <em>mọi</em> chuỗi thao tác. Nhưng nếu mỗi lần chỉ mở rộng thêm một lượng cố định $k$ ô, tổng chi phí chép là cỡ $n^2/(2k)$, nghĩa là khấu hao $\Theta(n)$ mỗi lần.</p>
+
+<div class="widget" id="w-amort">
+  <div class="widget-head"><span class="widget-title">Thêm phần tử vào mảng động</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Hàng ô phía trên là mảng: ô màu đã có phần tử, ô trống là sức chứa còn dư. Biểu đồ phía dưới là chi phí của từng lần thêm (1 bước ghi, cộng số phần tử phải chép nếu mảng đầy). Đường đỏ là chi phí trung bình tính đến lúc đó. So hai chiến lược mở rộng.</p>
+  <canvas id="amort-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-am="dbl">Nhân đôi</button>
+    <button class="btn" data-am="add">Thêm 4 ô</button>
+    <button class="btn" id="w5-one">Thêm 1</button>
+    <button class="btn" id="w5-run">Chạy</button>
+    <button class="btn" id="w5-reset">Làm lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Bùng nổ tổ hợp, P và NP</h2>
+
+<p><b>Bài toán người bán hàng</b> (TSP): cho $n$ thành phố và khoảng cách giữa từng cặp, tìm hành trình ngắn nhất đi qua mỗi thành phố đúng một lần rồi quay về. Cách "trâu bò" là thử hết: cố định điểm xuất phát, mỗi hành trình được đếm hai lần (đi xuôi và đi ngược), nên có</p>
+<div class="eq"><span class="tag">số hành trình khác nhau</span>
+$$\frac{(n-1)!}{2}\qquad\big(n=10:\ 181.440;\quad n=15:\ \approx4{,}4\cdot10^{10};\quad n=20:\ \approx6{,}1\cdot10^{16}\big).$$
+</div>
+<p>Ở $10^9$ hành trình mỗi giây, 20 thành phố đã mất gần 2 năm, 25 thành phố mất gần 10 triệu năm. Quy hoạch động của Held và Karp (1962) giảm xuống $O(n^2 2^n)$, vẫn là hàm mũ nhưng đã khả thi cho vài chục thành phố. Tương tự, bài toán "tập con có tổng bằng $S$" mà thử hết thì phải xét $2^n$ tập con.</p>
+
+<div class="widget" id="w-tsp">
+  <div class="widget-head"><span class="widget-title">Thử hết mọi hành trình</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Máy duyệt lần lượt mọi hành trình (đường mờ là hành trình đang xét, đường đậm là hành trình ngắn nhất đến lúc này). Tăng số thành phố thêm 1 và xem thời gian duyệt nhân lên bao nhiêu lần. Bấm vào khung để đặt lại vị trí các thành phố.</p>
+  <canvas id="tsp-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">số thành phố <input type="range" id="w6-n" min="4" max="10" step="1" value="8"><output id="w6-n-out"></output></label>
+    <button class="btn" id="w6-go">Chạy lại</button>
+  </div>
+</div>
+
+<p>Vậy có thuật toán nào giải TSP trong thời gian đa thức không? Không ai biết. Câu hỏi này được đóng khung chính xác như sau, cho các <b>bài toán quyết định</b> (trả lời có hoặc không, chẳng hạn "có hành trình nào dài không quá $L$ không?"):</p>
+<ul class="ex">
+<li><b>P</b> là lớp các bài toán quyết định <em>giải</em> được trong thời gian đa thức $O(n^k)$, với $n$ là độ dài đầu vào.</li>
+<li><b>NP</b> là lớp các bài toán mà khi câu trả lời là "có", tồn tại một <em>bằng chứng</em> (lời giải gợi ý) <em>kiểm tra</em> được trong thời gian đa thức. Với TSP: đưa ra một hành trình, ta cộng độ dài trong $O(n)$ là biết nó có ngắn hơn $L$ hay không. Rõ ràng $\mathrm P\subseteq\mathrm{NP}$.</li>
+<li><b>NP-đầy đủ</b> (NP-complete) là các bài toán trong NP mà <em>mọi</em> bài toán NP khác đều quy về được nó trong thời gian đa thức. Cook (1971) và Levin (độc lập, 1973) chứng minh bài toán thoả được công thức logic (SAT) là NP-đầy đủ; năm 1972 Karp chỉ ra thêm 21 bài toán, trong đó có bài toán chu trình Hamilton, từ đó suy ra ngay phiên bản quyết định của TSP cũng NP-đầy đủ. Ngày nay danh sách có hàng nghìn bài.</li>
+</ul>
+
+<div class="callout key"><div class="icon">🏆</div><div>
+<b>P có bằng NP không?</b> Nếu chỉ <em>một</em> bài NP-đầy đủ có thuật toán đa thức, thì mọi bài trong NP đều có, tức $\mathrm P=\mathrm{NP}$. Hầu hết các nhà nghiên cứu tin rằng $\mathrm P\ne\mathrm{NP}$, nhưng chưa ai chứng minh được. Đây là một trong bảy Bài toán Thiên niên kỷ do Viện Toán học Clay công bố năm 2000, với giải thưởng một triệu đô la cho lời giải đúng.
+</div></div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Những điều thường bị nói quá.</b> (1) NP <em>không</em> viết tắt của "không đa thức" (non-polynomial) mà của "đa thức không đơn định" (nondeterministic polynomial). (2) "NP-đầy đủ" không có nghĩa là <em>đã chứng minh</em> phải mất thời gian mũ; chỉ là chưa ai tìm được cách nhanh. (3) NP-đầy đủ nói về trường hợp xấu nhất: nhiều bộ dữ liệu thực tế của TSP hay SAT vẫn được giải tốt, và có thuật toán xấp xỉ bảo đảm chất lượng (như Christofides cho TSP có bất đẳng thức tam giác, hành trình dài không quá 1,5 lần tối ưu). (4) Mã hoá RSA dựa vào độ khó của bài toán phân tích ra thừa số nguyên tố, nhưng bài này <em>không</em> được biết là NP-đầy đủ; dù $\mathrm P\ne\mathrm{NP}$ được chứng minh thì cũng chưa suy ra RSA an toàn.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Một ví dụ đời thường: Fibonacci</h2>
+
+<p>Dãy Fibonacci: $F_0=0$, $F_1=1$, $F_n=F_{n-1}+F_{n-2}$. Chép định nghĩa này thành chương trình đệ quy là cách tự nhiên nhất, và cũng là cách tệ nhất. Gọi $L(n)$ là số lời gọi hàm khi tính $F_n$:</p>
+<div class="eq"><span class="tag">số lời gọi của đệ quy ngây thơ</span>
+$$L(0)=L(1)=1,\quad L(n)=1+L(n-1)+L(n-2)\ \Longrightarrow\ L(n)=2F_{n+1}-1.$$
+</div>
+<p>(Kiểm tra: $L(n)+1$ thoả đúng hệ thức Fibonacci, với giá trị đầu $2=2F_1=2F_2$.) Vì $F_n\approx\varphi^n/\sqrt5$ với $\varphi=\frac{1+\sqrt5}2\approx1{,}618$, số lời gọi tăng theo hàm mũ $\Theta(\varphi^n)$. Tính $F_{40}$ cần $331.160.281$ lời gọi; $F_{50}$ cần hơn 40 tỉ lời gọi. Nguyên nhân: cùng một giá trị bị tính lại vô số lần, chẳng hạn $F_{n-2}$ được tính lại từ đầu ở cả hai nhánh.</p>
+
+<p><b>Quy hoạch động</b> (dynamic programming) sửa lỗi này bằng một ý đơn giản: <em>nhớ</em> kết quả đã tính. Có thể ghi nhớ trong đệ quy (memoization) hoặc tính từ dưới lên $F_2,F_3,\dots,F_n$ trong một vòng lặp. Khi đó chỉ cần $n-1$ phép cộng: từ hàm mũ xuống tuyến tính.</p>
+
+<div class="widget" id="w-fib">
+  <div class="widget-head"><span class="widget-title">Cây lời gọi khi tính $F_n$</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Mỗi nút là một lời gọi, hiện ra theo đúng thứ tự máy thực hiện. Ở chế độ "Có ghi nhớ", nút xám là lời gọi trả lời ngay nhờ bảng nhớ, không đệ quy tiếp. Kéo $n$ và so sánh số nút.</p>
+  <canvas id="fib-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w7-n" min="2" max="8" step="1" value="6"><output id="w7-n-out"></output></label>
+    <button class="btn on" data-fm="naive">Đệ quy ngây thơ</button>
+    <button class="btn" data-fm="memo">Có ghi nhớ</button>
+    <button class="btn" id="w7-go">Chạy lại</button>
+  </div>
+</div>
+
+<p>Đi xa hơn: nhờ đẳng thức ma trận $\begin{pmatrix}1&1\\1&0\end{pmatrix}^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$ và phép bình phương liên tiếp, chỉ cần $O(\log n)$ phép nhân ma trận $2\times2$. Lưu ý: $F_n$ có khoảng $0{,}69n$ bit, nên khi $n$ lớn, mỗi phép nhân số lớn không còn là "một bước". Đây đúng là chỗ mô hình tính toán ở mục 1 quay lại.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Bài học chung.</b> Khi một bài toán chậm khủng khiếp, câu hỏi đầu tiên không phải "máy nào nhanh hơn" mà là "mình có đang làm lại cùng một việc không, và có cấu trúc nào để loại bỏ một nửa khả năng mỗi lần không". Từ $\varphi^n$ xuống $n$ xuống $\log n$: không phần cứng nào cho được bước nhảy như thế.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Đúng hay sai: $2^{n+1}=O(2^n)$? Còn $2^{2n}=O(2^n)$?</summary>
+<p>Câu đầu đúng: $2^{n+1}=2\cdot2^n$, chọn $c=2$. Câu sau sai: $2^{2n}/2^n=2^n\to\infty$, nên không có hằng số $c$ nào chặn được.</p></details>
+
+<details><summary>Một danh sách đã sắp xếp có $10^9$ phần tử. Tìm kiếm nhị phân cần tối đa bao nhiêu lần so sánh?</summary>
+<p>$\lfloor\log_2 10^9\rfloor+1=30$ lần, vì $2^{29}\approx5{,}4\cdot10^8&lt;10^9&lt;2^{30}\approx1{,}07\cdot10^9$.</p></details>
+
+<details><summary>Có thuật toán sắp xếp nào bằng so sánh luôn dùng được nhiều nhất 7 phép so sánh cho 5 phần tử không? Còn 6 phép?</summary>
+<p>Cận dưới là $\lceil\log_2 5!\rceil=\lceil\log_2120\rceil=7$, nên 6 phép là không thể ($2^6=64&lt;120$). Với 7 phép thì có: thuật toán "chèn và trộn" của Ford và Johnson làm được đúng 7 (sắp xếp trộn thông thường cần tới 8).</p></details>
+
+<details><summary>Giải $T(n)=4T(n/2)+n$ và $T(n)=4T(n/2)+n^2$ bằng định lý thợ.</summary>
+<p>Ở đây $p=\log_24=2$. Câu đầu: $f(n)=n=O(n^{2-\varepsilon})$ với $\varepsilon=1$, trường hợp 1, $T=\Theta(n^2)$. Câu sau: $f(n)=\Theta(n^2)$, trường hợp 2, $T=\Theta(n^2\log n)$.</p></details>
+
+<details><summary>Một mảng động mỗi lần đầy thì tăng sức chứa lên 1,5 lần thay vì gấp đôi. Chi phí khấu hao của thao tác thêm còn là $O(1)$ không?</summary>
+<p>Vẫn là $O(1)$. Các lần chép tạo thành cấp số nhân với công bội $1{,}5$, tổng cỡ $n\cdot\frac{1}{1-1/1{,}5}=3n$. Mọi hệ số nhân lớn hơn 1 đều cho khấu hao hằng số; chỉ cộng thêm lượng cố định mới hỏng.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Tốc độ thuật toán đo bằng số bước $T(n)$ theo kích thước đầu vào; $O$, $\Omega$, $\Theta$ giữ lại dáng tăng, bỏ hằng số và số hạng bậc thấp.</li>
+<li>$\log n\ll n\ll n\log n\ll n^2\ll2^n\ll n!$; máy nhanh hơn không cứu được thuật toán mũ.</li>
+<li>Chia đôi không gian tìm kiếm cho $\log n$; sắp xếp bằng so sánh không thể nhanh hơn $\log_2n!=\Theta(n\log n)$.</li>
+<li>Định lý thợ giải $T(n)=aT(n/b)+f(n)$ bằng cách so $f(n)$ với $n^{\log_ba}$, nhưng nó có khe hở.</li>
+<li>Phân biệt xấu nhất, trung bình (có xác suất) và khấu hao (không có xác suất); còn câu hỏi P có bằng NP vẫn để ngỏ.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../rsa/index.html"><small>← Bài trước</small>Mã hoá RSA</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>T. H. Cormen, C. E. Leiserson, R. L. Rivest, C. Stein, <em>Introduction to Algorithms</em>, 3rd ed., MIT Press, 2009. (Ký hiệu tiệm cận, định lý thợ, quicksort, khấu hao; mục 2, 7, 8.)</li>
+<li>D. E. Knuth, <em>The Art of Computer Programming, Vol. 3: Sorting and Searching</em>, 2nd ed., Addison-Wesley, 1998. (Mục 4, 5, 6.)</li>
+<li>D. E. Knuth, “Big Omicron and big Omega and big Theta”, <em>ACM SIGACT News</em> 8(2) (1976), 18–24. (Mục 2.)</li>
+<li>J. L. Bentley, D. Haken, J. B. Saxe, “A general method for solving divide-and-conquer recurrences”, <em>ACM SIGACT News</em> 12(3) (1980), 36–44. (Mục 7.)</li>
+<li>C. A. R. Hoare, “Quicksort”, <em>The Computer Journal</em> 5(1) (1962), 10–16. (Mục 8.)</li>
+<li>R. E. Tarjan, “Amortized computational complexity”, <em>SIAM Journal on Algebraic and Discrete Methods</em> 6(2) (1985), 306–318. (Mục 8.)</li>
+<li>M. Held, R. M. Karp, “A dynamic programming approach to sequencing problems”, <em>Journal of the SIAM</em> 10(1) (1962), 196–210. (Mục 9.)</li>
+<li>S. A. Cook, “The complexity of theorem-proving procedures”, <em>Proceedings of the 3rd ACM Symposium on Theory of Computing</em> (1971), 151–158. (Mục 9.)</li>
+<li>R. M. Karp, “Reducibility among combinatorial problems”, trong R. E. Miller, J. W. Thatcher (chủ biên), <em>Complexity of Computer Computations</em>, Plenum, 1972, 85–103. (Mục 9.)</li>
+<li>M. Sipser, <em>Introduction to the Theory of Computation</em>, 3rd ed., Cengage Learning, 2013. (P, NP, NP-đầy đủ; mục 9.)</li>
+</ol>
+
+<footer class="page">
+Các mô phỏng chạy trực tiếp trên trình duyệt của bạn và đếm đúng số phép so sánh, số lời gọi mà thuật toán thực hiện; thời gian quy đổi trong bài giả định $10^9$ bước mỗi giây.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

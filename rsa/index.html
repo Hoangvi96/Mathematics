@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="rsa" data-page="rsa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Mã hoá RSA: bí mật nằm trong phép nhân">
+<meta property="og:description" content="Vì sao có thể công khai khoá mã mà vẫn giữ được bí mật? Số học đồng dư, thuật toán Euclid, định lý Fermat nhỏ, RSA từng bước, lũy thừa nhanh, vì sao khó phá và những cạm bẫy ngoài đời, kèm mô phỏng tự tay mã hoá.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/rsa/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/rsa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mã hoá RSA: bí mật nằm trong phép nhân">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mã hoá RSA: bí mật nằm trong phép nhân</title>
+<meta name="description" content="Giải thích mã hoá RSA từ đầu: bài toán trao khoá, số học đồng dư, Euclid mở rộng và nghịch đảo modulo, định lý Fermat nhỏ và Euler, chứng minh RSA giải mã đúng, lũy thừa nhanh, độ khó của phân tích thừa số, chữ ký số, padding OAEP và thuật toán Shor.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="rsa.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="rsa.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../isomorphism/index.html">Bài liên quan: Đẳng cấu →</a>
+  <h4>Mã hoá RSA</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Số học · Mật mã</p>
+  <h1>Mã hoá RSA: bí mật nằm trong phép nhân</h1>
+  <p class="lead">Mỗi lần bạn mở một trang web có ổ khoá nhỏ trên thanh địa chỉ, máy bạn và một máy chủ chưa từng gặp nhau phải thống nhất được một bí mật, trong khi mọi gói tin đều có thể bị nghe lén. Nghe như chuyện không thể. RSA là một trong những lời giải đầu tiên, và nó chỉ dùng số học cấp hai: phép nhân, phép chia lấy dư, và một sự bất đối xứng kỳ lạ: <b>nhân hai số nguyên tố thì dễ, tách ngược ra thì cực khó</b>.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="rsa" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Bánh xe đồng dư theo $n = 55 = 5\times 11$. Mỗi số $m$ được mã hoá thành $c = m^3 \bmod 55$ (mũi tên xanh), rồi $c^{27} \bmod 55$ đưa nó về đúng chỗ cũ (mũi tên đỏ). Ai biết $55 = 5\times 11$ thì tính được số 27; ai chỉ biết 55 thì phải dò.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Trao khoá</span><span class="arr">→</span>
+    <span class="box">Đồng dư</span><span class="arr">→</span>
+    <span class="box">Euclid, nghịch đảo</span><span class="arr">→</span>
+    <span class="box">Fermat, Euler</span><span class="arr">→</span>
+    <span class="box">RSA</span><span class="arr">→</span>
+    <span class="box">Lũy thừa nhanh</span><span class="arr">→</span>
+    <span class="box">Vì sao khó phá</span><span class="arr">→</span>
+    <span class="box">Chữ ký, thực tế</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b> những gì <span class="sym sym-pub">công khai</span> (như $\kn$ và $\ke$) tô xanh, những gì <span class="sym sym-sec">phải giữ kín</span> (như $\kd$, $p$, $q$) tô đỏ. Cả bài chỉ cần biết phép chia có dư; mọi con số đều có thể tự kiểm bằng các mô phỏng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Bài toán trao khoá</h2>
+
+<p>Mật mã cổ điển nào cũng có chung một dạng: người gửi và người nhận cùng giữ một <b>khoá</b>, người gửi dùng khoá để biến thông điệp thành chuỗi vô nghĩa, người nhận dùng <em>chính khoá đó</em> để biến ngược lại. Đơn giản nhất là <b>mã Caesar</b>: dời mỗi chữ cái đi $k$ vị trí trong bảng chữ cái. Với $k=3$, "HELLO" thành "KHOOR". Giải mã là dời lùi 3.</p>
+
+<p>Mã Caesar yếu vì chỉ có 25 khoá, thử hết trong một phút. Nhưng kể cả với mã mạnh nhất kiểu này (ngày nay là AES, với $2^{128}$ khoá trở lên), vẫn còn một vấn đề không thể vá bằng cách làm khoá dài hơn: <b>hai bên phải có chung khoá từ trước</b>. Muốn gửi khoá cho nhau thì lại cần một kênh bí mật, tức là quay về đúng bài toán ban đầu. Loại mã này gọi là <b>mã đối xứng</b> (symmetric), vì hai bên giữ cùng một khoá.</p>
+
+<div class="callout warn"><div class="icon">🔑</div><div>
+<b>Bùng nổ số khoá.</b> Một nhóm $N$ người muốn ai cũng nói chuyện riêng được với ai cần $\binom N2=N(N-1)/2$ khoá khác nhau, mỗi khoá phải được trao tận tay. Với 1.000 người là 499.500 khoá. Với hàng tỉ thiết bị trên Internet thì không thể.
+</div></div>
+
+<p>Có một trò ghép ổ khoá cho thấy bài toán không vô vọng. An muốn gửi Bình một chiếc hộp qua bưu điện không đáng tin:</p>
+<ol>
+<li>An bỏ thư vào hộp, khoá bằng ổ khoá của mình, gửi đi.</li>
+<li>Bình không mở được, nhưng khoá thêm ổ của mình vào, gửi trả.</li>
+<li>An tháo ổ của mình, gửi lại. Bình tháo ổ của Bình và đọc thư.</li>
+</ol>
+<p>Hộp luôn có ít nhất một ổ khoá trên đường đi, và hai người không cần gặp nhau. Còn gọn hơn: Bình phát cho cả thế giới những chiếc <b>ổ khoá đang mở</b> mà chỉ Bình có chìa. Ai muốn gửi thư thì bấm khoá lại; bấm khoá không cần chìa, nhưng mở thì cần. Đó chính là ý tưởng <b>mật mã khoá công khai</b>: khoá để <em>mã hoá</em> được phát công khai, khoá để <em>giải mã</em> chỉ một người giữ.</p>
+
+<p>Trong toán học, "ổ khoá bấm" là một <b>hàm một chiều có cửa sập</b> (trapdoor one-way function): tính xuôi thì dễ, tính ngược thì gần như không thể, <em>trừ khi</em> biết một thông tin bí mật (cửa sập). Phần còn lại của bài là xây một hàm như thế từ số học.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Số học trên mặt đồng hồ</h2>
+
+<p>Bây giờ là 9 giờ, thêm 5 tiếng nữa là mấy giờ? Không ai trả lời "14 giờ" trên mặt đồng hồ 12 số: kim chỉ số 2. Ta vừa làm phép tính $9+5\equiv2\pmod{12}$. Tổng quát:</p>
+<div class="eq"><span class="tag">đồng dư</span>
+$$a\equiv b\pmod n\iff n\ \text{chia hết}\ a-b\iff a,\ b\ \text{có cùng số dư khi chia cho}\ n.$$
+</div>
+<p>Kí hiệu $a\bmod n$ là số dư của $a$ khi chia cho $n$, nằm trong $\{0,1,\dots,n-1\}$. Điều làm đồng dư hữu ích là: <b>có thể thay một số bằng số dư của nó ở bất kỳ bước nào</b> trong một chuỗi phép cộng, trừ, nhân. Nếu $a\equiv a'$ và $b\equiv b'$ thì $a+b\equiv a'+b'$ và $ab\equiv a'b'\pmod n$. Nhờ vậy, máy tính có thể tính $65^{2753}\bmod 3233$ mà không bao giờ phải cầm một con số khổng lồ trong tay: số dư không bao giờ vượt quá $n$.</p>
+
+<p>Cộng, trừ, nhân đều ổn. Còn <b>chia</b> thì sao? "Chia cho $a$" nghĩa là nhân với một số $a^{-1}$ thoả $a\cdot a^{-1}\equiv1\pmod n$, gọi là <b>nghịch đảo modulo</b> của $a$. Chẳng hạn $3\cdot5=15\equiv1\pmod7$, nên $3^{-1}\equiv5\pmod7$. Nhưng trên đồng hồ 12 số, nhân 4 với bất cứ số nào cũng chỉ ra 0, 4 hoặc 8, không bao giờ ra 1: số 4 <b>không có nghịch đảo</b> modulo 12.</p>
+
+<div class="widget" id="w-wheel">
+  <div class="widget-head"><span class="widget-title">Bánh xe nhân</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Các số $0,1,\dots,n-1$ xếp quanh vòng tròn. Mỗi mũi tên đi từ $k$ tới $a\cdot k\bmod n$. Khi $a$ và $n$ nguyên tố cùng nhau, mỗi điểm nhận đúng một mũi tên (phép nhân là một hoán vị), và điểm xanh lá là $a^{-1}$, số được đưa tới 1. Khi không, có những điểm không ai tới (vòng rỗng), trong đó có số 1.</p>
+  <canvas id="wheel-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w1-n" min="3" max="40" step="1" value="12"><output id="w1-n-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$a$ <input type="range" id="w1-a" min="1" max="11" step="1" value="5"><output id="w1-a-out"></output></label>
+  </div>
+</div>
+
+<div class="callout key"><div class="icon">🔐</div><div>
+<b>Quy tắc:</b> $a$ có nghịch đảo modulo $n$ khi và chỉ khi $\gcd(a,n)=1$. Một chiều dễ thấy: nếu $d=\gcd(a,n)>1$ thì mọi số $a k-n m$ đều chia hết cho $d$, nên không thể bằng 1. Chiều ngược lại cần thuật toán Euclid ở mục sau, và thuật toán đó còn <em>tính luôn</em> nghịch đảo. Đặc biệt, khi $n=p$ là số nguyên tố, mọi số từ 1 tới $p-1$ đều có nghịch đảo: modulo $p$, ta cộng trừ nhân chia thoải mái như với số thực.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Euclid mở rộng: tính nghịch đảo</h2>
+
+<p>Thuật toán cổ nhất còn được dùng hằng ngày, có trong sách <em>Cơ sở</em> của Euclid khoảng năm 300 TCN, dựa trên một nhận xét: ước chung của $a$ và $b$ cũng là ước chung của $b$ và $a-qb$. Do đó</p>
+<div class="eq"><span class="tag">thuật toán Euclid</span>
+$$\gcd(a,b)=\gcd(b,\ a\bmod b),\qquad \gcd(a,0)=a.$$
+</div>
+<p>Cứ thay cặp số bằng cặp nhỏ hơn cho tới khi gặp số 0. Phiên bản <b>mở rộng</b> ghi thêm sổ sách: mỗi số dư $r$ xuất hiện trên đường đi đều viết được dưới dạng $r=x\cdot a+y\cdot n$ với $x,y$ nguyên. Hai dòng đầu là hiển nhiên: $n=0\cdot a+1\cdot n$ và $a=1\cdot a+0\cdot n$. Mỗi dòng sau bằng dòng trước-trước trừ $q$ lần dòng trước, áp dụng cho cả ba cột. Khi số dư chạm tới $\gcd(a,n)=1$, ta có $1=x a+y n$, tức là $x a\equiv1\pmod n$: <b>$x$ chính là nghịch đảo</b>. Đẳng thức $\gcd(a,n)=xa+yn$ gọi là <b>đẳng thức Bézout</b>.</p>
+
+<div class="widget" id="w-euclid">
+  <div class="widget-head"><span class="widget-title">Euclid mở rộng, từng bước</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi dòng giữ bất biến $r=x\cdot a+y\cdot n$. Bấm "Bước tiếp" để làm một phép chia có dư; dòng chữ dưới bảng giải thích bước vừa làm. Bộ số đầu tiên là ví dụ RSA ở mục 5: tìm $17^{-1}\bmod3120$.</p>
+  <canvas id="euclid-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w2-step">Bước tiếp</button>
+    <button class="btn" id="w2-all">Chạy hết</button>
+    <button class="btn on" data-eu="17,3120">$17$ và $3120$</button>
+    <button class="btn" data-eu="12,42">$12$ và $42$</button>
+    <button class="btn" data-eu="rand">Ngẫu nhiên</button>
+  </div>
+</div>
+
+<p>Với $a=17$, $n=3120$, sau ba phép chia số dư chạm 1, và dòng đó cho $1=(-367)\cdot17+2\cdot3120$. Vậy $17^{-1}\equiv-367\equiv2753\pmod{3120}$; kiểm tra: $17\cdot2753=46801=15\cdot3120+1$.</p>
+
+<div class="callout ok"><div class="icon">⚡</div><div>
+<b>Nhanh đến mức nào?</b> Cứ hai bước thì số dư giảm ít nhất một nửa, nên số bước không quá khoảng hai lần số chữ số nhị phân của số nhỏ hơn. (Định lý Lamé, 1844, cho cận chặt hơn: không quá 5 lần số chữ số thập phân.) Với các số 2048 bit dùng trong RSA, chỉ vài nghìn phép chia. Đây là điểm mấu chốt: <b>tính nghịch đảo thì dễ</b>, miễn là biết modulo.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Định lý Fermat nhỏ và hàm φ của Euler</h2>
+
+<p>Lấy một số $a$ rồi nâng lên lũy thừa liên tiếp modulo $n$: $a, a^2, a^3,\dots$ Vì chỉ có hữu hạn số dư, dãy này phải lặp. Điều bất ngờ là nó lặp theo một nhịp <b>biết trước</b>, chỉ phụ thuộc vào $n$.</p>
+
+<div class="eq"><span class="tag">định lý Fermat nhỏ (1640)</span>
+$$p\ \text{nguyên tố},\ p\nmid a\ \Longrightarrow\ a^{p-1}\equiv1\pmod p.$$
+</div>
+<p>Ví dụ $3^6=729=104\cdot7+1$, nên $3^6\equiv1\pmod7$. Euler tổng quát hoá cho mọi modulo. Gọi $\varphi(n)$ là số các số trong $\{1,\dots,n\}$ nguyên tố cùng nhau với $n$ (hàm phi Euler, Euler's totient). Chẳng hạn $\varphi(10)=4$ (các số 1, 3, 7, 9) và $\varphi(p)=p-1$ khi $p$ nguyên tố.</p>
+<div class="eq"><span class="tag">định lý Euler (1763)</span>
+$$\gcd(a,n)=1\ \Longrightarrow\ a^{\varphi(n)}\equiv1\pmod n.$$
+</div>
+<p>Kiểm tra: $3^4=81\equiv1\pmod{10}$. Thứ RSA cần là trường hợp $n=pq$ với $p\ne q$ nguyên tố. Trong các số từ 1 tới $pq$, có $q$ bội của $p$ và $p$ bội của $q$, trùng nhau đúng một số là $pq$, nên</p>
+<div class="eq"><span class="tag">φ của tích hai số nguyên tố</span>
+$$\varphi(pq)=pq-q-p+1=(p-1)(q-1).$$
+</div>
+
+<details class="proof"><summary>Chứng minh định lý Euler (Fermat nhỏ là trường hợp $n=p$)</summary>
+<p>Gọi $r_1,\dots,r_k$ ($k=\varphi(n)$) là các số dư nguyên tố cùng nhau với $n$. Nhân tất cả với $a$: các số $ar_1,\dots,ar_k\bmod n$ vẫn nguyên tố cùng nhau với $n$, và đôi một khác nhau, vì $ar_i\equiv ar_j$ thì nhân hai vế với $a^{-1}$ được $r_i\equiv r_j$. Vậy đây chỉ là <b>cùng danh sách đó, xáo trộn thứ tự</b> (với $n=7$, $a=3$: $3,6,2,5,1,4$ là một hoán vị của $1,\dots,6$). Nhân tất cả lại:</p>
+$$a^{k}\,r_1r_2\cdots r_k\equiv r_1r_2\cdots r_k\pmod n.$$
+<p>Tích $r_1\cdots r_k$ nguyên tố cùng nhau với $n$ nên có nghịch đảo; nhân hai vế với nghịch đảo đó được $a^{k}\equiv1$. ∎</p></details>
+
+<div class="widget" id="w-cycle">
+  <div class="widget-head"><span class="widget-title">Vòng lũy thừa</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Mũi tên đi $a^1\to a^2\to a^3\to\cdots$ modulo $n$. Khi $\gcd(a,n)=1$, dãy luôn quay về 1 sau một số bước gọi là <b>bậc</b> của $a$, và bậc luôn là ước của $\varphi(n)$; vì thế $a^{\varphi(n)}\equiv1$. Thử $n=11$ với $a=2$ (đi hết mọi điểm) rồi $a=3$ (vòng ngắn hơn). Thử $n=12$, $a=2$: dãy kẹt trong vòng $4,8,4,8$ và không bao giờ về 1.</p>
+  <canvas id="cycle-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w3-n" min="3" max="40" step="1" value="11"><output id="w3-n-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$a$ <input type="range" id="w3-a" min="2" max="10" step="1" value="2"><output id="w3-a-out"></output></label>
+    <button class="btn" id="w3-re">Chạy lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Thuật toán RSA</h2>
+
+<p>Đã đủ đồ nghề. Năm 1977, Ron Rivest, Adi Shamir và Leonard Adleman ở MIT ghép chúng lại như sau.</p>
+
+<div class="tscroll"><table class="t rsa-steps">
+<tr><th>Bước</th><th>Việc làm</th><th>Ví dụ</th></tr>
+<tr><td>1</td><td>Chọn hai số nguyên tố khác nhau $\kp$, $\kq$ (thực tế mỗi số dài khoảng 1024 bit, tức hơn 300 chữ số).</td><td>$\kp=61$, $\kq=53$</td></tr>
+<tr><td>2</td><td>Tính $\kn=pq$ và $\kphi=(p-1)(q-1)$.</td><td>$\kn=3233$, $\kphi=3120$</td></tr>
+<tr><td>3</td><td>Chọn $\ke$ với $1&lt;e&lt;\varphi$ và $\gcd(e,\varphi)=1$ (thực tế gần như luôn là $65537$).</td><td>$\ke=17$</td></tr>
+<tr><td>4</td><td>Tính $\kd=e^{-1}\bmod\varphi$ bằng Euclid mở rộng.</td><td>$\kd=2753$</td></tr>
+<tr><td>5</td><td>Công bố <b>khoá công khai</b> $(\kn,\ke)$. Giữ kín <b>khoá bí mật</b> $\kd$ (và $p$, $q$, $\varphi$).</td><td>$(3233,\ 17)$</td></tr>
+</table></div>
+
+<p>Thông điệp được đổi thành các con số $m$ với $0\le m&lt;n$ (ví dụ mỗi byte một số). Ai cũng mã hoá được, chỉ người giữ $d$ giải mã được:</p>
+<div class="eq"><span class="tag">mã hoá và giải mã</span>
+$$c=m^{\ke}\bmod\kn,\qquad m=c^{\kd}\bmod\kn.$$
+</div>
+<p>Với $m=65$ (mã ASCII của chữ "A"): $c=65^{17}\bmod3233=2790$, và $2790^{2753}\bmod3233=65$. Chữ "A" đã đi một vòng và trở về.</p>
+
+<div class="widget" id="w-rsa">
+  <div class="widget-head"><span class="widget-title">Phòng thí nghiệm RSA</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Chọn $p$, $q$, $e$ và gõ một câu bất kỳ (có dấu cũng được). Câu được đổi thành các byte UTF-8, mỗi byte là một khối $m$ được mã hoá riêng. Bảng bên dưới hiện mọi khối. Để ý: <b>cùng một byte luôn cho cùng một bản mã</b> (các ô tô màu); mục 10 sẽ nói vì sao đó là điểm yếu. Nút "Phá khoá" đóng vai kẻ nghe lén chỉ biết $(n,e)$.</p>
+  <canvas id="rsa-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab rsa-sel">$p$ <select id="w4-p"></select></label>
+    <label class="lab rsa-sel">$q$ <select id="w4-q"></select></label>
+    <label class="lab rsa-sel">$e$ <select id="w4-e"></select></label>
+    <label class="lab rsa-text">thông điệp <input type="text" id="w4-msg" value="hẹn hò lúc 7h" maxlength="40" spellcheck="false" autocomplete="off"></label>
+    <button class="btn" id="w4-crack">Phá khoá (phân tích $n$)</button>
+  </div>
+  <div class="readout" id="w4-crack-out">Kẻ nghe lén thấy $n$, $e$ và các bản mã $c$. Bấm "Phá khoá" để xem hắn cần làm gì.</div>
+  <div class="tscroll"><table class="t rsa-blocks" id="w4-table"></table></div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Vì sao giải mã luôn đúng?</h2>
+
+<p>Ta cần chứng minh $(m^e)^d\equiv m\pmod n$ với <b>mọi</b> $m$ từ $0$ tới $n-1$. Vì $ed\equiv1\pmod\varphi$, có số nguyên $k\ge0$ với</p>
+<div class="eq"><span class="tag">từ cách chọn d</span>
+$$ed=1+k\,(p-1)(q-1).$$
+</div>
+<p>Nếu $\gcd(m,n)=1$ thì xong ngay nhờ Euler: $m^{ed}=m\cdot\big(m^{\varphi(n)}\big)^k\equiv m\cdot1^k=m$. Nhưng định lý Euler cần giả thiết $\gcd(m,n)=1$, và có những $m$ chia hết cho $p$ hoặc $q$ (với $n=3233$ có $3233-3120=113$ số như thế, kể cả số 0). Cách chứng minh dưới đây phủ được mọi trường hợp.</p>
+
+<details class="proof" open><summary>Chứng minh $m^{ed}\equiv m\pmod n$ cho mọi $m$</summary>
+<p><b>Xét modulo $p$.</b> Nếu $p\nmid m$, theo Fermat nhỏ $m^{p-1}\equiv1\pmod p$, nên</p>
+$$m^{ed}=m\cdot\big(m^{p-1}\big)^{k(q-1)}\equiv m\pmod p.$$
+<p>Nếu $p\mid m$ thì cả $m^{ed}$ lẫn $m$ đều chia hết cho $p$, nên $m^{ed}\equiv0\equiv m\pmod p$. Trường hợp nào cũng có $p\mid m^{ed}-m$.</p>
+<p><b>Xét modulo $q$</b>, hoàn toàn tương tự: $q\mid m^{ed}-m$.</p>
+<p><b>Ghép lại.</b> $p$ và $q$ là hai số nguyên tố khác nhau cùng chia hết $m^{ed}-m$, nên tích $pq=n$ cũng chia hết nó. Vậy $m^{ed}\equiv m\pmod n$. Vì $0\le m&lt;n$, số dư của $c^d$ khi chia cho $n$ đúng bằng $m$. ∎</p>
+<p>(Bước ghép là trường hợp đơn giản nhất của <b>định lý số dư Trung Hoa</b>: biết một số modulo $p$ và modulo $q$ thì biết nó modulo $pq$. Chứng minh cũng dùng được khi thay $\varphi$ bằng $\operatorname{lcm}(p-1,q-1)$, và các thư viện thực tế thường làm vậy để $d$ nhỏ hơn.)</p></details>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Giả thiết nào là thật sự cần?</b> $p\ne q$ (nếu $n=p^2$ thì $\varphi(n)=p(p-1)$, công thức khác hẳn); $\gcd(e,\varphi)=1$ (để $d$ tồn tại); và $0\le m&lt;n$ (thông điệp lớn hơn $n$ sẽ chỉ được khôi phục modulo $n$, tức là mất thông tin). Còn chuyện $m$ có chung ước với $n$ thì không ảnh hưởng tới tính đúng, dù gặp phải một $m$ như vậy nghĩa là đã tình cờ tìm ra $p$ hoặc $q$ bằng $\gcd(m,n)$, xác suất cỡ $1/p+1/q$, nhỏ không đáng kể.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Lũy thừa nhanh: bình phương liên tiếp</h2>
+
+<p>Tính $c^d\bmod n$ với $d$ dài 2048 bit bằng cách nhân $c$ với chính nó $d-1$ lần là vô vọng: $d-1$ lớn hơn số nguyên tử trong vũ trụ quan sát được rất nhiều lần. Mẹo là viết số mũ dưới dạng nhị phân. Chẳng hạn $2753=101011000001_2$, và</p>
+<div class="eq"><span class="tag">bình phương rồi nhân</span>
+$$m^{2k}=\big(m^{k}\big)^2,\qquad m^{2k+1}=\big(m^{k}\big)^2\cdot m.$$
+</div>
+<p>Đọc các bit từ trái sang phải: gặp mỗi bit thì <b>bình phương</b> kết quả (dịch số mũ sang trái một bit), nếu bit là 1 thì <b>nhân thêm</b> $m$. Sau mỗi phép nhân đều lấy dư modulo $n$ nên các số không bao giờ phình ra. Với số mũ $L$ bit có $w$ bit 1, chỉ cần $L-1$ phép bình phương và $w-1$ phép nhân.</p>
+
+<div class="widget" id="w-pow">
+  <div class="widget-head"><span class="widget-title">Đếm phép nhân</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Tính $65^{e}\bmod3233$. Mỗi dòng ứng với một bit của số mũ: cột "số mũ" cho biết ta đang giữ $65$ mũ bao nhiêu. Kéo số mũ, hoặc bấm $17$ (mã hoá) và $2753$ (giải mã). Thanh dưới cùng so số phép nhân với cách nhân lặp ngây thơ.</p>
+  <canvas id="pow-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">số mũ <input type="range" id="w5-e" min="1" max="3120" step="1" value="2753"><output id="w5-e-out"></output></label>
+    <button class="btn" data-pw="17">$e=17$</button>
+    <button class="btn on" data-pw="2753">$d=2753$</button>
+  </div>
+</div>
+
+<p>Với khoá 2048 bit, giải mã tốn khoảng 2047 phép bình phương cộng khoảng 1000 phép nhân các số 2048 bit, việc máy tính làm trong vài mili giây. Mã hoá với $e=65537=2^{16}+1$ chỉ tốn 16 bình phương và 1 phép nhân; đó là lý do số này được chọn. Thực tế còn tăng tốc giải mã khoảng 3 đến 4 lần bằng cách tính riêng modulo $p$ và modulo $q$ rồi ghép bằng định lý số dư Trung Hoa.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Vì sao khó phá?</h2>
+
+<p>Kẻ nghe lén biết $n$ và $e$. Nếu hắn biết $\varphi(n)$, hắn tính $d$ bằng Euclid trong nháy mắt, như chủ khoá. Mà biết $\varphi(n)$ thì tương đương với biết $p,q$: từ $n=pq$ và $\varphi=n-(p+q)+1$ suy ra $p+q=n-\varphi+1$, rồi $p,q$ là hai nghiệm của $x^2-(p+q)x+n=0$. Vậy <b>cửa sập của RSA là phân tích $n$ ra thừa số</b>.</p>
+
+<p>Cách ngây thơ nhất là thử chia $n$ cho $2,3,5,7,\dots$ cho tới $\sqrt n$. Nếu $n$ có $D$ chữ số thì $\sqrt n$ có khoảng $D/2$ chữ số, nên số phép chia cỡ $10^{D/2}$: <b>thêm 2 chữ số, gấp 10 lần công sức</b>. Trong khi đó, nhân hai số $D/2$ chữ số theo kiểu đặt tính chỉ cần cỡ $(D/2)^2$ phép nhân chữ số.</p>
+
+<div class="widget" id="w-factor">
+  <div class="widget-head"><span class="widget-title">Nhân thì dễ, phân tích thì khó</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Chọn số chữ số $D$, bấm "Sinh và phân tích": trình duyệt sinh hai số nguyên tố cỡ bằng nhau, nhân lại, rồi <b>thật sự</b> thử chia để tìm lại chúng, đếm số phép chia và thời gian. Trục đứng là thang logarit: mỗi vạch là gấp 10. Đường cam là số phép nhân chữ số để nhân $p\cdot q$. "Chạy cả loạt" làm lần lượt $D=4$ tới $15$.</p>
+  <canvas id="factor-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$D$ <input type="range" id="w6-d" min="4" max="15" step="1" value="12"><output id="w6-d-out"></output></label>
+    <button class="btn" id="w6-go">Sinh và phân tích</button>
+    <button class="btn" id="w6-all">Chạy cả loạt</button>
+    <button class="btn" id="w6-clr">Xoá</button>
+  </div>
+</div>
+
+<p>Kéo dài đường xanh tới $n$ cỡ 2048 bit, tức 617 chữ số: cần cỡ $10^{308}$ phép chia. Tất nhiên không ai phá bằng thử chia. Thuật toán tốt nhất được biết hiện nay cho số lớn là <b>sàng trường số tổng quát</b> (general number field sieve), có độ phức tạp cỡ</p>
+<div class="eq"><span class="tag">sàng trường số, ước lượng heuristic</span>
+$$\exp\!\Big(\big(\sqrt[3]{64/9}+o(1)\big)(\ln n)^{1/3}(\ln\ln n)^{2/3}\Big),$$
+</div>
+<p>tức là chi phí tăng chậm hơn mọi hàm mũ của số chữ số, nhưng vẫn nhanh hơn mọi đa thức. Kỷ lục công khai là RSA-250 (250 chữ số, 829 bit), phân tích năm 2020 với khoảng 2.700 năm-lõi CPU. Số 2048 bit vẫn ở rất xa tầm với của mọi máy tính cổ điển.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Nói cho chính xác.</b> Chưa ai chứng minh được phân tích thừa số là khó; đó là một <b>giả thuyết</b>, được tin vì hàng thế kỷ nỗ lực chưa tìm ra thuật toán đa thức trên máy cổ điển. Cũng chưa ai chứng minh được phá RSA (tìm $m$ từ $c$, $n$, $e$) nhất thiết phải phân tích $n$. Điều đã chứng minh được là chiều ngược: ai biết $d$ thì phân tích được $n$ một cách hiệu quả. Nên ít nhất, việc tìm khoá bí mật khó đúng bằng việc phân tích thừa số.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Chữ ký số: đảo vai hai khoá</h2>
+
+<p>Vì $m^{ed}\equiv m^{de}$, có thể dùng hai khoá theo thứ tự ngược lại. Bình muốn ký văn bản $m$: Bình tính $s=m^{\kd}\bmod n$ bằng khoá bí mật. Ai cũng kiểm tra được bằng khoá công khai:</p>
+<div class="eq"><span class="tag">ký và xác minh</span>
+$$s=m^{\kd}\bmod\kn,\qquad \text{chấp nhận khi } s^{\ke}\bmod\kn=m.$$
+</div>
+<p>Chỉ người có $d$ mới tạo được $s$ khớp, nên chữ ký chứng minh <b>ai</b> đã ký; sửa một bit của $m$ thì $s$ cũ không còn khớp, nên nó còn chứng minh văn bản <b>không bị sửa</b>. Mã hoá giữ bí mật; chữ ký giữ tính xác thực. Ngày nay đây là công việc chính của RSA: chứng chỉ của các trang web HTTPS, bản cập nhật phần mềm, chữ ký điện tử trên hợp đồng.</p>
+
+<div class="callout warn"><div class="icon">✍️</div><div>
+<b>Không ký thẳng văn bản.</b> Chữ ký "sách giáo khoa" có tính nhân: nếu $s_1,s_2$ là chữ ký của $m_1,m_2$ thì $s_1s_2\bmod n$ là chữ ký hợp lệ của $m_1m_2\bmod n$, nghĩa là giả mạo được chữ ký cho văn bản chưa từng được ký. Thực tế người ta ký lên <b>mã băm</b> (hash) của văn bản, đã được đệm theo chuẩn (như RSA-PSS), không ký lên chính $m$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>RSA ngoài đời: cạm bẫy và lịch sử</h2>
+
+<p>Thứ ta vừa học là <b>RSA sách giáo khoa</b> (textbook RSA), và nó <b>không an toàn</b> nếu dùng nguyên như vậy, dù $n$ có dài bao nhiêu:</p>
+<ul class="ex">
+<li><b>Tất định.</b> Cùng $m$ luôn cho cùng $c$, như bạn đã thấy trong phòng thí nghiệm. Mã từng ký tự thì chẳng khác gì mã thay thế, phá được bằng đếm tần suất chữ cái. Kể cả mã cả câu, nếu thông điệp chỉ có ít khả năng ("có"/"không", một mức lương), kẻ nghe lén mã hoá thử từng khả năng rồi so.</li>
+<li><b>Dễ uốn nắn</b> (malleable). Nhân $c$ với $2^e$ thì được bản mã của $2m$: trong ví dụ, $2790\cdot2^{17}\bmod3233$ giải mã ra $130$. Kẻ tấn công sửa được thông điệp mà không cần đọc nó.</li>
+<li><b>Thông điệp quá nhỏ.</b> Với $e=3$ và $m^3&lt;n$, phép lấy dư không làm gì cả: $c=m^3$ đúng nghĩa đen, và lấy căn bậc ba là ra $m$.</li>
+</ul>
+<p>Cách chữa là <b>đệm ngẫu nhiên</b> (padding) trước khi mã hoá. Chuẩn hiện nay là <b>OAEP</b> (Bellare và Rogaway, 1994), trộn thông điệp với các bit ngẫu nhiên qua hàm băm, nên mã hai lần cùng một câu cho hai bản mã khác nhau, còn bản mã bị sửa thì gần như chắc chắn bị bộ giải mã từ chối. Chuẩn đệm cũ PKCS#1 v1.5 từng bị Bleichenbacher (1998) khai thác chỉ bằng cách quan sát máy chủ báo lỗi. Bài học thực tế: <b>đừng tự viết RSA</b>, hãy dùng thư viện mật mã đã được kiểm định. Thêm nữa, RSA chậm hơn mã đối xứng hàng nghìn lần, nên nó (hay các phương pháp khoá công khai khác) chỉ dùng để trao một khoá đối xứng ngắn hoặc để ký; dữ liệu thật được mã bằng AES.</p>
+
+<p><b>Độ dài khoá.</b> Khoá 512 bit bị phân tích công khai từ năm 1999, khoá 1024 bit đã bị khuyến nghị bỏ. Tối thiểu hiện nay là <b>2048 bit</b>; muốn mức an toàn tương đương AES-128 thì cần khoảng 3072 bit. Khoá dài gấp đôi thì giải mã chậm cỡ 8 lần (phép nhân $L$ bit tốn cỡ $L^2$, và có $L$ phép bình phương), một lý do mật mã đường cong elliptic với khoá ngắn hơn nhiều đang dần thay thế RSA.</p>
+
+<p><b>Máy tính lượng tử.</b> Năm 1994, Peter Shor tìm ra thuật toán phân tích thừa số trong <b>thời gian đa thức</b> trên máy tính lượng tử. Nó tìm <em>bậc</em> của $a$ modulo $n$ (đúng thứ bạn thấy trong vòng lũy thừa ở mục 4) bằng biến đổi Fourier lượng tử, rồi từ bậc suy ra một ước của $n$. Nếu có một máy lượng tử đủ lớn và chịu lỗi, RSA sẽ sụp đổ ở mọi độ dài khoá. Nói đúng mức: máy như vậy <b>chưa tồn tại</b>; các ước tính gần đây cho RSA-2048 vẫn cần cỡ một triệu qubit vật lý chạy liên tục nhiều ngày, xa hơn nhiều so với phần cứng hiện có. Nhưng dữ liệu bị thu lén hôm nay có thể bị giải mã trong tương lai, nên năm 2024 NIST đã ban hành các chuẩn mật mã <b>hậu lượng tử</b> (ML-KEM, ML-DSA, SLH-DSA) và lên kế hoạch loại dần RSA trong khoảng một thập kỷ tới.</p>
+
+<div class="callout info"><div class="icon">📜</div><div>
+<b>Lịch sử, với một bất ngờ.</b> Năm 1976, Whitfield Diffie và Martin Hellman công bố ý tưởng mật mã khoá công khai cùng một giao thức trao khoá dựa trên lũy thừa modulo, nhưng chưa có hàm có cửa sập để mã hoá. Năm 1977, Rivest, Shamir và Adleman tìm ra RSA; Martin Gardner giới thiệu nó trên <em>Scientific American</em> tháng 8 năm 1977, kèm thử thách phân tích một số 129 chữ số (bị phá năm 1994 bởi một nhóm tình nguyện dùng hơn 600 người và khoảng 1.600 máy tính). Bất ngờ đến năm 1997: tình báo Anh (GCHQ) giải mật các tài liệu cho thấy James Ellis đã nghĩ ra ý tưởng "mã hoá không bí mật" từ 1970, và <b>Clifford Cocks</b>, một nhà toán học trẻ mới vào làm, tìm ra về cơ bản chính RSA năm <b>1973</b>, theo lời kể chỉ trong một buổi tối. Malcolm Williamson tìm ra tương tự Diffie–Hellman năm 1974. Họ không được công bố suốt hơn hai mươi năm.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Tính $7^{-1}\bmod 40$.</summary>
+<p>$40=5\cdot7+5$, $7=1\cdot5+2$, $5=2\cdot2+1$. Lần ngược: $1=5-2\cdot2=5-2(7-5)=3\cdot5-2\cdot7=3(40-5\cdot7)-2\cdot7=3\cdot40-17\cdot7$. Vậy $7^{-1}\equiv-17\equiv23\pmod{40}$. Kiểm tra: $7\cdot23=161=4\cdot40+1$.</p></details>
+
+<details><summary>Với $p=5$, $q=11$, $e=3$: tìm $n$, $\varphi$, $d$, rồi mã hoá $m=2$.</summary>
+<p>$n=55$, $\varphi=4\cdot10=40$, $\gcd(3,40)=1$. $d=3^{-1}\bmod40=27$ vì $3\cdot27=81=2\cdot40+1$. $c=2^3=8$. Giải mã: $8^{27}\bmod55=2$ (tự kiểm bằng widget lũy thừa hoặc máy tính). Lưu ý $m=2$ quá nhỏ: $2^3&lt;55$ nên $c$ chính là $2^3$, đúng cái bẫy thông điệp nhỏ ở mục 10.</p></details>
+
+<details><summary>Có người công bố $n=3233$ và lỡ để lộ $\varphi(n)=3120$. Tìm $p$, $q$.</summary>
+<p>$p+q=n-\varphi+1=114$ và $pq=3233$, nên $p,q$ là nghiệm của $x^2-114x+3233=0$: $x=\frac{114\pm\sqrt{114^2-4\cdot3233}}{2}=\frac{114\pm8}2$, tức $61$ và $53$.</p></details>
+
+<details><summary>Vì sao không thể chọn $e=2$?</summary>
+<p>$\varphi=(p-1)(q-1)$ luôn chẵn (hai số nguyên tố khác nhau thì ít nhất một số lẻ, và số lẻ trừ 1 là số chẵn), nên $\gcd(2,\varphi)=2\ne1$ và không có $d$. Về bản chất, $m\mapsto m^2$ không phải hoán vị modulo $n$: $m$ và $n-m$ có cùng bình phương, nên không thể giải mã duy nhất.</p></details>
+
+<details><summary>Hai người dùng vô tình có chung một thừa số nguyên tố: $n_1=pq_1$, $n_2=pq_2$. Kẻ tấn công làm gì?</summary>
+<p>Tính $\gcd(n_1,n_2)=p$ bằng Euclid, tức thì, rồi chia ra $q_1$, $q_2$. Năm 2012, hai nhóm nghiên cứu độc lập thu thập hàng triệu khoá RSA công khai trên Internet và phá được hàng chục nghìn khoá theo đúng cách này, do các thiết bị sinh số ngẫu nhiên kém. Bài học: sự an toàn phụ thuộc vào việc chọn $p,q$ thật sự ngẫu nhiên.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Mật mã khoá công khai giải bài toán trao khoá: khoá mã hoá phát cho mọi người, khoá giải mã chỉ một người giữ.</li>
+<li>Modulo $n$, số $a$ có nghịch đảo khi và chỉ khi $\gcd(a,n)=1$, và Euclid mở rộng tính được nó rất nhanh.</li>
+<li>Định lý Euler $a^{\varphi(n)}\equiv1$ là lý do $(m^e)^d\equiv m\pmod n$ khi $ed\equiv1\pmod{\varphi(n)}$; chứng minh qua Fermat nhỏ và hai modulo $p$, $q$ phủ cả các $m$ không nguyên tố cùng nhau với $n$.</li>
+<li>Mọi phép tính của chủ khoá đều nhanh (Euclid, bình phương liên tiếp); thứ duy nhất chậm là phân tích $n=pq$, và đó là toàn bộ sự an toàn.</li>
+<li>RSA sách giáo khoa không an toàn: ngoài đời cần đệm OAEP/PSS, khoá từ 2048 bit, thư viện đã kiểm định, và nó sẽ phải nhường chỗ cho mật mã hậu lượng tử.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../moments/index.html"><small>← Bài trước</small>Các số đặc trưng của phân phối</a>
+  <a href="../complexity/index.html" style="text-align:right"><small>Bài sau →</small>Độ phức tạp của thuật toán</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. Diffie, M. E. Hellman, “New directions in cryptography”, <em>IEEE Transactions on Information Theory</em> 22 (1976), 644–654. (Mục 1, 10.)</li>
+<li>R. L. Rivest, A. Shamir, L. Adleman, “A method for obtaining digital signatures and public-key cryptosystems”, <em>Communications of the ACM</em> 21 (1978), 120–126. (Mục 5, 6, 9.)</li>
+<li>M. Gardner, “Mathematical Games: A new kind of cipher that would take millions of years to break”, <em>Scientific American</em> 237 (8/1977), 120–124. (Mục 10.)</li>
+<li>C. C. Cocks, “A note on ‘non-secret encryption’”, báo cáo nội bộ CESG, 1973 (giải mật 1997). (Mục 10.)</li>
+<li>K. H. Rosen, <em>Elementary Number Theory and Its Applications</em>, 6th ed., Addison-Wesley, 2011. (Mục 2, 3, 4.)</li>
+<li>D. E. Knuth, <em>The Art of Computer Programming</em>, Vol. 2: <em>Seminumerical Algorithms</em>, 3rd ed., Addison-Wesley, 1997. (Thuật toán Euclid, lũy thừa nhanh, mục 3, 7.)</li>
+<li>D. Boneh, “Twenty years of attacks on the RSA cryptosystem”, <em>Notices of the AMS</em> 46 (1999), 203–213. (Mục 8, 10.)</li>
+<li>M. Bellare, P. Rogaway, “Optimal asymmetric encryption”, <em>EUROCRYPT ’94</em>, LNCS 950, Springer, 1995, 92–111. (Mục 10.)</li>
+<li>F. Boudot, P. Gaudry, A. Guillevic, N. Heninger, E. Thomé, P. Zimmermann, “Comparing the difficulty of factorization and discrete logarithm: a 240-digit experiment”, <em>CRYPTO 2020</em>, LNCS 12171, Springer, 2020, 62–91. (Mục 8.)</li>
+<li>P. W. Shor, “Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer”, <em>SIAM Journal on Computing</em> 26 (1997), 1484–1509. (Mục 10.)</li>
+</ol>
+
+<footer class="page">
+Mọi phép tính trong các mô phỏng chạy trực tiếp trên máy bạn (dùng số nguyên lớn BigInt của JavaScript khi cần). Các khoá ở đây nhỏ để dễ nhìn, nên phá được trong tích tắc; đừng dùng chúng cho việc thật.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

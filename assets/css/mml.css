@@ -285,3 +285,6 @@ canvas.tap { cursor: pointer; }
 /* công thức vẫn quá rộng sau khi đã xuống dòng và thu nhỏ (mml.js: fitMath) → mép phải mờ báo còn phần khuất */
 .katex-display.kd-scroll { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 .katex-display.kd-scroll.kd-end { -webkit-mask-image: none; mask-image: none; }
+
+/* bảng rộng: cuộn ngang trong khung, không làm tràn trang trên điện thoại */
+.tscroll { overflow-x: auto; max-width: 100%; }

@@ -1,0 +1,6 @@
+/* ==========================================================
+   Các số đặc trưng của phân phối — style riêng của bài
+   ========================================================== */
+#bal-cv, #inc-cv, #loss-cv, #ans-cv { cursor: grab; }
+.mom-table td, .mom-table th { text-align: center; vertical-align: middle; }
+.mom-table td:first-child, .mom-table th:first-child { text-align: left; white-space: nowrap; }

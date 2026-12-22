@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="moments" data-page="moments">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Các số đặc trưng của phân phối">
+<meta property="og:description" content="Kỳ vọng là trọng tâm, phương sai là mômen quán tính: trung vị và ngoại lai, phân vị và biểu đồ hộp, độ lệch, độ nhọn thật ra đo đuôi, hàm sinh mômen, phân phối Cauchy không có kỳ vọng, và bộ tứ Anscombe.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/moments/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/moments.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Các số đặc trưng của phân phối">
+<meta name="twitter:card" content="summary_large_image">
+<title>Các số đặc trưng của phân phối</title>
+<meta name="description" content="Các số đặc trưng của phân phối giải thích bằng mô phỏng: kỳ vọng như trọng tâm, trung vị và mốt, phương sai và bất đẳng thức Chebyshev, phân vị và biểu đồ hộp, độ lệch và độ nhọn (kurtosis đo đuôi), hàm sinh mômen và phân phối log-chuẩn, phân phối Cauchy, hiệp phương sai và bộ tứ Anscombe.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="moments.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="moments.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../statistics/index.html">Bài liên quan: Thống kê →</a>
+  <h4>Các số đặc trưng của phân phối</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Xác suất · Thống kê</p>
+  <h1>Các số đặc trưng của phân phối</h1>
+  <p class="lead">Một phân phối xác suất là cả một hàm số: nó cho biết mọi giá trị có thể xảy ra và khả năng của từng giá trị. Nhưng khi nói chuyện, ta chỉ muốn vài con số: "trung bình bao nhiêu?", "dao động cỡ nào?", "có lệch về một phía không?". Bài này đi qua các con số đó, xem mỗi con số thật sự đo cái gì, và quan trọng hơn: <b>nó che giấu điều gì</b>.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="moments" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một phân phối lệch phải đặt lên thanh cân, mỗi cột là một khối lượng. Điểm tựa nằm đúng ở kỳ vọng nên thanh luôn thăng bằng. Khi đuôi phải dài ra, kỳ vọng trượt theo, còn trung vị (vạch đứt) chỉ nhích rất ít.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Vị trí: kỳ vọng, trung vị, mốt</span><span class="arr">→</span>
+    <span class="box">Độ phân tán: phương sai, IQR</span><span class="arr">→</span>
+    <span class="box">Hình dạng: độ lệch, độ nhọn</span><span class="arr">→</span>
+    <span class="box">Mọi mômen cùng lúc: hàm sinh mômen</span><span class="arr">→</span>
+    <span class="box">Khi các con số nói dối: Cauchy, Anscombe</span>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Vì sao cần vài con số?</h2>
+
+<p>Một biến ngẫu nhiên $X$ được mô tả đầy đủ bởi <b>hàm phân phối</b> $F(x)=P(X\le x)$. Biết $F$ là biết hết. Nhưng một hàm số thì khó so sánh, khó nhớ, khó ghi vào một bản báo cáo. Vì thế ta nén nó lại thành vài con số, mỗi con số trả lời một câu hỏi:</p>
+<ul class="ex">
+<li><b>Vị trí</b>: phân phối nằm quanh đâu? (kỳ vọng, trung vị, mốt)</li>
+<li><b>Độ phân tán</b>: các giá trị toả rộng cỡ nào? (phương sai, độ lệch chuẩn, khoảng tứ phân vị)</li>
+<li><b>Hình dạng</b>: có lệch về một phía không, đuôi dày hay mỏng? (độ lệch, độ nhọn)</li>
+</ul>
+
+<p>Phần lớn các con số này là <b>mômen</b> (moment): trung bình của một luỹ thừa của $X$.</p>
+<div class="eq"><span class="tag">mômen bậc k và mômen trung tâm bậc k</span>
+$$m_k=\E\big[X^k\big],\qquad \mu_k=\E\big[(X-\mu)^k\big],\qquad \mu=\E[X].$$
+</div>
+<p>Ở đây $\E[g(X)]=\sum_x g(x)\,P(X=x)$ nếu $X$ rời rạc và $\E[g(X)]=\int g(x)f(x)\,dx$ nếu $X$ có mật độ $f$, với điều kiện tổng hoặc tích phân của $|g(X)|$ hữu hạn. Điều kiện nhỏ này về sau sẽ rất quan trọng (mục 8).</p>
+
+<div class="callout info"><div class="icon">⚖️</div><div>
+<b>Chữ "mômen" từ đâu ra?</b> Từ cơ học. Mômen lực là lực nhân cánh tay đòn; mômen quán tính là khối lượng nhân bình phương khoảng cách. Nếu coi xác suất là khối lượng rải trên trục số, thì mômen bậc một cho <b>trọng tâm</b> và mômen trung tâm bậc hai cho <b>mômen quán tính</b>. Hai mục tới sẽ đi theo đúng hình ảnh đó.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Kỳ vọng: điểm thăng bằng</h2>
+
+<p>Đặt các quả nặng có khối lượng $p_1,\dots,p_n$ (tổng bằng 1) tại các vị trí $x_1,\dots,x_n$ trên một thanh cứng không trọng lượng. Đặt điểm tựa ở $c$. Thanh thăng bằng khi tổng mômen lực bằng không:</p>
+<div class="eq"><span class="tag">điều kiện cân bằng</span>
+$$\sum_i p_i\,(x_i-c)=0\iff c=\sum_i p_i\,x_i=\E[X].$$
+</div>
+<p>Vậy <b>kỳ vọng là trọng tâm</b> của phân phối. Nó không cần là một giá trị có thể xảy ra: kỳ vọng của một lần tung xúc xắc là $3{,}5$, và không mặt nào ghi $3{,}5$.</p>
+
+<div class="widget" id="w-bal">
+  <div class="widget-head"><span class="widget-title">Thanh cân xác suất</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo các quả nặng dọc thanh (diện tích quả nặng tỉ lệ với xác suất). Kéo thanh trượt để dời điểm tựa: thanh nghiêng về phía có tổng mômen lớn hơn. Bấm "Tựa vào kỳ vọng" để thấy thanh nằm ngang đúng khi điểm tựa ở $\E[X]$.</p>
+  <canvas id="bal-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">điểm tựa <input type="range" id="w1-c" min="0" max="10" step="0.05" value="3"><output id="w1-c-out"></output></label>
+    <button class="btn" id="w1-snap">Tựa vào kỳ vọng</button>
+    <button class="btn on" data-bal="dice">Xúc xắc</button>
+    <button class="btn" data-bal="skew">Lệch phải</button>
+    <button class="btn" data-bal="two">Hai cụm</button>
+  </div>
+</div>
+
+<p>Tính chất quan trọng nhất của kỳ vọng là <b>tuyến tính</b>: $\E[aX+bY]=a\E[X]+b\E[Y]$, <em>kể cả khi $X$ và $Y$ phụ thuộc nhau</em>. Nhờ đó nhiều bài toán đếm phức tạp trở nên dễ: số người nhận lại đúng mũ của mình khi trả mũ ngẫu nhiên cho $n$ người có kỳ vọng bằng $n\cdot\frac1n=1$, dù các sự kiện "người $i$ nhận đúng mũ" phụ thuộc nhau chằng chịt.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Trung vị, mốt, và chuyện thu nhập</h2>
+
+<p><b>Trung vị</b> (median) là điểm chia đôi xác suất: một số $m$ sao cho $P(X\le m)\ge\tfrac12$ và $P(X\ge m)\ge\tfrac12$. Với dữ liệu đã sắp xếp, đó là giá trị đứng giữa (hoặc trung bình hai giá trị giữa nếu số điểm chẵn). <b>Mốt</b> (mode) là giá trị có xác suất, hay mật độ, lớn nhất: giá trị "hay gặp nhất".</p>
+
+<p>Với phân phối đối xứng một đỉnh như phân phối chuẩn, ba con số trùng nhau. Chúng tách ra khi phân phối lệch. Thu nhập là ví dụ kinh điển: phần lớn mọi người ở mức vừa phải, một số ít có thu nhập rất cao. Chín người có thu nhập $7,8,9,10,11,12,13,15,18$ (triệu đồng một tháng) có trung bình $11{,}4$ và trung vị $11$. Thêm một người thu nhập 500 triệu vào nhóm: trung bình vọt lên $60{,}3$, trung vị chỉ nhích lên $11{,}5$. Chín trên mười người có thu nhập thấp hơn "thu nhập trung bình" của nhóm.</p>
+
+<div class="widget" id="w-inc">
+  <div class="widget-head"><span class="widget-title">Một người giàu bước vào phòng</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi chấm là thu nhập của một người. Kéo bất kỳ chấm nào sang phải (trục có thể kéo dài tới 500): vạch cam (trung bình) chạy theo, vạch xanh (trung vị) gần như đứng yên. Bấm "Thêm người giàu" để thêm một chấm ở mức rất cao.</p>
+  <canvas id="inc-cv" style="height:250px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w2-rich">Thêm người giàu</button>
+    <button class="btn" id="w2-reset">Về dữ liệu gốc</button>
+  </div>
+</div>
+
+<p>Trung vị <b>bền vững</b> (robust): phải dời quá nửa số điểm đi thật xa thì nó mới chạy theo. Trung bình thì chỉ cần dời một điểm. Đó là lý do thống kê thu nhập, giá nhà, thời gian chờ thường báo cáo trung vị.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Một "quy tắc" trong sách không phải định lý.</b> Nhiều sách viết: phân phối lệch phải thì mốt &lt; trung vị &lt; trung bình. Điều này thường đúng với các phân phối liên tục một đỉnh quen thuộc, nhưng không đúng nói chung, nhất là với phân phối rời rạc hoặc nhiều đỉnh (von Hippel, 2005). Điều luôn đúng thì yếu hơn: khoảng cách giữa trung bình và trung vị không vượt quá một độ lệch chuẩn.
+</div></div>
+
+<details class="proof"><summary>Chứng minh: $|\mu-m|\le\sigma$</summary>
+<p>Dùng hai sự kiện: hàm $c\mapsto\E|X-c|$ đạt nhỏ nhất tại trung vị (chứng minh ở mục 4), và bất đẳng thức Jensen $\E|Y|\le\sqrt{\E[Y^2]}$. Khi đó</p>
+$$|\mu-m|=\big|\E[X-m]\big|\le\E|X-m|\le\E|X-\mu|\le\sqrt{\E\big[(X-\mu)^2\big]}=\sigma.$$
+</details>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Phương sai: mômen quán tính</h2>
+
+<p>Kỳ vọng cho biết phân phối nằm ở đâu, nhưng hai phân phối có thể cùng trọng tâm mà một cái co cụm, một cái toả rộng. Cách đo tự nhiên là khoảng cách bình phương trung bình tới trọng tâm:</p>
+<div class="eq"><span class="tag">phương sai và độ lệch chuẩn</span>
+$$\operatorname{Var}X=\E\big[(X-\mu)^2\big]=\E[X^2]-\mu^2,\qquad \sigma=\sqrt{\operatorname{Var}X}.$$
+</div>
+<p>Trong cơ học, đây chính là mômen quán tính của thanh quanh trọng tâm. Độ lệch chuẩn $\sigma$ cùng đơn vị với $X$ (triệu đồng, mét), còn phương sai có đơn vị bình phương. Ta có $\operatorname{Var}(aX+b)=a^2\operatorname{Var}X$: tịnh tiến không đổi độ phân tán, co giãn thì $\sigma$ co giãn theo.</p>
+
+<p><b>Vì sao lại bình phương, không lấy trị tuyệt đối?</b> Có ba lý do tốt. Thứ nhất, bình phương cho đại số đẹp: với các biến <em>độc lập</em> (thật ra chỉ cần không tương quan), phương sai cộng được, $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y$, giống định lý Pythagoras; trị tuyệt đối không có tính chất này. Thứ hai, đẳng thức "trục song song" của cơ học:</p>
+<div class="eq"><span class="tag">định lý Steiner (trục song song)</span>
+$$\E\big[(X-c)^2\big]=\operatorname{Var}X+(\mu-c)^2 .$$
+</div>
+<p>Nó nói rằng nếu phải đoán $X$ bằng một hằng số $c$ và bị phạt bằng bình phương sai số, thì đoán $c=\mu$ là tốt nhất, và mức phạt nhỏ nhất chính là phương sai. Thứ ba, chính đẳng thức này gắn trung bình với phương sai thành một cặp. Nếu bị phạt bằng <b>trị tuyệt đối</b> sai số thì đáp án tốt nhất lại là <b>trung vị</b>.</p>
+
+<div class="widget" id="w-loss">
+  <div class="widget-head"><span class="widget-title">Đoán một con số, bị phạt theo hai cách</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Hàng chấm là dữ liệu (kéo được). Kéo thanh trượt để chọn con số đoán $c$. Đường cam là sai số bình phương trung bình $\E(X-c)^2$, nhỏ nhất tại trung bình; đường xanh là sai số tuyệt đối trung bình $\E|X-c|$, nhỏ nhất tại trung vị (và phẳng đáy khi số điểm chẵn: mọi điểm giữa hai giá trị giữa đều là trung vị).</p>
+  <canvas id="loss-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">đoán $c$ <input type="range" id="w3-c" min="0" max="10" step="0.05" value="2"><output id="w3-c-out"></output></label>
+    <button class="btn" id="w3-odd">Thêm/bớt một điểm</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Chứng minh: trung vị làm $\E|X-c|$ nhỏ nhất</summary>
+<p>Xét $c&lt;d$. Với mọi $x$, hiệu $|x-d|-|x-c|$ bằng $d-c$ nếu $x\le c$, bằng $-(d-c)$ nếu $x\ge d$, và nằm giữa hai số đó nếu $c&lt;x&lt;d$. Do đó</p>
+$$\E|X-d|-\E|X-c|\ \ge\ (d-c)\big[P(X\le c)-P(X>c)\big].$$
+<p>Nếu $c=m$ là một trung vị thì $P(X\le m)\ge\frac12\ge P(X>m)$, nên vế phải $\ge0$: dời sang phải không giảm được. Lập luận đối xứng cho $d&lt;m$. Vậy $\E|X-c|\ge\E|X-m|$ với mọi $c$.</p>
+</details>
+
+<p>Phương sai cũng cho một cam kết <b>bất kể hình dạng phân phối</b>: bất đẳng thức Chebyshev (1867).</p>
+<div class="eq"><span class="tag">Chebyshev, với mọi k &gt; 0</span>
+$$P\big(|X-\mu|\ge k\sigma\big)\le\frac1{k^2}.$$
+</div>
+<details class="proof"><summary>Chứng minh</summary>
+<p>Đặt $A$ là sự kiện $|X-\mu|\ge k\sigma$. Trên $A$ có $(X-\mu)^2\ge k^2\sigma^2$; ngoài $A$ thì $(X-\mu)^2\ge0$. Gộp lại, $(X-\mu)^2\ge k^2\sigma^2\,\mathbf 1_A$ ở mọi nơi. Lấy kỳ vọng hai vế: $\sigma^2\ge k^2\sigma^2\,P(A)$, chia cho $k^2\sigma^2$ là xong.</p>
+</details>
+<p>Với $k=2$: mọi phân phối có phương sai hữu hạn đều đặt ít nhất $75\%$ xác suất trong khoảng $\mu\pm2\sigma$. Với phân phối chuẩn con số thật là khoảng $95{,}4\%$, nên cận Chebyshev khá thô, nhưng nó không thể làm tốt hơn nếu chỉ biết $\mu$ và $\sigma$. Bài <a href="../probability/index.html#s3">Xác suất</a> có mô phỏng so cận này với xác suất thật, và dùng nó để chứng minh luật số lớn.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Phân vị, khoảng tứ phân vị và biểu đồ hộp</h2>
+
+<p>Trung vị là trường hợp riêng của <b>phân vị</b> (quantile). Phân vị mức $p$ là</p>
+<div class="eq"><span class="tag">hàm phân vị</span>
+$$Q(p)=\inf\{x:\ F(x)\ge p\},\qquad 0&lt;p&lt;1.$$
+</div>
+<p>Nói nôm na: tỉ lệ $p$ của phân phối nằm dưới $Q(p)$. Trung vị là $Q(0{,}5)$; hai <b>tứ phân vị</b> là $Q_1=Q(0{,}25)$ và $Q_3=Q(0{,}75)$. <b>Khoảng tứ phân vị</b> $\text{IQR}=Q_3-Q_1$ chứa nửa giữa của phân phối, và là thước đo độ phân tán bền vững: một ngoại lai cực lớn không làm nó nhúc nhích. Với phân phối chuẩn, $\text{IQR}\approx1{,}349\,\sigma$.</p>
+
+<p>John Tukey (1977) gói năm con số $\min,\ Q_1,\ m,\ Q_3,\ \max$ vào một hình: <b>biểu đồ hộp</b> (box plot). Hộp đi từ $Q_1$ đến $Q_3$, vạch trong hộp là trung vị, hai "râu" vươn tới điểm dữ liệu xa nhất còn nằm trong hàng rào $Q_1-1{,}5\,\text{IQR}$ và $Q_3+1{,}5\,\text{IQR}$; điểm ngoài hàng rào được vẽ riêng như ngoại lai tiềm năng. Với dữ liệu chuẩn, chỉ khoảng $0{,}7\%$ điểm rơi ra ngoài hàng rào.</p>
+
+<div class="widget" id="w-box">
+  <div class="widget-head"><span class="widget-title">Tần suất và biểu đồ hộp của cùng một mẫu</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Mỗi lần bấm là một mẫu 300 điểm mới từ phân phối đã chọn. Trên: biểu đồ tần suất, vạch cam là trung bình, vạch xanh là trung vị. Dưới: biểu đồ hộp của chính mẫu đó. So "Chuẩn" với "Hai đỉnh": hai hộp trông gần giống nhau, nhưng hình dạng thật khác hẳn.</p>
+  <canvas id="box-cv" style="height:340px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-box="norm">Chuẩn</button>
+    <button class="btn" data-box="lognorm">Lệch phải</button>
+    <button class="btn" data-box="bimod">Hai đỉnh</button>
+    <button class="btn" data-box="heavy">Đuôi dày</button>
+    <button class="btn" id="w4-re">Mẫu mới</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Biểu đồ hộp cũng là một bản tóm tắt.</b> Nó gọn và bền vững, rất tốt để so nhiều nhóm cạnh nhau, nhưng nó không thấy được hai đỉnh. Khi có thể, hãy vẽ cả dữ liệu: biểu đồ tần suất, hoặc rải chấm từng điểm.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Độ lệch và độ nhọn: hình dạng</h2>
+
+<p>Để nói về hình dạng mà không bị vị trí và độ phân tán chi phối, ta <b>chuẩn hoá</b>: $Z=(X-\mu)/\sigma$ có kỳ vọng 0 và phương sai 1. Hai mômen tiếp theo của $Z$ là</p>
+<div class="eq"><span class="tag">độ lệch và độ nhọn (Pearson)</span>
+$$\gamma_1=\E\big[Z^3\big]=\frac{\mu_3}{\sigma^3},\qquad \kappa=\E\big[Z^4\big]=\frac{\mu_4}{\sigma^4}.$$
+</div>
+<p><b>Độ lệch</b> (skewness) $\gamma_1$: lập phương giữ dấu, nên đuôi phải dài kéo $\gamma_1$ dương, đuôi trái dài kéo nó âm; phân phối đối xứng có $\gamma_1=0$ (chiều ngược lại không đúng). Phân phối mũ có $\gamma_1=2$. <b>Độ nhọn</b> (kurtosis) $\kappa$ của phân phối chuẩn bằng 3, nên người ta hay dùng <b>độ nhọn vượt</b> $\kappa-3$. Vì $\E[Z^4]\ge(\E[Z^2])^2=1$, luôn có $\kappa\ge1$.</p>
+
+<p>Cái tên "độ nhọn" gây hiểu lầm suốt hơn một thế kỷ. Sách thường nói kurtosis lớn nghĩa là đỉnh nhọn. Peter Westfall (2014) chỉ ra rằng điều này sai: kurtosis hầu như chỉ đo <b>đuôi</b>. Lý do nằm ở một bất đẳng thức đơn giản. Tách $\E[Z^4]$ thành phần trong và phần ngoài đoạn $|Z|\le1$:</p>
+<div class="eq"><span class="tag">phần "đỉnh" đóng góp không quá 1</span>
+$$\kappa=\underbrace{\E\big[Z^4\,\mathbf 1_{|Z|\le1}\big]}_{\le\,P(|Z|\le1)\,\le\,1}+\ \E\big[Z^4\,\mathbf 1_{|Z|>1}\big].$$
+</div>
+<p>Trong đoạn $|Z|\le1$ thì $Z^4\le1$, nên toàn bộ vùng đỉnh, dù nhọn hay bằng đến đâu, góp không quá 1 vào $\kappa$. Mọi phần còn lại đến từ $|Z|>1$, tức là vai và đuôi. Với phân phối chuẩn, khoảng $96\%$ của con số 3 đến từ vùng $|Z|>1$.</p>
+
+<div class="widget" id="w-kurt">
+  <div class="widget-head"><span class="widget-title">Kurtosis nằm ở đâu?</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Trên: mật độ của $Z$ (đã chuẩn hoá về trung bình 0, độ lệch chuẩn 1), đường mờ là phân phối chuẩn để so. Dưới: hàm $z^4 f(z)$, diện tích dưới nó chính là $\kappa$. Phần tô xanh là đóng góp của vùng $|z|\le1$ (luôn $\le1$), phần tô cam là đóng góp của đuôi. Chú ý "Tam giác" có đỉnh nhọn mà $\kappa=2{,}4&lt;3$, còn "Đỉnh bằng, đuôi dài" có đỉnh phẳng lì mà $\kappa\approx43$.</p>
+  <canvas id="kurt-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" data-ku="unif">Đều</button>
+    <button class="btn" data-ku="tri">Tam giác</button>
+    <button class="btn on" data-ku="norm">Chuẩn</button>
+    <button class="btn" data-ku="lap">Laplace</button>
+    <button class="btn" data-ku="mix">Đỉnh bằng, đuôi dài</button>
+  </div>
+</div>
+
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Đọc kurtosis đúng cách:</b> $\kappa$ lớn nghĩa là phân phối hay sinh ra giá trị <b>cách xa</b> trung bình nhiều độ lệch chuẩn. Trong tài chính hay kiểm soát chất lượng, đó mới là điều đáng lo: lợi suất có kurtosis cao không phải "nhọn hơn", mà là hay có những ngày biến động cực lớn.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Mọi mômen cùng lúc: hàm sinh mômen</h2>
+
+<p>Muốn giữ <em>tất cả</em> mômen trong một đối tượng, ta gói chúng vào một chuỗi luỹ thừa. <b>Hàm sinh mômen</b> (moment generating function) của $X$ là</p>
+<div class="eq"><span class="tag">hàm sinh mômen</span>
+$$M_X(t)=\E\big[e^{tX}\big]=\sum_{k\ge0}\frac{\E[X^k]}{k!}\,t^k,\qquad M_X^{(k)}(0)=\E\big[X^k\big],$$
+</div>
+<p>chừng nào kỳ vọng còn hữu hạn với $t$ trong một khoảng quanh 0. Hai tính chất khiến nó hữu ích. Một: nếu $X,Y$ độc lập thì $M_{X+Y}(t)=M_X(t)\,M_Y(t)$, nên tổng các biến độc lập trở thành tích, dễ hơn nhiều so với tích chập. Hai: <b>định lý duy nhất</b>: nếu $M_X$ và $M_Y$ hữu hạn và bằng nhau trên một khoảng $(-h,h)$ với $h>0$, thì $X$ và $Y$ có cùng phân phối. Ví dụ $M(t)=e^{\mu t+\sigma^2t^2/2}$ chỉ có thể là của phân phối chuẩn $\N(\mu,\sigma^2)$.</p>
+
+<p>Câu hỏi tự nhiên: nếu hai phân phối có <b>cùng mọi mômen</b>, chúng có trùng nhau không? Đây là <b>bài toán mômen</b>, và câu trả lời là <b>không nhất thiết</b>. Phản ví dụ nổi tiếng là phân phối <b>log-chuẩn</b>: $X=e^Y$ với $Y\sim\N(0,1)$, có mật độ $f(x)=\dfrac{1}{x\sqrt{2\pi}}e^{-(\ln x)^2/2}$ trên $x>0$ và mômen $\E[X^n]=e^{n^2/2}$. Heyde (1963) chỉ ra rằng với mọi $a\in[-1,1]$,</p>
+<div class="eq"><span class="tag">cùng mọi mômen với log-chuẩn</span>
+$$f_a(x)=f(x)\,\big[1+a\sin(2\pi\ln x)\big],\qquad x>0,$$
+</div>
+<p>cũng là một mật độ, và có đúng các mômen $e^{n^2/2}$ đó. Còn kỳ lạ hơn: biến <b>rời rạc</b> nhận giá trị $e^k$ ($k\in\mathbb Z$) với xác suất tỉ lệ $e^{-k^2/2}$ cũng có mọi mômen bằng $e^{n^2/2}$. Một phân phối liên tục và một phân phối chỉ sống trên các điểm rời rạc, mà không mômen nào phân biệt được.</p>
+
+<details class="proof"><summary>Chứng minh</summary>
+<p>Đổi biến $x=e^y$ thì $f(x)\,dx=\varphi(y)\,dy$ với $\varphi$ là mật độ chuẩn tắc. Phần chênh lệch mômen bậc $n$ là</p>
+$$a\!\int_{-\infty}^{\infty}e^{ny}\varphi(y)\sin(2\pi y)\,dy=a\,e^{n^2/2}\!\int_{-\infty}^{\infty}\varphi(u)\sin\big(2\pi(u+n)\big)\,du=a\,e^{n^2/2}\!\int_{-\infty}^{\infty}\varphi(u)\sin(2\pi u)\,du=0,$$
+<p>vì $e^{ny}\varphi(y)=e^{n^2/2}\varphi(y-n)$ (đặt $u=y-n$), $\sin$ tuần hoàn chu kỳ $2\pi$ và $n$ nguyên, còn $\varphi(u)\sin(2\pi u)$ là hàm lẻ. Trường hợp $n=0$ cho thấy $f_a$ có tổng xác suất 1, và $f_a\ge0$ vì $|a|\le1$. Với biến rời rạc, $\sum_k e^{nk}e^{-k^2/2}=e^{n^2/2}\sum_k e^{-(k-n)^2/2}$, và tổng bên phải không đổi khi dịch chỉ số $k$ đi một số nguyên $n$.</p>
+</details>
+
+<p>Không mâu thuẫn với định lý duy nhất: hàm sinh mômen của log-chuẩn bằng $+\infty$ với mọi $t>0$, vì $e^{te^y}$ lớn nhanh hơn nhiều so với $e^{-y^2/2}$ nhỏ đi. Mômen của nó tăng nhanh như $e^{n^2/2}$, quá nhanh để xác định phân phối. Khi mômen tăng đủ chậm (chẳng hạn khi hàm sinh mômen tồn tại quanh 0, hoặc phân phối bị chặn), dãy mômen xác định duy nhất phân phối.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Khi kỳ vọng không tồn tại: phân phối Cauchy</h2>
+
+<p>Một ngọn hải đăng đứng cách bờ biển thẳng 1 km, quay đèn đều. Tại một thời điểm ngẫu nhiên, góc chiếu $\Theta$ phân phối đều trên $(-\pi/2,\pi/2)$, và vệt sáng chạm bờ tại $X=\tan\Theta$. Biến $X$ có phân phối <b>Cauchy</b>:</p>
+<div class="eq"><span class="tag">mật độ Cauchy chuẩn tắc</span>
+$$f(x)=\frac{1}{\pi(1+x^2)},\qquad \int_0^{A}\frac{x\,dx}{\pi(1+x^2)}=\frac{\ln(1+A^2)}{2\pi}\xrightarrow[A\to\infty]{}\infty .$$
+</div>
+<p>Mật độ đối xứng quanh 0, trông như một cái chuông bình thường. Nhưng đuôi chỉ giảm như $1/x^2$, nên $\E|X|=\infty$ và <b>kỳ vọng không tồn tại</b>: không phải bằng 0, mà là không xác định. Phương sai và mọi mômen bậc cao cũng vậy. Hệ quả: trung bình của $n$ biến Cauchy độc lập lại có đúng phân phối Cauchy chuẩn tắc, không hề co lại khi $n$ tăng. Luật số lớn không áp dụng được.</p>
+
+<p>Nhưng <b>trung vị</b> thì vẫn tồn tại (bằng 0), và trung vị mẫu hội tụ về nó, với sai số cỡ $\pi/(2\sqrt n)$. Một con số bền vững có thể cứu ta ở chỗ trung bình bó tay.</p>
+
+<div class="widget" id="w-cauchy">
+  <div class="widget-head"><span class="widget-title">Trung bình chạy và trung vị chạy</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Máy rút liên tục các số ngẫu nhiên. Đường cam là trung bình của $n$ số đầu, đường xanh là trung vị của chúng, trục ngang theo thang log của $n$. Với phân phối chuẩn cả hai đường đều lắng xuống quanh 0. Với Cauchy, đường trung bình thỉnh thoảng bị một giá trị khổng lồ giật văng đi, dù $n$ đã rất lớn, còn trung vị vẫn yên ổn.</p>
+  <canvas id="cauchy-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <button class="btn" data-ca="norm">Chuẩn</button>
+    <button class="btn on" data-ca="cauchy">Cauchy</button>
+    <button class="btn" id="w6-re">Chạy lại</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Đối xứng không có nghĩa là kỳ vọng bằng tâm đối xứng.</b> Viết "$\E[X]=0$ vì đối xứng" chỉ đúng khi đã biết $\E|X|&lt;\infty$. Phân phối Cauchy không phải đồ chơi: nó là hình dạng vạch phổ trong quang phổ học (đường Lorentz), và là phân phối của tỉ số hai biến chuẩn tắc độc lập. Bài <a href="../probability/index.html#s4">Xác suất</a> có thêm mô phỏng luật số lớn thất bại với Cauchy.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Hiệp phương sai, tương quan và bộ tứ Anscombe</h2>
+
+<p>Với hai biến, con số đặc trưng đầu tiên cho mối liên hệ là <b>hiệp phương sai</b> và phiên bản không thứ nguyên của nó, <b>hệ số tương quan</b>:</p>
+<div class="eq"><span class="tag">hiệp phương sai và tương quan</span>
+$$\operatorname{Cov}(X,Y)=\E\big[(X-\mu_X)(Y-\mu_Y)\big],\qquad \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1].$$
+</div>
+<p>Cận $|\rho|\le1$ là bất đẳng thức Cauchy–Schwarz, và $|\rho|=1$ khi và chỉ khi $Y$ là hàm bậc nhất của $X$ (với xác suất 1). Từ đây cũng có công thức đầy đủ $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}(X,Y)$. Nhưng $\rho$ <b>chỉ đo quan hệ tuyến tính</b>. Lấy $X\sim\N(0,1)$ và $Y=X^2$: $Y$ hoàn toàn được quyết định bởi $X$, vậy mà $\operatorname{Cov}(X,Y)=\E[X^3]=0$. Không tương quan không có nghĩa là độc lập.</p>
+
+<p>Năm 1973, Francis Anscombe dựng bốn bộ dữ liệu, mỗi bộ 11 điểm, để nhắc mọi người điều đó. Cả bốn có cùng trung bình $\bar x=9$, phương sai mẫu $s_x^2=11$, $\bar y\approx7{,}50$, $s_y^2$ từ $4{,}12$ đến $4{,}13$, hệ số tương quan $r\approx0{,}816$ và đường hồi quy $y\approx3{,}00+0{,}500\,x$ (đến hai, ba chữ số thập phân). Nhìn bảng số thì giống hệt nhau. Nhìn hình thì không.</p>
+
+<div class="widget" id="w-ans">
+  <div class="widget-head"><span class="widget-title">Bộ tứ Anscombe (1973)</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Số liệu gốc của Anscombe. Đường chéo là đường hồi quy của từng bộ, gần như trùng nhau. Chọn một bộ để xem riêng và đọc các số đặc trưng; ở chế độ xem riêng có thể kéo các điểm để thấy mỗi điểm ảnh hưởng thế nào (bấm lại tên bộ để trả về số liệu gốc).</p>
+  <canvas id="ans-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-an="-1">Cả bốn</button>
+    <button class="btn" data-an="0">I</button>
+    <button class="btn" data-an="1">II</button>
+    <button class="btn" data-an="2">III</button>
+    <button class="btn" data-an="3">IV</button>
+  </div>
+</div>
+
+<p>Bộ I là cái ta tưởng tượng khi nghe "$r=0{,}816$": một đám mây gần tuyến tính. Bộ II là một đường cong hoàn hảo, quan hệ chặt chẽ nhưng không tuyến tính. Bộ III là một đường thẳng hoàn hảo bị một ngoại lai kéo lệch. Bộ IV không có quan hệ nào cả: mười điểm cùng hoành độ, và một điểm duy nhất tạo ra toàn bộ "tương quan". Bài học của Anscombe ngắn gọn: <b>luôn vẽ dữ liệu ra</b>. Nghịch lý Simpson trong bài <a href="../statistics/index.html#s8">Thống kê</a> là một ví dụ khác về chuyện các con số tóm tắt dẫn ta đi lạc.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Bảng tóm tắt các phân phối thường gặp</h2>
+
+<p>Bảng dưới ghi kỳ vọng, phương sai, độ lệch $\gamma_1$, độ nhọn vượt $\kappa-3$ và hàm sinh mômen. Mọi ô đều suy ra được từ hàm sinh mômen bằng cách lấy đạo hàm tại $0$; hãy thử lại một hai ô.</p>
+
+<div class="tscroll"><table class="t mom-table">
+<tr><th>Phân phối</th><th>$\E[X]$</th><th>$\operatorname{Var}X$</th><th>$\gamma_1$</th><th>$\kappa-3$</th><th>$M_X(t)$</th></tr>
+<tr><td>Bernoulli $(p)$</td><td>$p$</td><td>$p(1-p)$</td><td>$\dfrac{1-2p}{\sqrt{p(1-p)}}$</td><td>$\dfrac{1-6p(1-p)}{p(1-p)}$</td><td>$1-p+pe^t$</td></tr>
+<tr><td>Nhị thức $(n,p)$</td><td>$np$</td><td>$np(1-p)$</td><td>$\dfrac{1-2p}{\sqrt{np(1-p)}}$</td><td>$\dfrac{1-6p(1-p)}{np(1-p)}$</td><td>$(1-p+pe^t)^n$</td></tr>
+<tr><td>Poisson $(\lambda)$</td><td>$\lambda$</td><td>$\lambda$</td><td>$\lambda^{-1/2}$</td><td>$\lambda^{-1}$</td><td>$e^{\lambda(e^t-1)}$</td></tr>
+<tr><td>Đều $[a,b]$</td><td>$\dfrac{a+b}2$</td><td>$\dfrac{(b-a)^2}{12}$</td><td>$0$</td><td>$-\dfrac65$</td><td>$\dfrac{e^{tb}-e^{ta}}{t(b-a)}$ ($t\ne0$)</td></tr>
+<tr><td>Mũ $(\lambda)$</td><td>$\dfrac1\lambda$</td><td>$\dfrac1{\lambda^2}$</td><td>$2$</td><td>$6$</td><td>$\dfrac{\lambda}{\lambda-t}$ ($t&lt;\lambda$)</td></tr>
+<tr><td>Chuẩn $(\mu,\sigma^2)$</td><td>$\mu$</td><td>$\sigma^2$</td><td>$0$</td><td>$0$</td><td>$e^{\mu t+\sigma^2t^2/2}$</td></tr>
+<tr><td>Cauchy</td><td>không tồn tại</td><td>không tồn tại</td><td>không tồn tại</td><td>không tồn tại</td><td>$+\infty$ với mọi $t\ne0$</td></tr>
+</table></div>
+
+<p>Vài điều đọc ra từ bảng. Nhị thức là tổng $n$ biến Bernoulli độc lập, nên kỳ vọng, phương sai và hàm sinh mômen đều là của Bernoulli nhân $n$ hoặc mũ $n$; độ lệch và độ nhọn vượt thì co lại như $1/\sqrt n$ và $1/n$, đúng như định lý giới hạn trung tâm dự đoán. Poisson có kỳ vọng bằng phương sai, một dấu hiệu hay dùng để kiểm tra dữ liệu đếm. Phân phối mũ lệch phải rõ rệt: trung vị $\ln2/\lambda\approx0{,}693/\lambda$ nhỏ hơn kỳ vọng $1/\lambda$. Phân phối đều có độ nhọn vượt âm vì không có đuôi.</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Dữ liệu $1,2,3,4,100$. Trung bình và trung vị là bao nhiêu? Con số nào mô tả "một giá trị điển hình" tốt hơn?</summary>
+<p>Trung bình $110/5=22$, trung vị $3$. Bốn trong năm giá trị nằm dưới $5$, nên trung vị mô tả giá trị điển hình tốt hơn; trung bình bị một ngoại lai kéo đi.</p></details>
+
+<details><summary>$X$ có kỳ vọng 10 và độ lệch chuẩn 2, ngoài ra không biết gì. Có thể nói gì về $P(|X-10|\ge6)$?</summary>
+<p>$6=3\sigma$, nên theo Chebyshev $P(|X-10|\ge6)\le1/9\approx11\%$. Không thể nói chắc chắn hơn nếu không biết thêm về hình dạng phân phối.</p></details>
+
+<details><summary>Hai biến có hệ số tương quan bằng 0. Chúng có độc lập không?</summary>
+<p>Không nhất thiết. Với $X\sim\N(0,1)$ và $Y=X^2$ thì $\rho=0$ nhưng $Y$ hoàn toàn phụ thuộc vào $X$. Chiều ngược lại thì đúng: độc lập (và có phương sai hữu hạn) kéo theo $\rho=0$.</p></details>
+
+<details><summary>Độ nhọn $\kappa$ nhỏ nhất có thể là bao nhiêu, và phân phối nào đạt được?</summary>
+<p>$\kappa=\E[Z^4]\ge(\E[Z^2])^2=1$, dấu bằng khi $Z^2$ là hằng số, tức $Z=\pm1$ mỗi bên xác suất $\tfrac12$: phân phối Bernoulli với $p=\tfrac12$ (đã chuẩn hoá). Đối chiếu bảng: $\kappa-3=(1-6\cdot\tfrac14)/\tfrac14=-2$.</p></details>
+
+<details><summary>Một phân phối đối xứng quanh 0 có chắc chắn có kỳ vọng bằng 0 không?</summary>
+<p>Không. Phải có thêm $\E|X|&lt;\infty$. Phân phối Cauchy đối xứng quanh 0 nhưng không có kỳ vọng; trung vị của nó thì bằng 0.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Kỳ vọng là trọng tâm, phương sai là mômen quán tính quanh trọng tâm; $\E(X-c)^2=\operatorname{Var}X+(\mu-c)^2$.</li>
+<li>Trung bình tối ưu cho sai số bình phương nhưng nhạy với ngoại lai; trung vị tối ưu cho sai số tuyệt đối và bền vững. Luôn có $|\mu-m|\le\sigma$.</li>
+<li>Chebyshev: $P(|X-\mu|\ge k\sigma)\le1/k^2$ cho mọi phân phối có phương sai hữu hạn.</li>
+<li>Kurtosis đo đuôi chứ không đo độ nhọn của đỉnh: vùng $|Z|\le1$ góp không quá 1. Mọi mômen bằng nhau vẫn chưa chắc cùng phân phối (log-chuẩn).</li>
+<li>Các con số có thể không tồn tại (Cauchy) hoặc giống hệt nhau cho những dữ liệu khác hẳn nhau (Anscombe): hãy vẽ dữ liệu ra.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../conics/index.html"><small>← Bài trước</small>Ba đường conic</a>
+  <a href="../rsa/index.html" style="text-align:right"><small>Bài sau →</small>Mã hoá RSA</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>P. L. Chebyshev, “Des valeurs moyennes”, <em>Journal de mathématiques pures et appliquées</em> (2) 12 (1867), 177–184. (Mục 4.)</li>
+<li>P. T. von Hippel, “Mean, median, and skew: Correcting a textbook rule”, <em>Journal of Statistics Education</em> 13(2) (2005). (Mục 3.)</li>
+<li>J. W. Tukey, <em>Exploratory Data Analysis</em>, Addison-Wesley, 1977. (Mục 5.)</li>
+<li>K. Pearson, “Contributions to the mathematical theory of evolution. II. Skew variation in homogeneous material”, <em>Philosophical Transactions of the Royal Society A</em> 186 (1895), 343–414. (Mục 6.)</li>
+<li>P. H. Westfall, “Kurtosis as peakedness, 1905–2014. R.I.P.”, <em>The American Statistician</em> 68(3) (2014), 191–195. (Mục 6.)</li>
+<li>C. C. Heyde, “On a property of the lognormal distribution”, <em>Journal of the Royal Statistical Society, Series B</em> 25(2) (1963), 392–393. (Mục 7.)</li>
+<li>J. M. Stoyanov, <em>Counterexamples in Probability</em>, 3rd ed., Dover, 2013. (Mục 7.)</li>
+<li>W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. 2, 2nd ed., Wiley, 1971. (Mục 7, 8.)</li>
+<li>F. J. Anscombe, “Graphs in statistical analysis”, <em>The American Statistician</em> 27(1) (1973), 17–21. (Mục 9.)</li>
+<li>G. Casella, R. L. Berger, <em>Statistical Inference</em>, 2nd ed., Duxbury, 2002. (Mục 7, 10.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng chạy trực tiếp trên máy bạn. Số liệu ở mục 9 là số liệu gốc của Anscombe (1973); các con số trong bảng mục 10 đã được kiểm lại bằng tính số.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

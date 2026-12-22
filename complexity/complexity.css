@@ -1,0 +1,6 @@
+/* ==========================================================
+   Độ phức tạp của thuật toán — style riêng của bài
+   ========================================================== */
+.growth-table td, .growth-table th { text-align: right; white-space: nowrap; }
+.growth-table td:first-child, .growth-table th:first-child { text-align: center; }
+#guess-cv, #tree-cv, #tsp-cv { cursor: pointer; }
