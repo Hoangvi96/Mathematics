@@ -1,0 +1,15 @@
+/* ==========================================================
+   MCMC — style riêng của bài
+   Quy ước màu: π đích xanh dương · q đề xuất cam · mẫu x xanh lá · α xác suất nhận tím
+   ========================================================== */
+.sym-tgt { color: var(--c1); }
+.sym-prp { color: var(--c2); }
+.sym-smp { color: var(--c3); }
+.sym-acc { color: var(--c4); }
+
+.tscroll { overflow-x: auto; }
+pre.code.out { margin-top: -8px; }
+
+/* giao diện Elegant: nền khối code sáng nên cần chữ sẫm */
+[data-theme="academia"] pre.code { color: var(--ink); }
+[data-theme="academia"] pre.code .c { color: var(--muted); }

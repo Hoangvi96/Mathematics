@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="mcmc" data-page="mcmc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Markov chain Monte Carlo: đi dạo để lấy mẫu">
+<meta property="og:description" content="MCMC giải thích bằng mô phỏng: bảy hòn đảo, xích Markov và cân bằng chi tiết, Metropolis–Hastings, R̂ và số mẫu hiệu dụng, Gibbs, HMC, cùng hai ví dụ Machine Learning: hồi quy logistic Bayes và khử nhiễu ảnh.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/mcmc/">
+<title>Markov chain Monte Carlo: đi dạo để lấy mẫu</title>
+<meta name="description" content="MCMC giải thích bằng mô phỏng: bảy hòn đảo, xích Markov và cân bằng chi tiết, Metropolis–Hastings, R̂ và số mẫu hiệu dụng, Gibbs, HMC, cùng hai ví dụ Machine Learning: hồi quy logistic Bayes và khử nhiễu ảnh.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="mcmc.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="mcmc.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../statistics/index.html">← Bài trước: Thống kê</a>
+  <h4>MCMC</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Toán ứng dụng · Xác suất · Machine Learning</p>
+  <h1>Markov chain Monte Carlo: đi dạo để lấy mẫu</h1>
+  <p class="lead">Có những phân phối xác suất ta viết được công thức nhưng không tính nổi: tổng của nó có nhiều số hạng hơn số nguyên tử trong vũ trụ. MCMC đi đường vòng. Nó thả một người đi dạo trên phân phối đó, mỗi bước chỉ so sánh chỗ đang đứng với chỗ định tới, và sau đủ lâu, những nơi người ấy đã ghé qua chính là một mẫu của phân phối.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="mcmc" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một xích Markov (đường cam) đi dạo trên một phân phối hình quả chuối. Các chấm xanh lá là những nơi nó đã qua; chúng dày lên ở nơi xác suất cao.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Phân phối chỉ biết "tới một hằng số"</span><span class="arr">→</span>
+    <span class="box">Monte Carlo: thay tích phân bằng trung bình mẫu</span><span class="arr">→</span>
+    <span class="box">Xích Markov: đi dạo có phân phối dừng</span><span class="arr">→</span>
+    <span class="box">Metropolis–Hastings, Gibbs, HMC</span><span class="arr">→</span>
+    <span class="box">Machine Learning: dự đoán kèm độ chắc chắn</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">🎨</div><div>
+<b>Quy ước màu:</b>
+<span class="sym sym-tgt">phân phối đích π</span> ·
+<span class="sym sym-prp">phân phối đề xuất q</span> ·
+<span class="sym sym-smp">mẫu, vị trí x</span> ·
+<span class="sym sym-acc">xác suất nhận α</span>.
+Trong bài này $\tgt$ là tên một phân phối, không phải số 3,14.
+</div></div>
+
+<div class="callout tip"><div class="icon">🔁</div><div>
+<b>Nên đọc trước:</b> bài <a href="../probability/index.html">Xác suất</a> (định lý Bayes, luật số lớn) và <a href="../statistics/index.html">Thống kê</a> (ước lượng, hợp lý cực đại).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Bài toán: biết hình dạng, không biết tổng</h2>
+
+<p>Trong Machine Learning kiểu Bayes, ta có dữ liệu $D$ và một mô hình với tham số $\theta$. Điều ta tin về $\theta$ sau khi thấy dữ liệu là phân phối <b>hậu nghiệm</b>:</p>
+<div class="eq"><span class="tag">định lý Bayes</span>
+$$p(\theta\mid D)=\frac{p(D\mid\theta)\,p(\theta)}{Z},\qquad Z=\int p(D\mid\theta)\,p(\theta)\,d\theta.$$
+</div>
+<p>Tử số thì dễ: cho một $\theta$ cụ thể, máy tính ra nó ngay. Khó là mẫu số $Z$, vì phải cộng trên <em>mọi</em> $\theta$ có thể. Với 10 tham số, mỗi tham số chia lưới 100 điểm, đã có $100^{10}=10^{20}$ ô. Mỗi giây tính được một tỉ ô thì vẫn mất khoảng 3.200 năm. Một mạng nơ-ron nhỏ có hàng nghìn tham số.</p>
+
+<p>Vậy ta ở trong tình huống lạ: biết phân phối <b>tới một hằng số nhân</b>. Ta nói được "$\theta_1$ khả dĩ gấp 3 lần $\theta_2$", vì khi chia hai xác suất thì $Z$ bị triệt tiêu, nhưng không nói được xác suất của $\theta_1$ là bao nhiêu. Toàn bộ MCMC xây trên nhận xét đó: <b>chỉ cần tỉ số là đủ</b>.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Monte Carlo: thay tích phân bằng trung bình</h2>
+
+<p>Thật ra ta hiếm khi cần cả phân phối. Ta cần những con số rút ra từ nó: trung bình, khoảng tin cậy, xác suất một sự kiện. Tất cả đều có dạng kỳ vọng $\E_{\tgt}[f(\smp)]$. Nếu có trong tay các mẫu $\smp_1,\dots,\smp_N$ lấy từ $\tgt$, luật số lớn cho ngay:</p>
+<div class="eq"><span class="tag">Monte Carlo</span>
+$$\E_{\tgt}[f(\smp)]=\int f(\smp)\,\tgt(\smp)\,d\smp\ \approx\ \frac1N\sum_{i=1}^{N}f(\smp_i).$$
+</div>
+<p>Nếu các mẫu độc lập, sai số giảm như $1/\sqrt N$, và tốc độ đó <b>không phụ thuộc số chiều</b>. Đây là điều lưới không làm được. Ý tưởng này đến từ Stanisław Ulam năm 1946: nằm dưỡng bệnh và chơi bài solitaire, ông thử tính xác suất thắng bằng tổ hợp, thấy quá khó, rồi nhận ra cứ chơi 100 ván và đếm thì nhanh hơn.</p>
+
+<p>Còn lại một câu hỏi: lấy mẫu từ $\tgt$ bằng cách nào? Cách ngây thơ là ném điểm đều vào một cái hộp rồi giữ lại những điểm rơi vào vùng cần. Trong hai chiều, cách đó ổn. Nhưng hãy xem tỉ lệ điểm rơi vào quả cầu nội tiếp hình hộp khi số chiều tăng:</p>
+
+<div class="tscroll"><table class="t">
+<tr><th>Số chiều</th><th>Thể tích quả cầu / hình hộp</th><th>Để giữ được 1 điểm, trung bình cần ném</th></tr>
+<tr><td>2</td><td>78,5%</td><td>1,3 điểm</td></tr>
+<tr><td>3</td><td>52,4%</td><td>1,9 điểm</td></tr>
+<tr><td>10</td><td>0,25%</td><td>khoảng 400 điểm</td></tr>
+<tr><td>20</td><td>0,0000025%</td><td>khoảng 41 triệu điểm</td></tr>
+</table></div>
+
+<p>Trong nhiều chiều, vùng đáng quan tâm là cái kim giữa đống rơm. Ném mò thì không bao giờ trúng. Nhưng nếu đã <em>đứng ở</em> một chỗ có xác suất cao, thì những chỗ ngay bên cạnh thường cũng cao. Vậy đừng ném nữa: hãy <b>đi</b>.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Câu chuyện bảy hòn đảo</h2>
+
+<p>John Kruschke có một câu chuyện rất hay để giải thích thuật toán này. Một chính trị gia vận động tranh cử trên bảy hòn đảo xếp thành hàng. Ông muốn thời gian ở mỗi đảo <b>tỉ lệ với dân số</b> của đảo đó, nhưng không ai cho ông biết tổng dân số, cũng không có danh sách dân số các đảo. Ông chỉ hỏi được dân số đảo đang đứng và đảo ngay bên cạnh. Mỗi tối ông làm như sau:</p>
+<ol class="steps">
+<li><b>Đề xuất.</b> Tung đồng xu để chọn đảo bên trái hoặc bên phải.</li>
+<li><b>So sánh.</b> Nếu đảo đó đông dân hơn, sáng mai chuyển sang luôn.</li>
+<li><b>Quyết định.</b> Nếu ít dân hơn, chỉ chuyển với xác suất bằng tỉ số dân số. Đang ở đảo 4 nghìn dân, định sang đảo 3 nghìn dân, thì đi với xác suất $3/4$.</li>
+<li><b>Ghi sổ.</b> Dù đi hay ở, ngày hôm sau vẫn được tính cho đảo ông đang đứng.</li>
+</ol>
+<p>Ông không bao giờ biết tổng dân số là 28 nghìn. Vậy mà về lâu dài, tỉ lệ ngày ở từng đảo khớp với tỉ lệ dân số.</p>
+
+<div class="widget" id="w-isl">
+  <div class="widget-head"><span class="widget-title">Bảy hòn đảo</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Chấm cam là vị trí của ông. Vạch xanh dương là tỉ lệ dân số thật, cột xanh lá là tỉ lệ ngày đã ở. Xem chậm để hiểu luật đi, rồi bấm "Rất nhanh" để thấy cột khớp vào vạch.</p>
+  <canvas id="isl-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-rate="3">Chậm</button>
+    <button class="btn" data-rate="40">Nhanh</button>
+    <button class="btn" data-rate="3000">Rất nhanh</button>
+    <button class="btn" id="w1-re">Làm lại</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Bước 4 hay bị quên.</b> Khi bị từ chối, xích đứng yên và <em>vị trí cũ được ghi thêm một lần nữa</em>. Chính những lần đứng lại đó làm đảo đông dân được đếm nhiều hơn. Bỏ các lần lặp đi thì kết quả sai.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Vì sao đúng: xích Markov và cân bằng chi tiết</h2>
+
+<p><b>Xích Markov</b> là một chuỗi trạng thái trong đó bước tiếp theo chỉ phụ thuộc chỗ đang đứng, không phụ thuộc đã đi đường nào tới đây. Ví dụ thời tiết: hôm nay nắng thì mai nắng với xác suất 0,8; hôm nay mưa thì mai nắng với xác suất 0,4. Giả sử hôm nay mưa. Xác suất nắng ở những ngày sau là:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Sau</th><th>1 ngày</th><th>2 ngày</th><th>3 ngày</th><th>4 ngày</th><th>…</th><th>rất lâu</th></tr>
+<tr><td>P(nắng)</td><td>0,400</td><td>0,560</td><td>0,624</td><td>0,650</td><td>…</td><td><b>0,667</b></td></tr>
+</table></div>
+<p>Bắt đầu từ hôm nay nắng thì cũng về đúng $2/3$. Xích <b>quên</b> điểm xuất phát và ổn định ở một <b>phân phối dừng</b>. Bài toán thường gặp là cho luật đi, tìm phân phối dừng. MCMC làm ngược lại: cho trước phân phối dừng mong muốn $\tgt$, <b>thiết kế luật đi</b>.</p>
+
+<p>Gọi $T(\smp\to\smp')$ là xác suất đi từ $\smp$ tới $\smp'$ trong một bước. Có một điều kiện đơn giản đủ để $\tgt$ là phân phối dừng:</p>
+<div class="eq"><span class="tag">cân bằng chi tiết</span>
+$$\tgt(\smp)\,T(\smp\to\smp')=\tgt(\smp')\,T(\smp'\to\smp).$$
+</div>
+<p>Đọc là: dòng người đi từ $\smp$ sang $\smp'$ bằng đúng dòng người đi ngược lại, nên không nơi nào đông lên hay vắng đi. Kiểm tra với đảo 2 và đảo 3 (dân số 2 và 3 nghìn):</p>
+<div class="eq">
+$$\underbrace{2\cdot\tfrac12\cdot1}_{\text{đảo 2}\,\to\,\text{đảo 3}}=1=\underbrace{3\cdot\tfrac12\cdot\tfrac23}_{\text{đảo 3}\,\to\,\text{đảo 2}}.$$
+</div>
+
+<details class="proof"><summary>Chứng minh: cân bằng chi tiết kéo theo π là phân phối dừng</summary>
+<p>Giả sử hôm nay vị trí có phân phối $\tgt$. Xác suất ngày mai ở $\smp'$ là tổng theo mọi nơi có thể đi tới từ đó:</p>
+$$\sum_{\smp}\tgt(\smp)\,T(\smp\to\smp')=\sum_{\smp}\tgt(\smp')\,T(\smp'\to\smp)=\tgt(\smp')\sum_{\smp}T(\smp'\to\smp)=\tgt(\smp').$$
+<p>Dấu bằng đầu dùng cân bằng chi tiết, dấu bằng cuối vì từ $\smp'$ thì phải đi đâu đó (kể cả đứng yên). Vậy ngày mai phân phối vẫn là $\tgt$.</p></details>
+
+<p>Phân phối dừng thôi thì chưa đủ; xích còn phải thật sự đi về đó. Với không gian hữu hạn, cần thêm hai điều: từ mọi nơi đều tới được mọi nơi (<b>bất khả quy</b>), và xích không bị kẹt trong một nhịp lặp đều đặn (<b>không tuần hoàn</b>). Khi đó trung bình dọc theo <em>một</em> đường đi dài hội tụ về $\E_{\tgt}[f]$. Đó là luật số lớn cho các mẫu không độc lập, gọi là <b>định lý ergodic</b>.</p>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Thuật toán Metropolis–Hastings</h2>
+
+<p>Đổi bảy hòn đảo thành một không gian bất kỳ, ta được thuật toán do Nicholas Metropolis, Arianna và Marshall Rosenbluth, Augusta và Edward Teller công bố năm 1953 để mô phỏng chất lỏng trên máy tính MANIAC ở Los Alamos. W. Keith Hastings mở rộng nó năm 1970 cho phân phối đề xuất $\prp$ không đối xứng.</p>
+<ol class="steps">
+<li>Đang ở $\smp$, rút một điểm đề xuất $\smp'\sim\prp(\smp'\mid\smp)$, thường là $\smp$ cộng nhiễu chuẩn với độ lệch chuẩn $\sigma$.</li>
+<li>Tính xác suất nhận $\acc$ theo công thức dưới đây.</li>
+<li>Rút $u$ đều trên $[0,1]$. Nếu $u&lt;\acc$ thì chuyển sang $\smp'$, nếu không thì ở lại $\smp$. Ghi vị trí hiện tại vào sổ, rồi quay lại bước 1.</li>
+</ol>
+<div class="eq"><span class="tag">Metropolis–Hastings</span>
+$$\acc(\smp\to\smp')=\min\left(1,\ \frac{\tgt(\smp')\,\prp(\smp\mid\smp')}{\tgt(\smp)\,\prp(\smp'\mid\smp)}\right)$$
+</div>
+<p>Hằng số $Z$ nằm trong cả $\tgt(\smp')$ lẫn $\tgt(\smp)$ nên <b>triệt tiêu</b>. Nếu $\prp$ đối xứng, như nhiễu chuẩn, thì hai số hạng $\prp$ cũng triệt tiêu và chỉ còn $\min(1,\tgt(\smp')/\tgt(\smp))$, đúng luật của chính trị gia.</p>
+
+<details class="proof"><summary>Chứng minh: Metropolis–Hastings thoả cân bằng chi tiết</summary>
+<p>Với $\smp\ne\smp'$, $T(\smp\to\smp')=\prp(\smp'\mid\smp)\,\acc(\smp\to\smp')$. Nhân với $\tgt(\smp)$ và đưa vào trong dấu min:</p>
+$$\tgt(\smp)\,T(\smp\to\smp')=\min\big(\tgt(\smp)\,\prp(\smp'\mid\smp),\ \tgt(\smp')\,\prp(\smp\mid\smp')\big).$$
+<p>Vế phải không đổi khi hoán đổi $\smp$ và $\smp'$, nên vế trái cũng vậy. Đó chính là cân bằng chi tiết.</p></details>
+
+<p>Có đúng một núm phải vặn: độ dài bước $\sigma$. Bước quá ngắn thì gần như lần nào cũng được nhận nhưng xích bò từng chút. Bước quá dài thì gần như lần nào cũng nhảy ra chỗ xác suất thấp và bị từ chối. Tỉ lệ nhận cao <b>không</b> có nghĩa là tốt. Với các phân phối đủ "đẹp", lý thuyết cho tỉ lệ nhận tốt nhất khoảng 44% trong một chiều và 23,4% khi số chiều rất lớn.</p>
+
+<div class="widget" id="w-mh">
+  <div class="widget-head"><span class="widget-title">Metropolis trên phân phối hai đỉnh</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Trên: đường xanh dương là $\tgt$, đường cam là $\prp$ quanh vị trí hiện tại (vẽ thu nhỏ khi cần), cột xanh lá là các mẫu đã có. Dưới: vết của xích. Thử $\sigma=0{,}1$ (bò chậm), $\sigma=30$ (đứng im từng đoạn dài), rồi $\sigma=2{,}5$.</p>
+  <canvas id="mh-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">σ <input type="range" id="w2-s" min="-1.3" max="1.5" step="0.01" value="0.4"><output id="w2-s-out"></output></label>
+    <button class="btn" data-sig="0.1">σ = 0,1</button>
+    <button class="btn" data-sig="2.5">σ = 2,5</button>
+    <button class="btn" data-sig="30">σ = 30</button>
+  </div>
+  <div class="controls">
+    <button class="btn" data-rate="2">Từng bước</button>
+    <button class="btn on" data-rate="400">Nhanh</button>
+    <button class="btn" data-rate="6000">Rất nhanh</button>
+    <button class="btn" id="w2-re">Làm lại</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Chạy bao lâu thì đủ?</h2>
+
+<p>Định lý hứa xích sẽ hội tụ khi số bước ra vô cùng, nhưng không nói 10.000 bước đã đủ chưa. Trong thực hành có ba việc phải làm.</p>
+<ul class="ex">
+<li><b>Bỏ đoạn khởi động (burn-in).</b> Điểm xuất phát do ta chọn bừa, nên những bước đầu chưa đại diện cho $\tgt$.</li>
+<li><b>Đếm số mẫu hiệu dụng (ESS).</b> Hai bước liền nhau rất giống nhau, nên 10.000 bước có thể chỉ đáng giá vài trăm mẫu độc lập. Với $\rho_k$ là tương quan giữa hai điểm cách nhau $k$ bước:
+$$\text{ESS}=\frac{N}{1+2\sum_{k\ge1}\rho_k}.$$</li>
+<li><b>Chạy nhiều xích từ các điểm xa nhau.</b> Nếu mọi xích kể cùng một câu chuyện thì ta yên tâm hơn. Chỉ số $\hat R$ của Gelman và Rubin so độ phân tán khi gộp các xích với độ phân tán trong từng xích; $\hat R$ gần 1 là tốt. Khuyến nghị năm 2021 của Vehtari và cộng sự là dưới 1,01, tính bằng một phiên bản cải tiến của chỉ số này.</li>
+</ul>
+
+<div class="widget" id="w-ch">
+  <div class="widget-head"><span class="widget-title">Bốn xích, một phân phối</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">$\tgt$ có hai đỉnh ở $\pm d$. Bốn xích xuất phát từ bốn nơi, bước đi $\sigma=1$. Nửa đầu bị bỏ đi, $\hat R$ (bản gốc) tính trên nửa sau. Với $d=1$, bốn xích hoà vào nhau. Kéo $d$ lên 5: mỗi xích kẹt ở một đỉnh. Nếu chỉ chạy một xích, vết của nó trông vẫn hoàn toàn bình thường.</p>
+  <canvas id="ch-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">d <input type="range" id="w3-d" min="0" max="6" step="0.1" value="1"><output id="w3-d-out"></output></label>
+    <button class="btn" id="w3-re">Chạy lại</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Chẩn đoán chỉ phát hiện được chỗ hỏng, không chứng minh được là đã đúng.</b> Nếu cả bốn xích cùng bỏ sót một đỉnh thì $\hat R$ vẫn đẹp.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Đi khôn hơn: Gibbs và Hamiltonian Monte Carlo</h2>
+
+<p>Metropolis đi mò: hướng nào cũng như nhau. Khi các biến tương quan mạnh, phân phối thành một dải hẹp và phần lớn đề xuất rơi ra ngoài dải. Có hai cách cải thiện nổi tiếng.</p>
+
+<h3 id="s7a">Gibbs: mỗi lần một toạ độ</h3>
+<p>Giữ nguyên mọi biến trừ một, rồi rút biến đó từ phân phối có điều kiện của nó:</p>
+<div class="eq"><span class="tag">Gibbs</span>
+$$\smp_1\sim\tgt(\smp_1\mid\smp_2),\qquad\smp_2\sim\tgt(\smp_2\mid\smp_1),\qquad\text{lặp lại.}$$
+</div>
+<p>Đây là một trường hợp riêng của Metropolis–Hastings với $\acc=1$: không bao giờ bị từ chối, không có $\sigma$ phải chỉnh. Đổi lại, ta phải rút được từ các phân phối có điều kiện, và xích chỉ đi được theo phương ngang và dọc nên vẫn chậm khi các biến tương quan mạnh.</p>
+
+<h3 id="s7b">HMC: thả một viên bi trượt trên địa hình</h3>
+<p>Coi $-\log\tgt(\smp)$ là độ cao của một địa hình: nơi xác suất lớn là thung lũng. Đặt một viên bi tại $\smp$, búng nó theo một hướng ngẫu nhiên, để nó trượt theo định luật Newton một lúc rồi lấy chỗ nó tới làm đề xuất. <b>Đạo hàm</b> $\nabla\log\tgt$ đóng vai trò lực kéo, giữ viên bi trong vùng xác suất cao, nên nó đi rất xa mà vẫn thường được nhận. Bước nhận/từ chối cuối cùng chỉ để sửa sai số của phép tính số.</p>
+<p>HMC ra đời năm 1987 trong vật lý hạt. Bản tự chỉnh độ dài quỹ đạo, <b>NUTS</b>, là thuật toán mặc định của Stan và PyMC. Nó hợp với Machine Learning vì đạo hàm đã có sẵn nhờ autodiff, chính là thứ dùng để huấn luyện mạng nơ-ron.</p>
+
+<div class="widget" id="w-alg">
+  <div class="widget-head"><span class="widget-title">Ba cách đi trên cùng một dải hẹp</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Đường cam là các bước gần nhất. Kéo tương quan $\rho$ lên 0,99 rồi lần lượt bấm ba thuật toán. Góc phải: 1.000 bước đáng giá bao nhiêu mẫu độc lập (ước lượng theo toạ độ ngang), và mỗi bước tốn bao nhiêu phép tính ($\tgt$, đạo hàm hoặc một lần rút có điều kiện).</p>
+  <canvas id="alg-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-alg="mh">Metropolis</button>
+    <button class="btn" data-alg="gibbs">Gibbs</button>
+    <button class="btn" data-alg="hmc">HMC</button>
+    <label class="lab" style="--c:var(--c1)">ρ <input type="range" id="w4-r" min="0" max="0.99" step="0.01" value="0.9"><output id="w4-r-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Machine Learning, ví dụ 1: hồi quy logistic biết nói "tôi không chắc"</h2>
+
+<p>Có 12 học sinh, mỗi em có số giờ học và kết quả đậu hoặc trượt. Mô hình hồi quy logistic nói rằng</p>
+<div class="eq"><span class="tag">hồi quy logistic</span>
+$$P(\text{đậu}\mid t)=\frac{1}{1+e^{-(a+b\,(t-3))}},$$
+</div>
+<p>với $t$ là số giờ học. Huấn luyện theo cách thường thấy cho <b>một</b> cặp $(a,b)$ tốt nhất và <b>một</b> đường cong. Nhưng chỉ với 12 học sinh, rất nhiều đường cong khác cũng khớp gần như ngang ngửa. Cách Bayes giữ lại tất cả, mỗi đường nặng nhẹ theo hậu nghiệm:</p>
+<div class="eq"><span class="tag">hậu nghiệm</span>
+$$\tgt(a,b)\ \propto\ \underbrace{e^{-(a^2+b^2)/(2\cdot2{,}5^2)}}_{\text{tiên nghiệm}}\ \prod_{i=1}^{12}\underbrace{P_i^{\,y_i}(1-P_i)^{1-y_i}}_{\text{hợp lý}}.$$
+</div>
+<p>Tích phân của biểu thức này không có công thức đóng, nên ta dùng Metropolis. Mỗi mẫu $(a,b)$ là một đường cong. Muốn dự đoán thì lấy <b>trung bình dự đoán của mọi đường cong</b>, và độ xoè của chúng cho biết mô hình chắc đến đâu.</p>
+
+<div class="widget" id="w-log">
+  <div class="widget-head"><span class="widget-title">Mỗi mẫu là một mô hình</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Chấm cam: học sinh (trên là đậu, dưới là trượt). Đường xanh lá: 40 mô hình do MCMC rút ra. Đường xanh dương: dự đoán trung bình; dải mờ: khoảng 90%. Kéo số giờ học, rồi tăng số học sinh để thấy các đường cong chụm lại.</p>
+  <canvas id="log-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">giờ học <input type="range" id="w5-x" min="0" max="6" step="0.1" value="3"><output id="w5-x-out"></output></label>
+    <button class="btn on" data-n="12">12 học sinh</button>
+    <button class="btn" data-n="50">50</button>
+    <button class="btn" data-n="200">200</button>
+  </div>
+</div>
+
+<p>Toàn bộ thuật toán chỉ cần Python thuần, không cần cài thư viện nào:</p>
+<pre class="code" id="py-logit">import math, random
+
+random.seed(1)
+gio = [0.5, 1.0, 1.5, 2.0, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5]   <span class="c"># số giờ học</span>
+dau = [0,   0,   0,   0,   1,   0,   1,   0,   1,   1,   1,   1  ]   <span class="c"># 1 = đậu, 0 = trượt</span>
+
+def log_post(a, b):
+    """log của (tiên nghiệm × hợp lý), bỏ qua hằng số Z"""
+    lp = -(a*a + b*b) / (2 * 2.5**2)            <span class="c"># a, b ~ N(0; 2,5²)</span>
+    for x, y in zip(gio, dau):
+        z = a + b * (x - 3)
+        lp += y * z - math.log(1 + math.exp(z)) <span class="c"># log hợp lý Bernoulli</span>
+    return lp
+
+a, b, lp = 0.0, 0.0, log_post(0, 0)
+mau, nhan = [], 0
+for t in range(50_000):
+    a2, b2 = a + random.gauss(0, 1.0), b + random.gauss(0, 1.0)  <span class="c"># 1. đề xuất</span>
+    lp2 = log_post(a2, b2)
+    if math.log(1 - random.random()) &lt; lp2 - lp:                 <span class="c"># 2. nhận?</span>
+        a, b, lp = a2, b2, lp2
+        nhan += 1
+    if t &gt;= 2_000:                              <span class="c"># 3. bỏ đoạn khởi động</span>
+        mau.append((a, b))
+
+print(f"tỉ lệ nhận: {nhan / 50_000:.0%}")
+for x in (1, 3, 5):                             <span class="c"># 4. dự đoán</span>
+    p = sorted(1 / (1 + math.exp(-(a + b * (x - 3)))) for a, b in mau)
+    n = len(p)
+    print(f"học {x} giờ: P(đậu) = {sum(p)/n:.2f}, "
+          f"khoảng 90%: {p[int(.05*n)]:.2f} – {p[int(.95*n)]:.2f}")</pre>
+<p>Kết quả khi chạy:</p>
+<pre class="code out">tỉ lệ nhận: 47%
+học 1 giờ: P(đậu) = 0.08, khoảng 90%: 0.00 – 0.30
+học 3 giờ: P(đậu) = 0.55, khoảng 90%: 0.24 – 0.84
+học 5 giờ: P(đậu) = 0.93, khoảng 90%: 0.73 – 1.00</pre>
+
+<p>Đọc kết quả: với em học 3 giờ, mô hình nói 55%, nhưng khoảng 90% trải từ 24% tới 84%. Nói cách khác, 12 học sinh chưa đủ để kết luận gì về em này. Bộ tham số tốt nhất duy nhất cho 54%, gần như cùng con số, nhưng <b>không kèm lời cảnh báo nào</b>. Trong y tế, tín dụng hay xe tự lái, lời cảnh báo ấy là phần đáng giá nhất: khi khoảng quá rộng, ta chuyển ca đó cho con người hoặc thu thập thêm dữ liệu.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Hai mẹo trong đoạn code.</b> Làm việc với <em>log</em> của xác suất, vì tích của hàng nghìn số nhỏ hơn 1 sẽ bị máy làm tròn về 0. Và trừ 3 khỏi số giờ học (đưa dữ liệu về quanh 0) để $a$ và $b$ bớt tương quan, nhờ đó xích đi nhanh hơn, đúng bài học của mục 7.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Machine Learning, ví dụ 2: khử nhiễu ảnh</h2>
+
+<p>Một ảnh hai màu $72\times72$ bị nhiễu: mỗi điểm ảnh bị lật màu với xác suất 20%. Muốn khôi phục, ta dùng một hiểu biết đơn giản: <b>điểm ảnh cạnh nhau thường cùng màu</b>. Gọi $y$ là ảnh nhiễu, $\smp$ là ảnh sạch cần tìm, mỗi điểm nhận giá trị $+1$ (nét chữ) hoặc $-1$ (nền):</p>
+<div class="eq"><span class="tag">trường ngẫu nhiên Markov (Ising)</span>
+$$\tgt(\smp\mid y)\ \propto\ \exp\Big(\beta\sum_{i\sim j}\smp_i\smp_j+\eta\sum_i\smp_iy_i\Big).$$
+</div>
+<p>Tổng thứ nhất chạy trên các cặp hàng xóm, thưởng khi chúng giống nhau; $\beta$ là độ "tin hàng xóm". Tổng thứ hai thưởng khi $\smp$ giống ảnh quan sát; với tỉ lệ nhiễu $\varepsilon$ thì $\eta=\frac12\ln\frac{1-\varepsilon}{\varepsilon}$. Số ảnh có thể là $2^{5184}$, một số có 1.561 chữ số, nên không thể tính $Z$. Nhưng nếu cố định mọi điểm khác, xác suất để điểm $i$ thuộc nét chữ lại rất gọn:</p>
+<div class="eq"><span class="tag">một bước Gibbs</span>
+$$P(\smp_i=+1\mid\text{phần còn lại})=\frac{1}{1+e^{-2\left(\beta\sum_{j\sim i}\smp_j+\eta y_i\right)}}.$$
+</div>
+<p>Vẫn là hàm logistic ở mục trước. Quét qua từng điểm ảnh, rút lại màu theo công thức này, lặp vài trăm lượt rồi lấy trung bình. Stuart và Donald Geman công bố cách làm này năm 1984, trong chính bài báo đặt tên cho thuật toán Gibbs.</p>
+
+<div class="widget" id="w-img">
+  <div class="widget-head"><span class="widget-title">Gibbs khử nhiễu</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Ảnh thứ ba là trung bình các mẫu: chỗ xám là chỗ mô hình không chắc. Với $\beta=0$, mô hình không dùng thông tin hàng xóm nên chẳng khử được gì. Với $\beta$ quá lớn, các nét mảnh bị xoá.</p>
+  <canvas id="img-cv" style="height:270px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">β <input type="range" id="w6-b" min="0" max="2" step="0.05" value="0.9"><output id="w6-b-out"></output></label>
+    <label class="lab" style="--c:var(--red)">nhiễu <input type="range" id="w6-q" min="0.05" max="0.4" step="0.01" value="0.2"><output id="w6-q-out"></output></label>
+    <button class="btn" id="w6-re">Nhiễu mới</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>MCMC còn ở đâu trong Machine Learning?</h2>
+
+<div class="tscroll"><table class="t">
+<tr><th>Ứng dụng</th><th>MCMC lấy mẫu cái gì</th><th>Để làm gì</th></tr>
+<tr><td><b>Lập trình xác suất</b> (Stan, PyMC, NumPyro)</td><td>Tham số của mô hình do người dùng tự viết, bằng NUTS</td><td>Mô hình phân cấp, A/B test, dự báo khi ít dữ liệu</td></tr>
+<tr><td><b>Mô hình chủ đề LDA</b></td><td>Chủ đề của từng từ trong văn bản, bằng Gibbs</td><td>Tự gom hàng nghìn bài viết thành các chủ đề</td></tr>
+<tr><td><b>Mạng nơ-ron Bayes</b></td><td>Trọng số của mạng, bằng HMC hoặc SGLD</td><td>Dự đoán kèm độ chắc chắn</td></tr>
+<tr><td><b>Mô hình năng lượng, RBM</b></td><td>Dữ liệu giả do mô hình sinh ra, bằng Gibbs hoặc Langevin</td><td>Ước lượng đạo hàm khi huấn luyện (contrastive divergence)</td></tr>
+<tr><td><b>Mô hình sinh ảnh dựa trên score</b></td><td>Ảnh, đi dần từ nhiễu thuần tuý, bằng Langevin</td><td>Tạo ảnh mới; một nhánh dẫn tới các mô hình khuếch tán</td></tr>
+</table></div>
+
+<p>Ba dòng cuối dùng chung một ý tưởng, <b>động lực học Langevin</b>: leo dốc theo đạo hàm, cộng thêm nhiễu.</p>
+<div class="eq"><span class="tag">Langevin</span>
+$$\smp_{t+1}=\smp_t+\frac{\epsilon}{2}\,\nabla\log\tgt(\smp_t)+\sqrt{\epsilon}\;\xi_t,\qquad\xi_t\sim\N(0,I).$$
+</div>
+<p>Bỏ số hạng nhiễu, ta được gradient ascent: leo lên một đỉnh rồi dừng. Giữ nhiễu, ta được một thuật toán lấy mẫu (gần đúng, sai số nhỏ dần khi $\epsilon\to0$): thăm mọi nơi theo đúng tỉ lệ. Tối ưu và lấy mẫu chỉ cách nhau một số hạng. Năm 2011, Max Welling và Yee Whye Teh thay đạo hàm đầy đủ bằng đạo hàm trên một lô dữ liệu nhỏ, được <b>SGLD</b>: gần như SGD, cộng nhiễu đúng liều.</p>
+
+<!-- ======================================================= -->
+<h2 id="s11"><span class="num">11</span>Khi nào không nên dùng MCMC?</h2>
+
+<p>MCMC cho kết quả đúng khi chạy đủ lâu, nhưng "đủ lâu" có thể là quá lâu. Trước khi dùng, nên cân nhắc các lựa chọn khác:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Cách</th><th>Được gì</th><th>Mất gì</th><th>Hợp khi</th></tr>
+<tr><td><b>Tối ưu một điểm</b> (hợp lý cực đại, MAP)</td><td>Nhanh nhất</td><td>Tự nó không cho độ chắc chắn</td><td>Dữ liệu nhiều, chỉ cần dự đoán</td></tr>
+<tr><td><b>Công thức đóng</b> (tiên nghiệm liên hợp)</td><td>Chính xác, tức thì</td><td>Chỉ có ở một số mô hình đơn giản</td><td>Ước lượng tỉ lệ, trung bình</td></tr>
+<tr><td><b>Suy diễn biến phân</b> (VI)</td><td>Nhanh, chạy được với dữ liệu lớn</td><td>Sai số không mất đi dù chạy lâu; bản thông dụng thường đánh giá thấp độ bất định</td><td>Mô hình lớn, chấp nhận gần đúng</td></tr>
+<tr><td><b>MCMC</b></td><td>Càng chạy càng đúng, kèm công cụ chẩn đoán</td><td>Chậm; khó với nhiều đỉnh tách rời</td><td>Dữ liệu vừa và nhỏ, cần độ bất định đáng tin</td></tr>
+</table></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Xích đang ở đảo 5 nghìn dân, đề xuất sang đảo 4 nghìn dân. Xác suất nhận là bao nhiêu? Còn chiều ngược lại?</summary>
+<p>Sang đảo 4 nghìn: $\acc=\min(1,4/5)=0{,}8$. Chiều ngược lại: $\min(1,5/4)=1$, luôn đi.</p></details>
+
+<details><summary>Vì sao Metropolis không cần biết hằng số Z?</summary>
+<p>Vì thuật toán chỉ dùng tỉ số $\tgt(\smp')/\tgt(\smp)$, trong đó $Z$ có ở cả tử lẫn mẫu nên triệt tiêu.</p></details>
+
+<details><summary>Xích của bạn có tỉ lệ nhận 99%. Đó là tin tốt hay xấu?</summary>
+<p>Với Metropolis đi mò, thường là tin xấu: bước quá ngắn nên chỗ mới gần như y hệt chỗ cũ. Hãy tăng $\sigma$ và xem ESS. (HMC thì khác: tỉ lệ nhận cao ở đó là bình thường, vì nó đi xa mà vẫn được nhận.)</p></details>
+
+<details><summary>Các mẫu có tương quan đều nhau kiểu $\rho_k=0{,}9^k$. Mười nghìn bước đáng giá bao nhiêu mẫu độc lập?</summary>
+<p>$\sum_{k\ge1}0{,}9^k=9$, nên ESS $=10000/(1+18)\approx526$.</p></details>
+
+<details><summary>Một xích duy nhất có vết rất đẹp, ổn định quanh giá trị 4. Đã yên tâm được chưa?</summary>
+<p>Chưa. Có thể còn một đỉnh khác mà xích chưa bao giờ tới (thử $d=5$ ở mục 6). Hãy chạy ít nhất bốn xích từ những nơi xa nhau rồi xem $\hat R$.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>MCMC lấy mẫu từ phân phối chỉ biết tới một hằng số, vì nó chỉ dùng tỉ số xác suất.</li>
+<li>Cân bằng chi tiết bảo đảm $\tgt$ là phân phối dừng. Khi bị từ chối, vị trí cũ vẫn phải được ghi lại.</li>
+<li>Bước quá ngắn thì bò, quá dài thì kẹt. Hãy nhìn số mẫu hiệu dụng, đừng nhìn số bước hay riêng tỉ lệ nhận.</li>
+<li>Gibbs đi từng toạ độ và không bao giờ bị từ chối; HMC dùng đạo hàm để đi xa. Luôn chạy nhiều xích và kiểm tra $\hat R$.</li>
+<li>Trong Machine Learning, MCMC biến một dự đoán thành cả một phân phối dự đoán, nhờ đó mô hình biết nói "tôi không chắc".</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../statistics/index.html"><small>← Bài trước</small>Thống kê</a>
+  <a href="../music/index.html" style="text-align:right"><small>Đọc tiếp →</small>Âm nhạc và Toán học</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, E. Teller, “Equation of state calculations by fast computing machines”, <em>Journal of Chemical Physics</em> 21 (1953), 1087–1092. (Mục 5.)</li>
+<li>W. K. Hastings, “Monte Carlo sampling methods using Markov chains and their applications”, <em>Biometrika</em> 57 (1970), 97–109. (Mục 5.)</li>
+<li>J. K. Kruschke, <em>Doing Bayesian Data Analysis</em>, 2nd ed., Academic Press, 2015. (Câu chuyện các hòn đảo, mục 3.)</li>
+<li>G. O. Roberts, A. Gelman, W. R. Gilks, “Weak convergence and optimal scaling of random walk Metropolis algorithms”, <em>Annals of Applied Probability</em> 7 (1997), 110–120. (Tỉ lệ nhận 23,4%, mục 5.)</li>
+<li>A. Gelman, D. B. Rubin, “Inference from iterative simulation using multiple sequences”, <em>Statistical Science</em> 7 (1992), 457–472. (Mục 6.)</li>
+<li>A. Vehtari, A. Gelman, D. Simpson, B. Carpenter, P.-C. Bürkner, “Rank-normalization, folding, and localization: an improved R̂ for assessing convergence of MCMC”, <em>Bayesian Analysis</em> 16 (2021), 667–718. (Mục 6.)</li>
+<li>S. Geman, D. Geman, “Stochastic relaxation, Gibbs distributions, and the Bayesian restoration of images”, <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 6 (1984), 721–741. (Mục 7, 9.)</li>
+<li>S. Duane, A. D. Kennedy, B. J. Pendleton, D. Roweth, “Hybrid Monte Carlo”, <em>Physics Letters B</em> 195 (1987), 216–222. (Mục 7.)</li>
+<li>M. D. Hoffman, A. Gelman, “The No-U-Turn Sampler”, <em>Journal of Machine Learning Research</em> 15 (2014), 1593–1623. (Mục 7.)</li>
+<li>T. L. Griffiths, M. Steyvers, “Finding scientific topics”, <em>PNAS</em> 101 (2004), 5228–5235. (LDA bằng Gibbs, mục 10.)</li>
+<li>G. E. Hinton, “Training products of experts by minimizing contrastive divergence”, <em>Neural Computation</em> 14 (2002), 1771–1800. (Mục 10.)</li>
+<li>M. Welling, Y. W. Teh, “Bayesian learning via stochastic gradient Langevin dynamics”, <em>ICML</em> (2011), 681–688. (Mục 10.)</li>
+<li>Y. Song, S. Ermon, “Generative modeling by estimating gradients of the data distribution”, <em>NeurIPS</em> (2019). (Mục 10.)</li>
+</ol>
+
+<footer class="page">
+Dữ liệu 12 học sinh là số tự đặt để minh hoạ. Kết quả ở mục 8 lấy từ lần chạy thật của đoạn code, và dự đoán trung bình đã được đối chiếu với cách tính bằng lưới. Các mô phỏng chạy trực tiếp trong trình duyệt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
