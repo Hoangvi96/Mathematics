@@ -34,6 +34,8 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Các số đặc trưng của phân phối | [`moments/`](moments/index.html) |
 | Mã hoá RSA | [`rsa/`](rsa/index.html) |
 | Độ phức tạp của thuật toán | [`complexity/`](complexity/index.html) |
+| Trường vector | [`vector-fields/`](vector-fields/index.html) |
+| Ứng suất | [`stress/`](stress/index.html) |
 
 ## Cấu trúc
 

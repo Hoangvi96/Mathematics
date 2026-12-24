@@ -1,0 +1,5 @@
+/* ==========================================================
+   Ứng suất — style riêng của bài
+   ========================================================== */
+#beam-cv, #hole-cv { cursor: crosshair; touch-action: pan-y; }
+#yield-cv { cursor: grab; touch-action: none; }

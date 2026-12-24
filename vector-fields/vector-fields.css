@@ -1,0 +1,15 @@
+/* ==========================================================
+   Trường vector — style riêng của bài
+   Quy ước màu trên hình: cam = đi ra / dương · xanh = đi vào / âm
+   ========================================================== */
+#div-cv, #curl-cv, #path-cv, #gauss-cv { touch-action: none; cursor: grab; }
+#sl-cv { cursor: crosshair; }
+#vf-cv { cursor: crosshair; }
+
+.formula-lab { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.formula-lab input[type="text"] { width: 150px; max-width: 38vw; font: 600 14px ui-monospace, Menlo, monospace; padding: 5px 8px;
+  border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); }
+.formula-lab input[type="text"]:focus { outline: 2px solid var(--c1); outline-offset: 1px; }
+
+.field-table td:nth-child(2), .field-table td:nth-child(3), .field-table td:nth-child(4) { white-space: nowrap; }
+.idx-table td:last-child, .idx-table th:last-child { text-align: center; font-weight: 700; }

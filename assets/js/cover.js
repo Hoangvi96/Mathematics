@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -863,6 +863,67 @@
         text(ctx, "Nhanh là nhanh thế nào?", xt, h * 0.36, P.ink, { size: 25, weight: 700, font: serif });
         text(ctx, "f(n) = O(g(n))", xt, h * 0.36 + 38, P.red, { size: 21, weight: 700, font: serif });
         text(ctx, "log n ≪ n ≪ n log n ≪ n² ≪ 2ⁿ", xt, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Trường vector: lưới mũi tên của một xoáy + nguồn, hạt trôi theo dòng ---------- */
+  SCENES["vector-fields"] = {
+    still: 3,
+    init() { const P = []; for (let i = 0; i < 36; i++) P.push([Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random() * 4]); return { P, last: 0 }; },
+    draw(ctx, w, h, t, P, st) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const area = wide ? w * 0.56 : w, cx = area / 2, cy = h / 2, S = Math.min(area, h) * 0.46;
+      const F = (x, y) => { const r2 = x * x + y * y + 0.05; return [(-y + 0.35 * x) / r2 * 0.35 + 0.25, (x + 0.35 * y) / r2 * 0.35]; };
+      const toX = x => cx + x * (area / 2 - 12), toY = y => cy - y * (h / 2 - 12);
+      const nx = wide ? 11 : 9, ny = 7;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+        const x = -1 + (i + 0.5) / nx * 2, y = -1 + (j + 0.5) / ny * 2, [u, v] = F(x, y), m = Math.hypot(u, v), L = Math.min(1, m * 1.4) * 16 + 8;
+        const X = toX(x), Y = toY(y); ctx.globalAlpha = 0.55 + 0.4 * Math.min(1, m); arrow(ctx, X - u / m * L / 2, Y + v / m * L / 2, X + u / m * L / 2, Y - v / m * L / 2, P.c1, 1.8); ctx.globalAlpha = 1;
+      }
+      const dt = Math.min(0.05, Math.max(0, t - st.last)); st.last = t;
+      st.P.forEach(p => { for (let k = 0; k < 2; k++) { const [u, v] = F(p[0], p[1]); p[0] += u * dt * 0.6; p[1] += v * dt * 0.6; } p[2] -= dt;
+        if (p[2] < 0 || Math.abs(p[0]) > 1 || Math.abs(p[1]) > 1) { p[0] = Math.random() * 1.9 - 1; p[1] = Math.random() * 1.9 - 0.95; p[2] = 2 + Math.random() * 3; }
+        ctx.beginPath(); ctx.arc(toX(p[0]), toY(p[1]), 2.6, 0, TAU); ctx.fillStyle = P.c2; ctx.fill(); });
+      ctx.beginPath(); ctx.arc(toX(0), toY(0), 4, 0, TAU); ctx.fillStyle = P.red; ctx.fill();
+      if (wide) {
+        const xt = w * 0.62;
+        text(ctx, "Mỗi điểm một mũi tên", xt, h * 0.36, P.ink, { size: 25, weight: 700, font: serif });
+        text(ctx, "∮ F·dr = ∬ curl F dA", xt, h * 0.36 + 38, P.c1, { size: 21, weight: 700, font: serif });
+        text(ctx, "div · curl · Green · Stokes · Gauss", xt, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Ứng suất: phần tử vuông xoay góc θ, điểm trên vòng tròn Mohr quay góc 2θ ---------- */
+  SCENES.stress = {
+    still: 1.4,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const sx = 60, sy = -20, txy = 30, c = (sx + sy) / 2, R = Math.hypot((sx - sy) / 2, txy), th = 0.5 * Math.sin(t * 0.5) * 1.3 + 0.2;
+      const sn = c + (sx - sy) / 2 * Math.cos(2 * th) + txy * Math.sin(2 * th), tn = -(sx - sy) / 2 * Math.sin(2 * th) + txy * Math.cos(2 * th);
+      const area = wide ? w * 0.56 : w, ex = area * 0.27, ey = h / 2, a = Math.min(h * 0.17, area * 0.1);
+      ctx.save(); ctx.translate(ex, ey); ctx.rotate(-th);
+      ctx.fillStyle = rgba(P.c1, 0.15); ctx.fillRect(-a, -a, 2 * a, 2 * a); ctx.strokeStyle = P.ink; ctx.lineWidth = 1.6; ctx.strokeRect(-a, -a, 2 * a, 2 * a);
+      const k = a * 0.012;
+      [[1, 0], [-1, 0]].forEach(([d]) => { const L = sn * k * 1.4; arrow(ctx, d * a, 0, d * (a + Math.abs(L) + 4) * 1, 0, sn >= 0 ? P.c2 : P.c1, 2.2); });
+      const sy2 = 2 * c - sn; [[0, 1], [0, -1]].forEach(([, d]) => { const L = Math.abs(sy2) * k * 1.4 + 4; if (sy2 >= 0) arrow(ctx, 0, d * a, 0, d * (a + L), P.c2, 2.2); else arrow(ctx, 0, d * (a + L), 0, d * a, P.c1, 2.2); });
+      const T = Math.max(-a * 0.8, Math.min(a * 0.8, tn * k * 2)); if (Math.abs(T) > 3) { arrow(ctx, a + 9, T, a + 9, -T, P.c4, 1.8); arrow(ctx, -a - 9, -T, -a - 9, T, P.c4, 1.8); arrow(ctx, -T, -a - 9, T, -a - 9, P.c4, 1.8); arrow(ctx, T, a + 9, -T, a + 9, P.c4, 1.8); }
+      ctx.restore();
+      text(ctx, "θ = " + Math.round(th * 180 / PI) + "°", ex, ey + a + 46, P.muted, { size: 13, weight: 700, align: "center" });
+      const mx = area * 0.72, my = h / 2, sc = Math.min(area * 0.2, h * 0.38) / R;
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mx - R * 1.5 * sc, my); ctx.lineTo(mx + R * 1.5 * sc, my); ctx.stroke();
+      ctx.beginPath(); ctx.arc(mx, my, R * sc, 0, TAU); stroke(ctx, P, P.c4, 2, true);
+      const px = mx + (sn - c) * sc, py = my - tn * sc;
+      ctx.beginPath(); ctx.moveTo(mx - (px - mx), my - (py - my)); ctx.lineTo(px, py); stroke(ctx, P, rgba(P.ink, 0.5), 1.2);
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, TAU); ctx.fillStyle = P.c2; ctx.fill();
+      [[c + R, "σ₁"], [c - R, "σ₂"]].forEach(([v, s]) => { ctx.beginPath(); ctx.arc(mx + (v - c) * sc, my, 3.5, 0, TAU); ctx.fillStyle = P.red; ctx.fill(); text(ctx, s, mx + (v - c) * sc, my + 18, P.red, { size: 13, weight: 700, align: "center", font: serif }); });
+      text(ctx, "vòng tròn Mohr", mx, my - R * sc - 10, P.muted, { size: 12, weight: 700, align: "center" });
+      if (wide) {
+        const xt = w * 0.62;
+        text(ctx, "Vật liệu chịu lực ra sao", xt, h * 0.36, P.ink, { size: 25, weight: 700, font: serif });
+        text(ctx, "σ₁,₂ = (σₓ+σᵧ)/2 ± R", xt, h * 0.36 + 38, P.c4, { size: 21, weight: 700, font: serif });
+        text(ctx, "xoay phần tử θ, điểm Mohr quay 2θ", xt, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
       }
     },
   };

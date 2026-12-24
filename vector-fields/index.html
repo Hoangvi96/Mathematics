@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="vector-fields" data-page="vector-fields">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Trường vector: gió, dòng chảy và ba định lý lớn">
+<meta property="og:description" content="Giải tích vector bằng hình: đường dòng, divergence, curl, trường bảo toàn, tích phân đường, định lý Green, Stokes và Gauss, điểm kỳ dị và định lý quả bóng lông, phân tích Helmholtz. Bảy mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/vector-fields/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/vector-fields.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trường vector: gió, dòng chảy và ba định lý lớn">
+<meta name="twitter:card" content="summary_large_image">
+<title>Trường vector: gió, dòng chảy và ba định lý lớn</title>
+<meta name="description" content="Giải tích vector cho sinh viên năm nhất, năm hai: trường vector, đường dòng, divergence và curl bằng hình, gradient và trường bảo toàn, tích phân đường và thông lượng, định lý Green, Stokes, Gauss, chỉ số điểm kỳ dị, định lý quả bóng lông, phân tích Helmholtz.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="vector-fields.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="vector-fields.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../navier-stokes/index.html">Bài liên quan: Navier–Stokes →</a>
+  <h4>Trường vector</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Giải tích · Vật lý</p>
+  <h1>Trường vector: gió, dòng chảy và ba định lý lớn</h1>
+  <p class="lead">Mở bản đồ gió trong bản tin thời tiết: mỗi điểm có một mũi tên chỉ gió thổi về đâu, mạnh bao nhiêu. Đó là một trường vector. Bài này đi từ những mũi tên ấy đến hai câu hỏi cốt lõi ở mỗi điểm, "dòng chảy có phun ra không?" (divergence) và "dòng chảy có làm xoay không?" (curl), rồi đến ba định lý nối cái nhỏ với cái lớn: <b>Green, Stokes, Gauss</b>. Mỗi khái niệm đều có một mô phỏng để bạn tự kéo, tự thả, tự kiểm chứng.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="vector-fields" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một trường vector gồm một xoáy, một nguồn nhẹ và gió thổi đều sang phải: mỗi điểm một mũi tên. Các hạt màu cam thả vào dòng trôi theo mũi tên, vẽ ra đường dòng. Chấm đỏ ở giữa là điểm kỳ dị, nơi trường không xác định.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Mũi tên ở mọi điểm</span>
+    <span class="box">Đường dòng</span>
+    <span class="box">Công và thông lượng</span>
+    <span class="box">Divergence</span>
+    <span class="box">Curl</span>
+    <span class="box">Trường bảo toàn</span>
+    <span class="box">Green</span>
+    <span class="box">Stokes và Gauss</span>
+    <span class="box">Điểm kỳ dị</span>
+    <span class="box">Helmholtz</span>
+  </div>
+</div>
+
+<div class="callout tip"><div class="icon">🧭</div><div>
+<b>Cần biết trước:</b> đạo hàm riêng, tích phân hai lớp, tích vô hướng. Bài <a href="../navier-stokes/index.html">Navier–Stokes</a> dùng chính các công cụ ở đây để mô tả chất lưu; bài này đi chậm hơn và chặt chẽ hơn về mặt toán.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Mỗi điểm một mũi tên</h2>
+
+<p>Một <b>trường vector</b> (vector field) trên một miền $U\subset\mathbb R^2$ là một quy tắc gắn vào mỗi điểm $(x,y)$ một vector:</p>
+<div class="eq"><span class="tag">trường vector phẳng</span>
+$$\vF(x,y)=\big(P(x,y),\,Q(x,y)\big).$$
+</div>
+<p>Trong không gian thì $\vF=(P,Q,R)$ có ba thành phần. Ví dụ quanh ta có ở khắp nơi: vận tốc gió hay dòng nước tại từng điểm, lực hấp dẫn tác dụng lên một vật đặt tại từng điểm, điện trường quanh một điện tích. Phân biệt với <b>trường vô hướng</b> (scalar field) như nhiệt độ hay áp suất: mỗi điểm chỉ có một con số.</p>
+
+<p>Cách hiểu dễ nhất là coi $\vF$ như vận tốc của một dòng chảy <em>dừng</em> (không đổi theo thời gian), rồi thả bụi vào xem bụi trôi thế nào. Mô phỏng dưới đây làm đúng việc đó.</p>
+
+<div class="widget" id="w-vf">
+  <div class="widget-head"><span class="widget-title">Dạo chơi trong các trường vector</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Chọn một trường mẫu, hoặc tự gõ hai thành phần $P$, $Q$ rồi bấm "Vẽ" (dùng được <code>x</code>, <code>y</code>, số, <code>+ − * / ^</code>, ngoặc, <code>sin cos tan exp sqrt abs ln</code>, <code>pi</code>; viết <code>2x</code> hay <code>2*x</code> đều được). Di chuột hoặc chạm vào hình để đọc giá trị $\vF$, divergence và curl tại điểm đó. Độ dài mũi tên và tốc độ hạt đã được chuẩn hoá để dễ nhìn, chỉ hướng là chính xác.</p>
+  <canvas id="vf-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn" data-f="uni">Đều</button>
+    <button class="btn on" data-f="src">Nguồn</button>
+    <button class="btn" data-f="vor">Xoáy</button>
+    <button class="btn" data-f="sad">Yên ngựa</button>
+    <button class="btn" data-f="spi">Xoắn ốc</button>
+    <button class="btn" data-f="dip">Nguồn và hút</button>
+    <button class="btn" data-f="shr">Dòng cắt</button>
+    <button class="btn" data-f="pen">Con lắc</button>
+  </div>
+  <div class="controls">
+    <label class="formula-lab">P = <input type="text" id="w1-P" value="y" spellcheck="false" autocomplete="off"></label>
+    <label class="formula-lab">Q = <input type="text" id="w1-Q" value="-sin(x) - 0.3y" spellcheck="false" autocomplete="off"></label>
+    <button class="btn" id="w1-go">Vẽ</button>
+  </div>
+</div>
+
+<p>Vài điều đáng để ý ngay. Ở trường "Nguồn" $\vF=(x,y)$, bụi toả ra khỏi gốc. Ở trường "Xoáy" $\vF=(-y,x)$, bụi chạy vòng tròn ngược chiều kim đồng hồ. Ở "Yên ngựa" $\vF=(x,-y)$, bụi lao vào theo trục $y$ rồi bị hất ra theo trục $x$. Trường gõ sẵn trong ô công thức là <b>con lắc có ma sát</b>: $x$ là góc lệch, $y$ là vận tốc góc, và mọi hạt cuối cùng đều cuộn vào các điểm $(2k\pi,0)$, nơi con lắc đứng yên ở vị trí thấp nhất.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Đường dòng: đi theo mũi tên</h2>
+
+<p>Một hạt bụi trôi theo dòng vẽ ra một đường cong $\vr(t)=(x(t),y(t))$ mà tại mọi thời điểm, vận tốc của nó đúng bằng mũi tên tại chỗ nó đang đứng:</p>
+<div class="eq"><span class="tag">phương trình đường dòng</span>
+$$\vr'(t)=\vF\big(\vr(t)\big)\quad\Longleftrightarrow\quad x'=P(x,y),\ \ y'=Q(x,y).$$
+</div>
+<p>Đây chính là một <b>hệ phương trình vi phân</b> (xem bài <a href="../ode/index.html">Phương trình vi phân</a>). Đường cong nghiệm gọi là <b>đường dòng</b> (streamline), hay đường cong tích phân của trường. Với trường xoáy $\vF=(-y,x)$, nghiệm là $\vr(t)=(r_0\cos t,\,r_0\sin t)$: các đường dòng là những vòng tròn đồng tâm.</p>
+
+<div class="callout info"><div class="icon">📐</div><div>
+<b>Hai đường dòng không bao giờ cắt nhau.</b> Nếu $\vF$ khả vi liên tục (lớp $C^1$) thì theo định lý tồn tại và duy nhất nghiệm (Picard–Lindelöf), qua mỗi điểm có đúng một đường dòng. Nếu hai đường dòng cắt nhau tại một điểm, thì từ điểm đó sẽ có hai nghiệm khác nhau, vô lý. Các đường dòng chỉ có thể <em>tiến dần</em> về những điểm mà $\vF=\mathbf 0$, như các hạt cuộn vào điểm cân bằng của con lắc ở mô phỏng trên.
+</div></div>
+
+<p>Đa số trường không giải được bằng công thức, nên ta đi từng bước nhỏ. Cách đơn giản nhất là <b>phương pháp Euler</b>: đứng ở $\vr_n$, đi một đoạn $h$ theo mũi tên tại đó, $\vr_{n+1}=\vr_n+h\,\vF(\vr_n)$. Nghe hợp lý, nhưng với trường xoáy, mỗi bước đi theo <em>tiếp tuyến</em> của vòng tròn nên luôn ra phía ngoài một chút: $|\vr_{n+1}|=\sqrt{1+h^2}\,|\vr_n|$. Sau một vòng với $h\approx0{,}1$ (63 bước), bán kính đã tăng khoảng 37%. Phương pháp <b>Runge–Kutta bậc 4</b> (RK4) lấy trung bình có trọng số của bốn lần "thăm dò" mũi tên trong mỗi bước, nên bám đường dòng tốt hơn rất nhiều:</p>
+<div class="eq"><span class="tag">RK4</span>
+$$\begin{aligned}\mathbf k_1&=\vF(\vr_n), & \mathbf k_2&=\vF\big(\vr_n+\tfrac h2\mathbf k_1\big),\\ \mathbf k_3&=\vF\big(\vr_n+\tfrac h2\mathbf k_2\big), & \mathbf k_4&=\vF(\vr_n+h\mathbf k_3),\end{aligned}$$
+$$\vr_{n+1}=\vr_n+\tfrac h6(\mathbf k_1+2\mathbf k_2+2\mathbf k_3+\mathbf k_4).$$
+</div>
+
+<div class="widget" id="w-sl">
+  <div class="widget-head"><span class="widget-title">Euler và RK4 đuổi theo một đường dòng</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Bấm vào hình để chọn điểm xuất phát (chấm vàng). Đường đỏ là Euler, đường xanh là RK4, cùng một bước $h$; đường đứt nét là đường dòng thật. Với trường xoáy, đại lượng phải giữ nguyên là bán kính $r$; với con lắc $\vF=(y,-\sin x)$ là năng lượng $E=\tfrac12y^2-\cos x$. Kéo $h$ lớn lên để thấy Euler bỏ chạy.</p>
+  <canvas id="sl-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-k="rot">Xoáy (−y; x), một vòng</button>
+    <button class="btn" data-k="pen">Con lắc, thời gian 4π</button>
+    <label class="lab" style="--c:var(--c2)">bước $h$ <input type="range" id="w2-h" min="0.02" max="0.8" step="0.01" value="0.1"><output id="w2-h-out"></output></label>
+  </div>
+</div>
+
+<p>Với $h\approx0{,}1$, sau một vòng RK4 chỉ làm bán kính sai khoảng $4\cdot10^{-7}$ (tương đối), nhỏ hơn Euler gần một triệu lần. Sai số toàn cục của Euler tỉ lệ với $h$, của RK4 tỉ lệ với $h^4$: giảm bước đi 10 lần thì sai số RK4 giảm khoảng 10.000 lần.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Đường dòng và quỹ đạo hạt.</b> Ở đây trường không đổi theo thời gian nên đường dòng trùng với đường đi thật của hạt. Nếu trường thay đổi theo thời gian (gió hôm nay khác gió hôm qua), hai khái niệm này tách ra: đường dòng là ảnh chụp tại một thời điểm, còn quỹ đạo hạt (pathline) là đường hạt thật sự đi qua.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Công và thông lượng: hai cách đo trường dọc một đường cong</h2>
+
+<p>Cho một đường cong $C$ có hướng, tham số hoá bởi $\vr(t)$, $a\le t\le b$. Có hai câu hỏi tự nhiên khi một trường $\vF$ "đi qua" $C$.</p>
+
+<p><b>Trường đẩy ta đi dọc $C$ bao nhiêu?</b> Đó là <b>công</b>, hay tích phân đường loại hai: chỉ thành phần của $\vF$ <em>dọc theo</em> đường cong mới đóng góp.</p>
+<div class="eq"><span class="tag">công (tích phân đường)</span>
+$$W=\int_C\vF\cdot d\vr=\int_a^b\vF\big(\vr(t)\big)\cdot\vr'(t)\,dt=\int_C P\,dx+Q\,dy.$$
+</div>
+
+<p><b>Bao nhiêu dòng chảy băng ngang qua $C$?</b> Đó là <b>thông lượng</b> (flux): chỉ thành phần <em>vuông góc</em> với đường cong mới đóng góp. Với $\vn$ là pháp tuyến đơn vị chỉ sang bên phải hướng đi:</p>
+<div class="eq"><span class="tag">thông lượng qua đường cong</span>
+$$\Phi=\int_C\vF\cdot\vn\,ds=\int_C P\,dy-Q\,dx.$$
+</div>
+<p>Cả hai tích phân không phụ thuộc cách tham số hoá, nhưng <b>đổi dấu khi đảo hướng</b> của $C$. Khi $C$ là đường cong kín, công còn gọi là <b>lưu số</b> (circulation), ký hiệu $\oint_C\vF\cdot d\vr$; ta luôn đi ngược chiều kim đồng hồ, và khi đó $\vn$ chỉ ra ngoài.</p>
+
+<div class="callout key"><div class="icon">🔢</div><div>
+<b>Một ví dụ để tính tay.</b> Lấy $\vF=(-y,x)$ và đi từ $A=(1,0)$ đến $B=(-1,0)$.
+<ul class="ex">
+<li>Theo nửa đường tròn trên, $\vr(t)=(\cos t,\sin t)$, $0\le t\le\pi$: $\vF\cdot\vr'=\sin^2t+\cos^2t=1$, nên $W=\pi$.</li>
+<li>Theo đoạn thẳng trên trục $x$: $y=0$, $dy=0$, nên $W=0$.</li>
+<li>Theo nửa đường tròn dưới: $W=-\pi$.</li>
+</ul>
+Cùng điểm đầu, cùng điểm cuối, ba con số khác nhau. Đi trọn vòng tròn đơn vị ngược chiều kim đồng hồ thì lưu số là $2\pi$. Còn thông lượng của trường nguồn $\vF=(x,y)$ ra khỏi đường tròn bán kính $r$: trên đường tròn $\vF\cdot\vn=r$, độ dài là $2\pi r$, nên $\Phi=2\pi r^2$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Divergence: chỗ này phun ra hay hút vào?</h2>
+
+<p>Vẽ một vòng tròn nhỏ $C_r$ bán kính $r$ quanh điểm $p$ và đo thông lượng đi ra. Thông lượng dương: ra nhiều hơn vào, ở đó có "nguồn". Âm: có "hố hút". Chia cho diện tích rồi cho vòng tròn co lại, ta được <b>divergence</b> (độ phân kỳ):</p>
+<div class="eq"><span class="tag">định nghĩa bằng hình</span>
+$$\dive\vF(p)=\lim_{r\to0}\frac{1}{\pi r^2}\oint_{C_r}\vF\cdot\vn\,ds=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}=\nabla\cdot\vF.$$
+</div>
+<p>Dấu bằng thứ hai là một định lý nhỏ chứ không phải định nghĩa; chứng minh dưới đây dùng ô vuông thay cho hình tròn, giới hạn vẫn như nhau. Với trường nguồn, $\dive(x,y)=1+1=2$, khớp với ví dụ ở mục 3: $2\pi r^2/(\pi r^2)=2$. Với trường xoáy $(-y,x)$ thì $\dive=0$: dòng chạy vòng, vào bao nhiêu ra bấy nhiêu.</p>
+
+<details class="proof"><summary>Vì sao giới hạn đó bằng $\partial P/\partial x+\partial Q/\partial y$?</summary>
+<p>Xét ô vuông tâm $(x,y)$ cạnh $h$, với $\vF$ lớp $C^1$. Qua cạnh phải, pháp tuyến ngoài là $(1,0)$, thông lượng xấp xỉ $P(x+\tfrac h2,y)\,h$; qua cạnh trái, pháp tuyến là $(-1,0)$, thông lượng xấp xỉ $-P(x-\tfrac h2,y)\,h$. Cộng lại:</p>
+$$\big[P(x+\tfrac h2,y)-P(x-\tfrac h2,y)\big]h=\frac{\partial P}{\partial x}h^2+o(h^2).$$
+<p>Tương tự, hai cạnh trên dưới cho $\dfrac{\partial Q}{\partial y}h^2+o(h^2)$. Chia cho diện tích $h^2$ rồi cho $h\to0$ ta được $\partial_xP+\partial_yQ$. Các sai số "xấp xỉ" trên mỗi cạnh đều là $o(h^2)$ nhờ tính liên tục của đạo hàm riêng.</p>
+</details>
+
+<div class="widget" id="w-div">
+  <div class="widget-head"><span class="widget-title">Đo thông lượng ra khỏi một vòng tròn</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo vòng tròn đi khắp nơi. Các mũi tên trên biên chỉ là thành phần pháp tuyến $\vF\cdot\vn$: cam là đi ra, xanh là đi vào. Nền tô màu theo dấu của divergence (cam dương, xanh âm). Thu nhỏ bán kính $r$ để thấy $\Phi/(\pi r^2)$ tiến về divergence tại tâm.</p>
+  <canvas id="div-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-k="sc">(sin x; cos y)</button>
+    <button class="btn" data-k="src">Nguồn (x; y)</button>
+    <button class="btn" data-k="vor">Xoáy (−y; x)</button>
+    <button class="btn" data-k="shr">Dòng cắt (y; 0)</button>
+    <label class="lab" style="--c:var(--c1)">$r$ <input type="range" id="w3-r" min="0.1" max="1.5" step="0.05" value="1"><output id="w3-r-out"></output></label>
+  </div>
+</div>
+
+<p>Với $\vF=(\sin x,\cos y)$ thì $\dive\vF=\cos x-\sin y$. Tại điểm $(0{,}5;\,0{,}3)$, giá trị đúng là $0{,}582$; vòng tròn bán kính $1$ cho $\Phi/(\pi r^2)\approx0{,}512$, bán kính $0{,}5$ cho $0{,}564$, bán kính $0{,}1$ cho $0{,}581$.</p>
+
+<div class="callout idea"><div class="icon">💧</div><div>
+<b>Ý nghĩa vật lý.</b> Nếu $\vu$ là vận tốc chất lưu thì $\dive\vu$ là tốc độ giãn nở tương đối của một mẩu chất lưu nhỏ: diện tích (hay thể tích) $A$ của mẩu đó thoả $\dfrac{1}{A}\dfrac{dA}{dt}\to\dive\vu$ khi mẩu co về một điểm. Nước gần như không nén được, nên $\nabla\cdot\vu=0$: đó là một trong hai phương trình của <a href="../navier-stokes/index.html">Navier–Stokes</a> cho chất lỏng không nén.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Curl: dòng chảy có làm xoay không?</h2>
+
+<p>Thay thông lượng bằng lưu số: đi một vòng nhỏ $C_r$ quanh $p$ và cộng thành phần của $\vF$ <em>dọc theo</em> vòng. Chia cho diện tích và cho vòng co lại, ta được <b>curl</b> (độ xoáy) của trường phẳng:</p>
+<div class="eq"><span class="tag">curl của trường phẳng</span>
+$$\curl\vF(p)=\lim_{r\to0}\frac{1}{\pi r^2}\oint_{C_r}\vF\cdot d\vr=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}.$$
+</div>
+<p>Chứng minh giống hệt mục 4 với ô vuông: cạnh dưới và cạnh trên cho $-\partial_yP\,h^2$, cạnh phải và cạnh trái cho $\partial_xQ\,h^2$. Hình ảnh vật lý: thả một <b>bánh xe cánh quạt</b> rất nhỏ vào dòng nước, trục vuông góc với mặt phẳng. Bánh xe quay với vận tốc góc</p>
+<div class="eq"><span class="tag">bánh xe cánh quạt</span>
+$$\omega=\tfrac12\curl\vF.$$
+</div>
+<p>Hệ số $\tfrac12$ đến từ trường hợp đơn giản nhất: nước quay như một vật rắn với vận tốc góc $\omega$, tức $\vF=(-\omega y,\omega x)$, có $\curl\vF=\omega+\omega=2\omega$. Bánh xe thả vào đó dĩ nhiên quay cùng nước, với vận tốc góc $\omega$.</p>
+
+<div class="widget" id="w-curl">
+  <div class="widget-head"><span class="widget-title">Bánh xe cánh quạt</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Chạm hoặc kéo để đặt bánh xe. Ở chế độ "thả trôi", bánh xe vừa trôi theo dòng vừa quay với $\omega=\tfrac12\curl\vF$ tại chỗ nó đang đứng; cánh màu đỏ giúp bạn đếm số vòng. Hãy so "Quay cứng" với "Xoáy tự do": cả hai đều chạy vòng tròn, nhưng chỉ một bánh xe tự quay.</p>
+  <canvas id="curl-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-k="rig">Quay cứng</button>
+    <button class="btn" data-k="vor">Xoáy tự do 1/r</button>
+    <button class="btn" data-k="shr">Dòng cắt</button>
+    <button class="btn" data-k="riv">Dòng sông</button>
+    <button class="btn on" id="w4-drift">Đang thả trôi</button>
+    <button class="btn" id="w4-reset">Đặt lại</button>
+  </div>
+</div>
+
+<div class="callout key"><div class="icon">🤯</div><div>
+<b>Hai ví dụ ngược trực giác.</b>
+<ul class="ex">
+<li><b>Dòng cắt</b> $\vF=(y,0)$: mọi đường dòng là đường thẳng nằm ngang, vậy mà $\curl\vF=0-1=-1$. Nước phía trên chảy nhanh hơn phía dưới, đẩy cánh trên mạnh hơn cánh dưới, nên bánh xe quay <em>cùng chiều kim đồng hồ</em> với $\omega=-\tfrac12$. Dòng sông cũng vậy: gần hai bờ, nơi vận tốc thay đổi nhanh, bánh xe quay theo hai chiều ngược nhau.</li>
+<li><b>Xoáy tự do</b> $\vF=\dfrac{(-y,x)}{x^2+y^2}$ (tốc độ $1/r$, như nước xoáy ở lỗ thoát bồn tắm khi ở xa lõi): đường dòng là vòng tròn, nhưng $\curl\vF=0$ tại mọi điểm khác gốc. Bánh xe đi vòng quanh tâm mà <em>không tự quay</em>, giữ nguyên hướng như cabin của vòng đu quay. Lý do: dòng chảy cong làm bánh xe muốn quay ngược chiều kim đồng hồ, còn việc nước phía ngoài chảy chậm hơn làm nó muốn quay cùng chiều; với tốc độ đúng bằng $1/r$, hai hiệu ứng triệt tiêu nhau hoàn toàn.</li>
+</ul>
+"Đường dòng cong" và "có curl" là hai chuyện khác nhau.
+</div></div>
+
+<p><b>Trong không gian</b>, curl là một vector:</p>
+<div class="eq"><span class="tag">curl trong ℝ³</span>
+$$\nabla\times\vF=\begin{pmatrix}\partial_yR-\partial_zQ\\ \partial_zP-\partial_xR\\ \partial_xQ-\partial_yP\end{pmatrix}.$$
+</div>
+<p>Thành phần của nó theo một hướng đơn vị $\vn$ bằng lưu số trên một vòng nhỏ nằm trong mặt phẳng vuông góc với $\vn$, chia diện tích. Vector $\nabla\times\vF$ chỉ trục mà quanh đó bánh xe quay nhanh nhất, theo quy tắc bàn tay phải. Thành phần thứ ba chính là curl phẳng ở trên.</p>
+
+<p>Bảng dưới tóm tắt các trường mẫu của mục 1; bạn có thể kiểm tra từng dòng bằng cách di chuột trên mô phỏng đầu bài.</p>
+<div class="tscroll"><table class="t field-table">
+<tr><th>Trường</th><th>$\vF$</th><th>$\dive\vF$</th><th>$\curl\vF$</th></tr>
+<tr><td>Đều</td><td>$(1;\ 0{,}4)$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>Nguồn</td><td>$(x,\ y)$</td><td>$2$</td><td>$0$</td></tr>
+<tr><td>Xoáy (quay cứng)</td><td>$(-y,\ x)$</td><td>$0$</td><td>$2$</td></tr>
+<tr><td>Yên ngựa</td><td>$(x,\ -y)$</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>Xoắn ốc</td><td>$(-0{,}25x-y,\ x-0{,}25y)$</td><td>$-0{,}5$</td><td>$2$</td></tr>
+<tr><td>Dòng cắt</td><td>$(y,\ 0)$</td><td>$0$</td><td>$-1$</td></tr>
+<tr><td>Con lắc</td><td>$(y,\ -\sin x)$</td><td>$0$</td><td>$-1-\cos x$</td></tr>
+<tr><td>Xoáy tự do</td><td>$(-y,\ x)/(x^2+y^2)$</td><td>$0$ (ngoài gốc)</td><td>$0$ (ngoài gốc)</td></tr>
+</table></div>
+<p>Trường yên ngựa có div và curl đều bằng 0 mà vẫn không "đứng yên": nó kéo giãn theo một phương và ép theo phương kia. Divergence và curl không mô tả hết đạo hàm của một trường; phần còn lại là biến dạng trượt (strain), sẽ quay lại trong bài <a href="../stress/index.html">Ứng suất</a>.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Gradient và trường bảo toàn</h2>
+
+<p>Cho một hàm vô hướng $f(x,y)$, như độ cao của một ngọn đồi. Tại mỗi điểm, vector <b>gradient</b> $\nabla f=(\partial_xf,\partial_yf)$ chỉ hướng leo dốc nhanh nhất, độ dài là độ dốc, và luôn <b>vuông góc với đường đồng mức</b> đi qua điểm đó. Một trường có dạng $\vF=\nabla f$ gọi là <b>trường gradient</b> hay <b>trường bảo toàn</b> (conservative field); $f$ là <b>thế vị</b> (potential). Trong vật lý người ta hay viết $\vF=-\nabla U$, với $U$ là thế năng.</p>
+
+<p>Trường gradient có một tính chất rất mạnh, giống định lý cơ bản của giải tích:</p>
+<div class="eq"><span class="tag">định lý cơ bản cho tích phân đường</span>
+$$\int_C\nabla f\cdot d\vr=f(B)-f(A).$$
+</div>
+<p>Công thức đúng với mọi đường cong trơn từng khúc $C$ đi từ $A$ đến $B$, nằm trong miền mà $f$ khả vi liên tục. Chứng minh chỉ một dòng: theo quy tắc dây chuyền, $\nabla f(\vr(t))\cdot\vr'(t)=\dfrac{d}{dt}f(\vr(t))$, rồi lấy tích phân từ $a$ đến $b$. Hệ quả: công <b>không phụ thuộc đường đi</b>, và lưu số trên mọi đường cong kín bằng 0. Đó là lý do trọng lực được gọi là "bảo toàn": đi lên rồi về chỗ cũ, tổng công bằng 0, năng lượng không mất đi đâu.</p>
+
+<div class="widget" id="w-path">
+  <div class="widget-head"><span class="widget-title">Hai đường đi từ A đến B</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Kéo hai nút tròn rỗng để uốn hai đường đi (xanh lá và tím); kéo A, B để dời điểm đầu, điểm cuối. Máy tính công $W_1$, $W_2$ dọc mỗi đường. Với trường gradient (nền tô theo đường đồng mức của $f=\tfrac12xy+\sin y$), công luôn bằng $f(B)-f(A)$. Với trường quay, công phụ thuộc đường. Với trường xoáy tự do, hiệu chỉ có thể là $0$ hoặc $\pm2\pi$: thử cho hai đường đi về hai phía của lỗ thủng.</p>
+  <canvas id="path-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-k="grad">Gradient của f</button>
+    <button class="btn" data-k="rot">Quay (−y; x)/2</button>
+    <button class="btn" data-k="vor">Xoáy tự do</button>
+  </div>
+</div>
+
+<p>Làm sao nhận ra một trường là gradient mà không phải đi tìm $f$? Nếu $\vF=\nabla f$ với $f$ lớp $C^2$ thì $\partial_yP=\partial_y\partial_xf=\partial_x\partial_yf=\partial_xQ$ (định lý Schwarz về đạo hàm hỗn hợp), tức là (trong không gian, tương ứng là $\nabla\times\nabla f=\mathbf 0$)</p>
+<div class="eq"><span class="tag">điều kiện cần</span>
+$$\vF=\nabla f\ \Longrightarrow\ \curl\vF=0.$$
+</div>
+<p>Chiều ngược lại đúng <b>khi miền đơn liên</b> (simply connected): miền liền một khối và không có lỗ thủng, mọi vòng kín trong miền co được về một điểm mà không ra khỏi miền. Khi đó, nếu $\vF$ lớp $C^1$ và $\curl\vF=0$ thì $\vF$ là một gradient; chọn một điểm gốc $p_0$ rồi đặt $f(p)=\int_{p_0}^{p}\vF\cdot d\vr$ dọc một đường bất kỳ là xong.</p>
+
+<div class="callout warn"><div class="icon">🕳️</div><div>
+<b>Phản ví dụ kinh điển.</b> Trường xoáy tự do $\vF=\dfrac{(-y,x)}{x^2+y^2}$ trên mặt phẳng bỏ gốc toạ độ có $\curl\vF=0$ ở mọi nơi nó xác định. Thế nhưng ở mục 3 ta tính được lưu số quanh đường tròn đơn vị là $2\pi\neq0$ (trên đường tròn đơn vị, trường này trùng với $(-y,x)$). Vậy nó <b>không</b> phải gradient của hàm nào trên miền đó. Thủ phạm là cái lỗ ở gốc: miền không đơn liên. Ở gần mỗi điểm, $\vF$ là gradient của góc cực $\theta$, nhưng $\theta$ không thể định nghĩa liên tục trên cả mặt phẳng bỏ gốc: đi một vòng thì $\theta$ tăng thêm $2\pi$. Trên miền nhỏ hơn không chứa vòng nào bao quanh gốc (chẳng hạn mặt phẳng bỏ đi nửa trục $x$ âm) thì $\vF=\nabla\theta$ thật sự.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Định lý Green: cộng các xoáy nhỏ thành xoáy lớn</h2>
+
+<p>Chia một miền phẳng $D$ thành nhiều ô nhỏ và tính lưu số quanh từng ô, mỗi ô đi ngược chiều kim đồng hồ. Mỗi cạnh nằm <em>bên trong</em> $D$ là cạnh chung của hai ô kề nhau, và được đi hai lần theo hai hướng ngược nhau, nên đóng góp của nó triệt tiêu. Cộng lưu số của tất cả các ô, chỉ còn lại các cạnh nằm trên biên ngoài:</p>
+$$\sum_{\text{ô}}\oint_{\partial(\text{ô})}\vF\cdot d\vr=\oint_{\partial D}\vF\cdot d\vr.$$
+<p>Mặt khác, lưu số quanh một ô nhỏ xấp xỉ $\curl\vF\times(\text{diện tích ô})$. Cho lưới mịn dần, tổng bên trái trở thành tích phân hai lớp. Đó là định lý Green.</p>
+
+<div class="eq"><span class="tag">định lý Green (1828)</span>
+$$\oint_{\partial D}P\,dx+Q\,dy=\iint_D\Big(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Big)dA.$$
+</div>
+<p><b>Giả thiết:</b> $D$ là miền bị chặn trong mặt phẳng có biên $\partial D$ gồm hữu hạn đường cong kín, trơn từng khúc, được định hướng dương (đi dọc biên thì $D$ nằm bên tay trái); $P,Q$ lớp $C^1$ trên một tập mở chứa $D$. Thay $(P,Q)$ bằng $(-Q,P)$ ta được <b>dạng thông lượng</b>: $\oint_{\partial D}\vF\cdot\vn\,ds=\iint_D\dive\vF\,dA$.</p>
+
+<div class="widget" id="w-green">
+  <div class="widget-head"><span class="widget-title">Cộng lưu số của các ô</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Miền $D$ là hình chữ nhật $[-1{,}7;\,2{,}3]\times[-1{,}3;\,1{,}7]$, chia thành $n\times n$ ô. Màu mỗi ô cho biết dấu của lưu số quanh ô đó (cam dương, xanh âm); khi ô đủ lớn, mũi tên vòng chỉ chiều xoáy và con số là lưu số. Tổng các ô luôn bằng lưu số trên biên ngoài, với mọi $n$. Chọn "Xoáy tự do" để xem chuyện gì xảy ra khi giả thiết bị vi phạm.</p>
+  <canvas id="green-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" data-k="rot">(−y; x)</button>
+    <button class="btn on" data-k="poly">(−y²; x²)</button>
+    <button class="btn" data-k="vor">Xoáy tự do</button>
+    <label class="lab" style="--c:var(--c3)">lưới <input type="range" id="w6-n" min="1" max="12" step="1" value="3"><output id="w6-n-out"></output></label>
+  </div>
+</div>
+
+<p>Với $\vF=(-y^2,x^2)$ thì $\curl\vF=2x+2y$; trên hình chữ nhật có tâm $(0{,}3;\,0{,}2)$ và diện tích $12$, tích phân hai lớp bằng $2(0{,}3+0{,}2)\cdot12=12$, đúng bằng lưu số trên biên. Với xoáy tự do, ô chứa gốc toạ độ có lưu số $2\pi$, mọi ô khác bằng $0$, nên tổng các ô và biên ngoài vẫn khớp nhau ($2\pi$). Nhưng $\iint_D\curl\vF\,dA$, tính theo curl tại những điểm trường xác định, lại bằng $0$. Green không áp dụng được vì $\vF$ không xác định (càng không $C^1$) tại gốc, mà gốc nằm trong $D$.</p>
+
+<details class="proof"><summary>Chứng minh cho hình chữ nhật</summary>
+<p>Cho $D=[a,b]\times[c,d]$. Xét riêng phần $P$. Theo định lý cơ bản của giải tích và định lý Fubini:</p>
+$$-\iint_D\frac{\partial P}{\partial y}\,dA=-\int_a^b\!\big[P(x,d)-P(x,c)\big]dx=\int_a^bP(x,c)\,dx-\int_a^bP(x,d)\,dx.$$
+<p>Vế phải đúng là $\oint_{\partial D}P\,dx$: trên cạnh dưới ta đi từ trái sang phải ($y=c$, cho $\int_a^bP(x,c)\,dx$), trên cạnh trên đi từ phải sang trái (cho $-\int_a^bP(x,d)\,dx$), còn trên hai cạnh đứng $dx=0$. Tương tự, $\iint_D\partial_xQ\,dA=\oint_{\partial D}Q\,dy$. Cộng hai đẳng thức là xong. Với miền tổng quát, người ta chia $D$ thành các miền "đơn giản" theo cả hai phương rồi dùng đúng lập luận các cạnh trong triệt tiêu như ở trên.</p>
+</details>
+
+<div class="callout idea"><div class="icon">📏</div><div>
+<b>Đo diện tích bằng cách đi quanh biên.</b> Chọn $\vF=\tfrac12(-y,x)$, có $\curl\vF=1$. Green cho diện tích $|D|$ của miền:
+$$|D|=\frac12\oint_{\partial D}x\,dy-y\,dx.$$
+Với elip $x=a\cos t$, $y=b\sin t$: $x\,y'-y\,x'=ab$, nên diện tích là $\tfrac12\cdot ab\cdot2\pi=\pi ab$. Chiếc <b>diện tích kế</b> (planimeter), dụng cụ cơ học thế kỷ 19 dùng để đo diện tích trên bản đồ chỉ bằng cách dò theo đường biên, hoạt động đúng theo nguyên lý này. Công thức "dây giày" tính diện tích đa giác từ toạ độ các đỉnh cũng là định lý Green.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Stokes và Gauss: Green trong không gian</h2>
+
+<p>Ý tưởng "cộng các ô, cạnh trong triệt tiêu" dùng được trên mặt cong và cho khối đặc, cho ta hai định lý.</p>
+
+<div class="eq"><span class="tag">định lý Stokes</span>
+$$\oint_{\partial S}\vF\cdot d\vr=\iint_S(\nabla\times\vF)\cdot\vn\,dS.$$
+</div>
+<p><b>Giả thiết:</b> $S$ là một mặt định hướng được, trơn từng mảnh, bị chặn, có biên $\partial S$ là các đường cong kín trơn từng khúc; $\vn$ và hướng đi trên $\partial S$ khớp theo quy tắc bàn tay phải (ngón cái theo $\vn$, các ngón kia cong theo hướng đi); $\vF$ lớp $C^1$ trên một tập mở chứa $S$. Điều bất ngờ: vế phải <b>chỉ phụ thuộc vào biên</b>. Một cái vợt bắt bướm phồng to hay phẳng lì, miễn chung một vành, thì thông lượng của $\nabla\times\vF$ qua lưới là như nhau.</p>
+
+<div class="eq"><span class="tag">định lý Gauss (định lý phân kỳ)</span>
+$$\oiint_{\partial V}\vF\cdot\vn\,dS=\iiint_V\nabla\cdot\vF\,dV.$$
+</div>
+<p><b>Giả thiết:</b> $V$ là miền bị chặn trong $\mathbb R^3$ có biên $\partial V$ là mặt kín trơn từng mảnh, $\vn$ là pháp tuyến đơn vị hướng ra ngoài; $\vF$ lớp $C^1$ trên một tập mở chứa $V$. Đọc thành lời: <em>tổng lượng phun ra từ các nguồn bên trong bằng lượng chảy qua vỏ</em>. Kiểm tra với $\vF=(x,y,z)$ và quả cầu bán kính $R$: $\dive\vF=3$, nên vế phải là $3\cdot\tfrac43\pi R^3=4\pi R^3$; trên mặt cầu $\vF\cdot\vn=R$, diện tích $4\pi R^2$, vế trái cũng là $4\pi R^3$.</p>
+
+<div class="callout info"><div class="icon">🔗</div><div>
+<b>Một định lý, nhiều bộ áo.</b> Định lý cơ bản của giải tích, định lý cơ bản cho tích phân đường, Green, Stokes và Gauss đều có cùng một hình dạng: <em>tích phân của "đạo hàm" một đối tượng trên một miền bằng tích phân của chính đối tượng đó trên biên của miền</em>. Ngôn ngữ dạng vi phân gom tất cả vào một dòng, $\int_M d\omega=\int_{\partial M}\omega$, gọi chung là định lý Stokes tổng quát. Từ đây cũng thấy ngay hai đồng nhất thức $\nabla\times(\nabla f)=\mathbf 0$ và $\nabla\cdot(\nabla\times\vF)=0$ (với $f$, $\vF$ đủ trơn): "biên của biên thì rỗng".
+</div></div>
+
+<h3>Vật lý viết bằng ba định lý này</h3>
+<p><b>Định luật Gauss cho điện trường.</b> Thông lượng điện trường qua một mặt kín bằng tổng điện tích bên trong chia $\varepsilon_0$. Áp dụng định lý Gauss cho một quả cầu nhỏ tuỳ ý, ta chuyển được dạng tích phân sang dạng vi phân:</p>
+<div class="eq"><span class="tag">định luật Gauss</span>
+$$\oiint_{\partial V}\vE\cdot\vn\,dS=\frac{Q_{\text{trong}}}{\varepsilon_0}\quad\Longleftrightarrow\quad\nabla\cdot\vE=\frac{\rho}{\varepsilon_0}.$$
+</div>
+<p><b>Định luật Ampère</b> (dòng điện không đổi): lưu số của từ trường quanh một vòng kín bằng $\mu_0$ nhân dòng điện xuyên qua vòng; nhờ Stokes, tương đương với $\nabla\times\vB=\mu_0\mathbf J$. Từ trường của một dây dẫn thẳng dài có độ lớn $\mu_0I/(2\pi r)$ và chạy vòng quanh dây: đó <b>chính là trường xoáy tự do</b> của mục 6. Bên ngoài dây $\nabla\times\vB=\mathbf 0$ vì không có dòng điện, nhưng lưu số quanh dây bằng $\mu_0I\neq0$. "Cái lỗ" của miền là sợi dây.</p>
+<p><b>Phương trình liên tục.</b> Khối lượng trong một thể tích cố định $V$ chỉ thay đổi do chất lưu chảy qua biên: $\dfrac{d}{dt}\iiint_V\rho\,dV=-\oiint_{\partial V}\rho\vu\cdot\vn\,dS$. Dùng Gauss cho vế phải, và vì $V$ tuỳ ý:</p>
+<div class="eq"><span class="tag">phương trình liên tục</span>
+$$\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vu)=0.$$
+</div>
+<p>Khi $\rho$ là hằng số, phương trình này trở thành $\nabla\cdot\vu=0$ của chất lỏng không nén.</p>
+
+<p>Mô phỏng dưới đây là định luật Gauss trong "thế giới phẳng". Trong hai chiều, điện trường của một điện tích điểm $q$ đặt tại $\vr_i$ là $\vE=\dfrac{q}{2\pi}\dfrac{\vr-\vr_i}{|\vr-\vr_i|^2}$, giảm theo $1/r$ (thay vì $1/r^2$) để thông lượng qua mọi đường tròn quanh điện tích đều bằng $q$.</p>
+
+<div class="widget" id="w-gauss">
+  <div class="widget-head"><span class="widget-title">Định luật Gauss trên mặt phẳng</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Kéo các điện tích, hoặc kéo đường cong kín (bấm ra xa để đặt nó vào chỗ mới). Đổi hình dạng, kích thước: thông lượng điện trường đi ra khỏi đường cong luôn bằng tổng điện tích nằm bên trong, không phụ thuộc hình dạng hay vị trí các điện tích bên ngoài. Đoạn cam là nơi điện trường đi ra, đoạn xanh là nơi đi vào.</p>
+  <canvas id="gauss-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-s="circ">Tròn</button>
+    <button class="btn" data-s="ell">Elip</button>
+    <button class="btn" data-s="star">Hình sao</button>
+    <button class="btn" id="w7-pos">+ điện tích dương</button>
+    <button class="btn" id="w7-neg">+ điện tích âm</button>
+    <button class="btn" id="w7-clr">Xoá điện tích</button>
+    <label class="lab" style="--c:var(--c4)">kích thước <input type="range" id="w7-R" min="0.4" max="2" step="0.05" value="1.3"><output id="w7-R-out"></output></label>
+  </div>
+</div>
+
+<p>Vì sao hình dạng không quan trọng? Bên ngoài các điện tích, $\nabla\cdot\vE=0$. Lấy hiệu giữa đường cong của bạn và một vòng tròn rất nhỏ quanh mỗi điện tích bên trong: miền ở giữa không chứa điện tích nào, nên theo dạng thông lượng của Green, thông lượng qua đường cong lớn bằng tổng thông lượng qua các vòng tròn nhỏ, tức là bằng tổng các $q$. Điện tích nằm bên ngoài thì đóng góp $0$: đường sức của nó đi vào bao nhiêu thì đi ra bấy nhiêu.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Điểm kỳ dị, chỉ số và quả bóng lông</h2>
+
+<p>Những điểm mà $\vF=\mathbf 0$ gọi là <b>điểm kỳ dị</b> (hay điểm dừng, điểm cân bằng) của trường: hạt đặt ở đó đứng yên mãi. Dáng vẻ của trường quanh một điểm kỳ dị cô lập được đo bằng một số nguyên: đi một vòng nhỏ ngược chiều kim đồng hồ quanh điểm đó và đếm xem mũi tên $\vF$ quay được bao nhiêu vòng. Con số ấy là <b>chỉ số</b> (index) của điểm kỳ dị.</p>
+
+<div class="tscroll"><table class="t idx-table">
+<tr><th>Điểm kỳ dị</th><th>Ví dụ</th><th>Chỉ số</th></tr>
+<tr><td>Nguồn, hút</td><td>$(x,y)$, $(-x,-y)$</td><td>$+1$</td></tr>
+<tr><td>Tâm xoáy, xoắn ốc</td><td>$(-y,x)$, $(-0{,}25x-y,\ x-0{,}25y)$</td><td>$+1$</td></tr>
+<tr><td>Yên ngựa</td><td>$(x,-y)$</td><td>$-1$</td></tr>
+<tr><td>Lưỡng cực (nguồn và hút chập lại)</td><td>$\dfrac{(x^2-y^2,\ 2xy)}{(x^2+y^2)^2}$</td><td>$+2$</td></tr>
+</table></div>
+
+<p>Với trường tuyến tính $\vF(\vr)=A\vr$ có $\det A\neq0$, chỉ số tại gốc bằng dấu của $\det A$: $+1$ nếu $\det A>0$, $-1$ nếu $\det A&lt;0$. Chỉ số có một tính chất rất "tôpô": biến dạng trường một cách liên tục mà không để điểm kỳ dị nào băng qua vòng đo thì chỉ số không đổi, vì một số nguyên thay đổi liên tục thì phải đứng yên. Tổng chỉ số các điểm kỳ dị bên trong một đường cong kín bằng số vòng mũi tên quay khi đi dọc đường cong đó.</p>
+
+<div class="callout key"><div class="icon">⚽</div><div>
+<b>Định lý quả bóng lông</b> (hairy ball theorem). Mọi trường vector <em>liên tục</em> và <em>tiếp xúc</em> với mặt cầu $S^2$ đều triệt tiêu tại ít nhất một điểm. Nói nôm na: không thể chải phẳng lông trên một quả bóng mà không để lại một xoáy hay một chỗ rẽ ngôi. Hệ quả hay được nhắc: nếu coi gió theo phương ngang là một trường liên tục trên mặt Trái Đất, thì lúc nào cũng có ít nhất một nơi hoàn toàn lặng gió. Định lý này là trường hợp riêng của <b>định lý Poincaré–Hopf</b>: trên một mặt kín, tổng chỉ số các điểm kỳ dị (khi chúng hữu hạn) bằng đặc số Euler, mà mặt cầu có đặc số $2\neq0$. Mặt xuyến (chiếc phao) có đặc số $0$, và trên đó có những trường không triệt tiêu ở đâu cả.
+</div></div>
+
+<p>Định lý còn đúng cho mọi mặt cầu $S^n$ với $n$ chẵn, và chỉ cho những mặt cầu đó: trên $S^1$ (đường tròn) hay $S^3$ thì có trường tiếp xúc khác không ở mọi nơi. Bài <a href="../euler-characteristic/index.html#s8">Đặc số Euler</a> có một mô phỏng để bạn tự đặt nguồn, xoáy, yên ngựa và kiểm tra tổng chỉ số luôn bằng $2$ trên mặt cầu.</p>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Phân tích Helmholtz: mọi trường là nguồn cộng xoáy</h2>
+
+<p>Ta đã gặp hai loại trường "thuần chủng": trường gradient (không xoáy: $\nabla\times\vF=\mathbf 0$) và trường có dạng $\vF=\nabla\times\mathbf A$ (không nguồn: $\nabla\cdot\vF=0$). Định lý Helmholtz nói rằng mọi trường hợp lý đều là tổng của hai loại đó.</p>
+
+<div class="eq"><span class="tag">phân tích Helmholtz</span>
+$$\vF=-\nabla\varphi+\nabla\times\mathbf A,$$
+$$\varphi(\vr)=\frac{1}{4\pi}\iiint\frac{\nabla'\cdot\vF(\vr')}{|\vr-\vr'|}\,dV',$$
+$$\mathbf A(\vr)=\frac{1}{4\pi}\iiint\frac{\nabla'\times\vF(\vr')}{|\vr-\vr'|}\,dV'.$$
+</div>
+<p>Các tích phân lấy trên toàn $\mathbb R^3$ theo biến $\vr'$, và $\nabla'$ là đạo hàm theo $\vr'$. <b>Giả thiết</b> (một phiên bản thường gặp): $\vF$ đủ trơn trên toàn $\mathbb R^3$ và tắt đủ nhanh ở vô cực, chẳng hạn $\vF$ bằng $0$ ngoài một quả cầu nào đó. Khi đó cách phân tích là duy nhất trong lớp các trường tắt dần ở vô cực. Trên một miền bị chặn, phân tích vẫn tồn tại nhưng không duy nhất; phải thêm điều kiện biên mới chốt được.</p>
+
+<p>Ý nghĩa: <b>biết divergence (các nguồn) và curl (các xoáy) ở khắp nơi là biết cả trường</b>. Đó là lý do bốn phương trình Maxwell được viết dưới dạng div và curl của $\vE$, $\vB$: chúng cho biết nguồn và xoáy của điện từ trường, và Helmholtz bảo đảm như thế là đủ. Trong mô phỏng chất lưu, bước "chiếu áp suất" (pressure projection) dùng chính ý tưởng này: tách vận tốc tạm thời thành phần gradient và phần không phân kỳ, rồi vứt phần gradient đi để chất lỏng không bị nén. Mô phỏng khuấy nước trong bài <a href="../navier-stokes/index.html#s6">Navier–Stokes</a> chạy theo cách đó.</p>
+
+<div class="callout ok"><div class="icon">🧩</div><div>
+<b>Nhìn lại cả bài qua một câu hỏi:</b> nếu chỉ được hỏi trường hai câu tại mỗi điểm, nên hỏi gì? Câu trả lời của giải tích vector: <em>"ở đây phun ra bao nhiêu?"</em> và <em>"ở đây xoáy bao nhiêu?"</em>. Ba định lý lớn cho phép cộng các câu trả lời cục bộ ấy thành thông tin trên biên, còn Helmholtz bảo đảm hai câu hỏi ấy đủ để dựng lại toàn bộ trường (khi trường tắt ở vô cực). Phần duy nhất chúng không nắm được là tôpô của miền, như cái lỗ ở gốc toạ độ hay sợi dây mang dòng điện.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Tính divergence và curl của $\vF=(x^2,\,-2xy)$.</summary>
+<p>$\dive\vF=2x-2x=0$, $\curl\vF=\partial_x(-2xy)-\partial_y(x^2)=-2y$. Trường không có nguồn nhưng có xoáy, cùng chiều kim đồng hồ ở nửa trên và ngược chiều ở nửa dưới.</p></details>
+
+<details><summary>$\vF=(2xy,\ x^2+3)$ có phải trường bảo toàn không? Tính công từ $(0,0)$ đến $(1,2)$.</summary>
+<p>$\partial_yP=2x=\partial_xQ$ trên cả mặt phẳng (đơn liên), nên có thế vị: $f=x^2y+3y$. Công là $f(1,2)-f(0,0)=2+6=8$, theo bất kỳ đường nào.</p></details>
+
+<details><summary>Lưu số của dòng cắt $\vF=(y,0)$ quanh đường tròn đơn vị (ngược chiều kim đồng hồ) là bao nhiêu?</summary>
+<p>Theo Green: $\curl\vF=-1$, diện tích $\pi$, nên lưu số là $-\pi$. Tính trực tiếp: $\int_0^{2\pi}\sin t\cdot(-\sin t)\,dt=-\pi$.</p></details>
+
+<details><summary>Thông lượng của $\vF=(x,y,z)$ ra khỏi mặt của khối lập phương $[0,1]^3$ là bao nhiêu?</summary>
+<p>Theo Gauss: $\nabla\cdot\vF=3$, thể tích $1$, thông lượng là $3$. Kiểm tra trực tiếp: chỉ ba mặt $x=1$, $y=1$, $z=1$ có $\vF\cdot\vn=1$, ba mặt còn lại có $\vF\cdot\vn=0$.</p></details>
+
+<details><summary>Vì sao không chải phẳng được lông trên quả bóng, nhưng chải được trên chiếc phao (mặt xuyến)?</summary>
+<p>Theo Poincaré–Hopf, tổng chỉ số các điểm kỳ dị bằng đặc số Euler: mặt cầu có $\chi=2\neq0$ nên bắt buộc có điểm kỳ dị; mặt xuyến có $\chi=0$, và trường chạy dọc theo các vòng tròn của phao không triệt tiêu ở đâu cả.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Một trường vector gắn mỗi điểm một mũi tên; đi theo mũi tên là giải hệ phương trình vi phân $\vr'=\vF(\vr)$, và với $\vF$ lớp $C^1$ các đường dòng không cắt nhau.</li>
+<li>Divergence là thông lượng ra trên một đơn vị diện tích (nguồn hay hút); curl là lưu số trên một đơn vị diện tích, gấp đôi vận tốc góc của bánh xe cánh quạt.</li>
+<li>Đường dòng cong chưa chắc có curl (xoáy tự do), đường dòng thẳng chưa chắc không có curl (dòng cắt).</li>
+<li>Trường gradient có công không phụ thuộc đường đi; $\curl\vF=0$ chỉ đủ để kết luận điều đó khi miền đơn liên.</li>
+<li>Green, Stokes, Gauss cùng một ý: cộng "đạo hàm" bên trong bằng đọc giá trị trên biên. Chúng biến định luật dạng tích phân (Gauss, Ampère, bảo toàn khối lượng) thành phương trình vi phân, và ngược lại.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../complexity/index.html"><small>← Bài trước</small>Độ phức tạp</a>
+  <a href="../stress/index.html" style="text-align:right"><small>Đọc tiếp →</small>Ứng suất</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>H. M. Schey, <em>Div, Grad, Curl, and All That: An Informal Text on Vector Calculus</em>, 4th ed., W. W. Norton, 2005. (Mục 3–8.)</li>
+<li>J. E. Marsden, A. Tromba, <em>Vector Calculus</em>, 6th ed., W. H. Freeman, 2012. (Mục 1–8, 10.)</li>
+<li>J. Stewart, <em>Calculus: Early Transcendentals</em>, 8th ed., Cengage Learning, 2016, Chương 16. (Mục 3–8.)</li>
+<li>R. P. Feynman, R. B. Leighton, M. Sands, <em>The Feynman Lectures on Physics</em>, Vol. II, Addison-Wesley, 1964, Chương 2–3. (Mục 4–5, 8.)</li>
+<li>D. J. Griffiths, <em>Introduction to Electrodynamics</em>, 4th ed., Cambridge University Press, 2017, Chương 1 và Phụ lục B. (Mục 8, 10.)</li>
+<li>G. Green, <em>An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism</em>, Nottingham, 1828. (Mục 7.)</li>
+<li>V. J. Katz, “The history of Stokes' theorem”, <em>Mathematics Magazine</em> 52 (1979), 146–156. (Mục 7–8.)</li>
+<li>M. Spivak, <em>Calculus on Manifolds</em>, W. A. Benjamin, 1965, Chương 4. (Định lý Stokes tổng quát, mục 8.)</li>
+<li>J. W. Milnor, <em>Topology from the Differentiable Viewpoint</em>, University Press of Virginia, 1965. (Chỉ số, Poincaré–Hopf, quả bóng lông, mục 9.)</li>
+<li>H. Helmholtz, “Über Integrale der hydrodynamischen Gleichungen, welche den Wirbelbewegungen entsprechen”, <em>Journal für die reine und angewandte Mathematik</em> 55 (1858), 25–55. (Mục 10.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng chạy trực tiếp trên máy bạn: đường dòng tính bằng Runge–Kutta, tích phân đường và thông lượng tính bằng quy tắc cầu phương (Gauss–Legendre, trung điểm) trên các đoạn nhỏ; riêng trường xoáy tự do và điện trường điểm được tích phân chính xác trên từng đoạn thẳng nhờ công thức góc quét.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

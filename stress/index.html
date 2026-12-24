@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="stress" data-page="stress">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ứng suất: vật liệu chịu lực ra sao">
+<meta property="og:description" content="Sức bền vật liệu bằng mô phỏng: ứng suất pháp và cắt, mặt cắt nghiêng, định luật Hooke, tensor ứng suất, vòng tròn Mohr, dầm chịu uốn, xoắn trục, bình áp lực, tập trung ứng suất quanh lỗ tròn và tiêu chuẩn Tresca, von Mises.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/stress/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/stress.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ứng suất: vật liệu chịu lực ra sao">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ứng suất: vật liệu chịu lực ra sao</title>
+<meta name="description" content="Giải thích trực quan ứng suất trong sức bền vật liệu: σ = F/A, ứng suất trên mặt cắt nghiêng, đường cong ứng suất biến dạng, tensor ứng suất Cauchy, vòng tròn Mohr và ứng suất chính, dầm chịu uốn σ = My/I, xoắn τ = Tr/J, bình áp lực thành mỏng, hệ số tập trung ứng suất Kirsch, tiêu chuẩn Tresca và von Mises.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="stress.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="stress.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../svd/index.html">Bài liên quan: SVD →</a>
+  <h4>Ứng suất</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Cơ học · Sức bền vật liệu</p>
+  <h1>Ứng suất: vật liệu chịu lực ra sao</h1>
+  <p class="lead">Ấn đầu kim vào lòng bàn tay với lực 10 N thì da thủng; ấn đầu ngón tay với cùng lực đó thì chẳng sao. Cái quyết định không phải là lực, mà là lực <b>chia cho diện tích</b>. Đại lượng đó gọi là ứng suất, và nó là ngôn ngữ chung để kỹ sư trả lời một câu hỏi rất đời thường: cái dầm, cái trục, cái bình này có gãy không? Bài này đi từ $\sigma=F/A$ tới vòng tròn Mohr, dầm chữ I, lỗ tròn và tiêu chuẩn von Mises, mỗi bước có một mô phỏng để bạn tự tay "bẻ" vật liệu.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="stress" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Một phần tử vật liệu nhỏ chịu $\sigma_x = 60$, $\sigma_y = -20$, $\tau_{xy} = 30$ MPa được xoay dần một góc $\theta$. Ứng suất trên các mặt của nó thay đổi theo góc, và điểm tương ứng chạy trên vòng tròn Mohr một góc $2\theta$. Hai giao điểm với trục hoành là hai ứng suất chính $\sigma_1$, $\sigma_2$.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">1. σ = F/A</span>
+    <span class="box">2. Mặt cắt nghiêng</span>
+    <span class="box">3. Hooke, đường cong kéo</span>
+    <span class="box">4. Tensor ứng suất</span>
+    <span class="box">5. Vòng tròn Mohr</span>
+    <span class="box">6. Dầm chịu uốn</span>
+    <span class="box">7. Xoắn trục</span>
+    <span class="box">8. Bình áp lực</span>
+    <span class="box">9. Tập trung ứng suất</span>
+    <span class="box">10. Khi nào thì hỏng?</span>
+  </div>
+</div>
+
+<div class="callout tip"><div class="icon">🧭</div><div>
+<b>Cần biết trước:</b> lực, mômen, điều kiện cân bằng tĩnh học ($\sum F=0$, $\sum M=0$), tích phân một biến, và một chút ma trận $2\times2$ (mục 5 dùng trị riêng). Mọi vật liệu trong bài được giả thiết đồng nhất, đẳng hướng, biến dạng nhỏ, trừ khi nói khác.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Lực chia diện tích</h2>
+
+<p>Kéo một thanh thép tròn đường kính 20 mm bằng lực 50 kN (cỡ sức nặng của một chiếc xe tải nhỏ). Cắt tưởng tượng thanh bằng một mặt phẳng vuông góc với trục. Để nửa bên trái đứng yên, nửa bên phải phải kéo nó bằng đúng 50 kN, và lực đó <b>rải đều</b> trên toàn mặt cắt. Lực trên một đơn vị diện tích là <b>ứng suất pháp</b> (normal stress):</p>
+<div class="eq"><span class="tag">ứng suất pháp trung bình</span>
+$$\sigma=\frac{F}{A}=\frac{50\,000\ \text{N}}{\pi\cdot(10\ \text{mm})^2}\approx159\ \text{MPa}.$$
+</div>
+<p>Đơn vị là pascal: $1\ \text{Pa}=1\ \text{N/m}^2$, rất nhỏ, nên kỹ sư dùng $1\ \text{MPa}=10^6\ \text{Pa}=1\ \text{N/mm}^2$. Quy ước: $\sigma>0$ là kéo, $\sigma&lt;0$ là nén.</p>
+
+<p>Khi lực nằm <b>song song</b> với mặt cắt, như lực mà một con bu lông chịu khi hai tấm thép bị kéo trượt lên nhau, ta có <b>ứng suất cắt</b> (shear stress), ký hiệu $\tau$:</p>
+<div class="eq"><span class="tag">ứng suất cắt trung bình</span>
+$$\tau=\frac{V}{A}.$$
+</div>
+
+<div class="callout idea"><div class="icon">📌</div><div>
+<b>Cây kim và đầu ngón tay.</b> Đầu kim may có bán kính cỡ 0,05 mm, diện tích chừng $7{,}9\cdot10^{-9}\ \text{m}^2$. Lực 10 N dồn vào đó cho ứng suất khoảng <b>1.270 MPa</b>, cao hơn giới hạn chảy của nhiều loại thép. Cùng 10 N trải trên 1 cm² đầu ngón tay chỉ là <b>0,1 MPa</b>, nhỏ hơn khoảng 12.700 lần. Da người không "biết" lực là bao nhiêu; nó chỉ cảm nhận ứng suất.
+</div></div>
+
+<p>Hai công thức trên là <em>trung bình</em> trên mặt cắt. Chúng đúng khi lực đặt đúng tâm và mặt cắt ở đủ xa chỗ đặt lực (nguyên lý Saint-Venant). Phần còn lại của bài là câu chuyện về những lúc ứng suất <b>không</b> đều: khi ta nghiêng mặt cắt, uốn, xoắn, hay khoét một lỗ.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Cùng một thanh, mặt cắt nghiêng thì sao?</h2>
+
+<p>Ở mục 1 ta cắt vuông góc. Nhưng ứng suất phụ thuộc vào <b>mặt cắt mà ta chọn</b>. Cắt thanh chịu kéo bằng một mặt nghiêng, có pháp tuyến hợp với trục thanh góc $\theta$. Diện tích mặt nghiêng lớn hơn: $A/\cos\theta$. Lực $F$ vẫn vậy, nhưng giờ có thể tách làm hai phần: phần vuông góc với mặt ($F\cos\theta$) và phần nằm trong mặt ($F\sin\theta$). Chia cho diện tích:</p>
+<div class="eq"><span class="tag">ứng suất trên mặt nghiêng</span>
+$$\sigma_\theta=\sigma\cos^2\theta=\frac{\sigma}{2}(1+\cos2\theta),\qquad \tau_\theta=\sigma\sin\theta\cos\theta=\frac{\sigma}{2}\sin2\theta.$$
+</div>
+<p>Ứng suất pháp lớn nhất ở $\theta=0$ (mặt cắt ngang), bằng $\sigma$. Ứng suất cắt lớn nhất ở $\theta=45^\circ$, bằng <b>$\sigma/2$</b>. Thanh chịu kéo "thuần tuý" hoá ra vẫn chịu cắt, chỉ là trên những mặt nghiêng.</p>
+
+<div class="widget" id="w-incl">
+  <div class="widget-head"><span class="widget-title">Xoay mặt cắt trong thanh chịu kéo</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo góc $\theta$ để xoay mặt cắt. Mũi tên trên mặt cắt là ứng suất tác dụng lên nửa thanh bên trái, tách thành phần pháp (xanh) và phần cắt (cam). Đồ thị bên dưới cho cả hai thành phần theo góc; chấm tròn là góc đang chọn.</p>
+  <canvas id="incl-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">góc θ <input type="range" id="w1-th" min="0" max="90" step="1" value="30"><output id="w1-th-out"></output></label>
+    <button class="btn" data-th="0">0°</button>
+    <button class="btn" data-th="45">45°</button>
+    <button class="btn" data-th="60">60°</button>
+  </div>
+</div>
+
+<div class="callout key"><div class="icon">🔩</div><div>
+<b>Vì sao gang gãy thẳng, thép đứt xiên?</b> Vật liệu <b>giòn</b> như gang, phấn viết bảng, bê tông kém chịu kéo: chúng tách ra trên mặt có ứng suất pháp lớn nhất, tức mặt cắt ngang. Vật liệu <b>dẻo</b> như thép mềm, nhôm hỏng do các lớp tinh thể trượt lên nhau, tức do ứng suất cắt, nên vết trượt xuất hiện trên mặt nghiêng khoảng 45°. Mẫu thép kéo đứt có mặt gãy dạng "chén và nón" với vành xiên 45° là dấu vết của cơ chế này. (Thử với viên phấn: xoắn nó thì vết gãy là đường xoắn ốc 45°, vì khi xoắn, ứng suất kéo lớn nhất nằm trên mặt nghiêng 45°.)
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Biến dạng, định luật Hooke và đường cong kéo</h2>
+
+<p>Lực gây ra ứng suất; ứng suất gây ra <b>biến dạng</b> (strain). Thanh dài $L$ giãn thêm $\Delta L$ thì biến dạng dài là $\varepsilon=\Delta L/L$, một con số không thứ nguyên, thường rất nhỏ. Với hầu hết kim loại, khi ứng suất còn nhỏ, hai đại lượng tỉ lệ thuận:</p>
+<div class="eq"><span class="tag">định luật Hooke</span>
+$$\sigma=E\,\varepsilon,\qquad \varepsilon_{\text{ngang}}=-\nu\,\varepsilon.$$
+</div>
+<p>$E$ là <b>môđun Young</b>, đo độ cứng của vật liệu: thép khoảng 200 GPa, nhôm 70 GPa, gỗ dọc thớ cỡ 10 GPa, cao su vài MPa. $\nu$ là <b>hệ số Poisson</b>: kéo dài thì thanh co ngang lại, với thép $\nu\approx0{,}3$. Thanh thép ở mục 1 ($\sigma\approx159$ MPa) dài 2 m sẽ giãn $\varepsilon\approx0{,}0008$, tức chỉ 1,6 mm; đường kính co lại chưa tới 5 micromet.</p>
+
+<p>Tiếp tục kéo, đường thẳng Hooke không kéo dài mãi. Máy kéo nén ghi lại <b>đường cong ứng suất – biến dạng</b>, và với thép kết cấu nó có bốn đoạn rõ rệt:</p>
+<ul class="ex">
+<li><b>Đàn hồi:</b> đường thẳng độ dốc $E$. Thả tay thì thanh về như cũ.</li>
+<li><b>Chảy dẻo:</b> tới giới hạn chảy $\sigma_Y$ (thép xây dựng cỡ 250 MPa), thanh giãn thêm nhiều mà ứng suất gần như không tăng.</li>
+<li><b>Hoá bền:</b> ứng suất lại tăng, tới <b>giới hạn bền</b> $\sigma_u$ (cỡ 400 MPa).</li>
+<li><b>Thắt cổ:</b> biến dạng dồn vào một đoạn ngắn, mặt cắt ở đó thu nhỏ nhanh; lực đo được giảm cho tới khi đứt.</li>
+</ul>
+
+<div class="widget" id="w-tens">
+  <div class="widget-head"><span class="widget-title">Kéo một mẫu thép tới đứt</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Kéo thanh trượt để tăng biến dạng; mẫu thử ở trên giãn ra theo. Sau khi qua giới hạn chảy, thử <b>kéo lùi</b>: thanh dỡ tải theo một đường thẳng song song với đoạn đàn hồi và giữ lại một biến dạng dư. Ô nhỏ góc phải phóng to vùng đàn hồi (biến dạng chưa tới 0,5%). Đường cong là mô hình minh hoạ của thép mềm.</p>
+  <canvas id="tens-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">biến dạng ε <input type="range" id="w2-e" min="0" max="0.3" step="0.0005" value="0.0008"><output id="w2-e-out"></output></label>
+    <button class="btn" id="w2-auto">Kéo tự động</button>
+    <button class="btn" id="w2-reset">Mẫu mới</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Ứng suất kỹ thuật và ứng suất thật.</b> Đường cong trên chia lực cho diện tích <em>ban đầu</em> $A_0$ (ứng suất kỹ thuật). Trong lúc thắt cổ, diện tích thật nhỏ đi nhiều nên ứng suất thật $F/A$ vẫn tiếp tục tăng tới lúc đứt. Đoạn đi xuống là do cách đo, không phải vì vật liệu "yếu đi". Thiết kế kỹ thuật hầu như luôn giữ ứng suất trong vùng đàn hồi, có hệ số an toàn.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Tensor ứng suất: một điểm, chín con số</h2>
+
+<p>Mục 2 cho thấy: chỉ một trạng thái kéo đơn giản cũng cho ứng suất khác nhau trên mỗi mặt cắt. Vậy làm sao mô tả ứng suất <em>tại một điểm</em> mà không phải liệt kê vô số mặt? Cắt quanh điểm đó một khối lập phương nhỏ. Trên mỗi mặt có một vectơ ứng suất với ba thành phần: một pháp, hai cắt. Ba mặt (ba mặt đối diện cho kết quả ngược dấu) cho chín con số, xếp thành ma trận:</p>
+<div class="eq"><span class="tag">tensor ứng suất Cauchy</span>
+$$\boldsymbol\sigma=\begin{pmatrix}\sigma_{x} & \tau_{xy} & \tau_{xz}\\ \tau_{yx} & \sigma_{y} & \tau_{yz}\\ \tau_{zx} & \tau_{zy} & \sigma_{z}\end{pmatrix}.$$
+</div>
+<p>Quy ước: $\tau_{xy}$ là ứng suất trên mặt có pháp tuyến $x$, hướng theo trục $y$. Chín số này không độc lập: cân bằng mômen buộc ma trận <b>đối xứng</b>, $\tau_{xy}=\tau_{yx}$, $\tau_{xz}=\tau_{zx}$, $\tau_{yz}=\tau_{zy}$, nên chỉ còn <b>6 số độc lập</b>.</p>
+
+<details class="proof"><summary>Vì sao $\tau_{xy}=\tau_{yx}$? (cân bằng mômen)</summary>
+<p>Xét một phần tử vuông cạnh $dx$, $dy$, bề dày $1$. Lấy mômen quanh tâm. Ứng suất cắt $\tau_{xy}$ trên hai mặt đứng (diện tích $dy$) tạo ngẫu lực $(\tau_{xy}\,dy)\,dx$ ngược chiều kim đồng hồ; ứng suất $\tau_{yx}$ trên hai mặt ngang (diện tích $dx$) tạo ngẫu lực $(\tau_{yx}\,dx)\,dy$ cùng chiều kim đồng hồ. Các ứng suất pháp đi qua tâm nên không tạo mômen; lực khối (trọng lực) và lực quán tính tỉ lệ với $dx\,dy$ và cánh tay đòn cỡ $dx$, nên mômen của chúng nhỏ bậc cao hơn. Cân bằng:</p>
+$$\tau_{xy}\,dx\,dy-\tau_{yx}\,dx\,dy+O\big((dx)^3\big)=0\ \Rightarrow\ \tau_{xy}=\tau_{yx}\ \text{khi } dx,dy\to0.$$
+<p>Nếu không đối xứng, một phần tử càng nhỏ sẽ quay với gia tốc góc càng lớn (mômen quán tính giảm theo bậc 4, mômen ngoại lực chỉ theo bậc 2), vô lý.</p>
+</details>
+
+<p>Ý nghĩa của ma trận này nằm ở công thức sau: biết $\boldsymbol\sigma$, ta biết vectơ ứng suất trên <b>mọi</b> mặt cắt qua điểm đó. Nếu mặt có pháp tuyến đơn vị $\mathbf n$ thì</p>
+<div class="eq"><span class="tag">công thức Cauchy</span>
+$$\mathbf t=\boldsymbol\sigma\,\mathbf n,\qquad \sigma_n=\mathbf n\cdot\boldsymbol\sigma\,\mathbf n,\qquad \tau_n=\sqrt{|\mathbf t|^2-\sigma_n^2}.$$
+</div>
+<p>Ví dụ trong mặt phẳng: $\sigma_x=80$, $\sigma_y=-20$, $\tau_{xy}=30$ (MPa). Trên mặt nghiêng 45°, $\mathbf n=(1,1)/\sqrt2$, ta có $\mathbf t=(110,10)/\sqrt2\approx(77{,}8;\ 7{,}1)$ MPa, thành phần pháp $\sigma_n=60$ MPa, thành phần cắt $\tau_n=50$ MPa. Công thức ở mục 2 chính là trường hợp riêng với $\boldsymbol\sigma=\operatorname{diag}(\sigma,0)$.</p>
+
+<details class="proof"><summary>Chứng minh công thức Cauchy (tam giác nhỏ)</summary>
+<p>Trong mặt phẳng, cắt ở điểm đang xét một tam giác vuông nhỏ: hai cạnh góc vuông nằm trên mặt $x$ và mặt $y$, cạnh huyền có pháp tuyến $\mathbf n=(n_x,n_y)$ và độ dài $ds$. Khi đó cạnh trên mặt $x$ dài $n_x\,ds$, cạnh trên mặt $y$ dài $n_y\,ds$. Lực tác dụng lên cạnh huyền là $\mathbf t\,ds$; lên hai cạnh kia là $-(\sigma_x,\tau_{xy})\,n_x\,ds$ và $-(\tau_{yx},\sigma_y)\,n_y\,ds$ (dấu trừ vì pháp tuyến ngoài của chúng ngược trục). Lực khối tỉ lệ với diện tích tam giác, cỡ $ds^2$. Cân bằng lực, chia cho $ds$, cho $ds\to0$:</p>
+$$t_x=\sigma_x n_x+\tau_{yx}n_y,\qquad t_y=\tau_{xy}n_x+\sigma_y n_y,$$
+<p>tức $\mathbf t=\boldsymbol\sigma\mathbf n$ (dùng tính đối xứng). Trong không gian, làm y hệt với một tứ diện nhỏ.</p>
+</details>
+
+<div class="callout info"><div class="icon">🌊</div><div>
+<b>Không chỉ chất rắn.</b> Chất lưu cũng có tensor ứng suất: áp suất là phần $-p\,\mathbf I$ trên đường chéo, còn độ nhớt sinh ra phần cắt. Số hạng $\nabla\cdot\boldsymbol\sigma$ trong phương trình chuyển động chính là "tổng lực của các mặt" trên một giọt chất lưu, xem bài <a href="../navier-stokes/index.html">Phương trình Navier–Stokes</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Xoay hệ trục và vòng tròn Mohr</h2>
+
+<p>Từ đây ta làm việc với <b>trạng thái ứng suất phẳng</b>: chỉ có $\sigma_x$, $\sigma_y$, $\tau_{xy}$ (đúng cho tấm mỏng chịu lực trong mặt phẳng của nó, và trên bề mặt tự do của mọi chi tiết). Xoay hệ trục một góc $\theta$ ngược chiều kim đồng hồ. Áp dụng công thức Cauchy với $\mathbf n=(\cos\theta,\sin\theta)$, dùng công thức nhân đôi, và viết gọn bằng hai ký hiệu $C=\tfrac12(\sigma_x+\sigma_y)$, $D=\tfrac12(\sigma_x-\sigma_y)$:</p>
+<div class="eq"><span class="tag">phép biến đổi ứng suất</span>
+$$\begin{aligned}\sigma_{x'}&=C+D\cos2\theta+\tau_{xy}\sin2\theta,\\ \tau_{x'y'}&=-D\sin2\theta+\tau_{xy}\cos2\theta.\end{aligned}$$
+</div>
+<p>Hãy nhìn kỹ: đây là phương trình tham số của một <b>đường tròn</b> theo góc $2\theta$. Bình phương rồi cộng lại, $(\sigma_{x'}-C)^2+\tau_{x'y'}^2=D^2+\tau_{xy}^2$. Vậy với</p>
+<div class="eq"><span class="tag">tâm và bán kính vòng tròn Mohr</span>
+$$C=\frac{\sigma_x+\sigma_y}{2},\qquad R=\sqrt{D^2+\tau_{xy}^2},$$
+</div>
+<p>thì điểm $(\sigma_{x'},\tau_{x'y'})$ luôn nằm trên đường tròn tâm $(C,0)$ bán kính $R$. Xoay phần tử góc $\theta$ thì điểm chạy trên đường tròn góc $2\theta$. Otto Mohr đề xuất hình này năm 1882, và nó vẫn là cách nhanh nhất để "thấy" một trạng thái ứng suất.</p>
+
+<ul class="ex">
+<li><b>Ứng suất chính</b> (principal stresses): hai đầu đường kính nằm ngang, $\sigma_{1,2}=C\pm R$. Trên các mặt đó ứng suất cắt bằng 0.</li>
+<li><b>Phương chính</b>: góc $\theta_p$ với $\tan2\theta_p=\dfrac{2\tau_{xy}}{\sigma_x-\sigma_y}$.</li>
+<li><b>Ứng suất cắt cực đại</b> trong mặt phẳng: đỉnh trên và dưới, $\tau_{\max}=R$, trên mặt nghiêng $45^\circ$ so với phương chính.</li>
+</ul>
+
+<div class="widget" id="w-mohr">
+  <div class="widget-head"><span class="widget-title">Phần tử ứng suất và vòng tròn Mohr</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Ba thanh trượt đầu đặt trạng thái ứng suất (MPa). Thanh "xoay" quay phần tử; điểm X trên vòng tròn (mặt $x'$) chạy theo góc gấp đôi. Trục $\tau$ của vòng tròn hướng <b>xuống</b> là dương (quy ước của Gere, Hibbeler) để điểm và phần tử quay cùng chiều. Bấm "Phương chính" để thấy ứng suất cắt biến mất.</p>
+  <canvas id="mohr-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">σx <input type="range" id="w3-sx" min="-100" max="100" step="1" value="80"><output id="w3-sx-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">σy <input type="range" id="w3-sy" min="-100" max="100" step="1" value="-20"><output id="w3-sy-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">τxy <input type="range" id="w3-t" min="-100" max="100" step="1" value="30"><output id="w3-t-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">xoay θ <input type="range" id="w3-th" min="-90" max="90" step="0.5" value="0"><output id="w3-th-out"></output></label>
+    <button class="btn" id="w3-p">Phương chính</button>
+    <button class="btn" id="w3-s">Cắt cực đại</button>
+    <button class="btn" id="w3-0">θ = 0</button>
+  </div>
+</div>
+
+<p>Với số liệu mặc định ($80$, $-20$, $30$ MPa): $C=30$, $R=\sqrt{50^2+30^2}\approx58{,}3$, nên $\sigma_1\approx88{,}3$ MPa, $\sigma_2\approx-28{,}3$ MPa, phương chính ở $\theta_p\approx15{,}5^\circ$. Xoay tới $45^\circ$ ta gặp lại đúng $\sigma_{x'}=60$, $\tau_{x'y'}=-50$ MPa như ví dụ ở mục 4.</p>
+
+<div class="callout key"><div class="icon">🧮</div><div>
+<b>Ứng suất chính là trị riêng.</b> Mặt chính là mặt mà vectơ ứng suất vuông góc với nó: $\boldsymbol\sigma\mathbf n=\lambda\mathbf n$. Đó đúng là bài toán trị riêng! Vì $\boldsymbol\sigma$ đối xứng, định lý phổ bảo đảm trị riêng là số thực và có các vectơ riêng vuông góc với nhau. Ta luôn xoay được hệ trục để ma trận thành đường chéo: $\boldsymbol\sigma=Q\,\operatorname{diag}(\sigma_1,\sigma_2)\,Q^\top$. Kiểm tra: $\det\begin{pmatrix}80-\lambda&30\\30&-20-\lambda\end{pmatrix}=0$ cho $\lambda=30\pm\sqrt{3400}$, khớp với $C\pm R$. Phép "xoay, giãn, xoay" này là họ hàng gần của <a href="../svd/index.html">phân rã SVD</a>. Vòng tròn Mohr là một cách vẽ phân rã trị riêng của ma trận đối xứng $2\times2$ mà không cần giải phương trình.
+</div></div>
+
+<p>Hai đại lượng không đổi khi xoay: <b>vết</b> $\sigma_x+\sigma_y=\sigma_1+\sigma_2$ (vị trí tâm) và <b>định thức</b> $\sigma_x\sigma_y-\tau_{xy}^2=\sigma_1\sigma_2$. Chúng là các bất biến của tensor; tiêu chuẩn phá huỷ ở mục 10 phải viết qua chúng, vì vật liệu không biết ta đặt trục toạ độ ở đâu.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Dầm chịu uốn: vì sao thép hình chữ I</h2>
+
+<p>Một tấm ván bắc qua mương, bạn đứng giữa: ván võng xuống. Thớ trên bị <b>nén</b>, thớ dưới bị <b>kéo</b>, và ở giữa có một lớp không dài ra cũng không ngắn lại, gọi là <b>trục trung hoà</b> (neutral axis). Giả thiết then chốt (Bernoulli, Navier): mặt cắt phẳng trước khi uốn vẫn phẳng sau khi uốn. Từ đó biến dạng, và do Hooke, ứng suất, tăng tuyến tính theo khoảng cách $y$ tới trục trung hoà:</p>
+<div class="eq"><span class="tag">công thức ứng suất uốn</span>
+$$\sigma_x=-\frac{M\,y}{I},\qquad I=\int_A y^2\,dA,\qquad \sigma_{\max}=\frac{M\,c}{I}=\frac{M}{W}.$$
+</div>
+<p>$M$ là mômen uốn tại mặt cắt, $c$ là khoảng cách từ trục trung hoà tới thớ xa nhất, $I$ là <b>mômen quán tính của mặt cắt</b>, $W=I/c$ là môđun chống uốn. Với mặt cắt chữ nhật rộng $b$, cao $h$: $I=bh^3/12$, $W=bh^2/6$.</p>
+
+<details class="proof"><summary>Suy ra $\sigma=-My/I$ và vì sao trục trung hoà đi qua trọng tâm</summary>
+<p>Dầm uốn thành cung tròn bán kính $\rho$. Thớ cách trục trung hoà $y$ (dương hướng lên) có độ dài thay đổi theo tỉ lệ $\varepsilon=-y/\rho$, nên $\sigma=E\varepsilon=-Ey/\rho$. Mặt cắt chỉ chịu mômen, không có lực dọc trục, nên</p>
+$$\int_A\sigma\,dA=-\frac{E}{\rho}\int_A y\,dA=0\ \Rightarrow\ \int_A y\,dA=0:$$
+<p>trục trung hoà đi qua trọng tâm mặt cắt. Mômen của các ứng suất quanh trục trung hoà bằng $M$:</p>
+$$M=-\int_A y\,\sigma\,dA=\frac{E}{\rho}\int_A y^2\,dA=\frac{EI}{\rho}.$$
+<p>Thay $E/\rho=M/I$ vào $\sigma=-Ey/\rho$ được $\sigma=-My/I$. Đồng thời $1/\rho=M/(EI)$: tích $EI$ là độ cứng chống uốn.</p>
+</details>
+
+<p>Công thức $I=\int y^2dA$ là chìa khoá: vật liệu ở xa trục trung hoà đóng góp theo <b>bình phương</b> khoảng cách. Vật liệu sát trục trung hoà gần như không làm gì. Vậy hãy dồn thép ra xa: hai bản cánh trên và dưới, nối bằng một bản bụng mỏng. Đó là thép chữ I.</p>
+
+<div class="widget" id="w-beam">
+  <div class="widget-head"><span class="widget-title">Dầm hai gối, tải tập trung di chuyển</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Dầm dài 4 m, tải 40 kN. Kéo "vị trí tải" để di chuyển tải; kéo "mặt cắt" (hoặc chạm vào dầm) để chọn mặt cắt khảo sát. Bên dưới là biểu đồ lực cắt $V$ và mômen $M$. Hình mặt cắt cho phân bố ứng suất uốn theo chiều cao: đỏ là kéo, xanh là nén. Ba mặt cắt có cùng diện tích 20.000 mm².</p>
+  <canvas id="beam-cv" style="height:460px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--red)">vị trí tải <input type="range" id="w4-a" min="0.2" max="3.8" step="0.05" value="2"><output id="w4-a-out"></output></label>
+    <label class="lab" style="--c:var(--c4)">mặt cắt <input type="range" id="w4-x" min="0" max="4" step="0.05" value="2"><output id="w4-x-out"></output></label>
+    <button class="btn on" data-sec="rect">Chữ nhật đứng 100×200</button>
+    <button class="btn" data-sec="flat">Chữ nhật nằm 200×100</button>
+    <button class="btn" data-sec="I">Chữ I</button>
+  </div>
+</div>
+
+<p>Tải 40 kN ở giữa nhịp 4 m cho mômen lớn nhất $M=PL/4=40$ kN·m. Cùng 20.000 mm² thép:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Mặt cắt</th><th>$I$ (mm⁴)</th><th>$\sigma_{\max}$ (MPa)</th></tr>
+<tr><td>Chữ nhật nằm, 200 rộng × 100 cao</td><td>$1{,}67\cdot10^7$</td><td>120</td></tr>
+<tr><td>Chữ nhật đứng, 100 rộng × 200 cao</td><td>$6{,}67\cdot10^7$</td><td>60</td></tr>
+<tr><td>Chữ I cao 300, cánh 200×25, bụng dày 40</td><td>$2{,}42\cdot10^8$</td><td>24,8</td></tr>
+</table></div>
+<p>Chỉ cần dựng tấm ván đứng lên, ứng suất giảm một nửa (vì $W=bh^2/6$ tỉ lệ với bình phương chiều cao). Đổi sang chữ I với cùng lượng thép, ứng suất giảm thêm 2,4 lần nữa.</p>
+
+<p><b>Ứng suất cắt trong dầm.</b> Lực cắt $V$ cũng gây ứng suất cắt, phân bố theo chiều cao: bằng 0 ở thớ trên, dưới và lớn nhất ở trục trung hoà, đúng nơi ứng suất uốn bằng 0. Với mặt cắt chữ nhật $\tau_{\max}=\tfrac32 V/A$; với chữ I, gần như toàn bộ lực cắt do bản bụng gánh, $\tau\approx V/A_{\text{bụng}}$. Trong ví dụ trên $V=20$ kN cho $\tau_{\max}=1{,}5$ MPa (chữ nhật) và khoảng 2 MPa (bụng chữ I), nhỏ hơn hẳn ứng suất uốn. Với dầm dài, mảnh, uốn thường là thứ quyết định; với dầm ngắn hoặc dầm gỗ (yếu khi trượt dọc thớ), cắt có thể là thủ phạm.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Đừng làm bụng quá mỏng.</b> Công thức $\sigma=My/I$ chỉ nói về độ bền. Bản bụng hay cánh quá mỏng có thể bị <b>oằn cục bộ</b> (local buckling) trước khi đạt ứng suất chảy, và dầm cao mảnh có thể bị oằn ngang khi xoắn. Vì vậy thép hình thực tế có tỉ lệ bề dày tối thiểu theo tiêu chuẩn thiết kế.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Xoắn trục tròn: ống rỗng thắng trục đặc</h2>
+
+<p>Trục truyền động trong ô tô, mũi khoan, cờ lê: tất cả chịu mômen xoắn $T$. Với trục tròn, mỗi mặt cắt quay như một đĩa cứng; một thớ dọc cách tâm $r$ bị xiên đi góc $\gamma=r\,\varphi'$ (với $\varphi'$ là góc xoắn trên một đơn vị dài). Theo định luật Hooke cho trượt $\tau=G\gamma$, ứng suất cắt tăng tuyến tính từ tâm ra mép:</p>
+<div class="eq"><span class="tag">xoắn trục tròn</span>
+$$\tau=\frac{T\,r}{J},\qquad \varphi'=\frac{T}{GJ},\qquad J_{\text{đặc}}=\frac{\pi d^4}{32},\quad J_{\text{ống}}=\frac{\pi(D^4-d^4)}{32}.$$
+</div>
+<details class="proof"><summary>Suy ra $\tau=Tr/J$</summary>
+<p>Với $\tau(r)=G\varphi' r$, mômen của các ứng suất cắt quanh tâm phải bằng $T$:</p>
+$$T=\int_A r\,\tau\,dA=G\varphi'\int_A r^2\,dA=G\varphi' J,$$
+<p>với $J=\int r^2dA$ là mômen quán tính cực. Suy ra $G\varphi'=T/J$ và $\tau=Tr/J$. Giả thiết mặt cắt phẳng và bán kính thẳng chỉ đúng cho mặt cắt <b>tròn</b> (đặc hoặc ống); thanh vuông bị vênh mặt cắt khi xoắn và cần lý thuyết Saint-Venant.</p>
+</details>
+
+<p>Lại là câu chuyện "vật liệu ở xa mới có ích": phần lõi gần tâm chịu rất ít ứng suất và đóng góp rất ít vào $J$. Lấy phần thép ở lõi đắp ra ngoài, ta được ống rỗng cứng hơn và bền hơn với cùng khối lượng.</p>
+
+<div class="widget" id="w-tors">
+  <div class="widget-head"><span class="widget-title">Trục đặc hay ống rỗng (cùng khối lượng)</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Diện tích mặt cắt luôn giữ bằng trục đặc đường kính 50 mm (1.963 mm²), mômen xoắn 1 kN·m, thép $G=80$ GPa. Kéo tỉ số $d/D$ để khoét lõi và nới rộng đường kính ngoài. Màu và các mũi tên cho ứng suất cắt theo bán kính; các thanh ngang so sánh với trục đặc.</p>
+  <canvas id="tors-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c5)">d/D <input type="range" id="w5-k" min="0" max="0.9" step="0.01" value="0"><output id="w5-k-out"></output></label>
+    <button class="btn" data-k="0">Trục đặc</button>
+    <button class="btn" data-k="0.7">Ống D = 70 mm</button>
+  </div>
+</div>
+
+<p>Kiểm số: trục đặc $d=50$ mm có $J\approx6{,}14\cdot10^5$ mm⁴, với $T=1$ kN·m cho $\tau_{\max}\approx40{,}7$ MPa và góc xoắn $1{,}17^\circ$ mỗi mét. Ống ngoài 70 mm, trong 49,0 mm (cùng diện tích) có $J$ lớn gấp <b>2,92</b> lần, $\tau_{\max}\approx19{,}5$ MPa (giảm hơn một nửa), góc xoắn chỉ $0{,}40^\circ$ mỗi mét. Đây là lý do trục các đăng, khung xe đạp, cột ăng-ten đều là ống. Giới hạn của trò chơi này, như ở dầm: thành ống quá mỏng sẽ bị oằn cục bộ, nên ống thật hiếm khi có $d/D$ vượt quá 0,9.</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Bình áp lực thành mỏng: vì sao xúc xích nứt dọc</h2>
+
+<p>Luộc xúc xích, vỏ nứt theo <b>chiều dọc</b>, gần như không bao giờ nứt vòng quanh. Ống nước đóng băng cũng nứt dọc. Lý do nằm trong hai phép cân bằng lực ngắn gọn cho một ống trụ bán kính $r$, thành dày $t$ (với $r/t\gtrsim10$), chịu áp suất trong $p$:</p>
+<div class="eq"><span class="tag">ứng suất vòng và ứng suất dọc</span>
+$$\sigma_{\text{vòng}}=\frac{p\,r}{t},\qquad \sigma_{\text{dọc}}=\frac{p\,r}{2t}.$$
+</div>
+<details class="proof"><summary>Hai phép cân bằng</summary>
+<p><b>Ứng suất vòng.</b> Cắt đôi một đoạn ống dài $L$ dọc theo đường kính. Áp suất đẩy nửa ống ra với hợp lực bằng $p$ nhân diện tích hình chiếu, $p\cdot2r\cdot L$. Hai mép cắt, mỗi mép diện tích $tL$, giữ lại: $2\,\sigma_{\text{vòng}}\,tL=2prL$.</p>
+<p><b>Ứng suất dọc.</b> Cắt ngang ống. Áp suất đẩy nắp bình với lực $p\cdot\pi r^2$; vành thép diện tích xấp xỉ $2\pi r t$ giữ lại: $\sigma_{\text{dọc}}\cdot2\pi rt=p\pi r^2$.</p>
+<p>Với bình cầu, mọi mặt cắt qua tâm đều giống mặt cắt ngang nên $\sigma=pr/(2t)$ theo mọi phương: cùng bán kính và bề dày, bình cầu chịu được áp suất gấp đôi bình trụ.</p>
+</details>
+
+<p>Ứng suất vòng gấp đôi ứng suất dọc. Vết nứt mở ra vuông góc với ứng suất kéo lớn nhất, tức vuông góc với phương vòng, nghĩa là nó chạy <b>dọc</b> ống. Trên vòng tròn Mohr, trạng thái này là đường tròn đi qua $\sigma_2=pr/(2t)$ và $\sigma_1=pr/t$ (bạn có thể đặt thử $\sigma_x=100$, $\sigma_y=50$, $\tau_{xy}=0$ ở mục 5).</p>
+<ul class="ex">
+<li><b>Nồi hơi:</b> $r=0{,}5$ m, $t=10$ mm, $p=2$ MPa (20 bar) cho $\sigma_{\text{vòng}}=100$ MPa, $\sigma_{\text{dọc}}=50$ MPa.</li>
+<li><b>Lon nước ngọt:</b> bán kính khoảng 33 mm, thành chỉ cỡ 0,1 mm, áp suất khí cỡ 0,25 MPa: ứng suất vòng đã khoảng 80 MPa. Lon mở nắp rồi thì bóp dễ dàng; lon chưa mở cứng hẳn vì áp suất bên trong kéo căng vỏ.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tập trung ứng suất: một cái lỗ, gấp ba lần</h2>
+
+<p>Khoan một lỗ tròn nhỏ ở giữa một tấm rộng chịu kéo $\sigma_\infty$. Lỗ chỉ lấy đi một chút vật liệu, nên ta đoán ứng suất tăng chút ít. Sai: các "đường lực" phải vòng qua lỗ và dồn lại ở hai bên mép. Năm 1898, Kirsch giải chính xác bài toán đàn hồi phẳng này. Ứng suất vòng tại mép lỗ ($r=a$) là</p>
+<div class="eq"><span class="tag">mép lỗ tròn, nghiệm Kirsch</span>
+$$\sigma_{\theta\theta}(a,\theta)=\sigma_\infty\,(1-2\cos2\theta),$$
+</div>
+<p>với $\theta$ đo từ phương kéo. Tại hai điểm trên và dưới lỗ ($\theta=90^\circ$) nó bằng <b>$3\sigma_\infty$</b>; tại hai điểm đầu trục kéo ($\theta=0$) nó bằng $-\sigma_\infty$, tức là <em>nén</em>, dù cả tấm đang bị kéo. Tỉ số $K_t=\sigma_{\max}/\sigma_\infty=3$ gọi là <b>hệ số tập trung ứng suất</b>, và nó không phụ thuộc vào kích thước lỗ.</p>
+
+<div class="widget" id="w-hole">
+  <div class="widget-head"><span class="widget-title">Ứng suất quanh lỗ tròn (nghiệm Kirsch)</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Tấm rộng vô hạn, lỗ bán kính $a$, chịu tải ở xa. Màu cho tỉ số ứng suất so với tải $\sigma_\infty$ (xem thang màu). Rê hoặc chạm vào tấm để đọc giá trị tại điểm đó. Đổi kiểu tải để thấy $K_t$ thay đổi: kéo đều hai phương cho 2, cắt thuần tuý cho 4.</p>
+  <canvas id="hole-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-ld="1">Kéo một phương</button>
+    <button class="btn" data-ld="2">Kéo đều hai phương</button>
+    <button class="btn" data-ld="3">Cắt thuần tuý</button>
+    <button class="btn on" data-q="xx">σ theo phương x</button>
+    <button class="btn" data-q="vm">von Mises</button>
+  </div>
+</div>
+
+<p>Ứng suất tập trung rất cục bộ. Dọc theo đường thẳng đứng đi lên từ đỉnh lỗ, $\sigma_x/\sigma_\infty=1+\tfrac{a^2}{2r^2}+\tfrac{3a^4}{2r^4}$: bằng 3 ở mép, còn khoảng 1,52 ở $r=1{,}5a$ và 1,22 ở $r=2a$. Đó là tin tốt cho vật liệu dẻo (chảy cục bộ rồi phân bố lại tải), nhưng là tin xấu cho vật liệu giòn và cho <b>mỏi</b> (fatigue): tải lặp đi lặp lại hàng nghìn lần sinh ra vết nứt nhỏ ngay tại chỗ tập trung ứng suất, dù ứng suất danh nghĩa thấp hơn nhiều so với giới hạn bền.</p>
+
+<p><b>Lỗ càng nhọn, càng nguy hiểm.</b> Với lỗ elip bán trục $a$ (vuông góc với tải) và $b$ (dọc theo tải), Inglis (1913) tìm được $K_t=1+2a/b$. Lỗ tròn $a=b$ cho 3; elip dẹt $a/b=5$ cho 11; khi $b\to0$, elip thành một <b>vết nứt</b> và $K_t\to\infty$. Đây là lý do người ta khoan một lỗ tròn nhỏ ở đầu vết nứt để "chặn" nó, và là điểm khởi đầu của cơ học phá huỷ (Griffith, 1921).</p>
+
+<div class="callout warn"><div class="icon">✈️</div><div>
+<b>De Havilland Comet.</b> Năm 1954, hai chiếc Comet 1, máy bay phản lực chở khách đầu tiên, vỡ trên không trong vòng ba tháng. Cuộc điều tra (thử nghiệm cả thân máy bay trong bể nước, tăng giảm áp suất lặp lại) cho thấy vết nứt <b>mỏi</b> bắt đầu ở góc một ô cửa trên nóc thân (theo phân tích mảnh vỡ chiếc rơi gần đảo Elba), nơi ứng suất tập trung cao gần các lỗ đinh tán. Bài học được ghi vào thiết kế từ đó: ô cửa sổ máy bay bo tròn góc, kết cấu được thiết kế và kiểm tra để chịu mỏi do chu kỳ tăng áp mỗi chuyến bay. Ô cửa vuông không phải nguyên nhân duy nhất, nhưng góc sắc cộng với tải lặp là công thức của tai hoạ.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Khi nào thì hỏng? Tresca và von Mises</h2>
+
+<p>Thí nghiệm kéo cho ta một con số: $\sigma_Y$. Nhưng chi tiết thật chịu trạng thái ứng suất phẳng $(\sigma_1,\sigma_2)$ bất kỳ. Làm sao so sánh? Cần một <b>tiêu chuẩn phá huỷ</b>: một hàm của trạng thái ứng suất, quy về một <b>ứng suất tương đương</b> để so với $\sigma_Y$. Với vật liệu dẻo, hai tiêu chuẩn kinh điển đều dựa trên ý "chảy dẻo là do trượt":</p>
+<div class="eq"><span class="tag">Tresca (ứng suất cắt lớn nhất)</span>
+$$\sigma_{\text{Tr}}=\max\big(|\sigma_1|,\ |\sigma_2|,\ |\sigma_1-\sigma_2|\big)\le\sigma_Y,$$
+</div>
+<div class="eq"><span class="tag">von Mises (năng lượng biến đổi hình dạng)</span>
+$$\sigma_{\text{vM}}=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\sigma_Y.$$
+</div>
+<p>Ba số trong Tresca chính là đường kính của ba vòng tròn Mohr khi kể cả ứng suất chính thứ ba $\sigma_3=0$ (theo phương vuông góc với tấm): ứng suất cắt lớn nhất trong không gian là $\tfrac12\max(\ldots)$, và chảy dẻo xảy ra khi nó đạt $\sigma_Y/2$, giá trị ở thí nghiệm kéo. Von Mises tổng quát trong 3D là $\sqrt{\tfrac12[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2]}$, đo phần năng lượng đàn hồi làm <em>méo</em> vật thể (phần làm thay đổi thể tích không gây chảy dẻo ở kim loại).</p>
+
+<div class="widget" id="w-yield">
+  <div class="widget-head"><span class="widget-title">Miền an toàn trong mặt phẳng ứng suất chính</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Kéo chấm tròn để chọn trạng thái $(\sigma_1,\sigma_2)$, đơn vị là bội của $\sigma_Y$. Lục giác là biên Tresca, elip là biên von Mises; bên trong là an toàn. Các nút đặt nhanh những trạng thái quen thuộc. Tia đứt nét: tăng tải theo cùng tỉ lệ thì chạm biên ở đâu.</p>
+  <canvas id="yield-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <button class="btn" data-ys="1,0">Kéo đơn</button>
+    <button class="btn" data-ys="0.577,-0.577">Cắt thuần tuý</button>
+    <button class="btn" data-ys="1,1">Kéo đều hai phương</button>
+    <button class="btn" data-ys="1,0.5">Bình áp lực trụ</button>
+  </div>
+</div>
+
+<ul class="ex">
+<li><b>Cắt thuần tuý</b> ($\sigma_1=-\sigma_2=\tau$): Tresca cho chảy khi $\tau=0{,}5\,\sigma_Y$, von Mises khi $\tau=\sigma_Y/\sqrt3\approx0{,}577\,\sigma_Y$. Hai tiêu chuẩn lệch nhau nhiều nhất ở đây, khoảng 15%; thí nghiệm với thép thường gần von Mises hơn, còn Tresca an toàn hơn một chút.</li>
+<li><b>Bình áp lực trụ</b> ($\sigma_2=\sigma_1/2$): $\sigma_{\text{vM}}=\tfrac{\sqrt3}{2}\sigma_1\approx0{,}866\,\sigma_1$, nên von Mises cho phép áp suất cao hơn khoảng 15% so với Tresca (Tresca cho $\sigma_{\text{Tr}}=\sigma_1$).</li>
+<li><b>Kéo đều hai phương</b>: cả hai tiêu chuẩn đều cho $\sigma_{\text{eq}}=\sigma_1$. Nếu thêm cả phương thứ ba (nén hoặc kéo đều mọi phía, ứng suất thuỷ tĩnh), von Mises bằng 0: kim loại dưới đáy biển chịu áp suất khổng lồ mà không chảy dẻo.</li>
+</ul>
+
+<div class="callout info"><div class="icon">🪨</div><div>
+<b>Vật liệu giòn dùng tiêu chuẩn khác.</b> Gang, bê tông, đá chịu nén tốt hơn chịu kéo nhiều lần và hỏng do tách, không do trượt. Với chúng người ta dùng tiêu chuẩn ứng suất pháp lớn nhất (Rankine), hay Mohr–Coulomb, có miền an toàn lệch hẳn về phía nén. Chọn tiêu chuẩn là chọn mô hình cơ chế hỏng, không phải chọn công thức "đúng".
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Thanh thép đường kính 10 mm chịu kéo 15,7 kN. Ứng suất pháp là bao nhiêu? Thép có $\sigma_Y=250$ MPa thì hệ số an toàn bằng mấy?</summary>
+<p>$A=\pi\cdot5^2\approx78{,}5$ mm², $\sigma=15\,700/78{,}5\approx200$ MPa. Hệ số an toàn $250/200=1{,}25$.</p></details>
+
+<details><summary>Thanh chịu kéo $\sigma=100$ MPa. Ứng suất cắt lớn nhất trong thanh là bao nhiêu, và nằm trên mặt nào?</summary>
+<p>$\tau_{\max}=\sigma/2=50$ MPa, trên các mặt nghiêng $45^\circ$ so với trục thanh. Trên mặt đó ứng suất pháp cũng bằng 50 MPa.</p></details>
+
+<details><summary>Trạng thái $\sigma_x=\sigma_y=50$ MPa, $\tau_{xy}=0$. Vòng tròn Mohr trông thế nào? Phương chính ở đâu?</summary>
+<p>Bán kính $R=0$: vòng tròn co lại thành một điểm. Mọi phương đều là phương chính, trên mọi mặt cắt (trong mặt phẳng) ứng suất cắt bằng 0 và ứng suất pháp bằng 50 MPa.</p></details>
+
+<details><summary>Dầm chữ nhật, giữ nguyên bề rộng, tăng chiều cao gấp đôi. Ứng suất uốn lớn nhất và độ võng thay đổi ra sao (cùng tải)?</summary>
+<p>$W=bh^2/6$ tăng 4 lần nên ứng suất giảm 4 lần. $I=bh^3/12$ tăng 8 lần nên độ võng (tỉ lệ với $1/EI$) giảm 8 lần, trong khi khối lượng chỉ tăng gấp đôi.</p></details>
+
+<details><summary>Một bình cầu và một bình trụ cùng bán kính, cùng bề dày thành, cùng vật liệu. Bình nào chịu được áp suất cao hơn, gấp bao nhiêu lần (theo Tresca)?</summary>
+<p>Bình cầu có $\sigma_1=\sigma_2=pr/(2t)$ nên $\sigma_{\text{Tr}}=pr/(2t)$; bình trụ có $\sigma_{\text{Tr}}=pr/t$. Bình cầu chịu được áp suất gấp đôi. (Theo von Mises: cầu $\sigma_{\text{vM}}=pr/(2t)$, trụ $\sigma_{\text{vM}}\approx0{,}866\,pr/t$, tỉ số $\sqrt3\approx1{,}73$.)</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Ứng suất là lực trên diện tích, và nó phụ thuộc vào mặt cắt: cùng một thanh chịu kéo có ứng suất cắt cực đại $\sigma/2$ trên mặt 45°.</li>
+<li>Tại một điểm, ứng suất là một tensor đối xứng (6 số độc lập trong 3D); $\mathbf t=\boldsymbol\sigma\mathbf n$ cho ứng suất trên mọi mặt.</li>
+<li>Ứng suất chính là trị riêng, phương chính là vectơ riêng; vòng tròn Mohr vẽ toàn bộ phép xoay đó.</li>
+<li>Uốn và xoắn đều có ứng suất tăng tuyến tính theo khoảng cách, nên vật liệu ở xa có ích nhất: dầm chữ I, trục ống.</li>
+<li>Góc sắc và lỗ làm ứng suất tăng cục bộ ($K_t=3$ cho lỗ tròn); độ bền được phán xét bằng ứng suất tương đương (Tresca, von Mises), không phải bằng một thành phần riêng lẻ.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../vector-fields/index.html"><small>← Bài trước</small>Trường vector</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>J. M. Gere, B. J. Goodno, <em>Mechanics of Materials</em>, 8th ed., Cengage Learning, 2013. (Mục 1–7, 10.)</li>
+<li>R. C. Hibbeler, <em>Mechanics of Materials</em>, 10th ed., Pearson, 2017. (Mục 3, 5–8.)</li>
+<li>S. P. Timoshenko, J. N. Goodier, <em>Theory of Elasticity</em>, 3rd ed., McGraw-Hill, 1970. (Mục 4, 9.)</li>
+<li>O. Mohr, “Über die Darstellung des Spannungszustandes und des Deformationszustandes eines Körperelementes”, <em>Zivilingenieur</em> 28 (1882), 113–156. (Mục 5.)</li>
+<li>G. Kirsch, “Die Theorie der Elastizität und die Bedürfnisse der Festigkeitslehre”, <em>Zeitschrift des Vereines deutscher Ingenieure</em> 42 (1898), 797–807. (Mục 9.)</li>
+<li>C. E. Inglis, “Stresses in a plate due to the presence of cracks and sharp corners”, <em>Transactions of the Institution of Naval Architects</em> 55 (1913), 219–241. (Mục 9.)</li>
+<li>W. D. Pilkey, D. F. Pilkey, <em>Peterson's Stress Concentration Factors</em>, 3rd ed., Wiley, 2008. (Mục 9.)</li>
+<li>P. A. Withey, “Fatigue failure of the de Havilland Comet I”, <em>Engineering Failure Analysis</em> 4 (1997), 147–154. (Mục 9.)</li>
+<li>R. von Mises, “Mechanik der festen Körper im plastisch-deformablen Zustand”, <em>Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse</em> (1913), 582–592. (Mục 10.)</li>
+<li>J. E. Gordon, <em>Structures, or Why Things Don't Fall Down</em>, Penguin, 1978. (Đọc thêm, trực giác cho mục 6–9.)</li>
+</ol>
+
+<footer class="page">
+Các mô phỏng dùng công thức giải tích của sức bền vật liệu và lý thuyết đàn hồi tuyến tính (đường cong kéo ở mục 3 là mô hình minh hoạ, không phải số liệu thí nghiệm của một mác thép cụ thể). Mọi tính toán chạy trực tiếp trên trình duyệt của bạn.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>
