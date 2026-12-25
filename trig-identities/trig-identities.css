@@ -1,0 +1,11 @@
+/* ==========================================================
+   Lượng giác bằng hình — style riêng của bài
+   Quy ước màu: cos xanh dương (c1) · sin đỏ · tan cam (c2) · sec xanh lá (c3) · cot tím (c4) · csc ngọc (c5)
+   ========================================================== */
+#six-cv, #rel-cv, #chord-cv, #dbl-cv, #mid-cv, #ptol-cv { touch-action: pan-y; }
+.tg-fig { margin: 24px 0; }
+.tg-fig canvas { display: block; width: 100%; background: #fff; border: 1px solid var(--faint); border-radius: 10px; }
+.tg-fig figcaption { font-size: .92em; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+[data-theme="dark"] .tg-fig canvas { background: var(--canvas-bg); border-color: var(--faint); }
+[data-theme="academia"] .tg-fig canvas { background: linear-gradient(rgba(252,248,238,.55), rgba(252,248,238,.55)), var(--grain), #fcf8ee; background-size: auto, 260px 260px; border-color: var(--faint); }
+.tg-rel td:last-child { white-space: nowrap; }

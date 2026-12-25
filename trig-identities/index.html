@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="trig-identities" data-page="trig-identities">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Lượng giác bằng hình: chứng minh các đẳng thức không cần nhớ công thức">
+<meta property="og:description" content="Đọc các đẳng thức lượng giác ngay trên hình vẽ: sáu hàm trên một đường tròn, góc liên quan bằng phép đối xứng, công thức cộng bằng hình chữ nhật, hiệu bằng dây cung, nhân đôi bằng góc nội tiếp, tổng thành tích bằng trung điểm, nhân ba, Ptolemy và tam giác vàng. Toàn bài dùng radian.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/trig-identities/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/trig-identities.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lượng giác bằng hình">
+<meta name="twitter:card" content="summary_large_image">
+<title>Lượng giác bằng hình: chứng minh các đẳng thức không cần nhớ công thức</title>
+<meta name="description" content="Chứng minh hình học các đẳng thức lượng giác bằng radian: đường tròn đơn vị và sáu hàm, sin²x + cos²x = 1, góc phụ, bù, đối, hơn kém π, công thức cộng và hiệu, tan(α+β), nhân đôi, hạ bậc, chia đôi, tổng thành tích, nhân ba, định lý Ptolemy, định lý sin và cos, cos(π/5) bằng tam giác vàng.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="trig-identities.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="trig-identities.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../pww/index.html">Bài liên quan: Chứng minh không dùng lời →</a>
+  <h4>Lượng giác bằng hình</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Hình học · Lượng giác</p>
+  <h1>Lượng giác bằng hình: chứng minh các đẳng thức không cần nhớ công thức</h1>
+  <p class="lead">Bảng công thức lượng giác trông như một mớ ký hiệu phải học thuộc. Thật ra gần như mọi dòng trong đó là một <b>hình vẽ</b> được viết ra bằng chữ: một hình chữ nhật, một dây cung, một góc nội tiếp, một trung điểm. Nhìn được hình thì không cần nhớ công thức nữa, vì lúc nào cũng vẽ lại được. Bài này đi qua mười hình như thế, mỗi hình kèm một mô phỏng để bạn kéo góc và thấy hai vế luôn bằng nhau.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="trig-identities" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Hai góc α và β xếp chồng trên đường tròn đơn vị. Chiều cao của điểm đen là sin(α+β), và nó chia đúng thành hai đoạn: đoạn xanh dài sin α cos β, đoạn cam dài cos α sin β. Các góc ghi bằng radian.</p>
+
+<div class="summary">
+  <h3>Mười hình</h3>
+  <div class="flow">
+    <span class="box">1. Sáu hàm trên một đường tròn</span>
+    <span class="box">2. Pythagoras</span>
+    <span class="box">3. Góc liên quan</span>
+    <span class="box">4. Công thức cộng</span>
+    <span class="box">5. Dây cung và hiệu</span>
+    <span class="box">6. Nhân đôi</span>
+    <span class="box">7. Tổng thành tích</span>
+    <span class="box">8. Nhân ba</span>
+    <span class="box">9. Ptolemy</span>
+    <span class="box">10. Tam giác vàng</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">📏</div><div>
+<b>Vì sao toàn bài dùng radian?</b> Một góc đo bằng radian chính là <b>độ dài cung</b> mà nó chắn trên đường tròn bán kính 1. Cả vòng tròn dài $2\pi$, nửa vòng là $\pi$, góc vuông là $\pi/2$. Đo như vậy thì góc và độ dài là cùng một loại đại lượng, nên mới có những điều rất đẹp: $\sin x\approx x$ khi $x$ nhỏ (dây cung gần bằng cung, chẳng hạn $\sin 0{,}1\approx0{,}0998$), và đạo hàm của $\sin$ là đúng $\cos$, không kèm hệ số lạ nào. Ta sẽ viết $\pi/6$, $\pi/4$, $\pi/3$ hay $0{,}52$ rad thay cho mọi con số khác.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Sáu hàm trên một đường tròn</h2>
+
+<p>Vẽ đường tròn đơn vị tâm $O$, bán kính 1. Xuất phát từ điểm $A=(1,0)$, đi ngược chiều kim đồng hồ một cung dài $x$, ta tới điểm $P$. <b>Định nghĩa</b>:</p>
+<div class="eq"><span class="tag">định nghĩa</span>
+$$P=(\cos x,\ \sin x).$$
+</div>
+<p>Vậy $\cos x$ là hoành độ, $\sin x$ là tung độ của $P$. Định nghĩa này dùng được cho mọi số thực $x$: đi quá một vòng thì quay lại chỗ cũ (chu kỳ $2\pi$), đi theo chiều kim đồng hồ thì $x$ âm. Bốn hàm còn lại cũng nằm sẵn trên hình, chỉ cần kẻ thêm hai tiếp tuyến:</p>
+<ul class="ex">
+<li>Kẻ tiếp tuyến với đường tròn tại $A=(1,0)$, tức đường thẳng đứng $X=1$. Đường thẳng $OP$ cắt nó tại $T$. Hai tam giác vuông $OHP$ ($H$ là chân đường vuông góc từ $P$ xuống trục hoành) và $OAT$ đồng dạng, nên $AT/OA=HP/OH$, tức $AT=\sin x/\cos x=\tan x$. Cũng vậy, $OT/OA=OP/OH$ cho $OT=1/\cos x$, gọi là $\sec x$. Chữ "tan" (tiếp tuyến) và "sec" (cát tuyến) có nguồn gốc đúng từ hình này.</li>
+<li>Kẻ tiếp tuyến tại $B=(0,1)$, tức đường nằm ngang $Y=1$. Đường $OP$ cắt nó tại $K$. Tam giác $OBK$ đồng dạng với $OHP$ (vai hai cạnh góc vuông đổi chỗ), nên $BK=\cos x/\sin x=\cot x$ và $OK=1/\sin x=\csc x$.</li>
+</ul>
+
+<div class="widget" id="w-six">
+  <div class="widget-head"><span class="widget-title">Sáu đoạn thẳng, một góc</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo điểm $P$ trên đường tròn (hoặc dùng thanh trượt). Cung đậm từ $A$ tới $P$ có độ dài đúng bằng $x$. Bảng bên cạnh ghi giá trị có dấu của sáu hàm; khi $\tan$ hay $\cot$ quá lớn, điểm cắt chạy ra khỏi khung. Nút "Ba tam giác vuông" tô ba tam giác đồng dạng dùng ở mục 2. Gần các bội của $\pi/12$, điểm tự hít vào để bạn đọc được giá trị đặc biệt.</p>
+  <canvas id="six-cv" style="height:430px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$x$ <input type="range" id="w1-x" min="0" max="6.2832" step="0.001" value="0.9"><output id="w1-x-out"></output></label>
+    <button class="btn on" data-six="seg">Sáu đoạn</button>
+    <button class="btn" data-six="tri">Ba tam giác vuông</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Dấu của các hàm đọc thẳng trên hình.</b> $\cos x>0$ khi $P$ ở bên phải trục tung, $\sin x>0$ khi $P$ ở phía trên trục hoành. Khi $x$ đi qua $\pi/2$, đường $OP$ song song với tiếp tuyến $X=1$, điểm $T$ chạy ra vô cùng: đó là lý do $\tan$ không xác định tại $\pi/2+k\pi$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Ba đẳng thức Pythagoras</h2>
+
+<p>Trong hình sáu hàm có ba tam giác vuông, cùng có một góc nhọn bằng $x$ tại $O$ (khi $0&lt;x&lt;\pi/2$). Áp dụng định lý Pythagoras cho từng tam giác:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Tam giác</th><th>Hai cạnh góc vuông</th><th>Cạnh huyền</th><th>Pythagoras cho</th></tr>
+<tr><td>$OHP$</td><td>$\cos x$, $\sin x$</td><td>$OP=1$</td><td>$\sin^2x+\cos^2x=1$</td></tr>
+<tr><td>$OAT$</td><td>$OA=1$, $AT=\tan x$</td><td>$OT=\sec x$</td><td>$1+\tan^2x=\dfrac{1}{\cos^2x}$</td></tr>
+<tr><td>$OBK$</td><td>$OB=1$, $BK=\cot x$</td><td>$OK=\csc x$</td><td>$1+\cot^2x=\dfrac{1}{\sin^2x}$</td></tr>
+</table></div>
+<p>Ba tam giác này đồng dạng với nhau: tam giác thứ hai là tam giác thứ nhất phóng to $1/\cos x$ lần, tam giác thứ ba là tam giác thứ nhất (lật đi) phóng to $1/\sin x$ lần. Vì thế hai đẳng thức sau cũng nhận được bằng cách chia đẳng thức đầu cho $\cos^2x$ hoặc $\sin^2x$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Còn các góc khác thì sao?</b> Hình tam giác chỉ vẽ được khi $0&lt;x&lt;\pi/2$. Nhưng đẳng thức đầu đúng cho mọi $x$ mà không cần tam giác: $P=(\cos x,\sin x)$ nằm trên đường tròn đơn vị, mà phương trình đường tròn đó chính là $X^2+Y^2=1$. Hai đẳng thức sau suy ra bằng cách chia cho $\cos^2x$ (khi $\cos x\ne0$) hoặc $\sin^2x$ (khi $\sin x\ne0$).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Góc liên quan: mỗi công thức là một phép đối xứng</h2>
+
+<p>Học sinh hay học thuộc "cos đối, sin bù, phụ chéo, hơn kém $\pi$ tan cot". Trên đường tròn đơn vị, mỗi câu là một phép biến hình biến điểm $P$ của góc $x$ thành điểm $Q$ của góc mới. Biết phép biến hình làm gì với toạ độ là đọc ra công thức:</p>
+<div class="tscroll"><table class="t tg-rel">
+<tr><th>Góc mới</th><th>Phép biến hình biến $P$ thành $Q$</th><th>Toạ độ $(X,Y)\mapsto$</th><th>Công thức</th></tr>
+<tr><td>$-x$ (đối)</td><td>đối xứng qua trục hoành</td><td>$(X,-Y)$</td><td>$\cos(-x)=\cos x$<br>$\sin(-x)=-\sin x$</td></tr>
+<tr><td>$\pi-x$ (bù)</td><td>đối xứng qua trục tung</td><td>$(-X,Y)$</td><td>$\sin(\pi-x)=\sin x$<br>$\cos(\pi-x)=-\cos x$</td></tr>
+<tr><td>$\pi/2-x$ (phụ)</td><td>đối xứng qua đường $Y=X$</td><td>$(Y,X)$</td><td>$\cos(\pi/2-x)=\sin x$<br>$\sin(\pi/2-x)=\cos x$</td></tr>
+<tr><td>$\pi+x$</td><td>đối xứng qua tâm $O$</td><td>$(-X,-Y)$</td><td>$\sin(\pi+x)=-\sin x$<br>$\cos(\pi+x)=-\cos x$</td></tr>
+<tr><td>$\pi/2+x$</td><td>quay $\pi/2$ quanh $O$</td><td>$(-Y,X)$</td><td>$\cos(\pi/2+x)=-\sin x$<br>$\sin(\pi/2+x)=\cos x$</td></tr>
+</table></div>
+<p>Lấy ví dụ góc phụ. Đi từ $A$ một cung $x$ tới $P$, hoặc đi từ $B=(0,1)$ <em>ngược lại</em> một cung $x$ tới $Q$ (tức đi từ $A$ một cung $\pi/2-x$). Phép đối xứng qua đường $Y=X$ đổi chỗ $A$ với $B$ và đảo chiều quay, nên nó biến $P$ thành $Q$. Mà đối xứng qua $Y=X$ thì đổi chỗ hoành độ và tung độ. Thế là cos của góc này bằng sin của góc kia: chữ "co-sine" vốn có nghĩa là "sin của góc phụ".</p>
+<p>Các phép biến hình là đúng cho <b>mọi</b> $x$, không chỉ góc nhọn, nên năm dòng trên đúng với mọi số thực $x$. Với $\tan=\sin/\cos$ và $\cot$, chia hai công thức tương ứng; chẳng hạn $\tan(\pi+x)=\tan x$: $\tan$ có chu kỳ $\pi$.</p>
+
+<div class="widget" id="w-rel">
+  <div class="widget-head"><span class="widget-title">Năm phép biến hình</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Chọn một loại góc liên quan, rồi kéo điểm $P$ (xanh) đi khắp đường tròn. Điểm $Q$ (cam) là ảnh của $P$ qua phép biến hình được vẽ nét đứt. Hai cặp đoạn chiếu cho thấy toạ độ nào đổi chỗ, toạ độ nào đổi dấu. Bên dưới là giá trị số của hai vế.</p>
+  <canvas id="rel-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-rel="neg">$-x$</button>
+    <button class="btn" data-rel="sup">$\pi-x$</button>
+    <button class="btn" data-rel="comp">$\pi/2-x$</button>
+    <button class="btn" data-rel="pi">$\pi+x$</button>
+    <button class="btn" data-rel="rot">$\pi/2+x$</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Công thức cộng: một hình chữ nhật</h2>
+
+<p>Đây là hình đẹp nhất của bài. Lấy một đoạn $OP$ dài 1 nghiêng góc $\alpha+\beta$ so với phương ngang, và dựng nó qua hai bước:</p>
+<ul class="ex">
+<li>Tam giác vuông $OQP$ có cạnh huyền $OP=1$ và góc $\beta$ tại $O$, nên $OQ=\cos\beta$, $QP=\sin\beta$. Đặt tam giác này sao cho cạnh $OQ$ nghiêng góc $\alpha$.</li>
+<li>Tam giác vuông $ORQ$ có cạnh huyền $OQ=\cos\beta$ và góc $\alpha$ tại $O$, cạnh $OR$ nằm ngang. Vậy $OR=\cos\alpha\cos\beta$, $RQ=\sin\alpha\cos\beta$.</li>
+</ul>
+<p>Dựng hình chữ nhật $ORST$ bao lấy cả hình, $P$ nằm trên cạnh trên $TS$. Tam giác vuông $QSP$ có cạnh huyền $QP=\sin\beta$; vì $OQ\perp QP$ và $OR\perp RS$, góc tại $Q$ giữa $QS$ và $QP$ bằng $\alpha$. Vậy $QS=\cos\alpha\sin\beta$, $SP=\sin\alpha\sin\beta$. Đến đây chỉ việc đọc hai cặp cạnh đối của hình chữ nhật:</p>
+<div class="eq"><span class="tag">cạnh trái = cạnh phải</span>
+$$\sin(\alpha+\beta)=\underbrace{\sin\alpha\cos\beta}_{RQ}+\underbrace{\cos\alpha\sin\beta}_{QS},$$
+</div>
+<div class="eq"><span class="tag">cạnh trên = cạnh dưới trừ đoạn thừa</span>
+$$\cos(\alpha+\beta)=\underbrace{\cos\alpha\cos\beta}_{TS=OR}-\underbrace{\sin\alpha\sin\beta}_{SP}.$$
+</div>
+<p>Ví dụ: $\alpha=\pi/6$, $\beta=\pi/4$ cho $\sin(5\pi/12)=\tfrac12\cdot\tfrac{\sqrt2}{2}+\tfrac{\sqrt3}{2}\cdot\tfrac{\sqrt2}{2}=\tfrac{\sqrt6+\sqrt2}{4}\approx0{,}9659$.</p>
+
+<div class="widget" id="w-add">
+  <div class="widget-head"><span class="widget-title">Hình chữ nhật của công thức cộng</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo hai thanh trượt $\alpha$ và $\beta$ (radian, với $\alpha+\beta&lt;\pi/2$ để hình còn là hình chữ nhật). Mỗi đoạn tô màu được ghi độ dài của nó. Bật "Chia cho $\cos\alpha\cos\beta$": cả hình được phóng to, cạnh đáy thành 1 và các cạnh mới đọc ra công thức của $\tan(\alpha+\beta)$.</p>
+  <canvas id="add-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$\alpha$ <input type="range" id="w3-a" min="0.05" max="1.4" step="0.005" value="0.5236"><output id="w3-a-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$\beta$ <input type="range" id="w3-b" min="0.05" max="1.4" step="0.005" value="0.7854"><output id="w3-b-out"></output></label>
+    <button class="btn" id="w3-tan">Chia cho cos α cos β</button>
+  </div>
+</div>
+
+<h3 id="s4-tan" data-toc="Công thức của tan(α+β)">Công thức của $\tan(\alpha+\beta)$</h3>
+<p>Phóng to cả hình chữ nhật với hệ số $1/(\cos\alpha\cos\beta)$ (cần $\cos\alpha\ne0$, $\cos\beta\ne0$). Cạnh đáy trở thành 1, đoạn $RQ$ thành $\tan\alpha$, đoạn $QS$ thành $\tan\beta$, đoạn thừa $SP$ thành $\tan\alpha\tan\beta$. Cạnh trái và cạnh trên của tam giác $OTP$ giờ dài $\tan\alpha+\tan\beta$ và $1-\tan\alpha\tan\beta$, mà tỉ số của chúng là $\tan$ của góc $\alpha+\beta$:</p>
+<div class="eq"><span class="tag">khi $\cos\alpha,\cos\beta,\cos(\alpha+\beta)\ne0$</span>
+$$\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}.$$
+</div>
+<p>Khi $\alpha+\beta$ tiến tới $\pi/2$, đoạn thừa $\tan\alpha\tan\beta$ tiến tới 1, cạnh trên co về 0 và $\tan(\alpha+\beta)$ tiến ra vô cùng, đúng như phải thế. Bài <a href="../pww/index.html">Chứng minh không dùng lời</a> có một ví dụ dùng công thức này trên giấy kẻ ô: $\arctan\tfrac12+\arctan\tfrac13=\pi/4$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Phạm vi của hình.</b> Hình chữ nhật chỉ dựng được khi $\alpha,\beta>0$ và $\alpha+\beta&lt;\pi/2$. Mục 5 cho một chứng minh đúng ngay cho mọi góc. Cũng có thể mở rộng từ chính hình này: dùng các phép đối xứng ở mục 3 để đưa góc bất kỳ về góc nhọn (phải chia nhiều trường hợp), hoặc dùng tính chất của hàm giải tích: hai vế là hàm giải tích theo $\alpha$ và $\beta$ trên toàn mặt phẳng, mà hai hàm giải tích trùng nhau trên một tập mở thì trùng nhau khắp nơi. (Chỉ biết hai vế liên tục thì chưa đủ.) Mục 5 cho một con đường gọn hơn cả.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Dây cung: công thức hiệu cho mọi góc</h2>
+
+<p>Lấy hai điểm trên đường tròn đơn vị: $U=(\cos\alpha,\sin\alpha)$ và $V=(\cos\beta,\sin\beta)$, với $\alpha,\beta$ là hai số thực <b>bất kỳ</b>. Tính bình phương độ dài dây cung $UV$ theo hai cách.</p>
+<p><b>Cách 1, theo toạ độ.</b> Khai triển và dùng $\cos^2+\sin^2=1$ hai lần:</p>
+<div class="eq"><span class="tag">cách 1</span>
+$$\begin{aligned}UV^2&=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2\\&=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta).\end{aligned}$$
+</div>
+<p><b>Cách 2, xoay hình.</b> Quay cả hình một góc $-\beta$ quanh $O$. Phép quay giữ nguyên độ dài, đưa $V$ về $A=(1,0)$ và đưa $U$ tới điểm của góc $\alpha-\beta$, tức $(\cos(\alpha-\beta),\sin(\alpha-\beta))$. Tính lại theo toạ độ:</p>
+<div class="eq"><span class="tag">cách 2</span>
+$$\begin{aligned}UV^2&=\big(\cos(\alpha-\beta)-1\big)^2+\sin^2(\alpha-\beta)\\&=2-2\cos(\alpha-\beta).\end{aligned}$$
+</div>
+<p>So sánh hai kết quả:</p>
+<div class="eq"><span class="tag">đúng với mọi $\alpha,\beta$</span>
+$$\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta.$$
+</div>
+<p>Không có giả thiết góc nhọn nào cả, vì toạ độ và phép quay không quan tâm điểm nằm ở góc phần tư nào. Từ một công thức này, các phép đối xứng của mục 3 sinh ra ba công thức còn lại, cũng cho mọi góc:</p>
+<ul class="ex">
+<li>Thay $\beta$ bằng $-\beta$ (dùng $\cos(-\beta)=\cos\beta$, $\sin(-\beta)=-\sin\beta$): $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$.</li>
+<li>Thay $\alpha$ bằng $\pi/2-\alpha$ (dùng góc phụ): $\sin(\alpha+\beta)=\cos\big((\pi/2-\alpha)-\beta\big)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$.</li>
+<li>Thay tiếp $\beta$ bằng $-\beta$: $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$.</li>
+</ul>
+
+<div class="widget" id="w-chord">
+  <div class="widget-head"><span class="widget-title">Dây cung không đổi khi xoay</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Kéo hai điểm $U$ (xanh, góc $\alpha$) và $V$ (cam, góc $\beta$) tới bất kỳ đâu, kể cả khi góc lớn hơn $\pi$. Bấm "Xoay về $A$": cả dây quay một góc $-\beta$, dây cung giữ nguyên độ dài, và $U$ tới đúng điểm của góc $\alpha-\beta$. Hai dòng số bên dưới là hai cách tính $UV^2$.</p>
+  <canvas id="chord-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w4-rot">Xoay về A</button>
+    <button class="btn" data-ch="0">α = 2π/3, β = π/4</button>
+    <button class="btn" data-ch="1">α = 5π/4, β = −π/3</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Định lý cos nằm sẵn ở đây.</b> Với tam giác cân $OUV$ có hai cạnh bằng 1 và góc ở đỉnh $\gamma$, công thức $UV^2=2-2\cos\gamma$ chính là định lý cos. Ngược lại, độ dài dây cung còn bằng $2\left|\sin\tfrac{\alpha-\beta}{2}\right|$ (hạ đường cao từ $O$ xuống dây chia tam giác cân thành hai tam giác vuông). So hai biểu thức ta được ngay $1-\cos\gamma=2\sin^2(\gamma/2)$, công thức hạ bậc của mục sau.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Nhân đôi, hạ bậc, chia đôi: một góc nội tiếp</h2>
+
+<p>Định lý hình học dùng ở đây: <b>góc ở tâm bằng hai lần góc nội tiếp cùng chắn một cung</b>. Vẽ nửa đường tròn tâm $O$, bán kính 1, đường kính $BA$ dài 2 (với $B=(-1,0)$, $A=(1,0)$). Lấy điểm $P$ trên nửa đường tròn sao cho góc ở tâm $\widehat{AOP}=2x$, với $0&lt;x&lt;\pi/2$. Khi đó:</p>
+<ul class="ex">
+<li>Góc nội tiếp $\widehat{ABP}$ chắn cùng cung $AP$, nên bằng $x$.</li>
+<li>$P$ nhìn đường kính $BA$ dưới góc vuông (Thales), nên tam giác $BPA$ vuông tại $P$, cạnh huyền 2: $BP=2\cos x$, $PA=2\sin x$.</li>
+<li>Gọi $H$ là chân đường vuông góc từ $P$ xuống $BA$. Vì $P=(\cos 2x,\sin 2x)$: $PH=\sin 2x$ và $OH=\cos 2x$ (có dấu: âm khi $H$ nằm bên trái $O$).</li>
+</ul>
+<p>Bây giờ đọc các đoạn trong tam giác vuông $BHP$ (cạnh huyền $BP=2\cos x$, góc $x$ tại $B$) và tam giác vuông $AHP$ (cạnh huyền $PA=2\sin x$, góc $\pi/2-x$ tại $A$):</p>
+<div class="eq"><span class="tag">chiều cao $PH$</span>
+$$\sin 2x=BP\sin x=2\sin x\cos x,$$
+</div>
+<div class="eq"><span class="tag">hai đoạn trên đường kính</span>
+$$\begin{aligned}BH&=BP\cos x=2\cos^2x=1+\cos 2x,\\ HA&=PA\sin x=2\sin^2x=1-\cos 2x.\end{aligned}$$
+</div>
+<p>Từ dòng thứ hai rút ra ba điều cùng lúc:</p>
+<ul class="ex">
+<li><b>Nhân đôi cho cos:</b> $\cos 2x=OH=\dfrac{BH-HA}{2}=\cos^2x-\sin^2x=2\cos^2x-1=1-2\sin^2x$.</li>
+<li><b>Hạ bậc:</b> $\cos^2x=\dfrac{1+\cos 2x}{2}$, $\sin^2x=\dfrac{1-\cos 2x}{2}$. Rất tiện khi tính tích phân của $\cos^2$.</li>
+<li><b>Chia đôi:</b> trong tam giác vuông $BHP$, $\tan x=PH/BH$; trong tam giác vuông $AHP$ (góc $x$ tại $P$), $\tan x=HA/PH$. Vậy $\tan x=\dfrac{\sin 2x}{1+\cos 2x}=\dfrac{1-\cos 2x}{\sin 2x}$. Đổi tên $2x$ thành $x$:</li>
+</ul>
+<div class="eq"><span class="tag">chia đôi</span>
+$$\tan\frac x2=\frac{\sin x}{1+\cos x}=\frac{1-\cos x}{\sin x}.$$
+</div>
+
+<div class="widget" id="w-dbl">
+  <div class="widget-head"><span class="widget-title">Góc nội tiếp trong nửa đường tròn</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Kéo điểm $P$ trên nửa đường tròn hoặc dùng thanh trượt $x$ (từ 0 tới $\pi/2$). Góc tại $B$ là $x$, góc tại tâm là $2x$. Chọn một nhóm công thức để tô các đoạn tương ứng; bảng số bên dưới so hai vế. Để ý khi $x$ vượt $\pi/4$: $H$ sang bên trái $O$ và $\cos 2x$ đổi dấu, nhưng mọi đẳng thức vẫn đúng.</p>
+  <canvas id="dbl-cv" style="height:430px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$x$ <input type="range" id="w5-x" min="0.03" max="1.54" step="0.002" value="0.55"><output id="w5-x-out"></output></label>
+    <button class="btn on" data-dbl="dbl">Nhân đôi</button>
+    <button class="btn" data-dbl="pow">Hạ bậc</button>
+    <button class="btn" data-dbl="half">Chia đôi</button>
+  </div>
+</div>
+
+<p>Hình chỉ vẽ được cho $0&lt;x&lt;\pi/2$. Cho góc bất kỳ, đặt $\alpha=\beta=x$ trong công thức cộng (đã chứng minh cho mọi góc ở mục 5): $\sin 2x=2\sin x\cos x$ và $\cos2x=\cos^2x-\sin^2x$ với mọi $x$. Hai công thức hạ bậc đúng mọi $x$ theo đó. Công thức chia đôi đúng khi mẫu khác 0, tức $x\ne\pi+2k\pi$ với dạng thứ nhất.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Tổng thành tích: trung điểm của một dây cung</h2>
+
+<p>Lấy hai điểm $U=(\cos a,\sin a)$ và $V=(\cos b,\sin b)$ trên đường tròn đơn vị. Trung điểm $M$ của dây $UV$ có toạ độ</p>
+$$M=\left(\frac{\cos a+\cos b}{2},\ \frac{\sin a+\sin b}{2}\right).$$
+<p>Nhưng ta cũng định vị được $M$ bằng hình học. Giả sử trước hết $0&lt;a-b&lt;\pi$. Tam giác $OUV$ cân tại $O$, nên trung tuyến $OM$ cũng là phân giác: $M$ nằm trên tia ở góc $\dfrac{a+b}{2}$ (chính giữa hai góc). Đường trung tuyến đó còn vuông góc với dây, nên trong tam giác vuông $OMU$, cạnh huyền $OU=1$ và góc tại $O$ là $\dfrac{a-b}{2}$: $OM=\cos\dfrac{a-b}{2}$. Hai cách mô tả cùng một điểm phải cho cùng toạ độ:</p>
+<div class="eq"><span class="tag">trung điểm theo hai cách</span>
+$$\begin{aligned}\cos a+\cos b&=2\cos\tfrac{a+b}{2}\cos\tfrac{a-b}{2},\\ \sin a+\sin b&=2\sin\tfrac{a+b}{2}\cos\tfrac{a-b}{2}.\end{aligned}$$
+</div>
+<p>Nói theo vectơ: $\vec{OU}+\vec{OV}=2\vec{OM}$ là đường chéo của hình thoi dựng trên hai vectơ đơn vị, và đường chéo hình thoi nằm trên phân giác. Thay $b$ bằng $b+\pi$ (điểm đối tâm của $V$) thì tổng thành hiệu: $\cos a-\cos b=-2\sin\frac{a+b}{2}\sin\frac{a-b}{2}$ và $\sin a-\sin b=2\cos\frac{a+b}{2}\sin\frac{a-b}{2}$.</p>
+
+<div class="widget" id="w-mid">
+  <div class="widget-head"><span class="widget-title">Hình thoi của hai vectơ đơn vị</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Kéo $U$ (góc $a$) và $V$ (góc $b$). Đường đứt là phân giác ở góc $(a+b)/2$; trung điểm $M$ luôn nằm trên nó, cách $O$ một khoảng $|\cos\frac{a-b}{2}|$. Khi $|a-b|>\pi$ (đo theo cách chọn $a$, $b$ trong $[0,2\pi)$), $\cos\frac{a-b}{2}$ âm và $M$ nằm ở phía ngược lại của tia: công thức vẫn đúng, có dấu.</p>
+  <canvas id="mid-cv" style="height:420px"></canvas>
+</div>
+
+<div class="callout tip"><div class="icon">🎵</div><div>
+<b>Tiếng phách.</b> Hai âm thoa gần tần số nhau phát $\sin(\omega_1t)+\sin(\omega_2t)=2\cos\frac{(\omega_1-\omega_2)t}{2}\sin\frac{(\omega_1+\omega_2)t}{2}$: một dao động nhanh có biên độ lên xuống chậm. Đó là tiếng "ù… ù…" mà người lên dây đàn dùng để so cao độ; xem thêm bài <a href="../music/index.html">Âm nhạc</a>.
+</div></div>
+
+<p>Công thức tổng thành tích đúng với <b>mọi</b> $a,b$, vì lập luận "trung tuyến của tam giác cân là phân giác" cũng có thể thay bằng một phép quay: quay hình một góc $-\tfrac{a+b}{2}$ thì $U,V$ tới hai điểm đối xứng qua trục hoành ở góc $\pm\tfrac{a-b}{2}$, trung điểm của chúng là $\big(\cos\tfrac{a-b}{2},0\big)$; quay ngược lại ta được đúng công thức trên. (Khi $U=-V$ thì $M=O$ và hai vế đều bằng 0.)</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Nhân ba, và vì sao không chia ba góc được</h2>
+
+<p>Mục trước cho một bổ đề nhỏ mà mạnh: <b>trung điểm của dây nối hai điểm ở góc $\theta-x$ và $\theta+x$ là điểm ở góc $\theta$ co lại $\cos x$ lần</b>. Gọi $P_n$ là điểm ở góc $nx$ trên đường tròn. Áp dụng bổ đề với $\theta=nx$:</p>
+<div class="eq"><span class="tag">bổ đề quạt</span>
+$$P_{n+1}+P_{n-1}=2\cos x\cdot P_n.$$
+</div>
+<p>Đây là một "cái quạt": mỗi nan $P_{n+1}$ được dựng từ hai nan trước bằng $P_{n+1}=2\cos x\,P_n-P_{n-1}$. Đặt $c=\cos x$, $s=\sin x$, đi từ $P_0=(1,0)$, $P_1=(c,s)$:</p>
+<ul class="ex">
+<li>$P_2=2c\,(c,s)-(1,0)=(2c^2-1,\ 2cs)$: lại thấy công thức nhân đôi.</li>
+<li>$P_3=2c\,(2c^2-1,\ 2cs)-(c,s)=(4c^3-3c,\ 4c^2s-s)$.</li>
+</ul>
+<p>Thay $c^2=1-s^2$ vào tung độ: $4c^2s-s=s(4-4s^2-1)=3s-4s^3$. Vậy</p>
+<div class="eq"><span class="tag">nhân ba, mọi $x$</span>
+$$\begin{aligned}\cos 3x&=4\cos^3x-3\cos x,\\ \sin 3x&=3\sin x-4\sin^3x.\end{aligned}$$
+</div>
+<p>Kiểm nhanh với $x=\pi/6$: $\sin(\pi/2)=1$ và $3\cdot\tfrac12-4\cdot\tfrac18=1$. Tiếp tục quạt ta được $\cos nx$ là một đa thức bậc $n$ theo $\cos x$ (đa thức Chebyshev $T_n$), dùng nhiều trong giải tích số.</p>
+
+<div class="widget" id="w-tri">
+  <div class="widget-head"><span class="widget-title">Cái quạt và đường bậc ba</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Bên trái: các nan $P_0,\dots,P_3$ cách đều nhau một góc $x$. Chấm rỗng là trung điểm của dây $P_{n-1}P_{n+1}$, luôn nằm trên nan $P_n$ ở khoảng cách $\cos x$. Bên phải: đồ thị $y=4c^3-3c$ trên $[-1,1]$. Điểm đậm là $(\cos x,\cos 3x)$; đường ngang $y=\cos 3x$ cắt đồ thị ở ba điểm $c=\cos x$, $\cos(x\pm 2\pi/3)$. Kéo $x$.</p>
+  <canvas id="tri-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c4)">$x$ <input type="range" id="w7-x" min="0" max="3.1416" step="0.002" value="0.6"><output id="w7-x-out"></output></label>
+    <button class="btn" id="w7-pi9">x = π/9</button>
+  </div>
+</div>
+
+<p><b>Chia ba một góc.</b> Cho trước góc $3x$, tức cho trước $a=\cos3x$, muốn dựng góc $x$ thì phải dựng được $c=\cos x$, một nghiệm của phương trình bậc ba $4c^3-3c=a$. Đường ngang trong mô phỏng cắt đồ thị ở ba điểm vì $x$, $x+2\pi/3$ và $x-2\pi/3$ đều có cùng $\cos 3x$. Với góc $3x=\pi/3$, phương trình là $8c^3-6c-1=0$; phương trình này không có nghiệm hữu tỉ (thử hết các ứng viên $\pm1,\pm\tfrac12,\pm\tfrac14,\pm\tfrac18$), nên đa thức bất khả quy trên $\mathbb{Q}$ và $\cos(\pi/9)\approx0{,}9397$ có bậc 3. Thước và compa chỉ dựng được những số có bậc là lũy thừa của 2 (Wantzel, 1837), nên <b>góc $\pi/3$ không chia ba được bằng thước và compa</b>. Lưu ý: điều này nói về <em>một số</em> góc, không phải mọi góc; góc $\pi/2$ chia ba được vì $\pi/6$ dựng được.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Ptolemy, định lý sin, định lý cos</h2>
+
+<p><b>Một bổ đề về dây cung.</b> Trong đường tròn đường kính $d$, dây cung chắn một góc nội tiếp $\theta$ (với $0&lt;\theta&lt;\pi$) dài $d\sin\theta$. Lý do: kẻ đường kính từ một đầu dây; góc nội tiếp chắn dây vẫn bằng $\theta$ (hoặc $\pi-\theta$, cùng sin), và tam giác tạo bởi đường kính và dây vuông tại đầu còn lại. Với $d=1$, <b>mỗi dây cung là sin của góc nội tiếp chắn nó</b>.</p>
+
+<p><b>Định lý sin</b> là bổ đề này viết cho ba cạnh của một tam giác nội tiếp đường tròn bán kính $R$: $a=2R\sin A$, $b=2R\sin B$, $c=2R\sin C$, tức $\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}=2R$. <b>Định lý cos</b>: đặt $C$ ở gốc, $CA$ trên trục hoành, $A=(b,0)$, $B=(a\cos C,a\sin C)$; khoảng cách $AB$ cho $c^2=a^2+b^2-2ab\cos C$. Đây là phép tính dây cung của mục 5, chỉ khác hai bán kính không bằng nhau.</p>
+
+<p><b>Định lý Ptolemy</b> (thế kỷ 2): trong một tứ giác lồi nội tiếp $ABCD$, tích hai đường chéo bằng tổng tích các cặp cạnh đối: $AC\cdot BD=AB\cdot CD+BC\cdot AD$. Ptolemy dùng nó để lập bảng dây cung, tổ tiên của bảng sin. Áp dụng cho một tứ giác trong đường tròn đường kính $AC=1$:</p>
+<ul class="ex">
+<li>Đặt $B$ và $D$ ở hai phía của $AC$ với $\widehat{BAC}=\alpha$, $\widehat{CAD}=\beta$, $0&lt;\alpha,\beta&lt;\pi/2$.</li>
+<li>Tam giác $ABC$ và $ADC$ vuông (nhìn đường kính): $AB=\cos\alpha$, $BC=\sin\alpha$, $AD=\cos\beta$, $CD=\sin\beta$.</li>
+<li>Đường chéo $BD$ chắn góc nội tiếp $\widehat{BAD}=\alpha+\beta$, nên theo bổ đề $BD=\sin(\alpha+\beta)$.</li>
+</ul>
+<p>Ptolemy viết thành $1\cdot\sin(\alpha+\beta)=\cos\alpha\sin\beta+\sin\alpha\cos\beta$: lại là công thức cộng, lần này đúng cho cả trường hợp $\alpha+\beta>\pi/2$, mà hình chữ nhật của mục 4 không làm được.</p>
+
+<figure class="tg-fig">
+  <canvas id="ptol-cv" style="height:320px"></canvas>
+  <figcaption>Tứ giác nội tiếp với đường chéo $AC$ là đường kính dài 1. Bốn cạnh là $\cos\alpha,\sin\alpha,\cos\beta,\sin\beta$; đường chéo còn lại là $\sin(\alpha+\beta)$. Ban đầu $\alpha=0{,}9$ rad, $\beta=0{,}6$ rad; kéo $B$ hoặc $D$ trên đường tròn để đổi góc, kể cả khi $\alpha+\beta>\pi/2$. Dòng số bên dưới so hai vế của định lý Ptolemy.</figcaption>
+</figure>
+
+<details class="proof"><summary>Chứng minh định lý Ptolemy</summary>
+<p>Trên đường chéo $AC$ lấy điểm $E$ sao cho $\widehat{ABE}=\widehat{DBC}$. Hai góc nội tiếp $\widehat{BAC}$ và $\widehat{BDC}$ cùng chắn cung $BC$ nên bằng nhau; vậy tam giác $ABE$ đồng dạng với tam giác $DBC$, cho $AE\cdot BD=AB\cdot CD$. Tương tự, $\widehat{EBC}=\widehat{ABD}$ và $\widehat{BCA}=\widehat{BDA}$ (cùng chắn cung $AB$), nên tam giác $EBC$ đồng dạng với $ABD$, cho $EC\cdot BD=BC\cdot AD$. Cộng lại, với $AE+EC=AC$: $AC\cdot BD=AB\cdot CD+BC\cdot AD$.</p></details>
+
+<!-- ======================================================= -->
+<h2 id="s10" data-toc="10. Tam giác vàng và cos(π/5)"><span class="num">10</span>Tam giác vàng và giá trị của $\cos(\pi/5)$</h2>
+
+<p>Các giá trị ở $\pi/6$, $\pi/4$, $\pi/3$ đọc được từ nửa tam giác đều và nửa hình vuông. Giá trị ở $\pi/5$ khó hơn, và hình vẽ cần dùng là <b>tam giác vàng</b>: tam giác cân $ABC$ với $AB=AC=1$, góc ở đỉnh $A$ bằng $\pi/5$, hai góc đáy bằng $2\pi/5$. Gọi $BC=x$.</p>
+<ul class="ex">
+<li>Kẻ phân giác của góc $B$, cắt $AC$ tại $D$. Mỗi nửa góc bằng $\pi/5$.</li>
+<li>Tam giác $ABD$ có hai góc $\pi/5$ (tại $A$ và tại $B$) nên cân: $AD=BD$.</li>
+<li>Tam giác $BDC$ có góc $\pi/5$ tại $B$, góc $2\pi/5$ tại $C$, nên góc tại $D$ là $\pi-3\pi/5=2\pi/5$: cân tại $B$, $BD=BC=x$. Do đó $AD=x$ và $DC=1-x$.</li>
+<li>Tam giác $BCD$ có ba góc $\pi/5,2\pi/5,2\pi/5$ như tam giác $ABC$, nên đồng dạng: $\dfrac{DC}{BC}=\dfrac{BC}{AB}$, tức $\dfrac{1-x}{x}=x$, hay $x^2+x-1=0$.</li>
+</ul>
+<p>Nghiệm dương là $x=\dfrac{\sqrt5-1}{2}\approx0{,}618$, nghịch đảo của tỉ lệ vàng $\varphi=\dfrac{1+\sqrt5}{2}$. Giờ đọc cos trên hình:</p>
+<ul class="ex">
+<li>Tam giác $ABD$ cân tại $D$, cạnh đáy $AB=1$: hạ đường cao từ $D$, nó chia đôi $AB$. Trong nửa tam giác đó, $\cos\dfrac\pi5=\dfrac{1/2}{x}=\dfrac{1}{\sqrt5-1}$.</li>
+<li>Hạ đường cao từ $A$ xuống $BC$, nó chia đôi góc đỉnh và chia đôi cạnh đáy: $\sin\dfrac{\pi}{10}=\dfrac{x/2}{1}$.</li>
+</ul>
+<div class="eq"><span class="tag">giá trị đặc biệt</span>
+$$\begin{aligned}\cos\frac{\pi}{5}&=\frac{1+\sqrt5}{4}=\frac{\varphi}{2}\approx0{,}8090,\\ \sin\frac{\pi}{10}&=\cos\frac{2\pi}{5}=\frac{\sqrt5-1}{4}\approx0{,}3090.\end{aligned}$$
+</div>
+
+<figure class="tg-fig">
+  <canvas id="gold-cv" style="height:340px"></canvas>
+  <figcaption>Tam giác vàng $ABC$ (góc đỉnh $\pi/5$) và phân giác $BD$. Ba đoạn $BC$, $BD$, $AD$ cùng dài $x=(\sqrt5-1)/2$; tam giác nhỏ $BCD$ đồng dạng với tam giác lớn.</figcaption>
+</figure>
+
+<p>Có $\cos(\pi/5)$ rồi thì $\sin(\pi/5)=\sqrt{1-\cos^2(\pi/5)}=\sqrt{\tfrac{5-\sqrt5}{8}}\approx0{,}5878$, và công thức cộng cho thêm $\pi/20$, $3\pi/20$… Đây chính là lý do ngũ giác đều dựng được bằng thước và compa: $\cos(2\pi/5)$ chỉ cần căn bậc hai. Ngũ giác đều và tỉ lệ vàng gắn với nhau vì đường chéo của ngũ giác đều cạnh 1 dài đúng $\varphi$.</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Không dùng máy tính, tính $\cos\dfrac{\pi}{12}$ bằng công thức hiệu.</summary>
+<p>$\cos\left(\dfrac\pi3-\dfrac\pi4\right)=\dfrac12\cdot\dfrac{\sqrt2}{2}+\dfrac{\sqrt3}{2}\cdot\dfrac{\sqrt2}{2}=\dfrac{\sqrt6+\sqrt2}{4}\approx0{,}9659$. Đây cũng là $\sin(5\pi/12)$, đúng như công thức góc phụ.</p></details>
+
+<details><summary>Dùng hình nửa đường tròn của mục 6, tính $\tan\dfrac{\pi}{8}$.</summary>
+<p>$\tan\dfrac{\pi}{8}=\dfrac{\sin(\pi/4)}{1+\cos(\pi/4)}=\dfrac{\sqrt2/2}{1+\sqrt2/2}=\sqrt2-1\approx0{,}4142$.</p></details>
+
+<details><summary>Trên đường tròn đơn vị, phép biến hình nào biến điểm của góc $x$ thành điểm của góc $\pi/2-x$? Từ đó suy ra $\tan(\pi/2-x)$ bằng gì?</summary>
+<p>Đối xứng qua đường $Y=X$, đổi chỗ hai toạ độ. Vì vậy $\tan(\pi/2-x)=\dfrac{\cos x}{\sin x}=\cot x$ (khi $\sin x\ne0$).</p></details>
+
+<details><summary>Vì sao chứng minh bằng dây cung ở mục 5 đúng cho mọi góc, còn hình chữ nhật ở mục 4 thì không?</summary>
+<p>Hình chữ nhật cần các tam giác vuông có góc nhọn $\alpha$, $\beta$, $\alpha+\beta$ thật sự. Chứng minh dây cung chỉ dùng toạ độ $(\cos t,\sin t)$, công thức khoảng cách và việc phép quay giữ độ dài, những thứ đúng với mọi số thực $t$.</p></details>
+
+<details><summary>Dùng công thức nhân ba, chứng minh $\cos(\pi/9)$ là nghiệm của $8c^3-6c-1=0$.</summary>
+<p>Với $x=\pi/9$: $\cos 3x=\cos(\pi/3)=\tfrac12$, nên $4c^3-3c=\tfrac12$, nhân 2 được $8c^3-6c-1=0$. Phương trình không có nghiệm hữu tỉ, nên góc $\pi/3$ không chia ba được bằng thước và compa.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Radian là độ dài cung trên đường tròn đơn vị; $\cos x$, $\sin x$ là toạ độ của điểm cuối cung, $\tan x$ là đoạn chắn trên tiếp tuyến tại $(1,0)$.</li>
+<li>Các công thức góc liên quan là các phép đối xứng và phép quay của đường tròn: đúng với mọi góc.</li>
+<li>Công thức cộng là hai cặp cạnh đối của một hình chữ nhật (góc nhọn), hoặc là độ dài một dây cung tính hai cách (mọi góc).</li>
+<li>Nhân đôi, hạ bậc, chia đôi cùng đọc ra từ một góc nội tiếp trong nửa đường tròn; tổng thành tích và nhân ba đến từ trung điểm của dây cung.</li>
+<li>Một hình vẽ thường chỉ chứng minh cho một phạm vi góc; luôn nói rõ phạm vi đó và cách mở rộng (đối xứng, toạ độ, công thức đã có cho mọi góc).</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../refraction/index.html"><small>← Bài trước</small>Khúc xạ ánh sáng</a>
+  <a href="../taylor/index.html" style="text-align:right"><small>Đọc tiếp →</small>Khai triển Taylor</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>R. B. Nelsen, <em>Proofs Without Words: Exercises in Visual Thinking</em>, Mathematical Association of America, 1993. (Mục 4, 6.)</li>
+<li>R. B. Nelsen, <em>Proofs Without Words II: More Exercises in Visual Thinking</em>, Mathematical Association of America, 2000. (Mục 4, 6, 7.)</li>
+<li>E. Maor, <em>Trigonometric Delights</em>, Princeton University Press, 1998. (Mục 1, 9, 10.)</li>
+<li>I. M. Gelfand, M. Saul, <em>Trigonometry</em>, Birkhäuser, 2001. (Mục 1–5.)</li>
+<li>T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997. (Phép quay và tổng hai vectơ đơn vị, mục 5, 7.)</li>
+<li>H. S. M. Coxeter, S. L. Greitzer, <em>Geometry Revisited</em>, Mathematical Association of America, 1967. (Định lý Ptolemy, mục 9.)</li>
+<li>P. L. Wantzel, “Recherches sur les moyens de reconnaître si un problème de géométrie peut se résoudre avec la règle et le compas”, <em>Journal de Mathématiques Pures et Appliquées</em> 2 (1837), 366–372. (Mục 8.)</li>
+<li>T. J. Rivlin, <em>Chebyshev Polynomials</em>, 2nd ed., Wiley, 1990. (Mục 8.)</li>
+<li>M. Livio, <em>The Golden Ratio: The Story of Phi</em>, Broadway Books, 2002. (Mục 10.)</li>
+</ol>
+
+<footer class="page">
+Mọi hình trong bài được vẽ trực tiếp trên máy bạn từ các toạ độ $(\cos t,\sin t)$; các con số hai vế trong mô phỏng được tính độc lập với nhau, nên khi chúng trùng khớp thì đó là đẳng thức đang làm việc, không phải hình vẽ được sắp đặt.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

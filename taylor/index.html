@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="taylor" data-page="taylor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Khai triển Taylor: xấp xỉ mọi hàm bằng đa thức">
+<meta property="og:description" content="Đa thức Taylor khớp từng đạo hàm một; chứng minh định lý Taylor với phần dư Lagrange; khi nào chuỗi hội tụ về đúng hàm, vì sao 1/(1+x²) chỉ hội tụ trong (−1, 1) và vì sao e^(−1/x²) phá vỡ mọi thứ; máy tính tính sin x, con lắc và thuyết tương đối.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/taylor/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/taylor.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khai triển Taylor: xấp xỉ mọi hàm bằng đa thức">
+<meta name="twitter:card" content="summary_large_image">
+<title>Khai triển Taylor: xấp xỉ mọi hàm bằng đa thức</title>
+<meta name="description" content="Khai triển Taylor giải thích bằng mô phỏng: đa thức Taylor, tính duy nhất của hệ số, chứng minh định lý Taylor với phần dư Lagrange, hội tụ của chuỗi Taylor cho eˣ, sin x, cos x, ln(1+x), bán kính hội tụ và cực phức, hàm Cauchy e^(−1/x²), cách máy tính tính hàm sơ cấp, con lắc, thuyết tương đối, sai phân hữu hạn, phương pháp Newton.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="taylor.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="taylor.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../epsilon-delta/index.html">Bài liên quan: Giới hạn ε–δ →</a>
+  <a class="back" href="../complex-numbers/index.html">Bài liên quan: Số phức →</a>
+  <h4>Khai triển Taylor</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Giải tích</p>
+  <h1>Khai triển Taylor: xấp xỉ mọi hàm bằng đa thức</h1>
+  <p class="lead">Đa thức là loại hàm dễ nhất: chỉ cần cộng và nhân. Còn $\sin x$, $e^x$, $\ln x$ thì không có công thức nào như vậy. Ý tưởng của Taylor: nếu biết giá trị và mọi đạo hàm của một hàm tại <b>một điểm</b>, ta dựng được đa thức bám sát hàm quanh điểm đó. Bài này đi từ hình ảnh trực quan tới chứng minh đầy đủ vì sao điều đó đúng, khi nào nó sai, và vì sao chiếc máy tính bỏ túi của bạn dựa vào nó mỗi ngày.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="taylor" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Đường sin và các đa thức Taylor bậc 1, 3, 5, 7… lần lượt hiện ra. Mỗi bậc thêm vào bám theo đường sin thêm được một đoạn, rồi vọt đi ở hai đầu.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Khớp từng đạo hàm</span><span class="arr">→</span>
+    <span class="box">Hệ số buộc phải là $f^{(n)}(a)/n!$</span><span class="arr">→</span>
+    <span class="box">Định lý Taylor và phần dư</span><span class="arr">→</span>
+    <span class="box">Khi nào phần dư → 0</span><span class="arr">→</span>
+    <span class="box">Cực phức và hàm Cauchy</span><span class="arr">→</span>
+    <span class="box">Ứng dụng</span>
+  </div>
+</div>
+
+<div class="callout tip"><div class="icon">🧭</div><div>
+<b>Cần biết trước:</b> đạo hàm, tích phân, định lý Rolle, và khái niệm giới hạn (ôn lại trong bài <a href="../epsilon-delta/index.html">Giới hạn ε–δ</a>). Mọi góc đều đo bằng radian: chỉ với radian mới có $(\sin x)'=\cos x$, và cả bài dựa vào đẳng thức đó.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Thay một hàm bằng đa thức</h2>
+
+<p>Bạn đã biết một xấp xỉ Taylor rồi: <b>tiếp tuyến</b>. Gần điểm $a$, đồ thị một hàm khả vi trông gần như thẳng, nên</p>
+<div class="eq"><span class="tag">xấp xỉ bậc nhất</span>
+$$f(x)\approx f(a)+f'(a)(x-a).$$
+</div>
+<p>Đường thẳng này có cùng <b>giá trị</b> và cùng <b>độ dốc</b> với $f$ tại $a$. Nhưng nó không biết đồ thị cong lên hay cong xuống. Muốn tốt hơn, thêm một số hạng bậc hai $c_2(x-a)^2$ và chọn $c_2$ để đạo hàm cấp hai cũng khớp: đạo hàm cấp hai của $c_2(x-a)^2$ là $2c_2$, nên phải lấy $c_2=f''(a)/2$. Tiếp tục như thế, số hạng bậc $k$ là $c_k(x-a)^k$, có đạo hàm cấp $k$ bằng $k!\,c_k$ và mọi đạo hàm cấp thấp hơn bằng $0$ tại $a$. Vậy muốn khớp đạo hàm cấp $k$ mà không phá các bậc trước, ta chọn $c_k=f^{(k)}(a)/k!$.</p>
+
+<div class="eq"><span class="tag">đa thức Taylor bậc $n$ tại $a$</span>
+$$\begin{aligned}P_n(x)&=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2\\&\quad+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n\\&=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k.\end{aligned}$$
+</div>
+<p>Đây là đa thức bậc không quá $n$ duy nhất thoả $P_n^{(k)}(a)=f^{(k)}(a)$ với mọi $k=0,1,\dots,n$. Khi $a=0$, người ta hay gọi là đa thức Maclaurin. Brook Taylor công bố công thức này năm 1715, dù James Gregory và Newton đã biết nó từ trước.</p>
+
+<div class="widget" id="w-build">
+  <div class="widget-head"><span class="widget-title">Mỗi bậc khớp thêm một đạo hàm</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Bấm "Thêm bậc" để dựng $P_0, P_1, P_2,\dots$ Hàng ô bên dưới cho biết những đạo hàm nào của đa thức đã trùng với của hàm tại $a$ (con số là giá trị chung $f^{(k)}(a)$). Kéo $a$ để đổi tâm. Bật "Phóng to" để thấy càng nhiều đạo hàm khớp, đa thức càng dính chặt vào hàm sát điểm $a$.</p>
+  <canvas id="build-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-f="sin">sin x</button>
+    <button class="btn" data-f="exp">eˣ</button>
+    <button class="btn" data-f="ln">ln(1+x)</button>
+    <button class="btn" id="w1-minus">Bớt bậc</button>
+    <button class="btn" id="w1-plus">Thêm bậc</button>
+    <button class="btn" id="w1-zoom">Phóng to ×4</button>
+    <label class="lab" style="--c:var(--c1)">$a$ <input type="range" id="w1-a" min="-0.6" max="2.5" step="0.01" value="0.5"><output id="w1-a-out"></output></label>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Vì sao lại có $k!$?</b> Vì lấy đạo hàm $k$ lần của $x^k$ cho ra $k\cdot(k-1)\cdots1=k!$. Chia cho $k!$ chỉ là để "bù" lại hệ số mà phép đạo hàm sinh ra. Chính giai thừa ở mẫu, tăng nhanh hơn mọi luỹ thừa, sẽ là lý do khiến chuỗi của $e^x$, $\sin x$ hội tụ ở mọi nơi (mục 6).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Những khai triển nên thuộc</h2>
+
+<p>Áp dụng công thức tại $a=0$. Với $e^x$, mọi đạo hàm đều là $e^x$, bằng $1$ tại $0$. Với $\sin x$, các đạo hàm lặp lại theo chu kỳ $\sin,\cos,-\sin,-\cos$, tại $0$ cho dãy $0,1,0,-1,\dots$ Ta được bảng sau (cột cuối là miền mà chuỗi hội tụ về đúng hàm; ta sẽ chứng minh ở mục 6 và 7).</p>
+
+<div class="tscroll"><table class="t series-table">
+<tr><th>Hàm</th><th>Chuỗi Taylor tại $0$</th><th>Đúng khi</th></tr>
+<tr><td>$e^x$</td><td>$1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots=\sum\dfrac{x^n}{n!}$</td><td>mọi $x$</td></tr>
+<tr><td>$\sin x$</td><td>$x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\cdots$</td><td>mọi $x$</td></tr>
+<tr><td>$\cos x$</td><td>$1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\cdots$</td><td>mọi $x$</td></tr>
+<tr><td>$\dfrac{1}{1-x}$</td><td>$1+x+x^2+x^3+\cdots$</td><td>$|x|&lt;1$</td></tr>
+<tr><td>$\ln(1+x)$</td><td>$x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$</td><td>$-1&lt;x\le1$</td></tr>
+<tr><td>$\arctan x$</td><td>$x-\dfrac{x^3}{3}+\dfrac{x^5}{5}-\cdots$</td><td>$-1\le x\le1$</td></tr>
+<tr><td>$(1+x)^\alpha$</td><td>$1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\cdots$</td><td>$|x|&lt;1$</td></tr>
+</table></div>
+
+<p>Bảng này giấu một điều lạ. $e^x$, $\sin x$ hội tụ ở mọi nơi, nhưng $\ln(1+x)$ chỉ hội tụ tới $x=1$. Với $\ln(1+x)$ thì dễ hiểu: hàm không xác định tại $x=-1$. Nhưng $\dfrac1{1+x^2}=1-x^2+x^4-\cdots$ cũng chỉ hội tụ khi $|x|&lt;1$, dù hàm này trơn tru, bị chặn trên toàn trục số. Hãy tự thử.</p>
+
+<div class="widget" id="w-lab">
+  <div class="widget-head"><span class="widget-title">Phòng thí nghiệm Taylor</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Đường xanh là hàm, đường cam là $P_n$ tại tâm $a$ (chấm đen). Dải xanh lá là đoạn quanh $a$ mà sai số $|f-P_n|$ nhỏ hơn $\varepsilon$. Vạch đỏ đứt đánh dấu $a\pm R$, với $R$ là bán kính hội tụ của chuỗi Taylor: tăng $n$ đến bao nhiêu thì dải xanh lá cũng không vượt qua được vạch đỏ. Thử $1/(1+x^2)$ với $a=0$ rồi dời $a$; thử $e^{-1/x^2}$ với $a=0$.</p>
+  <canvas id="lab-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-f="sin">sin x</button>
+    <button class="btn" data-f="cos">cos x</button>
+    <button class="btn" data-f="exp">eˣ</button>
+    <button class="btn" data-f="ln">ln(1+x)</button>
+    <button class="btn" data-f="inv">1/(1+x²)</button>
+    <button class="btn" data-f="flat">e^(−1/x²)</button>
+  </div>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$n$ <input type="range" id="w2-n" min="0" max="30" step="1" value="5"><output id="w2-n-out"></output></label>
+    <label class="lab" style="--c:var(--ink)">$a$ <input type="range" id="w2-a" min="-3" max="3" step="0.05" value="0"><output id="w2-a-out"></output></label>
+    <button class="btn" data-e="0.1">ε = 0,1</button>
+    <button class="btn on" data-e="0.01">ε = 0,01</button>
+    <button class="btn" data-e="0.000001">ε = 10⁻⁶</button>
+  </div>
+</div>
+
+<p>Mô phỏng gợi ra <b>ba câu hỏi khác nhau</b>, rất hay bị trộn vào nhau. Phần còn lại của bài trả lời lần lượt từng câu.</p>
+<div class="q3">
+  <div><b>Câu 1 (mục 3).</b> Nếu $f$ viết được thành một chuỗi luỹ thừa, thì hệ số có buộc phải là $f^{(n)}(a)/n!$ không?</div>
+  <div><b>Câu 2 (mục 4, 5).</b> Với $n$ cố định, sai số $f-P_n$ lớn cỡ nào? Có công thức chính xác không?</div>
+  <div><b>Câu 3 (mục 6–8).</b> Khi $n\to\infty$, chuỗi Taylor có hội tụ, và hội tụ về <em>đúng</em> $f$ không?</div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Câu 1: nếu có chuỗi, hệ số chỉ có một cách</h2>
+
+<p>Một <b>chuỗi luỹ thừa</b> tâm $a$ là biểu thức $\sum_{n\ge0}c_n(x-a)^n$. Mỗi chuỗi như vậy có một <b>bán kính hội tụ</b> $R\in[0,\infty]$: chuỗi hội tụ (tuyệt đối) khi $|x-a|&lt;R$ và phân kỳ khi $|x-a|&gt;R$. Tại hai đầu mút $x=a\pm R$ thì tuỳ chuỗi.</p>
+
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Định lý (đạo hàm từng số hạng).</b> Nếu $R&gt;0$ thì hàm $g(x)=\sum c_n(x-a)^n$ khả vi trên khoảng $(a-R,a+R)$, và đạo hàm của nó tính được bằng cách đạo hàm từng số hạng:
+$$g'(x)=\sum_{n\ge1}n\,c_n(x-a)^{n-1},$$
+chuỗi mới có cùng bán kính hội tụ $R$. Lặp lại, $g$ có đạo hàm mọi cấp trên khoảng đó.
+</div></div>
+<p>Ta chỉ nêu định lý này mà không chứng minh trọn vẹn (xem Spivak, chương 24, hoặc Rudin, định lý 8.1). Ý chính: bên trong khoảng hội tụ, chuỗi hội tụ <b>đều</b> trên mỗi đoạn $[a-r,a+r]$ với $r&lt;R$, và hội tụ đều cho phép đổi thứ tự "lấy giới hạn" và "lấy đạo hàm" (xem mục hội tụ đều trong bài <a href="../epsilon-delta/index.html">Giới hạn ε–δ</a>). Lưu ý đây là tính chất riêng của chuỗi luỹ thừa: với một chuỗi hàm bất kỳ, đạo hàm từng số hạng có thể sai.</p>
+
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Hệ quả (tính duy nhất).</b> Nếu $f(x)=\sum c_n(x-a)^n$ trên một khoảng $(a-r,a+r)$ với $r&gt;0$, thì bắt buộc
+$$c_n=\frac{f^{(n)}(a)}{n!}\quad\text{với mọi }n.$$
+</div></div>
+
+<details class="proof"><summary>Chứng minh</summary>
+<p>Theo định lý trên, đạo hàm $k$ lần từng số hạng:</p>
+$$f^{(k)}(x)=\sum_{n\ge k}n(n-1)\cdots(n-k+1)\,c_n\,(x-a)^{n-k}=k!\,c_k+(k+1)!\,c_{k+1}(x-a)+\cdots$$
+<p>Thay $x=a$: mọi số hạng có thừa số $(x-a)$ biến mất, còn lại $f^{(k)}(a)=k!\,c_k$. $\square$</p>
+</details>
+
+<p>Như vậy câu 1 có câu trả lời: <b>nếu</b> $f$ có một biểu diễn bằng chuỗi luỹ thừa thì đó phải là chuỗi Taylor, không có lựa chọn nào khác. Điều này rất tiện: mọi cách tìm ra chuỗi (đạo hàm, tích phân, thay biến, nhân chuỗi) đều cho cùng một kết quả. Ví dụ, thay $x$ bằng $-x^2$ trong chuỗi cấp số nhân $\frac1{1-x}=\sum x^n$ cho ngay $\frac1{1+x^2}=\sum(-1)^nx^{2n}$, rồi tích phân từng số hạng cho $\arctan x=\sum(-1)^n\frac{x^{2n+1}}{2n+1}$, mà không cần tính một đạo hàm cấp cao nào.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Câu 1 chưa nói gì về sự tồn tại.</b> Nó chỉ nói: <em>nếu</em> có chuỗi thì chuỗi phải là thế này. Nó không bảo đảm chuỗi Taylor hội tụ, cũng không bảo đảm tổng của nó bằng $f$. Mục 8 sẽ cho một hàm có chuỗi Taylor hội tụ khắp nơi, nhưng về một hàm khác.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Câu 2: định lý Taylor và phần dư</h2>
+
+<p>Gọi phần sai lệch là <b>phần dư</b> $R_n(x)=f(x)-P_n(x)$. Đây chỉ là một định nghĩa: đẳng thức $f=P_n+R_n$ luôn đúng. Nội dung thật nằm ở chỗ ta có <b>công thức</b> cho $R_n$.</p>
+
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Định lý Taylor (phần dư dạng Lagrange).</b> Giả sử $f$ khả vi $n+1$ lần trên một khoảng mở $I$ chứa $a$. Khi đó với mỗi $x\in I$ tồn tại một số $\xi$ nằm giữa $a$ và $x$ sao cho
+$$f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.$$
+</div></div>
+
+<p>Phần dư trông y như "số hạng tiếp theo" của đa thức, chỉ khác là đạo hàm được lấy tại một điểm $\xi$ chưa biết, thay vì tại $a$. Ta không biết $\xi$ ở đâu, nhưng thường chỉ cần biết $|f^{(n+1)}|$ bị chặn bởi một số $M$ trên đoạn giữa $a$ và $x$, là đủ để kết luận</p>
+<div class="eq"><span class="tag">chặn Lagrange</span>
+$$|R_n(x)|\le\frac{M\,|x-a|^{n+1}}{(n+1)!}.$$
+</div>
+
+<p><b>Điểm xuất phát: $n=0$.</b> Khi đó định lý nói $f(x)=f(a)+f'(\xi)(x-a)$, tức là $\dfrac{f(x)-f(a)}{x-a}=f'(\xi)$. Đây chính là <b>định lý giá trị trung bình</b> (định lý Lagrange): có một điểm mà tiếp tuyến song song với dây cung. Định lý Taylor là bản nâng cấp của nó lên bậc cao, và chứng minh dưới đây cũng chỉ dùng đúng công cụ đã chứng minh định lý giá trị trung bình: định lý Rolle (hàm khả vi có giá trị bằng nhau ở hai đầu một đoạn thì đạo hàm triệt tiêu tại một điểm bên trong).</p>
+
+<details class="proof"><summary>Chứng minh định lý Taylor bằng định lý Rolle</summary>
+<p>Nếu $x=a$ thì không có gì phải chứng minh. Cố định $x\ne a$ trong $I$. Thay vì khai triển quanh $a$, ta coi <b>tâm khai triển là biến</b> $t$ và xét hàm theo $t$ trên đoạn nối $a$ và $x$:</p>
+$$g(t)=f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x-t)^k-K\,\frac{(x-t)^{n+1}}{(n+1)!},$$
+<p class="stepnote">trong đó $K$ là một hằng số sẽ chọn ngay sau đây.</p>
+<p><b>Bước 1: hai đầu bằng nhau.</b> Tại $t=x$, mọi số hạng có $(x-t)^k$ với $k\ge1$ bằng 0, còn số hạng $k=0$ là $f(x)$, nên $g(x)=f(x)-f(x)=0$. Tại $t=a$, ta chọn $K$ để $g(a)=0$, tức là</p>
+$$K=\frac{(n+1)!}{(x-a)^{n+1}}\Big(f(x)-P_n(x)\Big),\qquad\text{hay}\qquad R_n(x)=K\,\frac{(x-a)^{n+1}}{(n+1)!}.$$
+<p class="stepnote">Vậy chỉ cần chứng minh $K=f^{(n+1)}(\xi)$ với một $\xi$ nào đó giữa $a$ và $x$.</p>
+<p><b>Bước 2: đạo hàm $g$ theo $t$.</b> Vì $f$ khả vi $n+1$ lần, mỗi $f^{(k)}$ với $k\le n$ khả vi, nên $g$ khả vi. Dùng quy tắc đạo hàm tích cho số hạng thứ $k\ge1$:</p>
+$$\frac{d}{dt}\Big[\frac{f^{(k)}(t)}{k!}(x-t)^k\Big]=\frac{f^{(k+1)}(t)}{k!}(x-t)^k-\frac{f^{(k)}(t)}{(k-1)!}(x-t)^{k-1}.$$
+<p>Với $k=0$, đạo hàm là $f'(t)$. Cộng lại từ $k=0$ đến $n$, các số hạng <b>triệt tiêu kiểu bắc cầu</b>: phần âm của số hạng $k$ khử phần dương của số hạng $k-1$. Chỉ còn sót lại phần dương của số hạng cuối:</p>
+$$\frac{d}{dt}\sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x-t)^k=\frac{f^{(n+1)}(t)}{n!}(x-t)^n.$$
+<p>Còn số hạng chứa $K$ có đạo hàm $-K\dfrac{(x-t)^n}{n!}\cdot(-1)=K\dfrac{(x-t)^n}{n!}$. Vậy</p>
+$$g'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n+K\,\frac{(x-t)^n}{n!}=\frac{(x-t)^n}{n!}\Big(K-f^{(n+1)}(t)\Big).$$
+<p><b>Bước 3: Rolle.</b> $g$ liên tục trên đoạn đóng nối $a$ với $x$, khả vi bên trong, và $g(a)=g(x)=0$. Theo định lý Rolle có $\xi$ nằm thật sự giữa $a$ và $x$ với $g'(\xi)=0$. Vì $\xi\ne x$ nên $(x-\xi)^n\ne0$, suy ra $K=f^{(n+1)}(\xi)$. Thay vào bước 1:</p>
+$$R_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.\qquad\square$$
+</details>
+
+<details class="proof"><summary>Cách thứ hai: phần dư dạng tích phân</summary>
+<p>Giả thiết mạnh hơn một chút: $f^{(n+1)}$ <b>liên tục</b>. Bắt đầu từ định lý cơ bản của giải tích, $f(x)=f(a)+\int_a^x f'(t)\dd t$. Tích phân từng phần với $u=f'(t)$, $dv=dt$ và chọn khéo nguyên hàm $v=-(x-t)$ (để $v$ triệt tiêu tại $t=x$):</p>
+$$\int_a^x f'(t)\dd t=\Big[-f'(t)(x-t)\Big]_a^x+\int_a^x f''(t)(x-t)\dd t=f'(a)(x-a)+\int_a^x f''(t)(x-t)\dd t.$$
+<p>Lặp lại $n$ lần (quy nạp, mỗi lần chọn nguyên hàm $-(x-t)^{k+1}/(k+1)$) ta được</p>
+$$f(x)=P_n(x)+\underbrace{\int_a^x\frac{f^{(n+1)}(t)}{n!}(x-t)^n\dd t}_{R_n(x)}.$$
+<p>Thừa số $(x-t)^n$ không đổi dấu trên đoạn lấy tích phân, nên theo định lý giá trị trung bình cho tích phân (dạng có trọng số), có $\xi$ giữa $a$ và $x$ với $R_n(x)=f^{(n+1)}(\xi)\int_a^x\frac{(x-t)^n}{n!}\dd t=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}$. Ta lại có dạng Lagrange. Dạng tích phân có ưu điểm là chính xác, không có điểm $\xi$ bí ẩn nào.</p>
+</details>
+
+<div class="widget" id="w-rem">
+  <div class="widget-head"><span class="widget-title">Phần dư thật và chặn Lagrange</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Trục đứng theo thang logarit, mỗi vạch là gấp $10^5$ lần. Đường xanh là sai số thật $|R_n(x)|=|f(x)-P_n(x)|$ của khai triển tại $0$; đường cam đứt là chặn Lagrange. Đường xanh không bao giờ vượt đường cam. Với $e^x$, ô số liệu còn tìm ra đúng điểm $\xi$ của định lý: tỉ số $\xi/x$ luôn nằm giữa 0 và 1. Kéo $x$ để dò, tăng $n$ để thấy cả hai đường cùng chìm xuống.</p>
+  <canvas id="rem-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-f="exp">eˣ</button>
+    <button class="btn" data-f="sin">sin x</button>
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w3-n" min="0" max="20" step="1" value="4"><output id="w3-n-out"></output></label>
+    <label class="lab" style="--c:var(--ink)">$x$ <input type="range" id="w3-x" min="-6" max="6" step="0.01" value="2"><output id="w3-x-out"></output></label>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Xấp xỉ tốt nhất gần một điểm</h2>
+
+<p>Vì sao lại chọn đúng đa thức $P_n$ mà không phải đa thức nào khác? Định lý Taylor cho câu trả lời chính xác. Nếu $|f^{(n+1)}|\le M$ gần $a$ thì $|f(x)-P_n(x)|\le\frac{M}{(n+1)!}|x-a|^{n+1}$, nên</p>
+<div class="eq"><span class="tag">sai số nhỏ hơn bậc $n$</span>
+$$\lim_{x\to a}\frac{f(x)-P_n(x)}{(x-a)^n}=0,\qquad\text{viết gọn: }f(x)=P_n(x)+o\big((x-a)^n\big).$$
+</div>
+<p>(Thật ra chỉ cần $f$ khả vi $n$ lần tại $a$ là đủ; đó là dạng Peano của định lý Taylor.) Điều quan trọng là $P_n$ là đa thức <b>duy nhất</b> có tính chất này.</p>
+
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Mệnh đề.</b> Trong các đa thức bậc không quá $n$, chỉ có $P_n$ thoả $f(x)-P(x)=o\big((x-a)^n\big)$ khi $x\to a$.
+</div></div>
+<details class="proof"><summary>Chứng minh</summary>
+<p>Giả sử $P$ và $Q$ đều thoả. Trừ hai đẳng thức, đa thức $D=P-Q$ có bậc không quá $n$ và $D(x)/(x-a)^n\to0$. Viết $D(x)=\sum_{k=0}^n d_k(x-a)^k$. Nếu $D\ne0$, gọi $m\le n$ là chỉ số nhỏ nhất có $d_m\ne0$. Khi đó</p>
+$$\frac{D(x)}{(x-a)^m}=d_m+d_{m+1}(x-a)+\cdots\ \xrightarrow{x\to a}\ d_m\ne0.$$
+<p>Nhưng $\frac{D(x)}{(x-a)^m}=\frac{D(x)}{(x-a)^n}(x-a)^{n-m}\to0\cdot(\text{số hữu hạn})=0$, mâu thuẫn. Vậy $D=0$, tức $P=Q$. $\square$</p>
+</details>
+
+<p>Đây là ý nghĩa sâu nhất của đa thức Taylor: gần $a$, nó là đa thức <b>tốt nhất</b> theo nghĩa sai số tiến về 0 nhanh nhất. Không có đa thức bậc $n$ nào khác làm được như vậy. (Nếu muốn sai số nhỏ <em>đều</em> trên cả một đoạn, thay vì cực tốt tại một điểm, thì đáp án lại khác: đa thức minimax, mục 9.)</p>
+
+<p><b>Ứng dụng ngay: tính giới hạn.</b> Tính duy nhất cho phép "lắp ghép" khai triển như đại số. Ví dụ</p>
+$$\frac{\sin x-x}{x^3}=\frac{\big(x-\frac{x^3}{6}+o(x^3)\big)-x}{x^3}=-\frac16+\frac{o(x^3)}{x^3}\ \xrightarrow{x\to0}\ -\frac16.$$
+<p>Kiểm tra bằng số: tại $x=0{,}1$ biểu thức bằng $-0{,}166583$, tại $x=0{,}01$ bằng $-0{,}1666658$. Cũng vậy, $\frac{e^x-1-x}{x^2}\to\frac12$ và $\frac{1-\cos x}{x^2}\to\frac12$. Quy tắc L'Hôpital cũng cho các kết quả này, nhưng khai triển Taylor cho thấy <em>vì sao</em>: giới hạn chính là hệ số đầu tiên còn sống sót.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Câu 3: khi nào chuỗi Taylor bằng đúng hàm</h2>
+
+<p>Chuỗi Taylor là $\lim_{n\to\infty}P_n(x)$. Vì $f(x)=P_n(x)+R_n(x)$ với mọi $n$, ta có ngay tiêu chuẩn:</p>
+<div class="eq"><span class="tag">tiêu chuẩn hội tụ</span>
+$$f(x)=\sum_{k=0}^\infty\frac{f^{(k)}(a)}{k!}(x-a)^k\quad\Longleftrightarrow\quad\lim_{n\to\infty}R_n(x)=0.$$
+</div>
+<p>Mọi chuyện quy về việc chặn phần dư. Ta cần một bổ đề nhỏ.</p>
+
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Bổ đề.</b> Với mọi số $M\ge0$: $\displaystyle\lim_{n\to\infty}\frac{M^n}{n!}=0$. Giai thừa thắng mọi luỹ thừa.
+</div></div>
+<details class="proof"><summary>Chứng minh</summary>
+<p>Chọn số nguyên $N\ge2M$. Với $n&gt;N$, tách</p>
+$$\frac{M^n}{n!}=\frac{M^N}{N!}\cdot\frac{M}{N+1}\cdot\frac{M}{N+2}\cdots\frac{M}{n}\le\frac{M^N}{N!}\Big(\frac12\Big)^{n-N},$$
+<p>vì mỗi thừa số $M/k$ với $k&gt;N\ge2M$ đều không quá $\frac12$. Vế phải là một hằng số nhân với $(1/2)^{n-N}\to0$. $\square$</p>
+<p class="stepnote">Ví dụ $M=10$: $10^n/n!$ tăng tới khoảng $2756$ ở $n=10$, rồi giảm còn $41$ ở $n=20$, $0{,}0038$ ở $n=30$, $1{,}2\cdot10^{-8}$ ở $n=40$. Lên đỉnh rồi rơi thẳng.</p>
+</details>
+
+<p><b>$e^x$ trên toàn $\R$.</b> Cố định $x$. Mọi đạo hàm của $e^x$ là $e^x$, nên với $\xi$ giữa $0$ và $x$, $|f^{(n+1)}(\xi)|=e^\xi\le e^{|x|}$. Do đó</p>
+$$|R_n(x)|\le e^{|x|}\,\frac{|x|^{n+1}}{(n+1)!}\ \xrightarrow{n\to\infty}\ 0\quad\text{(theo bổ đề với }M=|x|).$$
+<p>Vậy $e^x=\sum x^n/n!$ với <b>mọi</b> số thực $x$. Đặc biệt $x=1$: $e=1+1+\frac1{2!}+\frac1{3!}+\cdots$</p>
+
+<p><b>$\sin x$ và $\cos x$ trên toàn $\R$.</b> Mọi đạo hàm của chúng là $\pm\sin$ hoặc $\pm\cos$, nên $|f^{(n+1)}|\le1$ ở mọi nơi, và $|R_n(x)|\le|x|^{n+1}/(n+1)!\to0$. Cùng lập luận: hai chuỗi của $\sin$, $\cos$ hội tụ về đúng hàm với mọi $x$. Đây chính là chỗ radian cần thiết: với độ, đạo hàm của $\sin$ mang thêm thừa số $\pi/180$ và chuỗi trở nên xấu xí.</p>
+
+<p><b>$\ln(1+x)$ chỉ trên $(-1,1]$.</b> Tại $|x|&gt;1$, số hạng $x^n/n$ không tiến về $0$, nên chuỗi phân kỳ; tại $x=-1$ ta có chuỗi điều hoà $-\sum1/n$, cũng phân kỳ. Còn trên $(-1,1]$, chặn Lagrange không đủ mạnh cho đoạn $(-1,-\tfrac12)$, nên ta chặn phần dư bằng một cách khác, gọn hơn.</p>
+<details class="proof"><summary>Chứng minh $\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots$ với $-1&lt;x\le1$</summary>
+<p>Đẳng thức cấp số nhân hữu hạn, đúng với mọi $t\ne-1$:</p>
+$$\frac1{1+t}=1-t+t^2-\cdots+(-t)^{n-1}+\frac{(-t)^n}{1+t}.$$
+<p>Tích phân từ $0$ đến $x$:</p>
+$$\ln(1+x)=x-\frac{x^2}{2}+\cdots+(-1)^{n-1}\frac{x^n}{n}+(-1)^n\int_0^x\frac{t^n}{1+t}\dd t.$$
+<p>Số hạng cuối chính là phần dư $R_n(x)$ (do tính duy nhất ở mục 5). Nếu $0\le x\le1$ thì $1+t\ge1$, nên $|R_n|\le\int_0^x t^n\dd t=\frac{x^{n+1}}{n+1}\le\frac1{n+1}\to0$. Nếu $-1&lt;x&lt;0$ thì $1+t\ge1-|x|&gt;0$ trên đoạn tích phân, nên $|R_n|\le\frac{|x|^{n+1}}{(n+1)(1-|x|)}\to0$. $\square$</p>
+<p class="stepnote">Riêng $x=1$ cho $\ln2=1-\frac12+\frac13-\cdots$, nhưng hội tụ rất chậm: 1.000 số hạng mới cho sai số khoảng $5\cdot10^{-4}$.</p>
+</details>
+
+<p>Từ đây có tên gọi: một hàm gọi là <b>giải tích</b> (analytic) tại $a$ nếu nó bằng chuỗi Taylor của mình trên một khoảng quanh $a$. $e^x$, $\sin x$, $\cos x$, đa thức, $\ln(1+x)$ (tại mọi $a&gt;-1$) đều giải tích. Nhưng hai mục tiếp theo cho thấy: bán kính của khoảng đó có thể bị khống chế bởi những thứ không nhìn thấy trên trục thực, và có những hàm trơn mà không giải tích.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Bóng ma trong mặt phẳng phức</h2>
+
+<p>Hàm $f(x)=\frac1{1+x^2}$ khả vi vô hạn lần, bị chặn bởi 1, không có gì bất thường trên trục số. Vậy mà chuỗi $1-x^2+x^4-\cdots$ phân kỳ khi $|x|\ge1$ (tại $x=1$ các tổng riêng nhảy giữa 1 và 0). Cái gì chặn nó ở khoảng cách 1?</p>
+
+<p>Câu trả lời nằm ngoài trục thực. Cho $x$ là một số phức $z$ (xem bài <a href="../complex-numbers/index.html">Số phức</a>), thì $1+z^2=0$ tại $z=\pm i$: hàm có hai <b>cực</b> ở đó và tiến ra vô cùng. Khoảng cách từ $0$ tới $\pm i$ đúng bằng 1. Đây không phải trùng hợp.</p>
+
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Định lý (giải tích phức, chỉ nêu).</b> Nếu $f$ khả vi theo nghĩa phức trên một miền, trừ ra một số điểm kỳ dị, thì chuỗi Taylor của $f$ tại $a$ hội tụ về $f$ trong <b>đĩa lớn nhất tâm $a$ không chứa điểm kỳ dị nào</b>, và phân kỳ bên ngoài đĩa đó (trừ khi điểm kỳ dị tháo gỡ được). Bán kính hội tụ $R$ là khoảng cách từ $a$ tới điểm kỳ dị gần nhất.
+</div></div>
+
+<p>Với $\frac1{1+x^2}$ khai triển tại $a$ thực, điểm kỳ dị gần nhất là $\pm i$, cách $a$ đúng $R=\sqrt{1+a^2}$. Chuỗi trên trục thực chỉ "nhìn thấy" phần đĩa cắt trục: khoảng $(a-\sqrt{1+a^2},\,a+\sqrt{1+a^2})$. Tại $a=1$, $R=\sqrt2\approx1{,}414$.</p>
+
+<div class="widget" id="w-cplx">
+  <div class="widget-head"><span class="widget-title">Đĩa hội tụ bị chặn bởi hai cực ±i</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Bên trái (hoặc trên): hàm $1/(1+x^2)$ và đa thức Taylor $P_n$ tâm $a$ trên trục thực. Bên phải (hoặc dưới): mặt phẳng phức, hai dấu × đỏ là cực $\pm i$, đĩa xanh lá là đĩa hội tụ. Tăng $n$ thật lớn: $P_n$ chỉ bám hàm bên trong dải xanh lá, chính là đoạn đĩa cắt trục thực. Dời $a$ ra xa gốc để đĩa phình to.</p>
+  <canvas id="cplx-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$n$ <input type="range" id="w4-n" min="0" max="40" step="1" value="10"><output id="w4-n-out"></output></label>
+    <label class="lab" style="--c:var(--ink)">$a$ <input type="range" id="w4-a" min="-2" max="2" step="0.05" value="0"><output id="w4-a-out"></output></label>
+  </div>
+</div>
+
+<p>Bài học: <b>bán kính hội tụ là thông tin phức, không phải thông tin thực</b>. Hàm $\ln(1+x)$ có $R=1$ tại $0$ vì điểm kỳ dị $-1$ nằm ngay trên trục thực; $\frac1{1+x^2}$ có $R=1$ vì hai điểm kỳ dị nằm ngoài trục. Còn $e^z$, $\sin z$, $\cos z$ không có điểm kỳ dị nào trong cả mặt phẳng phức, nên $R=\infty$. Cũng chính chuỗi $e^z$ với $z=i\theta$ cho ra công thức Euler $e^{i\theta}=\cos\theta+i\sin\theta$ (xem mục 4 bài <a href="../complex-numbers/index.html">Số phức</a>).</p>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Trơn chưa đủ: phản ví dụ của Cauchy</h2>
+
+<p>Năm 1823, Cauchy đưa ra một hàm phá tan hy vọng "hàm nào khả vi vô hạn lần cũng bằng chuỗi Taylor của nó":</p>
+<div class="eq"><span class="tag">hàm của Cauchy</span>
+$$f(x)=\begin{cases}e^{-1/x^2}, &amp; x\ne0,\\ 0, &amp; x=0.\end{cases}$$
+</div>
+<p>Hàm này khả vi vô hạn lần trên toàn $\R$, và <b>mọi</b> đạo hàm tại $0$ đều bằng $0$. Vậy chuỗi Taylor tại $0$ là $0+0x+0x^2+\cdots\equiv0$: hội tụ ở mọi nơi, nhưng về hàm $0$, trong khi $f(x)&gt;0$ với mọi $x\ne0$. Đồ thị của nó phẳng đến khó tin gần gốc: $f(0{,}1)=e^{-100}\approx3{,}7\cdot10^{-44}$.</p>
+
+<details class="proof"><summary>Chứng minh $f^{(n)}(0)=0$ với mọi $n$</summary>
+<p><b>Bước 1: hình dạng các đạo hàm khi $x\ne0$.</b> Ta chứng minh bằng quy nạp: với mỗi $n$ có một đa thức $Q_n$ sao cho</p>
+$$f^{(n)}(x)=Q_n\!\Big(\frac1x\Big)\,e^{-1/x^2}\qquad(x\ne0).$$
+<p>Với $n=0$, $Q_0=1$. Giả sử đúng với $n$. Đặt $u=1/x$, ta có $\frac{d}{dx}Q_n(1/x)=-Q_n'(u)\,u^2$ và $\frac{d}{dx}e^{-1/x^2}=\frac{2}{x^3}e^{-1/x^2}=2u^3e^{-1/x^2}$. Quy tắc tích cho</p>
+$$f^{(n+1)}(x)=\Big(2u^3Q_n(u)-u^2Q_n'(u)\Big)e^{-1/x^2},$$
+<p>tức là $Q_{n+1}(u)=2u^3Q_n(u)-u^2Q_n'(u)$, vẫn là đa thức. Ví dụ $f'(x)=\frac{2}{x^3}e^{-1/x^2}$.</p>
+<p><b>Bước 2: hàm mũ thắng mọi đa thức.</b> Với mọi số nguyên $k\ge0$: $u^ke^{-u^2}\to0$ khi $|u|\to\infty$. Thật vậy, từ chuỗi của $e^y$ (mọi số hạng không âm khi $y\ge0$) có $e^{u^2}\ge\frac{u^{2k}}{k!}$, nên $|u^ke^{-u^2}|\le\frac{k!}{|u|^k}\to0$. Suy ra mọi biểu thức dạng $Q(1/x)e^{-1/x^2}$ tiến về $0$ khi $x\to0$.</p>
+<p><b>Bước 3: quy nạp tại $0$.</b> $f(0)=0$. Giả sử $f^{(n)}(0)=0$. Theo định nghĩa đạo hàm:</p>
+$$f^{(n+1)}(0)=\lim_{h\to0}\frac{f^{(n)}(h)-0}{h}=\lim_{h\to0}\frac1h\,Q_n\!\Big(\frac1h\Big)e^{-1/h^2}=0,$$
+<p>vì $\frac1hQ_n(\frac1h)$ là một đa thức khác theo $\frac1h$, và bước 2 áp dụng được. $\square$</p>
+</details>
+
+<div class="widget" id="w-flat">
+  <div class="widget-head"><span class="widget-title">Phẳng hơn mọi luỹ thừa</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Cửa sổ là đoạn $[-L,L]$, trục đứng tự co giãn. Đường xanh là $e^{-1/x^2}$, đường cam đứt là $|x|^n$, đường đỏ là chuỗi Taylor tại 0 (luôn bằng 0). Kéo thanh phóng to về phía gốc: với $n$ lớn đến mấy, đến một lúc đường xanh cũng nằm bẹp dưới đường cam, nghĩa là $f(x)/x^n\to0$. Đó chính là "mọi đạo hàm tại 0 bằng 0".</p>
+  <canvas id="flat-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">phóng to <input type="range" id="w5-z" min="0" max="1" step="0.005" value="0"><output id="w5-z-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$n$ <input type="range" id="w5-n" min="1" max="20" step="1" value="6"><output id="w5-n-out"></output></label>
+  </div>
+</div>
+
+<p>Định lý Taylor không hề sai ở đây. Với hàm này, $P_n\equiv0$ nên $R_n(x)=f(x)$ với mọi $n$: phần dư không tiến về 0. Dạng Lagrange $f^{(n+1)}(\xi)x^{n+1}/(n+1)!$ vẫn đúng, chỉ là các đạo hàm $f^{(n+1)}(\xi)$ gần $0$ lớn khủng khiếp khi $n$ tăng, đủ để thắng cả giai thừa.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Trơn (khả vi vô hạn lần) chưa đủ để giải tích.</b> Hàm của Cauchy giải tích tại mọi $a\ne0$ (đĩa hội tụ có bán kính $|a|$, vì trong mặt phẳng phức $e^{-1/z^2}$ có một điểm kỳ dị cốt yếu tại $0$; thử trong phòng thí nghiệm ở mục 2), nhưng không giải tích tại $0$. Trong giải tích phức thì khác hẳn: hàm khả vi một lần theo nghĩa phức trên một miền đã tự động giải tích. Chính vì vậy định lý ở mục 7 mới phải đi qua số phức.
+</div></div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Từ phản ví dụ thành công cụ.</b> Các hàm kiểu này lại rất hữu ích. Ghép $e^{-1/x}$ (với $x&gt;0$, bằng 0 khi $x\le0$) ta dựng được những "hàm bướu" trơn, bằng 0 ngoài một đoạn, dùng để nối trơn các đường cong hay làm mịn dữ liệu. Không hàm giải tích nào làm được điều đó: một hàm giải tích bằng 0 trên một đoạn thì bằng 0 trên toàn bộ khoảng nó giải tích.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Máy tính tính sin x như thế nào?</h2>
+
+<p>Bộ vi xử lý chỉ biết cộng, trừ, nhân, chia. Vậy khi bạn bấm $\sin(10)$, máy làm gì? Cộng thẳng chuỗi $x-x^3/3!+\cdots$ tại $x=10$ là một ý tồi: theo chặn Lagrange phải đi tới số hạng $x^{43}$ (22 số hạng) mới chắc chắn sai số dưới $10^{-10}$. Tệ hơn, các số hạng giữa chừng rất lớn và triệt tiêu lẫn nhau, nên sai số làm tròn của số thực máy tính bị khuếch đại. Tại $x=30$, số hạng lớn nhất cỡ $7{,}8\cdot10^{11}$, và dù cộng bao nhiêu số hạng, sai số cũng không xuống dưới khoảng $3\cdot10^{-5}$.</p>
+
+<p>Cách làm thật có hai bước:</p>
+<ol class="steps">
+<li><b>Giảm khoảng.</b> Viết $x=k\cdot\frac\pi2+r$ với $k$ nguyên và $|r|\le\frac\pi4$. Tuỳ $k$ chia 4 dư mấy, $\sin x$ bằng $\sin r$, $\cos r$, $-\sin r$ hay $-\cos r$. Với $e^x$: viết $x=k\ln2+r$, $|r|\le\frac{\ln2}2\approx0{,}347$, rồi $e^x=2^k e^r$ (nhân với $2^k$ chỉ là cộng vào số mũ của số thực dấu phẩy động).</li>
+<li><b>Đa thức trên khoảng nhỏ.</b> Với $|r|\le\pi/4$, chặn Lagrange $\frac{(\pi/4)^{13}}{13!}\approx6{,}9\cdot10^{-12}$ cho thấy 6 số hạng đầu của $\sin r$ (tới $r^{11}$) đã đủ sai số dưới $10^{-11}$; $\cos r$ cần 7 số hạng (tới $r^{12}$). Với $e^r$, 10 số hạng (tới $r^9$) cho sai số tương đối dưới $10^{-11}$.</li>
+</ol>
+
+<div class="widget" id="w-calc">
+  <div class="widget-head"><span class="widget-title">Cộng thẳng hay giảm khoảng trước?</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Mỗi cặp cột ứng với một số lượng số hạng của chuỗi Taylor. Cột cam: cộng thẳng chuỗi tại $x$. Cột xanh: giảm khoảng rồi mới cộng. Chiều cao là sai số (thang log; với $e^x$ là sai số tương đối) so với kết quả chuẩn của trình duyệt; vạch xanh lá là $10^{-10}$. Kéo $x$ ra xa 0 để thấy cột cam bị kẹt lại, còn cột xanh luôn xuống dưới vạch sau chưa tới 10 số hạng.</p>
+  <canvas id="calc-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-f="sin">sin x</button>
+    <button class="btn" data-f="exp">eˣ</button>
+    <label class="lab" style="--c:var(--c1)">$x$ <input type="range" id="w6-x" min="-30" max="30" step="0.01" value="10"><output id="w6-x-out"></output></label>
+  </div>
+</div>
+
+<p>Thư viện toán thật còn tinh hơn một bước: thay đa thức Taylor bằng đa thức <b>minimax</b> (thuật toán Remez), có cùng bậc nhưng sai số lớn nhất trên cả đoạn $[-\pi/4,\pi/4]$ nhỏ hơn. Đa thức Taylor tối ưu tại một điểm (mục 5); đa thức minimax tối ưu trên cả đoạn. Nhưng Taylor vẫn là điểm khởi đầu và là cách chứng minh rằng bậc thấp là đủ.</p>
+
+<p><b>Tính những con số nổi tiếng.</b></p>
+<ul class="ex">
+<li><b>Số $e$.</b> $e=\sum_{k\ge0}1/k!$. Lấy tới $k=10$ được $2{,}7182818011$, sai số thật $2{,}7\cdot10^{-8}$; chặn Lagrange cho trước $R_{10}(1)=e^\xi/11!&lt;3/11!\approx7{,}5\cdot10^{-8}$. Muốn sai số dưới $10^{-10}$ cần tới $k=13$.</li>
+<li><b>Căn bậc hai.</b> $(1+x)^{1/2}\approx1+\frac x2-\frac{x^2}8$, nên $\sqrt{1{,}02}\approx1+0{,}01-0{,}00005=1{,}00995$. Giá trị thật $1{,}0099504938\ldots$, sai số $4{,}9\cdot10^{-7}$. Chặn Lagrange: $f'''(u)=\frac38(1+u)^{-5/2}\le\frac38$ khi $u\ge0$, nên $|R_2|\le\frac38\cdot\frac{0{,}02^3}{3!}=5\cdot10^{-7}$. Rất sát.</li>
+<li><b>Số $\pi$.</b> Thay $x=1$ vào chuỗi arctan được chuỗi Leibniz $\frac\pi4=1-\frac13+\frac15-\cdots$. Đẹp nhưng vô dụng: sai số sau $N$ số hạng cỡ $1/N$ (1.000 số hạng chỉ cho $3{,}1406$). Lý do: $x=1$ nằm ngay trên biên của đĩa hội tụ. Năm 1706 John Machin dùng $\frac\pi4=4\arctan\frac15-\arctan\frac1{239}$, với $x$ nhỏ nằm sâu trong đĩa: chỉ 7 số hạng của mỗi chuỗi đã cho $\pi$ với sai số $3{,}4\cdot10^{-11}$.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Taylor trong vật lý và kỹ thuật</h2>
+
+<p>Nhà vật lý dùng khai triển Taylor nhiều đến mức thường không gọi tên nó: "với dao động nhỏ", "khi vận tốc nhỏ so với ánh sáng", "bỏ qua số hạng bậc cao". Mỗi câu như vậy là một đa thức Taylor bị cắt ở bậc thấp, và câu hỏi đáng hỏi luôn là: bỏ đi thì sai bao nhiêu?</p>
+
+<p><b>Con lắc.</b> Phương trình con lắc là $\theta''=-\frac gL\sin\theta$. Thay $\sin\theta\approx\theta$ (Taylor bậc 1) được dao động điều hoà với chu kỳ $T_0=2\pi\sqrt{L/g}$, không phụ thuộc biên độ. Chu kỳ thật thì phụ thuộc biên độ $\theta_0$; nó tính được chính xác qua tích phân elliptic (xem bài <a href="../ode/index.html">Phương trình vi phân</a>), và tính số rất nhanh bằng trung bình cộng–nhân (AGM): $T=T_0/\mathrm{AGM}\big(1,\cos\frac{\theta_0}2\big)$. Khai triển Taylor của tỉ số này theo $\theta_0$ (tính bằng radian) cho</p>
+<div class="eq"><span class="tag">chu kỳ con lắc theo biên độ</span>
+$$\frac{T}{T_0}=1+\frac{\theta_0^2}{16}+\frac{11\,\theta_0^4}{3072}+\cdots$$
+</div>
+<p>Với $\theta_0=0{,}2$ rad, $T/T_0=1{,}0025$: xấp xỉ $\sin\theta\approx\theta$ chỉ sai $0{,}25\%$. Với $\theta_0=1$ rad: $1{,}0663$ (bậc hai cho $1{,}0625$, bậc bốn cho $1{,}0661$). Với $\theta_0=\pi/2$: $1{,}1803$, con lắc chậm hơn $18\%$.</p>
+
+<div class="widget" id="w-pend">
+  <div class="widget-head"><span class="widget-title">Con lắc thật và con lắc "sin θ ≈ θ"</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Hai con lắc thả cùng lúc từ cùng biên độ: con lắc xanh giải phương trình thật $\theta''=-\omega_0^2\sin\theta$, con lắc cam đứt theo nghiệm xấp xỉ $\theta_0\cos\omega_0t$ (chu kỳ $T_0=2$ s). Đồ thị bên cạnh so chu kỳ thật với ba mức xấp xỉ Taylor. Biên độ nhỏ thì hai con lắc đi cùng nhau rất lâu; biên độ gần $\pi$ thì con lắc thật lề mề hẳn.</p>
+  <canvas id="pend-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$\theta_0$ <input type="range" id="w7-t" min="0.05" max="3.05" step="0.01" value="1"><output id="w7-t-out"></output></label>
+    <button class="btn" id="w7-re">Thả lại</button>
+  </div>
+</div>
+
+<p><b>Động năng trong thuyết tương đối.</b> Einstein cho động năng $E_k=(\gamma-1)mc^2$ với $\gamma=(1-v^2/c^2)^{-1/2}$. Khai triển $(1+x)^{-1/2}=1-\frac x2+\frac38x^2-\cdots$ với $x=-v^2/c^2$:</p>
+$$E_k=mc^2\Big(\frac{v^2}{2c^2}+\frac{3v^4}{8c^4}+\cdots\Big)=\frac12mv^2+\frac{3mv^4}{8c^2}+\cdots$$
+<p>Số hạng đầu chính là động năng $\frac12mv^2$ của Newton: cơ học cổ điển là đa thức Taylor bậc thấp nhất của cơ học tương đối. Ở $v=0{,}1c$, $\frac12mv^2$ thấp hơn giá trị đúng $0{,}75\%$; ở $v=0{,}5c$ đã thấp hơn $19\%$.</p>
+
+<p><b>Phương pháp Newton tìm nghiệm.</b> Muốn giải $f(x)=0$ khi đang ở $x_n$, thay $f$ bằng Taylor bậc 1: $f(x_n)+f'(x_n)(x-x_n)=0$, được $x_{n+1}=x_n-f(x_n)/f'(x_n)$. Taylor bậc 2 cho biết sai số mới tỉ lệ với <b>bình phương</b> sai số cũ, nên số chữ số đúng gần như nhân đôi sau mỗi bước. Với $f(x)=x^2-2$ từ $x_0=1$: sai số lần lượt $8{,}6\cdot10^{-2}$, $2{,}5\cdot10^{-3}$, $2{,}1\cdot10^{-6}$, $1{,}6\cdot10^{-12}$.</p>
+
+<p><b>Phương pháp Euler cho phương trình vi phân.</b> $y(t+h)=y(t)+h\,y'(t)+O(h^2)$: bỏ số hạng bậc hai được bước Euler $y_{n+1}=y_n+h\,f(t_n,y_n)$. Sai số mỗi bước cỡ $h^2$, cộng dồn qua $1/h$ bước còn cỡ $h$. Các phương pháp Runge–Kutta khớp Taylor tới bậc cao hơn mà không cần tính đạo hàm cấp cao (xem bài <a href="../ode/index.html">Phương trình vi phân</a>).</p>
+
+<p><b>Sai phân hữu hạn.</b> Viết $f(x\pm h)=f(x)\pm hf'(x)+\frac{h^2}2f''(x)\pm\frac{h^3}6f'''(x)+\cdots$ rồi trừ hai dòng: các số hạng bậc chẵn triệt tiêu, nên</p>
+$$\frac{f(x+h)-f(x-h)}{2h}=f'(x)+\frac{h^2}{6}f'''(x)+\cdots,\qquad\text{còn}\qquad\frac{f(x+h)-f(x)}{h}=f'(x)+\frac h2f''(x)+\cdots$$
+<p>Sai phân trung tâm có sai số $O(h^2)$, sai phân tiến chỉ $O(h)$. Với $f=\sin$ tại $x=1$, $h=0{,}1$: sai phân tiến sai $4{,}3\cdot10^{-2}$, sai phân trung tâm sai $9{,}0\cdot10^{-4}$, đúng bằng $\frac{h^2}6|\cos1|$. Đây là nền móng của mọi chương trình mô phỏng dòng chảy, truyền nhiệt, sóng.</p>
+
+<p><b>Tối ưu hoá.</b> Gần một điểm dừng ($f'(a)=0$), Taylor bậc hai cho $f(x)\approx f(a)+\frac12f''(a)(x-a)^2$: đồ thị trông như một parabol, và dấu của $f''(a)$ quyết định cực tiểu hay cực đại. Với hàm nhiều biến, đạo hàm bậc nhất thành vectơ gradient, đạo hàm bậc hai thành <b>ma trận Hesse</b>, và câu hỏi "cực tiểu hay không" trở thành câu hỏi về dấu các giá trị riêng của ma trận đó. Phương pháp Newton trong tối ưu, nền tảng của nhiều thuật toán huấn luyện mô hình, chính là "nhảy tới đáy parabol Taylor bậc hai".</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Tìm đa thức Taylor bậc 3 của $\tan x$ tại $0$.</summary>
+<p>$\tan0=0$, $\tan'=1+\tan^2$ nên $\tan'(0)=1$; $\tan''=2\tan\,(1+\tan^2)$ cho $\tan''(0)=0$; $\tan'''(0)=2$. Vậy $P_3(x)=x+\frac{x^3}{3}$. (Số hạng tiếp theo là $\frac{2x^5}{15}$.)</p></details>
+
+<details><summary>Tính $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$ bằng khai triển Taylor.</summary>
+<p>$e^x=1+x+\frac{x^2}2+o(x^2)$, nên tử số là $\frac{x^2}2+o(x^2)$ và giới hạn bằng $\frac12$.</p></details>
+
+<details><summary>Dùng chặn $R_n(1)&lt;3/(n+1)!$, cần lấy $e\approx\sum_{k=0}^n1/k!$ với $n$ bằng bao nhiêu để sai số dưới $10^{-6}$?</summary>
+<p>$3/10!\approx8{,}3\cdot10^{-7}&lt;10^{-6}$ còn $3/9!\approx8{,}3\cdot10^{-6}$ thì chưa, nên $n=9$ là đủ (sai số thật $3{,}0\cdot10^{-7}$).</p></details>
+
+<details><summary>Bán kính hội tụ của chuỗi Taylor của $\frac1{1+x^2}$ tại $a=1$ là bao nhiêu? Vì sao không phải 1?</summary>
+<p>$R=\sqrt2\approx1{,}414$: đó là khoảng cách từ $1$ tới hai cực $\pm i$ trong mặt phẳng phức. Bán kính đo tới điểm kỳ dị gần nhất, không phải tới "điểm có vấn đề" trên trục thực (ở đây không có điểm nào như vậy).</p></details>
+
+<details><summary>Hàm Cauchy $e^{-1/x^2}$ có mâu thuẫn với định lý Taylor không?</summary>
+<p>Không. Định lý Taylor chỉ nói $f=P_n+R_n$ với $R_n$ có dạng Lagrange, cho từng $n$ cố định. Ở đây $P_n\equiv0$ nên $R_n=f$, không tiến về 0 khi $n\to\infty$. Chuỗi Taylor hội tụ về $f$ khi và chỉ khi $R_n\to0$, và điều đó không xảy ra.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Đa thức Taylor $P_n$ là đa thức bậc $\le n$ khớp giá trị và $n$ đạo hàm đầu của $f$ tại $a$; hệ số bậc $k$ là $f^{(k)}(a)/k!$.</li>
+<li>Nếu $f$ viết được thành chuỗi luỹ thừa thì chuỗi đó buộc phải là chuỗi Taylor (đạo hàm từng số hạng rồi thay $x=a$).</li>
+<li>Định lý Taylor: $f(x)=P_n(x)+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}$; với $n=0$ đó là định lý giá trị trung bình. Chứng minh chỉ cần định lý Rolle.</li>
+<li>Chuỗi Taylor bằng $f$ khi và chỉ khi $R_n\to0$. Với $e^x$, $\sin x$, $\cos x$ điều đó đúng trên cả $\R$ vì $M^n/n!\to0$; bán kính hội tụ nói chung bị chặn bởi điểm kỳ dị gần nhất trong mặt phẳng phức.</li>
+<li>Trơn chưa đủ: $e^{-1/x^2}$ có mọi đạo hàm tại 0 bằng 0 nên chuỗi Taylor là 0, khác hàm. Hàm bằng chuỗi Taylor của nó gọi là hàm giải tích.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../trig-identities/index.html"><small>← Bài trước</small>Lượng giác bằng hình</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>B. Taylor, <em>Methodus Incrementorum Directa et Inversa</em>, London, 1715. (Mục 1.)</li>
+<li>J.-L. Lagrange, <em>Théorie des fonctions analytiques</em>, Paris, 1797. (Phần dư dạng Lagrange, mục 4.)</li>
+<li>A.-L. Cauchy, <em>Résumé des leçons données à l'École royale polytechnique sur le calcul infinitésimal</em>, Paris, 1823. (Hàm $e^{-1/x^2}$, mục 8.)</li>
+<li>M. Spivak, <em>Calculus</em>, 4th ed., Publish or Perish, 2008. (Chương 20 và 24: đa thức Taylor, chuỗi luỹ thừa; mục 3–6, 8.)</li>
+<li>T. M. Apostol, <em>Calculus</em>, Vol. 1, 2nd ed., Wiley, 1967. (Phần dư dạng tích phân, mục 4, 6.)</li>
+<li>W. Rudin, <em>Principles of Mathematical Analysis</em>, 3rd ed., McGraw-Hill, 1976. (Định lý 5.15 và 8.1; mục 3, 4.)</li>
+<li>T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997. (Chuỗi luỹ thừa và đĩa hội tụ, mục 7.)</li>
+<li>J.-M. Muller, <em>Elementary Functions: Algorithms and Implementation</em>, 3rd ed., Birkhäuser, 2016. (Giảm khoảng và đa thức minimax, mục 9.)</li>
+<li>L. N. Trefethen, <em>Approximation Theory and Approximation Practice</em>, SIAM, 2013. (Đa thức Chebyshev, tính giải tích và tốc độ xấp xỉ, mục 7, 9.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng tính trực tiếp trên máy bạn bằng số thực dấu phẩy động 64 bit; chính giới hạn khoảng $10^{-16}$ của loại số này là sàn mà các đồ thị sai số chạm tới.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

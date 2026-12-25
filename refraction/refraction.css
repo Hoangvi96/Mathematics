@@ -1,0 +1,7 @@
+/* ==========================================================
+   Khúc xạ ánh sáng — style riêng của bài
+   Quy ước màu: góc tới i cam · góc khúc xạ r tím
+   ========================================================== */
+.sym-i { color: var(--c2); }
+.sym-r { color: var(--c4); }
+#fermat-cv { cursor: ew-resize; touch-action: pan-y; }

@@ -36,6 +36,9 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Độ phức tạp của thuật toán | [`complexity/`](complexity/index.html) |
 | Trường vector | [`vector-fields/`](vector-fields/index.html) |
 | Ứng suất | [`stress/`](stress/index.html) |
+| Khúc xạ ánh sáng | [`refraction/`](refraction/index.html) |
+| Lượng giác bằng hình | [`trig-identities/`](trig-identities/index.html) |
+| Khai triển Taylor | [`taylor/`](taylor/index.html) |
 
 ## Cấu trúc
 

@@ -120,6 +120,7 @@ hr { border: 0; border-top: 1px solid var(--faint); margin: 40px 0; }
 }
 .callout > .icon { font-size: 20px; line-height: 1.5; }
 .callout > div > :last-child { margin-bottom: 0; }
+.callout > div { min-width: 0; }
 .callout.info { background: #eef4fc; border-color: #d6e5f8; }
 .callout.key  { background: #fff3ea; border-color: #f6dcc6; }
 .callout.warn { background: #fdeeee; border-color: #f4d3d3; }

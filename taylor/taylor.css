@@ -1,0 +1,8 @@
+/* ==========================================================
+   Khai triển Taylor — style riêng của bài
+   ========================================================== */
+.series-table td, .series-table th { white-space: nowrap; }
+.series-table td:last-child { text-align: center; }
+.q3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 18px 0; }
+.q3 > div { border: 1px solid var(--faint); border-radius: 10px; padding: 10px 14px; background: var(--paper); font-size: 15px; }
+.q3 > div b { display: block; margin-bottom: 4px; }

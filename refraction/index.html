@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="refraction" data-page="refraction">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Khúc xạ ánh sáng: vì sao lại là tỉ số các sin?">
+<meta property="og:description" content="Ba cách hiểu định luật Snell–Descartes: mặt sóng Huygens, các đỉnh sóng khớp nhau dọc mặt phân cách, và nguyên lý thời gian ngắn nhất của Fermat. Kèm phản xạ toàn phần, cầu vồng và ảo ảnh, với 7 mô phỏng tương tác.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/refraction/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/refraction.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khúc xạ ánh sáng: vì sao lại là tỉ số các sin?">
+<meta name="twitter:card" content="summary_large_image">
+<title>Khúc xạ ánh sáng: vì sao lại là tỉ số các sin?</title>
+<meta name="description" content="Bản chất của định luật khúc xạ sin i / sin r = n₂/n₁: mặt sóng Huygens, sự khớp pha dọc mặt phân cách, nguyên lý Fermat và bài toán người cứu hộ, vì sao ánh sáng chậm lại trong vật chất, phản xạ toàn phần, tán sắc, cầu vồng và ảo ảnh.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="refraction.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="refraction.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../cycloid/index.html">Bài liên quan: Đường cycloid →</a>
+  <h4>Khúc xạ ánh sáng</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Vật lý · Giải tích</p>
+  <h1>Khúc xạ ánh sáng: vì sao lại là tỉ số các sin?</h1>
+  <p class="lead">Ai học vật lý phổ thông cũng thuộc công thức $\sin i/\sin r=n_2/n_1$. Nhưng ít ai được nghe giải thích vì sao lại là <em>sin</em>, chứ không phải tỉ số các góc, hay tang, hay một hàm nào khác. Bài này đi tìm câu trả lời theo ba con đường khác nhau: mặt sóng, nhịp của các đỉnh sóng, và nguyên lý thời gian ngắn nhất. Cả ba dẫn về cùng một chỗ, và điều đó không phải tình cờ.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="refraction" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Các đỉnh sóng sáng đi xiên từ không khí vào nước. Phần chạm mặt nước trước bị chậm lại, các đỉnh sóng dồn sát nhau và cả mặt sóng xoay đi: tia sáng bị bẻ gãy.</p>
+
+<div class="summary">
+  <h3>Cả bài trong một dòng</h3>
+  <div class="flow">
+    <span class="box">Thìa gãy, đáy hồ nông</span><span class="arr">→</span>
+    <span class="box">Mặt sóng xoay (Huygens)</span><span class="arr">→</span>
+    <span class="box">Đỉnh sóng khớp dọc biên</span><span class="arr">→</span>
+    <span class="box">Thời gian ngắn nhất (Fermat)</span><span class="arr">→</span>
+    <span class="box">Vì sao chậm lại</span><span class="arr">→</span>
+    <span class="box">Phản xạ toàn phần, cầu vồng, ảo ảnh</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">📐</div><div>
+<b>Quy ước trong cả bài.</b> Ánh sáng đi từ môi trường 1 sang môi trường 2. <span class="sym sym-i">Góc tới $i$</span> và <span class="sym sym-r">góc khúc xạ $r$</span> luôn đo so với <b>pháp tuyến</b> (đường vuông góc với mặt phân cách), không đo so với mặt phân cách. Chiết suất $n=c/v$, với $c\approx 3\cdot10^8$ m/s là vận tốc ánh sáng trong chân không và $v$ là vận tốc trong môi trường. Định luật khúc xạ viết theo ba cách tương đương:
+$$\begin{gathered}n_1\sin i=n_2\sin r\\ \Longleftrightarrow\ \frac{\sin i}{\sin r}=\frac{n_2}{n_1}=\frac{v_1}{v_2}.\end{gathered}$$
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Chiếc thìa gãy và đáy hồ nông</h2>
+
+<p>Cắm một chiếc thìa vào cốc nước rồi nhìn xiên: thìa như bị gãy ở mặt nước, phần dưới nước nhô lên cao hơn thực tế. Đứng trên bờ nhìn xuống một hồ nước trong, đáy hồ trông nông hơn nhiều so với thật. Nhiều người đã nhảy xuống một hồ "chỉ ngang ngực" rồi mới thấy chân không chạm đáy.</p>
+
+<p>Cả hai hiện tượng có chung một nguyên nhân. Mắt ta luôn giả định ánh sáng đi theo đường thẳng. Tia sáng từ đáy hồ đi lên, tới mặt nước thì bị bẻ lệch ra xa pháp tuyến, rồi mới vào mắt. Não kéo dài ngược tia đi vào mắt theo đường thẳng, và "thấy" vật ở chỗ các đường kéo dài ấy gặp nhau: cao hơn chỗ thật.</p>
+
+<div class="widget" id="w-tank">
+  <div class="widget-head"><span class="widget-title">Nhìn xuống một bể nước</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo thanh trượt để đổi góc nhìn (đo so với phương thẳng đứng). Chùm tia mảnh đi từ vật dưới đáy lên mặt nước, gãy ở mặt nước rồi tới mắt. Nét đứt là phần kéo dài ngược mà não ta "tưởng tượng"; chúng gặp nhau ở ảnh (vòng tròn rỗng). Chọn "Chiếc thìa" để xem cả cái thìa bị "gãy". Hình vẽ ảnh trong mặt phẳng hình, khi mắt rất xa so với độ sâu bể.</p>
+  <canvas id="tank-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">góc nhìn <input type="range" id="w1-b" min="0" max="80" step="0.5" value="35"><output id="w1-b-out"></output></label>
+    <button class="btn on" data-obj="coin">Đồng xu</button>
+    <button class="btn" data-obj="spoon">Chiếc thìa</button>
+  </div>
+</div>
+
+<p>Khi nhìn gần như thẳng đứng, các góc đều nhỏ nên $\tan\approx\sin$. Gọi $h$ là độ sâu thật, $h'$ là độ sâu biểu kiến, và $x$ là khoảng cách ngang từ vật tới điểm tia ló khỏi mặt nước. Từ hình: $x=h\tan i=h'\tan r$, nên</p>
+<div class="eq"><span class="tag">độ sâu biểu kiến, nhìn gần thẳng đứng</span>
+$$h'=h\,\frac{\tan i}{\tan r}\ \approx\ h\,\frac{\sin i}{\sin r}=h\,\frac{n_2}{n_1}.$$
+</div>
+<p>Ở đây ánh sáng đi từ nước ($n_1\approx1{,}33$) ra không khí ($n_2\approx1{,}00$), nên $h'\approx h/1{,}33\approx0{,}75\,h$: một bể sâu 1,2 m trông chỉ sâu khoảng 0,9 m. Đây là xấp xỉ góc nhỏ. Nhìn càng xiên, ảnh càng nổi lên cao: ở góc nhìn 60° so với phương thẳng đứng, ảnh trong mặt phẳng hình chỉ còn ở độ sâu cỡ $0{,}2\,h$ (thử trên mô phỏng). Đó là lý do mặt hồ ở xa trông như một tấm gương phẳng lì, gần như không thấy đáy.</p>
+
+<details class="proof"><summary>Công thức chính xác cho vị trí ảnh khi nhìn xiên</summary>
+<p>Xét các tia từ vật $O$ ở độ sâu $h$, tia có góc $\alpha$ trong nước ló ra với góc $\beta$ trong không khí, $n\sin\alpha=\sin\beta$ (với $n=n_1/n_2$). Tia ló khỏi mặt nước tại $X(\alpha)=h\tan\alpha$ (đo từ chân đường thẳng đứng qua $O$). Phần kéo dài ngược của nó là đường thẳng $X=h\tan\alpha-d\tan\beta$, với $d$ là độ sâu tính từ mặt nước. Hai tia rất gần nhau gặp nhau tại điểm mà đạo hàm theo $\alpha$ của vế phải bằng 0:</p>
+$$h\sec^2\alpha-d\sec^2\beta\,\frac{d\beta}{d\alpha}=0,\qquad \frac{d\beta}{d\alpha}=\frac{n\cos\alpha}{\cos\beta}\ \Longrightarrow\ d=\frac{h}{n}\cdot\frac{\cos^3\beta}{\cos^3\alpha}.$$
+<p>Khi $\beta\to0$ ta được lại $d=h/n$. Khi $\beta$ lớn, $\cos^3\beta$ nhỏ rất nhanh nên ảnh nổi gần sát mặt nước. (Với hai mắt đặt ngang nhau, ảnh "theo phương ngang" nằm ở độ sâu $h\tan\alpha/\tan\beta$, hơi khác; cả hai đều về $h/n$ khi nhìn thẳng.)</p>
+</details>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Một định luật đi qua nhiều tay</h2>
+
+<p>Định luật khúc xạ có một lịch sử dài và nhiều ngã rẽ thú vị. Đáng chú ý nhất: người công bố đầu tiên ở châu Âu đã suy ra đúng công thức từ một giả thiết sai.</p>
+
+<div class="tscroll"><table class="t">
+<tr><th>Thời điểm</th><th>Ai</th><th>Đóng góp</th></tr>
+<tr><td>khoảng năm 150</td><td>Ptolemy (Alexandria)</td><td>Đo góc khúc xạ từ không khí vào nước, vào thuỷ tinh, lập thành bảng. Các số liệu được "làm tròn" theo một quy luật bậc hai; quy luật ấy sai, dù bảng gần đúng ở góc nhỏ.</td></tr>
+<tr><td>khoảng năm 984</td><td>Ibn Sahl (Baghdad)</td><td>Trong sách về gương và thấu kính đốt, phát biểu đúng định luật dưới dạng hình học (tỉ số hai đoạn thẳng cố định cho mỗi môi trường), dùng để thiết kế thấu kính hội tụ hoàn hảo. Công trình này chỉ được nhận ra năm 1990.</td></tr>
+<tr><td>1621</td><td>Willebrord Snell (Leiden)</td><td>Tìm ra định luật bằng thực nghiệm nhưng không công bố; về sau được biết đến qua Huygens.</td></tr>
+<tr><td>1637</td><td>René Descartes</td><td>Công bố công thức đúng trong <em>La Dioptrique</em>. Nhưng lập luận của ông giả định ánh sáng đi <b>nhanh hơn</b> trong môi trường đặc hơn (như quả bóng được "đẩy" thêm).</td></tr>
+<tr><td>1662</td><td>Pierre de Fermat</td><td>Suy ra cùng công thức từ nguyên lý "ánh sáng đi theo đường mất ít thời gian nhất", với giả thiết ngược lại: ánh sáng đi <b>chậm hơn</b> trong môi trường đặc.</td></tr>
+<tr><td>1678 (in 1690)</td><td>Christiaan Huygens</td><td>Lý thuyết sóng: mỗi điểm của mặt sóng là nguồn của sóng con. Cũng cần ánh sáng chậm hơn trong môi trường đặc.</td></tr>
+<tr><td>1850</td><td>Léon Foucault (cùng năm: Fizeau và Breguet)</td><td>Đo trực tiếp bằng gương quay: ánh sáng trong nước <b>chậm hơn</b> trong không khí. Fermat và Huygens đúng, Descartes (và cách giải thích hạt của Newton) sai về vận tốc.</td></tr>
+</table></div>
+
+<p>Bài học ở đây: hai giả thiết trái ngược nhau về vận tốc lại cho cùng dạng công thức "tỉ số các sin bằng hằng số". Chỉ có <em>giá trị</em> của hằng số là khác: Descartes cần $\sin i/\sin r=v_2/v_1$, còn Fermat cần $v_1/v_2$. Phải mất hai thế kỷ, một phép đo vận tốc mới phân xử được. Dạng "sin" thì cả hai đều đúng, vì nó đến từ hình học của việc <em>chiếu lên mặt phân cách</em>, như ta sẽ thấy ngay sau đây.</p>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Cách 1: mặt sóng xoay đi khi chạm mặt nước</h2>
+
+<p>Hãy nghĩ về ánh sáng như sóng. Một chùm sáng song song là một <b>sóng phẳng</b>: các đỉnh sóng là những đường thẳng song song (trong không gian là những mặt phẳng), cách nhau một bước sóng $\lambda$, và cả loạt di chuyển theo phương vuông góc với chúng. Tia sáng chỉ là mũi tên vuông góc với các mặt sóng.</p>
+
+<p>Giờ cho mặt sóng đi xiên tới mặt nước. Một đầu của mặt sóng chạm nước trước và bắt đầu đi chậm lại, trong khi đầu kia vẫn còn trong không khí, chạy nhanh. Cả mặt sóng vì thế <b>xoay đi</b>, giống một chiếc xe đẩy hàng có bánh bên trái lăn vào bãi cỏ trước: bánh bên trái chậm lại, xe quay về phía bên trái. Tia sáng, luôn vuông góc với mặt sóng, bị bẻ về phía pháp tuyến.</p>
+
+<div class="widget" id="w-wave">
+  <div class="widget-head"><span class="widget-title">Các đỉnh sóng đi vào môi trường chậm hơn</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Mỗi vạch là một đỉnh sóng. Phía trên là không khí ($n_1=1$), phía dưới là môi trường có chiết suất $n_2$. Mũi tên đỏ là tia sáng. Đổi góc tới và $n_2$, quan sát: các đỉnh sóng dưới dồn sát nhau hơn (bước sóng ngắn lại), nhưng mỗi đỉnh vẫn nối liền qua mặt phân cách. Bấm "Hai tam giác" để hiện chứng minh hình học bên dưới; "Dừng" để đứng hình mà nhìn kỹ.</p>
+  <canvas id="wave-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">góc tới $i$ <input type="range" id="w2-i" min="0" max="80" step="0.5" value="45"><output id="w2-i-out"></output></label>
+    <label class="lab" style="--c:var(--c1)">$n_2$ <input type="range" id="w2-n" min="1" max="2.42" step="0.01" value="1.33"><output id="w2-n-out"></output></label>
+    <button class="btn" id="w2-tri">Hai tam giác</button>
+    <button class="btn" id="w2-pause">Dừng</button>
+  </div>
+</div>
+
+<p><b>Chứng minh.</b> Nhìn vào hai tam giác trong mô phỏng. Tại một thời điểm, đỉnh sóng vừa chạm mặt nước ở điểm $A$; điểm $C$ trên cùng đỉnh sóng ấy còn ở trong không khí, cách mặt nước một quãng. Gọi $t$ là thời gian để $C$ đi tới mặt nước, tại điểm $B$. Quãng $CB=v_1t$ và vuông góc với mặt sóng $AC$. Trong cùng thời gian $t$, sóng con phát ra từ $A$ đã lan vào nước một quãng $AD=v_2t$ (ngắn hơn, vì nước chậm hơn). Mặt sóng mới trong nước là đường $DB$, tiếp xúc với sóng con ấy, nên $AD\perp DB$.</p>
+
+<p>Ta có hai tam giác vuông $ACB$ (vuông tại $C$) và $ADB$ (vuông tại $D$) <b>chung cạnh huyền</b> $AB$ nằm trên mặt phân cách. Góc giữa mặt sóng và mặt phân cách bằng góc giữa hai đường vuông góc với chúng, tức là góc giữa tia và pháp tuyến. Vậy góc tại $A$ của tam giác trên là $i$, góc tại $B$ của tam giác dưới là $r$:</p>
+<div class="eq"><span class="tag">hai tam giác chung cạnh huyền</span>
+$$\sin i=\frac{CB}{AB}=\frac{v_1t}{AB},\qquad \sin r=\frac{AD}{AB}=\frac{v_2t}{AB}\quad\Longrightarrow\quad \frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{c/n_1}{c/n_2}=\frac{n_2}{n_1}.$$
+</div>
+
+<div class="callout key"><div class="icon">🔑</div><div>
+<b>Vì sao lại là sin?</b> Vì $\sin$ của góc tới chính là tỉ số giữa <b>quãng mặt sóng tiến được</b> (theo phương vuông góc với nó) và <b>quãng tương ứng dọc mặt phân cách</b>. Trong cùng một khoảng thời gian, chỗ mặt sóng cắt mặt phân cách trượt dọc theo biên một đoạn $AB$, và đoạn ấy phải là một, chung cho cả hai bên. Bên trên, mặt sóng tiến $v_1t=AB\sin i$; bên dưới, $v_2t=AB\sin r$. Sin xuất hiện tự nhiên khi ta <em>chiếu</em> chuyển động của mặt sóng lên mặt phân cách. Không có tang hay góc trần nào có ý nghĩa hình học đó.
+</div></div>
+
+<p>Để ý rằng chứng minh không cần biết ánh sáng là sóng gì (điện từ, âm thanh, sóng nước). Chỉ cần hai điều: sóng lan đều theo mọi hướng với vận tốc riêng của từng môi trường, và mặt sóng liền mạch qua mặt phân cách. Vì vậy sóng âm, sóng nước chạy vào chỗ nông, sóng địa chấn đi qua các lớp đất đá đều tuân theo cùng một định luật Snell.</p>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Cách 2: các đỉnh sóng phải khớp nhau dọc mặt phân cách</h2>
+
+<p>Cách thứ hai không cần tới sóng con của Huygens. Nó dựa trên một quan sát rất đơn giản: <b>tần số không đổi</b> khi sóng đi qua mặt phân cách. Mỗi điểm trên mặt phân cách bị rung bởi sóng tới bao nhiêu lần mỗi giây thì cũng rung sóng truyền qua bấy nhiêu lần; nếu hai bên dao động với tần số khác nhau, các đỉnh sóng ở mặt phân cách sẽ bị "xé" ra hoặc "chất đống" lại, điều không thể xảy ra với một sóng liên tục. Ánh sáng đỏ vẫn là ánh sáng đỏ khi vào nước.</p>
+
+<p>Tần số $f$ giữ nguyên, vận tốc giảm, nên bước sóng $\lambda=v/f$ ngắn lại: trong nước $\lambda_2=\lambda_1/1{,}33$, ví dụ ánh sáng vàng natri 589 nm trong không khí còn khoảng 442 nm trong nước. Bây giờ đi dọc mặt phân cách và đếm các đỉnh sóng. Bên trên, hai đỉnh liền nhau cắt mặt phân cách tại hai điểm cách nhau $\lambda_1/\sin i$ (cạnh huyền của tam giác vuông có cạnh góc vuông $\lambda_1$). Bên dưới, khoảng tương ứng là $\lambda_2/\sin r$. Vì mỗi đỉnh sóng bên trên nối liền với một đỉnh sóng bên dưới, hai "bước chân dọc biên" này phải bằng nhau:</p>
+<div class="eq"><span class="tag">khớp pha dọc mặt phân cách</span>
+$$\frac{\lambda_1}{\sin i}=\frac{\lambda_2}{\sin r}\quad\Longleftrightarrow\quad\frac{\sin i}{\sin r}=\frac{\lambda_1}{\lambda_2}=\frac{v_1/f}{v_2/f}=\frac{n_2}{n_1}.$$
+</div>
+<p>Đó chính là hai tam giác của mục trước, với $t$ là một chu kỳ ($v_1t=\lambda_1$). Nhưng cách nhìn này gợi ra một ngôn ngữ mạnh hơn: <b>vectơ sóng</b>.</p>
+
+<p>Vectơ sóng $\vec k$ chỉ theo hướng truyền, có độ dài $k=2\pi/\lambda=n\,\omega/c$ (với $\omega=2\pi f$): nó đếm xem pha tăng nhanh tới đâu trên mỗi mét. Pha của sóng tại điểm $\vec x$ là $\vec k\cdot\vec x-\omega t$. Điều kiện "các đỉnh sóng khớp nhau tại mọi điểm trên mặt phân cách" nghĩa là pha hai bên phải bằng nhau tại mọi điểm của mặt ấy, mọi lúc. Điều đó buộc <b>thành phần song song với mặt phân cách</b> của $\vec k$ phải bằng nhau hai bên:</p>
+<div class="eq"><span class="tag">bảo toàn thành phần song song của vectơ sóng</span>
+$$k_{1}\sin i=k_{2}\sin r\quad\Longleftrightarrow\quad n_1\frac{\omega}{c}\sin i=n_2\frac{\omega}{c}\sin r\quad\Longleftrightarrow\quad n_1\sin i=n_2\sin r.$$
+</div>
+<p>Lại thấy sin: $k\sin\theta$ chính là hình chiếu của $\vec k$ lên mặt phân cách. Thành phần vuông góc thì tự do thay đổi (môi trường không đồng nhất theo phương đó), còn thành phần song song thì không (dọc theo mặt phân cách, mọi chỗ như nhau). Đây là một ví dụ đẹp của nguyên lý "đối xứng sinh ra bảo toàn": mặt phân cách bất biến khi tịnh tiến dọc theo nó, nên "động lượng" dọc theo nó được bảo toàn. Trong cơ học lượng tử, $\hbar\vec k$ đúng là động lượng của photon.</p>
+
+<div class="widget" id="w-kvec">
+  <div class="widget-head"><span class="widget-title">Giản đồ vectơ sóng</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Nửa vòng tròn trên có bán kính tỉ lệ với $n_1$, nửa dưới tỉ lệ với $n_2$ (đơn vị $\omega/c$). Mọi vectơ sóng vẽ từ tâm. Thanh đậm trên mặt phân cách là thành phần song song $n_1\sin i$ của sóng tới; đường đứt thẳng đứng giữ nguyên thành phần đó và cắt nửa vòng dưới tại đầu mút của vectơ sóng khúc xạ. Chọn cặp môi trường có $n_1>n_2$ rồi tăng góc tới: tới lúc đường đứt không còn cắt nửa vòng dưới nữa.</p>
+  <canvas id="kvec-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">góc tới $i$ <input type="range" id="w3-i" min="0" max="89" step="0.5" value="40"><output id="w3-i-out"></output></label>
+    <button class="btn on" data-pair="1,1.33">kk → nước</button>
+    <button class="btn" data-pair="1,1.5">kk → thuỷ tinh</button>
+    <button class="btn" data-pair="1.33,1">nước → kk</button>
+    <button class="btn" data-pair="2.42,1">kim cương → kk</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">🪖</div><div>
+<b>Hình ảnh đoàn quân.</b> Một hàng lính khoác tay nhau diễu hành xiên từ đường nhựa vào bãi bùn. Ai bước vào bùn trước thì phải bước ngắn lại, nhưng mọi người vẫn bước theo cùng một nhịp trống (tần số không đổi) và hàng không được đứt (mặt sóng liên tục). Kết quả là cả hàng xoay đi và đổi hướng tiến, hướng mới lệch gần về phía vuông góc với mép bùn. Nhịp trống là tần số, độ dài bước chân là bước sóng.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Cách 3: Fermat và người cứu hộ</h2>
+
+<p>Bạn là nhân viên cứu hộ đứng trên bãi cát, cách mép nước $a=20$ m. Một người đang đuối nước ở ngoài biển, cách bờ $b=10$ m, và lệch sang ngang $d=30$ m so với bạn. Bạn chạy trên cát được $v_1=7$ m/s nhưng bơi chỉ được $v_2=2$ m/s. Nên xuống nước ở đâu?</p>
+
+<p>Chạy thẳng tới nạn nhân (đường ngắn nhất) không phải tốt nhất: phần bơi quá dài. Chạy tới điểm bờ gần nạn nhân nhất rồi mới bơi thì phần chạy lại quá dài. Đáp án nằm ở giữa, và nó thoả đúng định luật Snell. Năm 1662, Fermat đề xuất rằng ánh sáng giải đúng bài toán này: <b>giữa hai điểm, ánh sáng đi theo đường mất ít thời gian nhất</b>.</p>
+
+<p>Gọi $x$ là khoảng cách ngang từ chân bạn tới điểm xuống nước. Tổng thời gian là</p>
+<div class="eq"><span class="tag">thời gian đi qua hai môi trường</span>
+$$T(x)=\frac{\sqrt{a^2+x^2}}{v_1}+\frac{\sqrt{b^2+(d-x)^2}}{v_2}.$$
+</div>
+<p>Lấy đạo hàm, và để ý $\dfrac{x}{\sqrt{a^2+x^2}}$ chính là $\sin i$ (cạnh đối chia cạnh huyền, với góc $i$ đo từ pháp tuyến của bờ), tương tự cho $\sin r$:</p>
+<div class="eq"><span class="tag">điều kiện cực tiểu là định luật Snell</span>
+$$T'(x)=\frac{x}{v_1\sqrt{a^2+x^2}}-\frac{d-x}{v_2\sqrt{b^2+(d-x)^2}}=\frac{\sin i}{v_1}-\frac{\sin r}{v_2}=0\quad\Longleftrightarrow\quad\frac{\sin i}{\sin r}=\frac{v_1}{v_2}.$$
+</div>
+<p>Một lần nữa sin xuất hiện vì cùng một lý do: dời điểm xuống nước một đoạn nhỏ $\delta x$ dọc bờ thì quãng chạy dài thêm đúng $\delta x\sin i$ (hình chiếu của $\delta x$ lên hướng chạy), quãng bơi ngắn đi $\delta x\sin r$. Tại điểm tốt nhất, thời gian được và mất phải cân bằng: $\delta x\sin i/v_1=\delta x\sin r/v_2$.</p>
+
+<div class="widget" id="w-fermat">
+  <div class="widget-head"><span class="widget-title">Người cứu hộ chọn điểm xuống nước</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Kéo điểm xuống nước (chấm cam) dọc mép nước, hoặc bấm vào đồ thị. Đồ thị đi kèm là tổng thời gian $T(x)$; chấm xanh lá đánh dấu cực tiểu. Ở cực tiểu, tỉ số $\sin i/\sin r$ đúng bằng $v_1/v_2$. Nét đứt mờ là đường thẳng nối hai người (ngắn nhất nhưng không nhanh nhất). Đổi tốc độ bơi để xem điểm tối ưu dịch chuyển.</p>
+  <canvas id="fermat-cv" style="height:440px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">tốc độ bơi $v_2$ <input type="range" id="w4-v" min="0.5" max="7" step="0.1" value="2"><output id="w4-v-out"></output></label>
+    <button class="btn" id="w4-opt">Tới điểm tối ưu</button>
+  </div>
+</div>
+
+<p>Với số liệu trên, điểm tối ưu là $x\approx27{,}6$ m, mất khoảng 10,01 s. Chạy thẳng tới nạn nhân mất 11,11 s; chạy tới điểm bờ gần nạn nhân nhất rồi bơi thẳng ra mất 10,15 s. Kiểm tra: tại $x\approx27{,}6$ m thì $\sin i/\sin r\approx3{,}50=7/2$.</p>
+
+<details class="proof"><summary>Vì sao đó đúng là cực tiểu, và là cực tiểu duy nhất</summary>
+<p>Đạo hàm cấp hai:</p>
+$$T''(x)=\frac{a^2}{v_1\,(a^2+x^2)^{3/2}}+\frac{b^2}{v_2\,\big(b^2+(d-x)^2\big)^{3/2}}>0,$$
+<p>nên $T$ lồi chặt trên cả trục số và $T'$ tăng ngặt. Mà $T'(0)=-\sin r/v_2&lt;0$ và $T'(d)=\sin i/v_1>0$, nên $T'$ có đúng một nghiệm trong $(0,d)$, và đó là điểm cực tiểu toàn cục. Điểm xuống nước tốt nhất luôn nằm giữa chân bạn và chân nạn nhân, và là duy nhất.</p>
+</details>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Nói cho chính xác.</b> Phát biểu hiện đại của nguyên lý Fermat là: đường đi của ánh sáng làm cho thời gian (chính xác hơn, <em>quang trình</em> $\int n\,ds$) <b>dừng</b>, tức là đạo hàm theo mọi thay đổi nhỏ của đường bằng 0. Thường đó là cực tiểu, như với khúc xạ ở mặt phẳng, nhưng có trường hợp là cực đại hoặc điểm yên ngựa (ví dụ phản xạ trên một số gương lõm). Và ánh sáng không "biết trước" đích đến để chọn đường; lời giải thích thật sự nằm ở mục sau.
+</div></div>
+
+<p>Bernoulli đã dùng đúng ý tưởng này năm 1697 để tìm ra đường trượt nhanh nhất: chia không gian thành các lớp mỏng có vận tốc tăng dần theo độ sâu, áp dụng định luật Snell qua từng lớp, và nhận được đường cycloid. Xem mục <a href="../cycloid/index.html#s5">Lời giải bằng khúc xạ ánh sáng</a> trong bài Đường cycloid.</p>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Ba cách, một đáp số: không phải trùng hợp</h2>
+
+<p>Ba con đường (mặt sóng xoay, đỉnh sóng khớp dọc biên, thời gian ngắn nhất) cho cùng một định luật. Hai cách đầu thật ra là một: cả hai đều nói rằng chỗ cắt giữa mặt sóng và mặt phân cách phải trượt dọc biên với cùng một tốc độ cho cả hai bên. Nhưng còn Fermat? Tại sao một nguyên lý "tối ưu hoá thời gian" lại trùng với hình học của sóng?</p>
+
+<p>Câu trả lời: <b>nguyên lý Fermat là giới hạn tia của quang học sóng</b>. Thời gian đi trên một đường, nhân với tần số góc, chính là độ lệch pha tích luỹ dọc đường ấy: $\varphi=\omega T=\dfrac{\omega}{c}\int n\,ds$. Hãy tưởng tượng (theo cách Huygens và về sau Feynman) rằng ánh sáng "thử" mọi đường từ nguồn tới điểm quan sát, và đóng góp của các đường được cộng lại theo pha.</p>
+<ul class="ex">
+<li>Ở xa đường dừng, $T$ thay đổi nhanh theo đường, nên các đường gần nhau có pha lệch nhau nhiều. Đóng góp của chúng triệt tiêu lẫn nhau, như những mũi tên chỉ đủ mọi hướng.</li>
+<li>Gần đường dừng (chỗ $T'=0$), $T$ gần như không đổi khi ta dịch đường một chút. Cả một dải đường lân cận có pha gần bằng nhau và <b>cộng dồn</b> lại.</li>
+</ul>
+<p>Vì bước sóng ánh sáng rất nhỏ (cỡ nửa micromet) so với kích thước vật thể thường gặp, dải đường "cộng dồn" ấy rất hẹp, và ta thấy ánh sáng như đi đúng một tia. Đó là lý do ánh sáng có vẻ "chọn" đường nhanh nhất mà không cần biết trước điểm đến. Feynman trình bày ý tưởng này cho người không chuyên trong cuốn <em>QED</em>. Khi vật cản có kích thước cỡ bước sóng, bức tranh tia không còn đúng nữa và ta thấy nhiễu xạ.</p>
+
+<p>Còn câu hỏi "vì sao sin" thì cả ba cách trả lời giống nhau: <b>sin là hệ số chiếu lên mặt phân cách</b>. Mặt sóng trượt dọc biên (cách 1), vectơ sóng chiếu lên biên (cách 2), dời điểm xuống nước một đoạn dọc biên (cách 3): đâu đâu cũng là phép chiếu một độ dài, hay một vectơ, lên mặt phân cách.</p>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Vì sao ánh sáng chậm lại trong vật chất?</h2>
+
+<p>Cả ba cách đều dựa vào một sự thật: ánh sáng trong nước đi chậm hơn, khoảng $c/1{,}33\approx225\,000$ km/s. Nhưng tại sao? Một hình ảnh hay gặp là photon "va vào nguyên tử, bị giữ lại một lúc rồi đi tiếp". Hình ảnh đó <b>sai</b>: nếu thế, ánh sáng sẽ bị tán xạ theo mọi hướng và nước sẽ đục như sữa, chứ không trong suốt; tia sáng cũng sẽ không giữ được hướng đi rõ ràng như vậy.</p>
+
+<p>Bức tranh đúng (ở mức định tính) là thế này:</p>
+<ol>
+<li>Sóng điện từ tới làm các electron trong mỗi nguyên tử, phân tử <b>dao động cưỡng bức</b> theo cùng tần số với nó.</li>
+<li>Electron dao động là một ăng-ten tí hon: nó phát ra sóng điện từ thứ cấp, cùng tần số, nhưng <b>lệch pha</b> so với sóng tới (vì electron là một dao động tử có tần số riêng, phản ứng không tức thời).</li>
+<li>Ở mọi điểm, trường điện là tổng của sóng tới và tất cả sóng thứ cấp. Mọi mẩu sóng đều đi với vận tốc $c$ trong khoảng trống giữa các nguyên tử. Nhưng <b>tổng</b> của chúng là một sóng có pha bị trễ dần theo quãng đường, tức là một sóng có vận tốc pha $c/n$.</li>
+</ol>
+<p>Định lý tắt dần Ewald–Oseen (Ewald 1912, Oseen 1915) làm điều này chặt chẽ: bên trong môi trường, một phần sóng thứ cấp triệt tiêu đúng sóng tới ban đầu (đang đi với vận tốc $c$), phần còn lại tạo thành sóng đi với vận tốc $c/n$. Feynman dành cả một chương (tập I, chương 31) để tính chiết suất theo cách này.</p>
+
+<div class="callout idea"><div class="icon">🌈</div><div>
+<b>Hệ quả: tán sắc.</b> Electron phản ứng mạnh hay yếu, sớm hay muộn, tuỳ vào tần số sóng tới so với tần số riêng của nó. Với thuỷ tinh và nước, các tần số riêng nằm trong vùng tử ngoại. Ánh sáng tím gần vùng đó hơn ánh sáng đỏ, nên electron "hưởng ứng" mạnh hơn, pha trễ nhiều hơn, chiết suất lớn hơn. Vì thế $n$ phụ thuộc bước sóng, và lăng kính tách được ánh sáng trắng thành dải màu (mục 9).
+</div></div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Vận tốc nào?</b> Trong định luật Snell, $v=c/n$ là <b>vận tốc pha</b>: vận tốc của các đỉnh sóng, đúng là thứ ta đã dùng trong cả ba cách chứng minh. Vận tốc của một xung sáng (thường là vận tốc nhóm) có thể khác vận tốc pha; còn tín hiệu thì không bao giờ truyền nhanh hơn $c$. Ở một số vùng tần số (ví dụ tia X trong thuỷ tinh), $n$ hơi nhỏ hơn 1, vận tốc pha lớn hơn $c$; điều đó không mâu thuẫn với thuyết tương đối vì đỉnh sóng không mang tín hiệu.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Khi sin phải lớn hơn 1: phản xạ toàn phần</h2>
+
+<p>Đi ngược chiều: ánh sáng từ nước ($n_1=1{,}33$) ra không khí ($n_2=1$). Định luật cho $\sin r=(n_1/n_2)\sin i=1{,}33\sin i$. Khi $i$ tăng, $r$ tăng nhanh hơn, và đến lúc $1{,}33\sin i>1$ thì <b>không có góc $r$ nào</b> thoả mãn, vì sin không bao giờ vượt quá 1. Lúc đó không có tia khúc xạ: toàn bộ ánh sáng bị phản xạ trở lại. Ngưỡng ấy là <b>góc tới hạn</b>:</p>
+<div class="eq"><span class="tag">góc tới hạn, khi $n_1>n_2$</span>
+$$\sin i_c=\frac{n_2}{n_1}.$$
+</div>
+<p>Theo ngôn ngữ mục 4: thành phần song song $n_1\sin i$ của vectơ sóng tới dài hơn cả bán kính $n_2$ của vòng tròn bên kia. Không có sóng truyền đi nào bên kia khớp được nhịp đỉnh sóng dọc biên, nên chỉ còn một sóng "tắt dần" bám sát mặt phân cách, không mang năng lượng đi xa.</p>
+
+<div class="widget" id="w-tir">
+  <div class="widget-head"><span class="widget-title">Từ môi trường đặc ra không khí</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Tia sáng (đỏ) đi từ dưới lên mặt phân cách. Độ đậm của tia khúc xạ và tia phản xạ tỉ lệ với phần năng lượng mỗi tia mang (công thức Fresnel cho ánh sáng không phân cực). Tăng góc tới: tia khúc xạ nghiêng dần, sát mặt phân cách rồi biến mất ở góc tới hạn, trong khi tia phản xạ sáng dần lên. Đồ thị bên dưới là tỉ lệ phản xạ theo góc tới.</p>
+  <canvas id="tir-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">góc tới $i$ <input type="range" id="w5-i" min="0" max="89" step="0.1" value="35"><output id="w5-i-out"></output></label>
+    <button class="btn on" data-med="1.33">nước 1,33</button>
+    <button class="btn" data-med="1.5">thuỷ tinh 1,50</button>
+    <button class="btn" data-med="2.42">kim cương 2,42</button>
+  </div>
+</div>
+
+<div class="tscroll"><table class="t">
+<tr><th>Môi trường (ra không khí)</th><th>$n$</th><th>Góc tới hạn $i_c$</th><th>Phản xạ khi chiếu vuông góc</th></tr>
+<tr><td>Nước</td><td>1,33</td><td>48,8°</td><td>2,0%</td></tr>
+<tr><td>Thuỷ tinh thường</td><td>1,50</td><td>41,8°</td><td>4,0%</td></tr>
+<tr><td>Kim cương</td><td>2,42</td><td>24,4°</td><td>17,2%</td></tr>
+</table></div>
+<p>(Cột cuối tính theo $R=\left(\dfrac{n-1}{n+1}\right)^2$ ở góc tới 0; ví dụ thuỷ tinh: $(0{,}5/2{,}5)^2=4\%$, vì thế mỗi mặt kính phản chiếu lại khoảng 4% ánh sáng.)</p>
+
+<ul class="ex">
+<li><b>Kim cương lấp lánh.</b> Góc tới hạn chỉ 24,4°, nên ánh sáng đã vào viên kim cương thì rất khó thoát ra: nó phản xạ toàn phần nhiều lần trên các mặt cắt được tính toán kỹ, rồi mới ló ra phía trên. Thêm tán sắc mạnh, viên đá toé ra các tia màu.</li>
+<li><b>Cửa sổ Snell.</b> Một con cá (hay người lặn) nhìn lên mặt nước phẳng sẽ thấy toàn bộ bầu trời, từ chân trời này tới chân trời kia, thu vào một hình nón có góc mở $2\times48{,}8^\circ\approx97^\circ$. Ngoài nón ấy, mặt nước như một tấm gương phản chiếu đáy hồ. Ở độ sâu 2 m, "cửa sổ" là một hình tròn bán kính $2\tan48{,}8^\circ\approx2{,}3$ m.</li>
+<li><b>Cáp quang.</b> Lõi thuỷ tinh có chiết suất hơi lớn hơn lớp vỏ bọc quanh. Ánh sáng đi gần dọc theo sợi luôn chạm biên lõi với góc tới lớn hơn góc tới hạn, nên bị phản xạ toàn phần liên tục và đi được hàng chục kilômét mà gần như không thoát ra ngoài.</li>
+</ul>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Tán sắc, lăng kính và cầu vồng</h2>
+
+<p>Như đã thấy ở mục 7, $n$ phụ thuộc bước sóng. Trong vùng ánh sáng nhìn thấy, với thuỷ tinh quang học, một công thức thực nghiệm đủ tốt là <b>công thức Cauchy</b>:</p>
+<div class="eq"><span class="tag">công thức Cauchy</span>
+$$n(\lambda)\approx A+\frac{B}{\lambda^2}.$$
+</div>
+<p>Với thuỷ tinh quang học BK7 (một loại kính rất phổ biến), $A\approx1{,}5046$ và $B\approx0{,}00420\ \mu\text{m}^2$. Công thức cho $n\approx1{,}5144$ ở 656 nm (đỏ), $1{,}5168$ ở 588 nm (vàng), $1{,}5224$ ở 486 nm (lam), khớp với số liệu của nhà sản xuất tới chữ số thứ tư. Chênh lệch nhỏ (chưa tới 1%), nhưng đủ để lăng kính tách ánh sáng trắng thành dải màu: tím lệch nhiều nhất, đỏ lệch ít nhất.</p>
+
+<p><b>Cầu vồng</b> là lăng kính do chính các giọt mưa tạo ra. Ánh sáng Mặt Trời đi vào một giọt nước hình cầu, khúc xạ, phản xạ một lần ở mặt sau, rồi khúc xạ lần nữa khi ló ra. Góc lệch tổng cộng phụ thuộc vào chỗ tia chạm giọt nước, đo bằng <em>tham số va chạm</em> $b$ (khoảng cách từ tia tới đường thẳng qua tâm, tính theo bán kính giọt). Với góc tới $i$ ($\sin i=b$) và góc khúc xạ $r$, góc lệch là</p>
+<div class="eq"><span class="tag">góc lệch qua giọt nước, một lần phản xạ</span>
+$$D=180^\circ+2i-4r,\qquad \sin i=n\sin r.$$
+</div>
+<p>$D$ có một <b>cực tiểu</b>, khoảng $138^\circ$ với $n=1{,}333$ (tại $b\approx0{,}86$). Gần cực tiểu, $D$ gần như không đổi khi $b$ thay đổi, nên rất nhiều tia ló ra dồn về cùng một hướng. Ánh sáng tập trung ở góc $180^\circ-138^\circ\approx42^\circ$ quanh <b>điểm đối Nhật</b> (điểm trên bầu trời đối diện Mặt Trời, nơi bóng đầu bạn rơi vào). Mọi giọt mưa nằm trên nón $42^\circ$ ấy cùng gửi ánh sáng mạnh vào mắt bạn: đó là cầu vồng. Descartes đã tìm ra điều này trong <em>Les Météores</em> (1637) bằng cách tính tay đường đi của nhiều tia.</p>
+
+<div class="widget" id="w-rain">
+  <div class="widget-head"><span class="widget-title">Tia sáng qua một giọt mưa</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Ánh sáng Mặt Trời đi từ trái sang. Các tia mảnh vào giọt nước ở nhiều độ cao khác nhau, phản xạ một lần ở mặt sau rồi ló ra. Tia đậm là tia có tham số va chạm $b$ chọn bằng thanh trượt. Đồ thị là góc giữa tia ló và hướng ngược về phía Mặt Trời ($180^\circ-D$) theo $b$: đỉnh bằng phẳng của nó là nơi các tia dồn lại. Chọn "Đỏ và tím" để thấy hai màu có đỉnh ở hai góc khác nhau.</p>
+  <canvas id="rain-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">$b$ <input type="range" id="w6-b" min="0" max="0.995" step="0.005" value="0.86"><output id="w6-b-out"></output></label>
+    <button class="btn on" data-col="red">Đỏ</button>
+    <button class="btn" data-col="vio">Tím</button>
+    <button class="btn" data-col="both">Đỏ và tím</button>
+  </div>
+</div>
+
+<p>Với nước, $n\approx1{,}331$ ở 700 nm (đỏ) và $n\approx1{,}343$ ở 400 nm (tím). Tính ra góc cầu vồng là $42{,}4^\circ$ cho đỏ và $40{,}7^\circ$ cho tím: <b>đỏ ở ngoài, tím ở trong</b>. Những tia phản xạ hai lần trong giọt tạo ra cầu vồng thứ hai, mờ hơn, ở khoảng $50^\circ$ đến $53^\circ$, với thứ tự màu đảo ngược. Giữa hai cầu vồng, bầu trời tối hơn hẳn (dải tối Alexander), vì không giọt nào ở góc đó gửi được ánh sáng một lần hay hai lần phản xạ về mắt bạn.</p>
+
+<details class="proof"><summary>Tìm góc lệch cực tiểu bằng đạo hàm</summary>
+<p>Lấy đạo hàm $D=180^\circ+2i-4r$ theo $i$: $\dfrac{dD}{di}=2-4\dfrac{dr}{di}$. Từ $\sin i=n\sin r$ ta có $\cos i=n\cos r\,\dfrac{dr}{di}$. Đặt $\dfrac{dD}{di}=0$ thì $\dfrac{dr}{di}=\dfrac12$, nên $\cos i=\dfrac n2\cos r$. Bình phương và dùng $n^2\cos^2 r=n^2-\sin^2 i=n^2-1+\cos^2 i$:</p>
+$$4\cos^2 i=n^2-1+\cos^2 i\quad\Longrightarrow\quad\cos i=\sqrt{\frac{n^2-1}{3}}.$$
+<p>Với $n=1{,}333$: $\cos i\approx0{,}509$, $i\approx59{,}4^\circ$, $r\approx40{,}2^\circ$, $D\approx137{,}9^\circ$. Đạo hàm bằng 0 nghĩa là cực trị, và ở cực trị một khoảng rộng các $b$ cho gần như cùng một $D$: chính sự "ứ đọng" đó làm cầu vồng sáng.</p>
+</details>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Chiết suất thay đổi dần: ảo ảnh và Mặt Trời mọc sớm</h2>
+
+<p>Nếu chiết suất không nhảy bậc mà thay đổi dần, ta chia môi trường thành rất nhiều lớp mỏng và áp dụng định luật Snell qua từng mặt phân cách: $n_1\sin\theta_1=n_2\sin\theta_2=n_3\sin\theta_3=\cdots$. Cho số lớp tiến ra vô cùng, ta được một đại lượng giữ nguyên dọc cả tia:</p>
+<div class="eq"><span class="tag">Snell cho môi trường phân lớp</span>
+$$n(y)\,\sin\theta(y)=\text{hằng số},$$
+</div>
+<p>trong đó $\theta(y)$ là góc giữa tia và phương thẳng đứng ở độ cao $y$. Tia sáng cong dần về phía có chiết suất lớn hơn, và nếu $n$ giảm đủ nhiều thì đến chỗ $\sin\theta=1$ (tia nằm ngang) nó quay đầu, giống như phản xạ toàn phần nhưng diễn ra từ từ. (Đây cũng là bức tranh Bernoulli dùng cho đường cycloid.)</p>
+
+<p><b>Ảo ảnh trên đường nóng.</b> Trưa hè, mặt đường hấp nóng lớp không khí sát nó. Không khí nóng loãng hơn nên chiết suất nhỏ hơn: $n-1$ tỉ lệ với mật độ, xấp xỉ tỉ lệ nghịch với nhiệt độ tuyệt đối. Tia sáng từ bầu trời đi xiên xuống, gặp lớp nóng thì cong ngược lên và vào mắt ta từ phía dưới đường chân trời. Não diễn giải đó là ánh sáng phản chiếu từ một vũng nước trên đường. "Vũng nước" ấy thật ra là một mảnh trời.</p>
+
+<div class="widget" id="w-mirage">
+  <div class="widget-head"><span class="widget-title">Tia sáng trên mặt đường nóng</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Mắt người quan sát ở độ cao 1,6 m bên trái. Ta lần ngược các tia đi vào mắt (đường đi của ánh sáng có tính thuận nghịch). Lớp không khí sát mặt đường nóng hơn (màu đậm hơn), chiết suất nhỏ hơn. Tia xanh lá tới thẳng từ cái cây ở xa, tia xanh lam tới từ bầu trời, tia xám tới từ mặt đường, tia tím là tia đã bị bẻ ngược lên (mang ảnh lộn ngược). Tăng nhiệt độ mặt đường để thấy các tia nhìn xuống bị bẻ ngược lên và mang ảnh lộn ngược của cây và trời vào mắt. Trục đứng được phóng đại hàng chục lần so với trục ngang (tỉ lệ ghi trên hình); nhiệt độ và chiết suất là số thật.</p>
+  <canvas id="mirage-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--red)">mặt đường <input type="range" id="w7-T" min="30" max="70" step="1" value="60"><output id="w7-T-out"></output></label>
+  </div>
+</div>
+
+<p>Một ước lượng: không khí ở 30°C có $n-1\approx2{,}78\cdot10^{-4}$, sát mặt đường 60°C chỉ còn khoảng $2{,}53\cdot10^{-4}$. Chênh lệch chỉ cỡ $2{,}5\cdot10^{-5}$, nhưng theo $n\sin\theta=$ hằng số, những tia đi gần nằm ngang, lệch dưới khoảng $0{,}4^\circ$ so với phương ngang, đều bị bẻ ngược lên trước khi chạm đường. Với mắt ở độ cao 1,6 m, các tia đó chạm mặt đường (nếu không bị bẻ) ở xa hơn khoảng $1{,}6/\tan0{,}4^\circ\approx230$ m. Vì vậy "vũng nước" luôn ở xa phía trước và lùi dần khi ta tiến lại.</p>
+
+<p><b>Thấy Mặt Trời trước khi nó mọc.</b> Khí quyển dày đặc hơn ở gần mặt đất, nên tia sáng từ một thiên thể ở sát chân trời bị cong xuống theo đường cong của Trái Đất. Ở chân trời, độ lệch khoảng $0{,}57^\circ$ (34 phút góc), lớn hơn cả đường kính biểu kiến của Mặt Trời (khoảng $0{,}53^\circ$). Khi ta thấy mép dưới Mặt Trời vừa chạm chân trời, về mặt hình học nó đã nằm hoàn toàn bên dưới. Ở xích đạo, nơi Mặt Trời mọc gần thẳng đứng với tốc độ $0{,}25^\circ$ mỗi phút, ta thấy Mặt Trời mọc sớm và lặn muộn khoảng 2 phút; ở vĩ độ cao còn lâu hơn. Mép dưới bị nâng nhiều hơn mép trên, nên Mặt Trời lúc mọc, lặn trông dẹt lại.</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Ánh sáng đỏ đi từ không khí vào nước. Tần số, bước sóng và vận tốc của nó thay đổi thế nào? Nó có thành màu khác không?</summary>
+<p>Tần số giữ nguyên (điều kiện khớp nhịp ở mặt phân cách), vận tốc giảm còn $c/1{,}33$, nên bước sóng cũng giảm còn $\lambda/1{,}33$. Màu mà mắt cảm nhận do năng lượng photon, tức tần số, quyết định, nên người lặn vẫn thấy nó màu đỏ.</p></details>
+
+<details><summary>Một bể bơi sâu 1,2 m. Nhìn gần thẳng đứng từ trên bờ xuống, đáy bể trông sâu bao nhiêu?</summary>
+<p>$h'\approx h\cdot n_2/n_1=1{,}2/1{,}33\approx0{,}90$ m. Nhìn xiên, đáy còn trông nông hơn nữa.</p></details>
+
+<details><summary>Ánh sáng đi từ thuỷ tinh ($n=1{,}50$) sang nước ($n=1{,}33$). Có phản xạ toàn phần không? Nếu có, góc tới hạn là bao nhiêu?</summary>
+<p>Có, vì $n_1>n_2$. $\sin i_c=1{,}33/1{,}50\approx0{,}887$, nên $i_c\approx62{,}5^\circ$, lớn hơn nhiều so với 41,8° khi thuỷ tinh tiếp xúc không khí. Ví dụ: lăng kính trong ống nhòm nhận tia tới mặt huyền ở góc 45°. Tiếp xúc không khí thì 45° &gt; 41,8° nên phản xạ toàn phần; nếu mặt đó dính nước thì 45° &lt; 62,5° và một phần ánh sáng lọt ra ngoài.</p></details>
+
+<details><summary>Trong bài toán người cứu hộ, nếu bạn bơi nhanh bằng chạy ($v_1=v_2$) thì nên xuống nước ở đâu? Ánh sáng tương ứng với tình huống nào?</summary>
+<p>Khi đó $\sin i=\sin r$, tức $i=r$: đường đi là đường thẳng nối hai người, cũng là đường ngắn nhất. Tương ứng với ánh sáng đi qua mặt phân cách giữa hai môi trường cùng chiết suất: không có khúc xạ (đó là lý do một que thuỷ tinh "biến mất" khi nhúng vào dầu có cùng chiết suất).</p></details>
+
+<details><summary>Vì sao trong cầu vồng chính, màu đỏ nằm ở ngoài còn màu tím nằm ở trong?</summary>
+<p>Nước có chiết suất với ánh sáng đỏ nhỏ hơn với ánh sáng tím (1,331 so với 1,343). Chiết suất nhỏ hơn cho góc lệch cực tiểu nhỏ hơn (137,6° so với 139,4°), tức là góc tính từ điểm đối Nhật lớn hơn (42,4° so với 40,7°). Vòng đỏ vì thế to hơn vòng tím.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>$n_1\sin i=n_2\sin r$, với góc đo từ pháp tuyến và $n=c/v$. Ánh sáng vào môi trường chậm hơn thì bị bẻ về phía pháp tuyến.</li>
+<li><b>Sin là hệ số chiếu lên mặt phân cách</b>: chỗ mặt sóng cắt biên trượt một đoạn $AB$ chung cho hai bên, và $v_1t=AB\sin i$, $v_2t=AB\sin r$.</li>
+<li>Cùng một định luật đến từ ba cách: mặt sóng Huygens, khớp pha (bảo toàn thành phần song song $k\sin\theta$ của vectơ sóng), và nguyên lý thời gian dừng của Fermat, vốn là giới hạn tia của quang học sóng.</li>
+<li>Ánh sáng chậm lại vì sóng tới chồng với sóng do các electron dao động phát ra, không phải vì photon "dừng lại"; $n$ phụ thuộc tần số nên có tán sắc.</li>
+<li>Khi $n_1>n_2$ và $\sin i>n_2/n_1$ thì không có tia khúc xạ: phản xạ toàn phần (kim cương, cáp quang). Chiết suất thay đổi dần thì $n\sin\theta$ không đổi dọc tia: ảo ảnh, Mặt Trời mọc sớm.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../stress/index.html"><small>← Bài trước</small>Ứng suất</a>
+  <a href="../trig-identities/index.html" style="text-align:right"><small>Đọc tiếp →</small>Lượng giác bằng hình</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>A. M. Smith, “Ptolemy's Theory of Visual Perception: An English Translation of the <em>Optics</em> with Introduction and Commentary”, <em>Transactions of the American Philosophical Society</em> 86(2), 1996. (Mục 2.)</li>
+<li>R. Rashed, “A pioneer in anaclastics: Ibn Sahl on burning mirrors and lenses”, <em>Isis</em> 81 (1990), 464–491. (Mục 2.)</li>
+<li>R. Descartes, <em>La Dioptrique</em> và <em>Les Météores</em>, phụ lục của <em>Discours de la méthode</em>, Leiden, 1637. (Mục 2, 9.)</li>
+<li>C. Huygens, <em>Traité de la lumière</em>, Leiden: Pieter van der Aa, 1690. (Mục 3.)</li>
+<li>R. P. Feynman, R. B. Leighton, M. Sands, <em>The Feynman Lectures on Physics</em>, Vol. I, chương 26 (nguyên lý thời gian ngắn nhất) và chương 31 (nguồn gốc của chiết suất), Addison-Wesley, 1963. (Mục 5, 6, 7.)</li>
+<li>R. P. Feynman, <em>QED: The Strange Theory of Light and Matter</em>, Princeton University Press, 1985. (Mục 6.)</li>
+<li>M. Born, E. Wolf, <em>Principles of Optics</em>, 7th ed., Cambridge University Press, 1999. (Định lý tắt dần Ewald–Oseen, công thức Fresnel; mục 7, 8.)</li>
+<li>E. Hecht, <em>Optics</em>, 5th ed., Pearson, 2017. (Mục 3, 4, 8, 9.)</li>
+<li>G. M. Hale, M. R. Querry, “Optical constants of water in the 200-nm to 200-μm wavelength region”, <em>Applied Optics</em> 12 (1973), 555–563. (Chiết suất của nước; mục 9.)</li>
+<li>R. Greenler, <em>Rainbows, Halos, and Glories</em>, Cambridge University Press, 1980. (Cầu vồng và ảo ảnh; mục 9, 10.)</li>
+</ol>
+
+<footer class="page">
+Các mô phỏng tính trực tiếp từ định luật Snell và công thức Fresnel trên máy bạn. Chiết suất dùng giá trị làm tròn: nước 1,33 (tán sắc: 1,331 cho đỏ, 1,343 cho tím), thuỷ tinh 1,50, kim cương 2,42.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -924,6 +924,108 @@
         text(ctx, "Vật liệu chịu lực ra sao", xt, h * 0.36, P.ink, { size: 25, weight: 700, font: serif });
         text(ctx, "σ₁,₂ = (σₓ+σᵧ)/2 ± R", xt, h * 0.36 + 38, P.c4, { size: 21, weight: 700, font: serif });
         text(ctx, "xoay phần tử θ, điểm Mohr quay 2θ", xt, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Khúc xạ: mặt sóng phẳng đi xiên vào nước; đỉnh sóng hai bên khớp nhau dọc mặt phân cách ---------- */
+  SCENES.refraction = {
+    still: 0.6,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const area = wide ? w * 0.56 : w, yb = h * 0.46, n2 = 1.5, x0 = area * 0.5;
+      const th1 = (40 + 12 * Math.sin(t * 0.3)) * PI / 180, th2 = Math.asin(Math.sin(th1) / n2);
+      const lam1 = Math.max(14, h * 0.09), lam2 = lam1 / n2, ph = (t * 0.8) % 1, L = Math.hypot(area, h);
+      ctx.fillStyle = rgba(P.c1, 0.12); ctx.fillRect(0, yb, area, h - yb);
+      const crests = (th, lam, col, y0, y1) => {
+        const d = [Math.sin(th), Math.cos(th)], e = [Math.cos(th), -Math.sin(th)];
+        ctx.save(); ctx.beginPath(); ctx.rect(0, y0, area, y1 - y0); ctx.clip(); ctx.strokeStyle = col; ctx.lineWidth = 2;
+        for (let m = -30; m <= 30; m++) { const sv = (m + ph) * lam, bx = x0 + sv * d[0], by = yb + sv * d[1];
+          ctx.beginPath(); ctx.moveTo(bx - L * e[0], by - L * e[1]); ctx.lineTo(bx + L * e[0], by + L * e[1]); ctx.stroke(); }
+        ctx.restore();
+      };
+      crests(th1, lam1, rgba(P.c2, 0.5), 0, yb); crests(th2, lam2, rgba(P.c1, 0.6), yb, h);
+      ctx.strokeStyle = P.ink; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, yb); ctx.lineTo(area, yb); ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, 6); ctx.lineTo(x0, h - 6); stroke(ctx, P, P.muted, 1.2); ctx.setLineDash([]);
+      const R1 = Math.min(yb - 8, (x0 - 10) / Math.max(0.3, Math.sin(th1)));
+      arrow(ctx, x0 - R1 * Math.sin(th1), yb - R1 * Math.cos(th1), x0 - 0.35 * R1 * Math.sin(th1), yb - 0.35 * R1 * Math.cos(th1), P.red, 2.6);
+      ctx.beginPath(); ctx.moveTo(x0 - R1 * Math.sin(th1), yb - R1 * Math.cos(th1)); ctx.lineTo(x0, yb); stroke(ctx, P, P.red, 2.6, true);
+      const R2 = (h - yb - 6) / Math.cos(th2);
+      ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x0 + R2 * Math.sin(th2), yb + R2 * Math.cos(th2)); stroke(ctx, P, P.red, 2.6, true);
+      ctx.beginPath(); ctx.arc(x0, yb, 30, -PI / 2 - th1, -PI / 2); stroke(ctx, P, P.ink, 1.4);
+      ctx.beginPath(); ctx.arc(x0, yb, 30, PI / 2 - th2, PI / 2); stroke(ctx, P, P.ink, 1.4);
+      text(ctx, "i", x0 - 13, yb - 34, P.ink, { size: 15, weight: 700, font: serif }); text(ctx, "r", x0 + 7, yb + 46, P.ink, { size: 15, weight: 700, font: serif });
+      text(ctx, "không khí", 10, 18, P.muted, { size: 12, weight: 700 }); text(ctx, "nước", 10, yb + 18, P.c1, { size: 12, weight: 700 });
+      if (wide) {
+        const xt = w * 0.62;
+        text(ctx, "Vì sao lại là sin?", xt, h * 0.36, P.ink, { size: 26, weight: 700, font: serif });
+        text(ctx, "sin i / sin r = n₂ / n₁", xt, h * 0.36 + 38, P.red, { size: 21, weight: 700, font: serif });
+        text(ctx, "đỉnh sóng hai bên khớp nhau dọc mặt nước", xt, h * 0.36 + 70, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Lượng giác bằng hình: sin(α+β) = sin α cos β + cos α sin β, đọc thẳng trên hình ---------- */
+  SCENES["trig-identities"] = {
+    still: 1.5,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const al = 0.45 + 0.2 * Math.sin(t * 0.4), be = 0.5 + 0.22 * Math.sin(t * 0.31 + 1);
+      const R = Math.min(h * 0.78, wide ? w * 0.36 : w * 0.7), ox = wide ? w * 0.06 : w * 0.08, oy = h - 18;
+      const X = x => ox + x * R, Y = y => oy - y * R;
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1.08), Y(0)); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(1.02)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(X(0), Y(0), R, -PI / 2, 0); stroke(ctx, P, P.faint, 1.4);
+      const Q = [Math.cos(be) * Math.cos(al), Math.cos(be) * Math.sin(al)], Pp = [Math.cos(al + be), Math.sin(al + be)];
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(Pp[0]), Y(Pp[1])); stroke(ctx, P, P.ink, 2.2);
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(Q[0]), Y(Q[1])); stroke(ctx, P, P.c1, 2.2);
+      ctx.beginPath(); ctx.moveTo(X(Q[0]), Y(Q[1])); ctx.lineTo(X(Pp[0]), Y(Pp[1])); stroke(ctx, P, P.c2, 2.2);
+      ctx.beginPath(); ctx.moveTo(X(Q[0]), Y(Q[1])); ctx.lineTo(X(Q[0]), Y(0)); stroke(ctx, P, rgba(P.c1, 0.5), 1.4);
+      // chiều cao của P chia thành hai đoạn: sinα cosβ (xanh) và cosα sinβ (cam)
+      const bx = X(Math.max(Pp[0], Q[0]) + 0.08);
+      ctx.lineWidth = 6; ctx.strokeStyle = P.c1; ctx.beginPath(); ctx.moveTo(bx, Y(0)); ctx.lineTo(bx, Y(Q[1])); ctx.stroke();
+      ctx.strokeStyle = P.c2; ctx.beginPath(); ctx.moveTo(bx, Y(Q[1])); ctx.lineTo(bx, Y(Pp[1])); ctx.stroke();
+      ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(X(Pp[0]), Y(Pp[1])); ctx.lineTo(bx, Y(Pp[1])); ctx.moveTo(X(Q[0]), Y(Q[1])); ctx.lineTo(bx, Y(Q[1])); stroke(ctx, P, P.muted, 1); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(X(0), Y(0), R * 0.2, -al, 0); stroke(ctx, P, P.c1, 1.6);
+      ctx.beginPath(); ctx.arc(X(0), Y(0), R * 0.28, -al - be, -al); stroke(ctx, P, P.c2, 1.6);
+      text(ctx, "α", X(0.24 * Math.cos(al / 2)), Y(0.24 * Math.sin(al / 2)) + 5, P.c1, { size: 14, weight: 700, font: serif });
+      text(ctx, "β", X(0.33 * Math.cos(al + be / 2)), Y(0.33 * Math.sin(al + be / 2)) + 5, P.c2, { size: 14, weight: 700, font: serif });
+      ctx.beginPath(); ctx.arc(X(Pp[0]), Y(Pp[1]), 4.5, 0, TAU); ctx.fillStyle = P.ink; ctx.fill();
+      text(ctx, "α = " + al.toFixed(2).replace(".", ",") + " rad · β = " + be.toFixed(2).replace(".", ",") + " rad", X(0) + 4, 16, P.muted, { size: 12, weight: 700 });
+      if (wide) {
+        const xt = w * 0.6;
+        text(ctx, "Lượng giác bằng hình", xt, h * 0.36, P.ink, { size: 25, weight: 700, font: serif });
+        text(ctx, "sin(α+β) = sin α cos β + cos α sin β", xt, h * 0.36 + 36, P.ink, { size: 17, weight: 700, font: serif });
+        text(ctx, "xanh + cam = chiều cao của điểm trên đường tròn", xt, h * 0.36 + 66, P.muted, { size: 13, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Taylor: đa thức bậc 1, 3, 5, … bám sin x ngày càng xa ---------- */
+  SCENES.taylor = {
+    still: 9.5,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const area = wide ? w * 0.56 : w, cx = area / 2, cy = h * 0.52, XM = 2.4 * PI, sx = (area - 24) / (2 * XM), sy = h * 0.26;
+      const X = x => cx + x * sx, Y = y => cy - y * sy;
+      const k = Math.floor(t / 1.6) % 9, N = 2 * k + 1;
+      const T = x => { let s = 0, term = x; for (let j = 0; j <= k; j++) { s += term; term *= -x * x / ((2 * j + 2) * (2 * j + 3)); } return s; };
+      // vùng sai số < 0,1
+      let a = 0; while (a < XM && Math.abs(T(a) - Math.sin(a)) < 0.1) a += 0.01;
+      ctx.fillStyle = rgba(P.c3, 0.13); ctx.fillRect(X(-a), 8, (2 * a) * sx, h - 16);
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(8, cy); ctx.lineTo(area - 8, cy); ctx.moveTo(cx, 8); ctx.lineTo(cx, h - 8); ctx.stroke();
+      ctx.beginPath(); for (let i = 0; i <= 400; i++) { const x = -XM + 2 * XM * i / 400; i ? ctx.lineTo(X(x), Y(Math.sin(x))) : ctx.moveTo(X(x), Y(Math.sin(x))); } stroke(ctx, P, P.c1, 3);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 6, area, h - 12); ctx.clip();
+      ctx.beginPath(); for (let i = 0; i <= 600; i++) { const x = -XM + 2 * XM * i / 600, y = Math.max(-4, Math.min(4, T(x))); i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); } stroke(ctx, P, P.c2, 2.4);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, TAU); ctx.fillStyle = P.red; ctx.fill();
+      text(ctx, "sin x", X(PI / 2) - 14, Y(1) - 10, P.c1, { size: 14, weight: 700, font: serif });
+      text(ctx, "bậc " + N, 14, 22, P.c2, { size: 16, weight: 700, font: serif });
+      text(ctx, "sai số < 0,1 khi |x| < " + a.toFixed(2).replace(".", ","), 14, 42, P.c3, { size: 12, weight: 700 });
+      if (wide) {
+        const xt = w * 0.6;
+        text(ctx, "Gần a, hàm như đa thức", xt, h * 0.36, P.ink, { size: 22, weight: 700, font: serif });
+        text(ctx, "f(x) = Σ f⁽ⁿ⁾(a)/n! · (x − a)ⁿ", xt, h * 0.36 + 36, P.red, { size: 19, weight: 700, font: serif });
+        text(ctx, "mỗi bậc khớp thêm một đạo hàm tại a", xt, h * 0.36 + 66, P.muted, { size: 14, weight: 600 });
       }
     },
   };
