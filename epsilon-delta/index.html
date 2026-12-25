@@ -123,7 +123,7 @@ $$\lim_{x\to a}f(x)=\cL\iff \forall\,\ce>0\ \ \exists\,\cd>0\ \ \forall x:\ \ 0<
 
 <p>Đọc thành lời: <em>với mọi $\ce>0$, tồn tại $\cd>0$ sao cho hễ $x$ cách $a$ một khoảng nhỏ hơn $\cd$ (và $x\neq a$) thì $f(x)$ cách $\cL$ một khoảng nhỏ hơn $\ce$.</em> Lần này có hai dải. <b>Dải ngang</b> $|y-\cL|<\ce$ là mức sai số mà người ra đề cho phép. <b>Dải đứng</b> $|x-a|<\cd$ là câu trả lời của bạn. Hai dải cắt nhau thành một hình chữ nhật, và yêu cầu đặt ra là: phần đồ thị nằm trong dải đứng phải nằm gọn trong hộp, không được lọt ra phía trên hay phía dưới. Có ba điều cần lưu ý:</p>
 <ul>
-<li>Điều kiện $0<|x-a|$ nghĩa là bỏ qua chính điểm $x=a$. Giới hạn chỉ quan tâm đến chuyện <em>xung quanh</em> $a$, không quan tâm <em>tại</em> $a$. Hàm $\tfrac{\sin x}{x}$ không xác định tại 0 nhưng vẫn có giới hạn bằng 1 ở đó.</li>
+<li>Điều kiện $0<|x-a|$ nghĩa là bỏ qua chính điểm $x=a$. Giới hạn chỉ quan tâm đến chuyện <em>xung quanh</em> $a$, không quan tâm <em>tại</em> $a$. Hàm $\tfrac{\sin x}{x}$ không xác định tại 0 nhưng vẫn có giới hạn bằng 1 ở đó. Đổi lại, $f$ phải xác định tại những điểm sát $a$ tuỳ ý (chẳng hạn trên cả một khoảng quanh $a$, có thể trừ chính $a$), và chữ "$\forall x$" chỉ chạy trên các điểm mà $f$ xác định. Nếu quanh $a$ không có điểm nào như thế thì điều kiện trở nên rỗng, số $\cL$ nào cũng "thoả", và giới hạn mất ý nghĩa.</li>
 <li>$\cd$ được chọn <em>sau khi</em> biết $\ce$, nên nó được phép phụ thuộc vào $\ce$. Toàn bộ nội dung của định nghĩa nằm ở thứ tự "với mọi $\ce$, tồn tại $\cd$" này (xem mục 5).</li>
 <li>Không cần tìm $\cd$ lớn nhất. Hễ $\cd$ dùng được thì mọi số dương nhỏ hơn nó cũng dùng được.</li>
 </ul>
@@ -157,7 +157,7 @@ $$|x^2-4|=|x-2|\cdot|x+2|.$$
 $$\cd=\min\!\left(1,\ \frac{\ce}{5}\right):\qquad 0<|x-2|<\cd\ \Rightarrow\ |x^2-4|<5\cdot\frac{\ce}{5}=\ce.\ \ \blacksquare$$
 </div>
 
-<p>Chẳng hạn với $\ce=0{,}1$, lời giải cho $\cd=0{,}02$, trong khi $\cd$ lớn nhất là $\sqrt{4{,}1}-2\approx0{,}0248$. Lời giải hơi "phí" một chút, nhưng chẳng sao: chỉ cần một $\cd$ đúng là đủ. Ở mô phỏng phía trên, vạch đứt (δ của lời giải) luôn nằm trong dải xanh (δ lớn nhất), với cả bốn hàm. Với $\tfrac{\sin x}{x}$, lời giải dùng bất đẳng thức $1-\tfrac{\sin x}{x}\le\tfrac{x^2}{6}$ và chọn $\cd=\sqrt{6\ce}$; với $x\sin\tfrac1x$, vì $|x\sin\tfrac1x|\le|x|$ nên chọn $\cd=\ce$ là được.</p>
+<p>Chẳng hạn với $\ce=0{,}1$, lời giải cho $\cd=0{,}02$, trong khi $\cd$ lớn nhất là $\sqrt{4{,}1}-2\approx0{,}0248$. Lời giải hơi "phí" một chút, nhưng chẳng sao: chỉ cần một $\cd$ đúng là đủ. Ở mô phỏng phía trên, vạch đứt (δ của lời giải) luôn nằm trong dải xanh (δ lớn nhất), với cả bốn hàm. Với $\tfrac{\sin x}{x}$, lời giải dùng bất đẳng thức $0\le1-\tfrac{\sin x}{x}\le\tfrac{x^2}{6}$ (vì $|\sin x|\le|x|$ và $\sin x\ge x-\tfrac{x^3}{6}$ khi $x\ge0$; hàm $\tfrac{\sin x}{x}$ chẵn nên chỉ cần xét $x>0$) và chọn $\cd=\sqrt{6\ce}$; với $x\sin\tfrac1x$, vì $|x\sin\tfrac1x|\le|x|$ nên chọn $\cd=\ce$ là được.</p>
 
 <div class="callout tip"><div class="icon">💡</div><div>
 <b>Nháp một đằng, trình bày một nẻo.</b> Khi nháp, ta đi ngược từ $|f(x)-\cL|<\ce$ về điều kiện của $x$. Khi trình bày, ta viết theo chiều xuôi: "Cho $\ce>0$ tuỳ ý. Chọn $\cd=\dots$ Khi đó với mọi $x$ thoả $0<|x-a|<\cd$, ta có $\dots<\ce$." Người đọc thấy $\cd$ như từ trên trời rơi xuống, nhưng thật ra nó là thành quả của phần nháp.
@@ -231,7 +231,7 @@ $$|(f+g)(x)-(\cL+M)|\ \le\ |f(x)-\cL|+|g(x)-M|\ <\ \frac{\ce}{2}+\frac{\ce}{2}=\
   </div>
 </div>
 
-<p>Lập luận tương tự cho ta giới hạn của tích, của thương, của hàm hợp, và tính liên tục của mọi đa thức. Phần lớn bài tập về giới hạn ở năm nhất đại học đều là biến thể của kỹ thuật này: chia $\ce$ thành nhiều phần, khống chế từng phần, rồi lấy $\min$ của các $\cd$.</p>
+<p>Lập luận tương tự cho ta giới hạn của tích, của thương (khi giới hạn của mẫu khác 0), của hàm hợp, và tính liên tục của mọi đa thức. Riêng với hàm hợp $g(f(x))$, ngoài $f(x)\to\cL$ và $g(t)\to M$ khi $t\to\cL$, còn cần thêm $g$ liên tục tại $\cL$, hoặc $f(x)\neq\cL$ khi $x$ đủ gần $a$. Thiếu điều này thì kết luận có thể sai: với $f(x)\equiv0$ và $g$ bằng 0 khắp nơi trừ $g(0)=1$, ta có $\lim_{t\to0}g(t)=0$ nhưng $g(f(x))=1$ với mọi $x$. Phần lớn bài tập về giới hạn ở năm nhất đại học đều là biến thể của kỹ thuật này: chia $\ce$ thành nhiều phần, khống chế từng phần, rồi lấy $\min$ của các $\cd$.</p>
 
 <!-- ======================================================= -->
 <h2 id="s8"><span class="num">8</span>Liên tục và liên tục đều</h2>

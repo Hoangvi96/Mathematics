@@ -145,14 +145,16 @@ $$\ca{n}=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos(\cn x)\,dx,\qquad \cb{n}=\frac1\pi\
 <h3 id="s3-1" data-toc="3.1 Tích phân đo độ giống">3.1 Vì sao tích phân lại tìm được hệ số?</h3>
 <p>Hãy nhân $f(x)$ với $\sin(nx)$ rồi tính diện tích có dấu. Nếu $f$ "đồng điệu" với $\sin(nx)$, tức chỗ nào sin dương thì $f$ cũng dương và ngược lại, thì tích luôn dương và diện tích lớn. Nếu chúng không liên quan, phần dương và phần âm <b>triệt tiêu nhau</b>, diện tích về 0. Vì thế, ta có thể coi tích phân này như một <b>máy đo độ giống</b>.</p>
 
-<p>Bí quyết là các sóng sin, cos khác tần số thì <b>hoàn toàn không giống nhau</b>. Người ta gọi tính chất này là <b>trực giao</b>:</p>
+<p>Bí quyết là các sóng $\sin(nx)$, $\cos(nx)$ với tần số nguyên khác nhau thì <b>hoàn toàn không giống nhau</b> khi đo trên trọn một chu kỳ $[-\pi,\pi]$. Người ta gọi tính chất này là <b>trực giao</b>:</p>
 <table class="t">
 <tr><th>Tích phân trên $[-\pi,\pi]$</th><th>khi $m\neq n$</th><th>khi $m=n\ge1$</th></tr>
 <tr><td>$\int\sin(mx)\sin(nx)\,dx$</td><td>0</td><td>$\pi$</td></tr>
 <tr><td>$\int\cos(mx)\cos(nx)\,dx$</td><td>0</td><td>$\pi$</td></tr>
 <tr><td>$\int\sin(mx)\cos(nx)\,dx$</td><td colspan="2">luôn bằng 0</td></tr>
 </table>
+<p>Riêng sóng hằng ($m=n=0$) thì $\int_{-\pi}^{\pi}1\,dx=2\pi$ chứ không phải $\pi$. Đó là lý do số hạng hằng được viết là $\ca{0}/2$: nhờ vậy công thức của $\ca{n}$ dùng được cả cho $n=0$, và $\ca{0}/2$ chính là giá trị trung bình của $f$.</p>
 <p>Vì thế khi ta đo $f$ bằng $\sin(3x)$, mọi số hạng khác trong chuỗi đều cho kết quả 0, chỉ còn lại $\cb{3}\cdot\pi$. Chia cho $\pi$ là ra đúng $\cb{3}$.</p>
+<p>Lập luận trên ngầm đổi chỗ tích phân với một tổng vô hạn, điều chỉ chắc chắn hợp lệ khi chuỗi hội tụ đủ tốt (chẳng hạn hội tụ đều). Vì vậy cách làm chặt chẽ đi theo chiều ngược lại: lấy hai công thức trên làm <b>định nghĩa</b> của hệ số, rồi chứng minh riêng rằng chuỗi hội tụ về $f$. Với mọi $f$ bình phương khả tích, chuỗi hội tụ theo nghĩa năng lượng (sai số bình phương trung bình tiến về 0); với $f$ trơn từng khúc, định lý Dirichlet cho hội tụ tại từng điểm như đã nói ở đầu mục.</p>
 
 <div class="callout key"><div class="icon">🧭</div><div>
 <b>Hình dung bằng vector:</b> trong không gian 3 chiều, muốn biết vector $\mathbf v$ đi về phía trục $x$ bao nhiêu, ta lấy tích vô hướng $\mathbf v\cdot\mathbf e_x$. Chuỗi Fourier làm y hệt, chỉ khác là có vô số "trục" $\sin(nx)$, $\cos(nx)$ vuông góc với nhau, và tích phân đóng vai tích vô hướng.
@@ -205,7 +207,7 @@ $$\cS{N}(x)=\frac{\ca{0}}{2}+\sum_{\cn=1}^{N}\Big(\ca{n}\cos(\cn x)+\cb{n}\sin(\
 </div>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
-<b>Hiện tượng Gibbs.</b> Ở chỗ sóng vuông nhảy bậc, tổng riêng luôn <b>vọt lố khoảng 9%</b> chiều cao bước nhảy, dù bạn cộng bao nhiêu số hạng đi nữa. Thêm số hạng chỉ làm phần vọt lố hẹp lại chứ không thấp xuống. Trong âm thanh và hình ảnh, hiện tượng này gây ra những "gợn" (ringing) quanh các cạnh sắc.
+<b>Hiện tượng Gibbs.</b> Ở chỗ sóng vuông nhảy bậc, tổng riêng luôn <b>vọt lố</b>, dù bạn cộng bao nhiêu số hạng đi nữa. Khi $N$ lớn dần, đỉnh vọt lố tiến tới khoảng <b>9%</b> chiều cao bước nhảy (chính xác là $\approx8{,}95\%$; với $N$ nhỏ thì cao hơn, chẳng hạn $\approx10\%$ khi $N=3$). Thêm số hạng chỉ làm phần vọt lố hẹp lại chứ không thấp xuống. Trong âm thanh và hình ảnh, hiện tượng này gây ra những "gợn" (ringing) quanh các cạnh sắc.
 </div></div>
 
 <p><b>Càng trơn thì hệ số càng giảm nhanh.</b> Hãy so phổ của sóng vuông và sóng tam giác. Sóng vuông có bước nhảy nên hệ số giảm như $1/n$. Sóng tam giác liền mạch nhưng có góc gãy, nên hệ số giảm như $1/n^2$, nhanh hơn hẳn, và chỉ cần vài số hạng là đã rất giống. Nén dữ liệu cũng dựa trên nguyên lý này: tín hiệu trơn chỉ cần ít hệ số.</p>
@@ -257,7 +259,7 @@ $$f(x)=\sum_{\cn=-\infty}^{\infty} c_{\cn}\,e^{i\cn x},\qquad c_{\cn}=\frac1{2\p
 <div class="eq"><span class="tag">phương trình nhiệt</span>
 $$\frac{\partial u}{\partial t}=\kappa\,\frac{\partial^2 u}{\partial x^2}$$
 </div>
-<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin (xét thanh $[0,\pi]$ có hai đầu giữ ở 0°). Đưa vào phương trình, mỗi sóng $\sin(\cn x)$ chỉ đơn giản <b>tắt dần</b> theo thời gian, nhân với thừa số $e^{-\kappa \cn^2 t}$, và không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy các chỗ gồ ghề bị san phẳng trước, còn hình dạng tổng thể mất đi sau cùng.</p>
+<p>Mẹo của Fourier là phân tích nhiệt độ ban đầu thành chuỗi sin (xét thanh $[0,\pi]$ có hai đầu giữ ở 0°; $\cb{n}$ là hệ số của chuỗi Fourier của bản kéo dài lẻ, tuần hoàn chu kỳ $2\pi$, của nhiệt độ ban đầu). Đưa vào phương trình, mỗi sóng $\sin(\cn x)$ chỉ đơn giản <b>tắt dần</b> theo thời gian, nhân với thừa số $e^{-\kappa \cn^2 t}$, và không bao giờ lẫn sang sóng khác. Tần số cao ($\cn$ lớn) tắt <b>cực nhanh</b> vì có $\cn^2$, còn tần số thấp tắt chậm. Vì vậy các chỗ gồ ghề bị san phẳng trước, còn hình dạng tổng thể mất đi sau cùng.</p>
 <div class="eq"><span class="tag">lời giải</span>
 $$u(x,t)=\sum_{\cn=1}^{\infty}\cb{n}\,e^{-\kappa \cn^2 t}\,\sin(\cn x)$$
 </div>
@@ -289,7 +291,7 @@ $$u(x,t)=\sum_{\cn=1}^{\infty}\cb{n}\,e^{-\kappa \cn^2 t}\,\sin(\cn x)$$
 <li><b>Giải phương trình đạo hàm riêng:</b> nhiệt, sóng, rung của dây đàn và mặt trống.</li>
 <li><b>Nén dữ liệu:</b> chỉ giữ những hệ số lớn, bỏ những hệ số nhỏ.</li>
 </ul>
-<p>Chuỗi Fourier chỉ áp dụng cho tín hiệu <b>lặp lại</b>. Với tín hiệu bất kỳ, như một tiếng vỗ tay hay một bức ảnh, ta cần <a href="../fourier-transform/index.html">biến đổi Fourier</a>, chủ đề của bài 2.</p>
+<p>Chuỗi Fourier chỉ áp dụng cho tín hiệu <b>lặp lại</b>, hoặc cho một hàm trên đoạn hữu hạn (như nhiệt độ trên thanh ở mục 6) khi ta kéo dài nó thành hàm tuần hoàn. Với tín hiệu bất kỳ, như một tiếng vỗ tay hay một bức ảnh, ta cần <a href="../fourier-transform/index.html">biến đổi Fourier</a>, chủ đề của bài 2.</p>
 
 <!-- ======================================================= -->
 <h2 id="s8"><span class="num">8</span>Tự kiểm tra</h2>
@@ -301,7 +303,7 @@ $$u(x,t)=\sum_{\cn=1}^{\infty}\cb{n}\,e^{-\kappa \cn^2 t}\,\sin(\cn x)$$
 <details><summary>Hàm $f(x)=x^2$ trên $[-\pi,\pi]$ có hệ số $b_n$ nào khác 0 không?</summary>
 <p>Không. $x^2$ là hàm chẵn, còn $\sin(nx)$ là hàm lẻ, nên tích của chúng là hàm lẻ và tích phân trên đoạn đối xứng bằng 0. Chuỗi của $x^2$ chỉ có cos.</p></details>
 <details><summary>Cộng thật nhiều số hạng thì có hết vọt lố ở chỗ nhảy bậc không?</summary>
-<p>Không. Đó là hiện tượng Gibbs: đỉnh vọt lố luôn cao khoảng 9% bước nhảy, chỉ ngày càng hẹp lại. Tuy vậy, sai số tính theo "năng lượng" (bình phương trung bình) vẫn tiến về 0.</p></details>
+<p>Không. Đó là hiện tượng Gibbs: đỉnh vọt lố không thấp dần về 0 mà tiến tới khoảng 9% bước nhảy, chỉ ngày càng hẹp lại. Vì hàm giới hạn có bước nhảy nên chuỗi không thể hội tụ đều. Tuy vậy, sai số tính theo "năng lượng" (bình phương trung bình) vẫn tiến về 0.</p></details>
 <details><summary>Trong phương trình nhiệt, sóng $\sin(10x)$ tắt nhanh gấp bao nhiêu lần sóng $\sin(x)$?</summary>
 <p>Tốc độ tắt tỉ lệ với $n^2$, nên nhanh gấp $10^2=100$ lần.</p></details>
 <details><summary>Vì sao sóng tam giác chỉ cần ít số hạng đã rất giống, còn sóng vuông thì không?</summary>

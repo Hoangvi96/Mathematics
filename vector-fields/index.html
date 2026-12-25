@@ -109,7 +109,7 @@ $$\vF(x,y)=\big(P(x,y),\,Q(x,y)\big).$$
   </div>
 </div>
 
-<p>Vài điều đáng để ý ngay. Ở trường "Nguồn" $\vF=(x,y)$, bụi toả ra khỏi gốc. Ở trường "Xoáy" $\vF=(-y,x)$, bụi chạy vòng tròn ngược chiều kim đồng hồ. Ở "Yên ngựa" $\vF=(x,-y)$, bụi lao vào theo trục $y$ rồi bị hất ra theo trục $x$. Trường gõ sẵn trong ô công thức là <b>con lắc có ma sát</b>: $x$ là góc lệch, $y$ là vận tốc góc, và mọi hạt cuối cùng đều cuộn vào các điểm $(2k\pi,0)$, nơi con lắc đứng yên ở vị trí thấp nhất.</p>
+<p>Vài điều đáng để ý ngay. Ở trường "Nguồn" $\vF=(x,y)$, bụi toả ra khỏi gốc. Ở trường "Xoáy" $\vF=(-y,x)$, bụi chạy vòng tròn ngược chiều kim đồng hồ. Ở "Yên ngựa" $\vF=(x,-y)$, bụi lao vào theo trục $y$ rồi bị hất ra theo trục $x$. Trường gõ sẵn trong ô công thức là <b>con lắc có ma sát</b>: $x$ là góc lệch, $y$ là vận tốc góc, và hầu như mọi hạt cuối cùng đều cuộn vào các điểm $(2k\pi,0)$, nơi con lắc đứng yên ở vị trí thấp nhất. Ngoại lệ là các điểm $((2k+1)\pi,0)$ (con lắc dựng ngược, $\vF=\mathbf 0$ nên hạt đặt đúng đó đứng yên mãi) và vài đường cong đặc biệt dẫn thẳng vào những điểm ấy; chỉ cần lệch một chút là hạt lại trôi về đáy.</p>
 
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Đường dòng: đi theo mũi tên</h2>
@@ -161,7 +161,7 @@ $$W=\int_C\vF\cdot d\vr=\int_a^b\vF\big(\vr(t)\big)\cdot\vr'(t)\,dt=\int_C P\,dx
 <div class="eq"><span class="tag">thông lượng qua đường cong</span>
 $$\Phi=\int_C\vF\cdot\vn\,ds=\int_C P\,dy-Q\,dx.$$
 </div>
-<p>Cả hai tích phân không phụ thuộc cách tham số hoá, nhưng <b>đổi dấu khi đảo hướng</b> của $C$. Khi $C$ là đường cong kín, công còn gọi là <b>lưu số</b> (circulation), ký hiệu $\oint_C\vF\cdot d\vr$; ta luôn đi ngược chiều kim đồng hồ, và khi đó $\vn$ chỉ ra ngoài.</p>
+<p>Cả hai tích phân không phụ thuộc cách tham số hoá, nhưng <b>đổi dấu khi đảo hướng</b> của $C$ (với thông lượng, đó là vì $\vn$ được chọn ở bên phải hướng đi nên đảo hướng thì $\vn$ cũng đổi phía). Khi $C$ là đường cong kín, công còn gọi là <b>lưu số</b> (circulation), ký hiệu $\oint_C\vF\cdot d\vr$; ta luôn đi ngược chiều kim đồng hồ, và khi đó $\vn$ chỉ ra ngoài.</p>
 
 <div class="callout key"><div class="icon">🔢</div><div>
 <b>Một ví dụ để tính tay.</b> Lấy $\vF=(-y,x)$ và đi từ $A=(1,0)$ đến $B=(-1,0)$.
@@ -180,12 +180,15 @@ Cùng điểm đầu, cùng điểm cuối, ba con số khác nhau. Đi trọn v
 <div class="eq"><span class="tag">định nghĩa bằng hình</span>
 $$\dive\vF(p)=\lim_{r\to0}\frac{1}{\pi r^2}\oint_{C_r}\vF\cdot\vn\,ds=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}=\nabla\cdot\vF.$$
 </div>
-<p>Dấu bằng thứ hai là một định lý nhỏ chứ không phải định nghĩa; chứng minh dưới đây dùng ô vuông thay cho hình tròn, giới hạn vẫn như nhau. Với trường nguồn, $\dive(x,y)=1+1=2$, khớp với ví dụ ở mục 3: $2\pi r^2/(\pi r^2)=2$. Với trường xoáy $(-y,x)$ thì $\dive=0$: dòng chạy vòng, vào bao nhiêu ra bấy nhiêu.</p>
+<p>Dấu bằng thứ hai là một định lý nhỏ chứ không phải định nghĩa; chứng minh dưới đây làm trước với ô vuông cho dễ hình dung, rồi làm lại với chính hình tròn. Với trường nguồn, $\dive(x,y)=1+1=2$, khớp với ví dụ ở mục 3: $2\pi r^2/(\pi r^2)=2$. Với trường xoáy $(-y,x)$ thì $\dive=0$: dòng chạy vòng, vào bao nhiêu ra bấy nhiêu.</p>
 
 <details class="proof"><summary>Vì sao giới hạn đó bằng $\partial P/\partial x+\partial Q/\partial y$?</summary>
 <p>Xét ô vuông tâm $(x,y)$ cạnh $h$, với $\vF$ lớp $C^1$. Qua cạnh phải, pháp tuyến ngoài là $(1,0)$, thông lượng xấp xỉ $P(x+\tfrac h2,y)\,h$; qua cạnh trái, pháp tuyến là $(-1,0)$, thông lượng xấp xỉ $-P(x-\tfrac h2,y)\,h$. Cộng lại:</p>
 $$\big[P(x+\tfrac h2,y)-P(x-\tfrac h2,y)\big]h=\frac{\partial P}{\partial x}h^2+o(h^2).$$
 <p>Tương tự, hai cạnh trên dưới cho $\dfrac{\partial Q}{\partial y}h^2+o(h^2)$. Chia cho diện tích $h^2$ rồi cho $h\to0$ ta được $\partial_xP+\partial_yQ$. Các sai số "xấp xỉ" trên mỗi cạnh đều là $o(h^2)$ nhờ tính liên tục của đạo hàm riêng.</p>
+<p><b>Với chính hình tròn.</b> Đặt $\vn=(\cos\theta,\sin\theta)$ và gọi $D\vF(p)$ là ma trận đạo hàm $\begin{pmatrix}P_x&P_y\\Q_x&Q_y\end{pmatrix}$ tại $p$. Vì $\vF$ khả vi tại $p$, $\vF(p+r\vn)=\vF(p)+r\,D\vF(p)\vn+o(r)$, đều theo $\theta$. Với $ds=r\,d\theta$:</p>
+$$\begin{aligned}\oint_{C_r}\vF\cdot\vn\,ds&=r\,\vF(p)\cdot\!\int_0^{2\pi}\!\vn\,d\theta\\&\quad+r^2\!\int_0^{2\pi}\!\vn^{\mathsf T}D\vF(p)\,\vn\,d\theta+o(r^2)\\&=0+\pi r^2\,(P_x+Q_y)+o(r^2),\end{aligned}$$
+<p>vì $\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\sin^2\theta\,d\theta=\pi$ còn $\int_0^{2\pi}\cos\theta\sin\theta\,d\theta=0$. Chia cho $\pi r^2$ là xong. Thay $\vn$ bằng tiếp tuyến $\mathbf t=(-\sin\theta,\cos\theta)$, cùng phép tính cho lưu số $\pi r^2(Q_x-P_y)+o(r^2)$, tức công thức curl ở mục 5.</p>
 </details>
 
 <div class="widget" id="w-div">
@@ -266,7 +269,7 @@ $$\nabla\times\vF=\begin{pmatrix}\partial_yR-\partial_zQ\\ \partial_zP-\partial_
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Gradient và trường bảo toàn</h2>
 
-<p>Cho một hàm vô hướng $f(x,y)$, như độ cao của một ngọn đồi. Tại mỗi điểm, vector <b>gradient</b> $\nabla f=(\partial_xf,\partial_yf)$ chỉ hướng leo dốc nhanh nhất, độ dài là độ dốc, và luôn <b>vuông góc với đường đồng mức</b> đi qua điểm đó. Một trường có dạng $\vF=\nabla f$ gọi là <b>trường gradient</b> hay <b>trường bảo toàn</b> (conservative field); $f$ là <b>thế vị</b> (potential). Trong vật lý người ta hay viết $\vF=-\nabla U$, với $U$ là thế năng.</p>
+<p>Cho một hàm vô hướng $f(x,y)$, như độ cao của một ngọn đồi. Tại mỗi điểm, vector <b>gradient</b> $\nabla f=(\partial_xf,\partial_yf)$ (khi khác $\mathbf 0$) chỉ hướng leo dốc nhanh nhất, độ dài là độ dốc, và luôn <b>vuông góc với đường đồng mức</b> đi qua điểm đó. Một trường có dạng $\vF=\nabla f$ gọi là <b>trường gradient</b> hay <b>trường bảo toàn</b> (conservative field); $f$ là <b>thế vị</b> (potential). Trong vật lý người ta hay viết $\vF=-\nabla U$, với $U$ là thế năng.</p>
 
 <p>Trường gradient có một tính chất rất mạnh, giống định lý cơ bản của giải tích:</p>
 <div class="eq"><span class="tag">định lý cơ bản cho tích phân đường</span>
@@ -289,7 +292,7 @@ $$\int_C\nabla f\cdot d\vr=f(B)-f(A).$$
 <div class="eq"><span class="tag">điều kiện cần</span>
 $$\vF=\nabla f\ \Longrightarrow\ \curl\vF=0.$$
 </div>
-<p>Chiều ngược lại đúng <b>khi miền đơn liên</b> (simply connected): miền liền một khối và không có lỗ thủng, mọi vòng kín trong miền co được về một điểm mà không ra khỏi miền. Khi đó, nếu $\vF$ lớp $C^1$ và $\curl\vF=0$ thì $\vF$ là một gradient; chọn một điểm gốc $p_0$ rồi đặt $f(p)=\int_{p_0}^{p}\vF\cdot d\vr$ dọc một đường bất kỳ là xong.</p>
+<p>Chiều ngược lại đúng <b>khi miền đơn liên</b> (simply connected): miền liền một khối và không có lỗ thủng, mọi vòng kín trong miền co được về một điểm mà không ra khỏi miền. Khi đó, nếu $\vF$ lớp $C^1$ và $\curl\vF=0$ thì $\vF$ là một gradient; chọn một điểm gốc $p_0$ rồi đặt $f(p)=\int_{p_0}^{p}\vF\cdot d\vr$ dọc một đường bất kỳ. Phần khó nằm ở chữ "bất kỳ": phải chứng minh tích phân không phụ thuộc đường đi. Với hai đường cùng đầu cuối tạo thành một vòng kín bao một miền, định lý Green ở mục 7 cho lưu số bằng $\iint\curl\vF\,dA=0$; trường hợp tổng quát (các đường cắt nhau nhiều lần, miền đơn liên bất kỳ) cần thêm lập luận về biến dạng liên tục đường đi, ở đây ta dùng như một định lý được trích dẫn. Khi đã có điều đó thì $\nabla f=\vF$ suy ra ngay bằng cách đạo hàm $f$ theo từng hướng.</p>
 
 <div class="callout warn"><div class="icon">🕳️</div><div>
 <b>Phản ví dụ kinh điển.</b> Trường xoáy tự do $\vF=\dfrac{(-y,x)}{x^2+y^2}$ trên mặt phẳng bỏ gốc toạ độ có $\curl\vF=0$ ở mọi nơi nó xác định. Thế nhưng ở mục 3 ta tính được lưu số quanh đường tròn đơn vị là $2\pi\neq0$ (trên đường tròn đơn vị, trường này trùng với $(-y,x)$). Vậy nó <b>không</b> phải gradient của hàm nào trên miền đó. Thủ phạm là cái lỗ ở gốc: miền không đơn liên. Ở gần mỗi điểm, $\vF$ là gradient của góc cực $\theta$, nhưng $\theta$ không thể định nghĩa liên tục trên cả mặt phẳng bỏ gốc: đi một vòng thì $\theta$ tăng thêm $2\pi$. Trên miền nhỏ hơn không chứa vòng nào bao quanh gốc (chẳng hạn mặt phẳng bỏ đi nửa trục $x$ âm) thì $\vF=\nabla\theta$ thật sự.
@@ -324,7 +327,7 @@ $$\oint_{\partial D}P\,dx+Q\,dy=\iint_D\Big(\frac{\partial Q}{\partial x}-\frac{
 <details class="proof"><summary>Chứng minh cho hình chữ nhật</summary>
 <p>Cho $D=[a,b]\times[c,d]$. Xét riêng phần $P$. Theo định lý cơ bản của giải tích và định lý Fubini:</p>
 $$-\iint_D\frac{\partial P}{\partial y}\,dA=-\int_a^b\!\big[P(x,d)-P(x,c)\big]dx=\int_a^bP(x,c)\,dx-\int_a^bP(x,d)\,dx.$$
-<p>Vế phải đúng là $\oint_{\partial D}P\,dx$: trên cạnh dưới ta đi từ trái sang phải ($y=c$, cho $\int_a^bP(x,c)\,dx$), trên cạnh trên đi từ phải sang trái (cho $-\int_a^bP(x,d)\,dx$), còn trên hai cạnh đứng $dx=0$. Tương tự, $\iint_D\partial_xQ\,dA=\oint_{\partial D}Q\,dy$. Cộng hai đẳng thức là xong. Với miền tổng quát, người ta chia $D$ thành các miền "đơn giản" theo cả hai phương rồi dùng đúng lập luận các cạnh trong triệt tiêu như ở trên.</p>
+<p>Vế phải đúng là $\oint_{\partial D}P\,dx$: trên cạnh dưới ta đi từ trái sang phải ($y=c$, cho $\int_a^bP(x,c)\,dx$), trên cạnh trên đi từ phải sang trái (cho $-\int_a^bP(x,d)\,dx$), còn trên hai cạnh đứng $dx=0$. Tương tự, $\iint_D\partial_xQ\,dA=\oint_{\partial D}Q\,dy$. Cộng hai đẳng thức là xong. Với các miền thường gặp (biên trơn từng khúc), người ta chia $D$ thành hữu hạn miền "đơn giản" theo cả hai phương rồi dùng đúng lập luận các cạnh trong triệt tiêu như ở trên; biên của các lỗ bên trong thì đi theo chiều kim đồng hồ. Miền có biên phức tạp hơn cần một bước xấp xỉ, ta không đi vào đây.</p>
 </details>
 
 <div class="callout idea"><div class="icon">📏</div><div>
@@ -393,8 +396,10 @@ $$\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vu)=0.$$
 <tr><td>Nguồn, hút</td><td>$(x,y)$, $(-x,-y)$</td><td>$+1$</td></tr>
 <tr><td>Tâm xoáy, xoắn ốc</td><td>$(-y,x)$, $(-0{,}25x-y,\ x-0{,}25y)$</td><td>$+1$</td></tr>
 <tr><td>Yên ngựa</td><td>$(x,-y)$</td><td>$-1$</td></tr>
-<tr><td>Lưỡng cực (nguồn và hút chập lại)</td><td>$\dfrac{(x^2-y^2,\ 2xy)}{(x^2+y^2)^2}$</td><td>$+2$</td></tr>
+<tr><td>Lưỡng cực (đường dòng là các vòng tròn khép qua gốc)</td><td>$(x^2-y^2,\ 2xy)$</td><td>$+2$</td></tr>
 </table></div>
+
+<p>Ở dòng cuối, trên vòng tròn bán kính $r$ thì $\vF=r^2(\cos2\theta,\sin2\theta)$: đi một vòng, góc $\theta$ tăng $2\pi$ thì mũi tên quay $4\pi$, tức hai vòng. Lưỡng cực "vật lý" trong điện học, $\dfrac{(x^2-y^2,\ 2xy)}{(x^2+y^2)^2}$, có cùng hướng mũi tên nên số vòng quay quanh gốc cũng là $+2$; nhưng trường đó <em>không xác định</em> tại gốc (độ lớn tiến ra vô cực) chứ không phải chỗ $\vF=\mathbf 0$. Đó là một điểm kỳ dị theo nghĩa khác, nằm ngoài định nghĩa ở trên, nên không đem vào các định lý về tổng chỉ số bên dưới.</p>
 
 <p>Với trường tuyến tính $\vF(\vr)=A\vr$ có $\det A\neq0$, chỉ số tại gốc bằng dấu của $\det A$: $+1$ nếu $\det A>0$, $-1$ nếu $\det A&lt;0$. Chỉ số có một tính chất rất "tôpô": biến dạng trường một cách liên tục mà không để điểm kỳ dị nào băng qua vòng đo thì chỉ số không đổi, vì một số nguyên thay đổi liên tục thì phải đứng yên. Tổng chỉ số các điểm kỳ dị bên trong một đường cong kín bằng số vòng mũi tên quay khi đi dọc đường cong đó.</p>
 
@@ -414,7 +419,7 @@ $$\vF=-\nabla\varphi+\nabla\times\mathbf A,$$
 $$\varphi(\vr)=\frac{1}{4\pi}\iiint\frac{\nabla'\cdot\vF(\vr')}{|\vr-\vr'|}\,dV',$$
 $$\mathbf A(\vr)=\frac{1}{4\pi}\iiint\frac{\nabla'\times\vF(\vr')}{|\vr-\vr'|}\,dV'.$$
 </div>
-<p>Các tích phân lấy trên toàn $\mathbb R^3$ theo biến $\vr'$, và $\nabla'$ là đạo hàm theo $\vr'$. <b>Giả thiết</b> (một phiên bản thường gặp): $\vF$ đủ trơn trên toàn $\mathbb R^3$ và tắt đủ nhanh ở vô cực, chẳng hạn $\vF$ bằng $0$ ngoài một quả cầu nào đó. Khi đó cách phân tích là duy nhất trong lớp các trường tắt dần ở vô cực. Trên một miền bị chặn, phân tích vẫn tồn tại nhưng không duy nhất; phải thêm điều kiện biên mới chốt được.</p>
+<p>Các tích phân lấy trên toàn $\mathbb R^3$ theo biến $\vr'$, và $\nabla'$ là đạo hàm theo $\vr'$. <b>Giả thiết</b> (một phiên bản thường gặp): $\vF$ đủ trơn trên toàn $\mathbb R^3$ và tắt đủ nhanh ở vô cực, chẳng hạn $\vF$ bằng $0$ ngoài một quả cầu nào đó. Khi đó cách phân tích là duy nhất trong lớp các trường tắt dần ở vô cực, theo nghĩa hai thành phần $-\nabla\varphi$ và $\nabla\times\mathbf A$ là duy nhất; bản thân $\mathbf A$ thì có thể cộng thêm gradient của một hàm bất kỳ mà $\nabla\times\mathbf A$ không đổi, còn $\varphi$ xác định sai khác một hằng số. Trên một miền bị chặn, phân tích vẫn tồn tại nhưng không duy nhất và các tích phân trên không dùng nguyên xi được; phải thêm điều kiện biên mới chốt được.</p>
 
 <p>Ý nghĩa: <b>biết divergence (các nguồn) và curl (các xoáy) ở khắp nơi là biết cả trường</b>. Đó là lý do bốn phương trình Maxwell được viết dưới dạng div và curl của $\vE$, $\vB$: chúng cho biết nguồn và xoáy của điện từ trường, và Helmholtz bảo đảm như thế là đủ. Trong mô phỏng chất lưu, bước "chiếu áp suất" (pressure projection) dùng chính ý tưởng này: tách vận tốc tạm thời thành phần gradient và phần không phân kỳ, rồi vứt phần gradient đi để chất lỏng không bị nén. Mô phỏng khuấy nước trong bài <a href="../navier-stokes/index.html#s6">Navier–Stokes</a> chạy theo cách đó.</p>
 

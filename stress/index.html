@@ -164,9 +164,9 @@ $$\boldsymbol\sigma=\begin{pmatrix}\sigma_{x} & \tau_{xy} & \tau_{xz}\\ \tau_{yx
 <p>Quy ước: $\tau_{xy}$ là ứng suất trên mặt có pháp tuyến $x$, hướng theo trục $y$. Chín số này không độc lập: cân bằng mômen buộc ma trận <b>đối xứng</b>, $\tau_{xy}=\tau_{yx}$, $\tau_{xz}=\tau_{zx}$, $\tau_{yz}=\tau_{zy}$, nên chỉ còn <b>6 số độc lập</b>.</p>
 
 <details class="proof"><summary>Vì sao $\tau_{xy}=\tau_{yx}$? (cân bằng mômen)</summary>
-<p>Xét một phần tử vuông cạnh $dx$, $dy$, bề dày $1$. Lấy mômen quanh tâm. Ứng suất cắt $\tau_{xy}$ trên hai mặt đứng (diện tích $dy$) tạo ngẫu lực $(\tau_{xy}\,dy)\,dx$ ngược chiều kim đồng hồ; ứng suất $\tau_{yx}$ trên hai mặt ngang (diện tích $dx$) tạo ngẫu lực $(\tau_{yx}\,dx)\,dy$ cùng chiều kim đồng hồ. Các ứng suất pháp đi qua tâm nên không tạo mômen; lực khối (trọng lực) và lực quán tính tỉ lệ với $dx\,dy$ và cánh tay đòn cỡ $dx$, nên mômen của chúng nhỏ bậc cao hơn. Cân bằng:</p>
+<p>Xét một phần tử chữ nhật cạnh $dx$, $dy$ cùng cỡ nhỏ (chẳng hạn hình vuông), bề dày $1$, với trường ứng suất biến thiên trơn. Lấy mômen quanh tâm. Ứng suất cắt $\tau_{xy}$ trên hai mặt đứng (diện tích $dy$) tạo ngẫu lực $(\tau_{xy}\,dy)\,dx$ ngược chiều kim đồng hồ; ứng suất $\tau_{yx}$ trên hai mặt ngang (diện tích $dx$) tạo ngẫu lực $(\tau_{yx}\,dx)\,dy$ cùng chiều kim đồng hồ. Các ứng suất pháp đi qua tâm nên không tạo mômen; lực khối (trọng lực) và lực quán tính tỉ lệ với $dx\,dy$ và cánh tay đòn cỡ $dx$, nên mômen của chúng nhỏ bậc cao hơn. Cân bằng:</p>
 $$\tau_{xy}\,dx\,dy-\tau_{yx}\,dx\,dy+O\big((dx)^3\big)=0\ \Rightarrow\ \tau_{xy}=\tau_{yx}\ \text{khi } dx,dy\to0.$$
-<p>Nếu không đối xứng, một phần tử càng nhỏ sẽ quay với gia tốc góc càng lớn (mômen quán tính giảm theo bậc 4, mômen ngoại lực chỉ theo bậc 2), vô lý.</p>
+<p>Phép cân bằng trên chính là định luật bảo toàn mômen động lượng (vế phải là mômen quán tính nhân gia tốc góc, cũng nhỏ bậc cao hơn), trong mô hình liên tục cổ điển không có mômen phân bố trên mặt hay trong thể tích. Hình dung trực giác: nếu không đối xứng, một phần tử càng nhỏ sẽ quay với gia tốc góc càng lớn (mômen quán tính giảm theo bậc 4, mômen ngoại lực chỉ theo bậc 2), vô lý.</p>
 </details>
 
 <p>Ý nghĩa của ma trận này nằm ở công thức sau: biết $\boldsymbol\sigma$, ta biết vectơ ứng suất trên <b>mọi</b> mặt cắt qua điểm đó. Nếu mặt có pháp tuyến đơn vị $\mathbf n$ thì</p>
@@ -176,9 +176,9 @@ $$\mathbf t=\boldsymbol\sigma\,\mathbf n,\qquad \sigma_n=\mathbf n\cdot\boldsymb
 <p>Ví dụ trong mặt phẳng: $\sigma_x=80$, $\sigma_y=-20$, $\tau_{xy}=30$ (MPa). Trên mặt nghiêng 45°, $\mathbf n=(1,1)/\sqrt2$, ta có $\mathbf t=(110,10)/\sqrt2\approx(77{,}8;\ 7{,}1)$ MPa, thành phần pháp $\sigma_n=60$ MPa, thành phần cắt $\tau_n=50$ MPa. Công thức ở mục 2 chính là trường hợp riêng với $\boldsymbol\sigma=\operatorname{diag}(\sigma,0)$.</p>
 
 <details class="proof"><summary>Chứng minh công thức Cauchy (tam giác nhỏ)</summary>
-<p>Trong mặt phẳng, cắt ở điểm đang xét một tam giác vuông nhỏ: hai cạnh góc vuông nằm trên mặt $x$ và mặt $y$, cạnh huyền có pháp tuyến $\mathbf n=(n_x,n_y)$ và độ dài $ds$. Khi đó cạnh trên mặt $x$ dài $n_x\,ds$, cạnh trên mặt $y$ dài $n_y\,ds$. Lực tác dụng lên cạnh huyền là $\mathbf t\,ds$; lên hai cạnh kia là $-(\sigma_x,\tau_{xy})\,n_x\,ds$ và $-(\tau_{yx},\sigma_y)\,n_y\,ds$ (dấu trừ vì pháp tuyến ngoài của chúng ngược trục). Lực khối tỉ lệ với diện tích tam giác, cỡ $ds^2$. Cân bằng lực, chia cho $ds$, cho $ds\to0$:</p>
+<p>Trong mặt phẳng, cắt ở điểm đang xét một tam giác vuông nhỏ: hai cạnh góc vuông nằm trên mặt $x$ và mặt $y$, cạnh huyền có pháp tuyến ngoài $\mathbf n=(n_x,n_y)$ với $n_x,n_y\ge0$ và độ dài $ds$. Khi đó cạnh trên mặt $x$ dài $n_x\,ds$, cạnh trên mặt $y$ dài $n_y\,ds$. Lực tác dụng lên cạnh huyền là $\mathbf t\,ds$; lên hai cạnh kia là $-(\sigma_x,\tau_{xy})\,n_x\,ds$ và $-(\tau_{yx},\sigma_y)\,n_y\,ds$ (dấu trừ vì pháp tuyến ngoài của chúng ngược trục). Lực khối và lực quán tính tỉ lệ với diện tích tam giác, cỡ $ds^2$. Cân bằng lực, chia cho $ds$, cho $ds\to0$:</p>
 $$t_x=\sigma_x n_x+\tau_{yx}n_y,\qquad t_y=\tau_{xy}n_x+\sigma_y n_y,$$
-<p>tức $\mathbf t=\boldsymbol\sigma\mathbf n$ (dùng tính đối xứng). Trong không gian, làm y hệt với một tứ diện nhỏ.</p>
+<p>tức $\mathbf t=\boldsymbol\sigma\mathbf n$ (dùng tính đối xứng; không có nó thì công thức vẫn đúng, chỉ là $\mathbf t=\boldsymbol\sigma^{\mathsf T}\mathbf n$ với cách xếp ma trận ở trên). Khi $n_x$ hoặc $n_y$ âm, lấy tam giác nằm về phía kia của điểm và dùng $\mathbf t(-\mathbf n)=-\mathbf t(\mathbf n)$ (định luật tác dụng và phản tác dụng, suy từ cân bằng một lát mỏng); kết quả là cùng công thức. Trong không gian, làm y hệt với một tứ diện nhỏ.</p>
 </details>
 
 <div class="callout info"><div class="icon">🌊</div><div>
@@ -188,7 +188,7 @@ $$t_x=\sigma_x n_x+\tau_{yx}n_y,\qquad t_y=\tau_{xy}n_x+\sigma_y n_y,$$
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Xoay hệ trục và vòng tròn Mohr</h2>
 
-<p>Từ đây ta làm việc với <b>trạng thái ứng suất phẳng</b>: chỉ có $\sigma_x$, $\sigma_y$, $\tau_{xy}$ (đúng cho tấm mỏng chịu lực trong mặt phẳng của nó, và trên bề mặt tự do của mọi chi tiết). Xoay hệ trục một góc $\theta$ ngược chiều kim đồng hồ. Áp dụng công thức Cauchy với $\mathbf n=(\cos\theta,\sin\theta)$, dùng công thức nhân đôi, và viết gọn bằng hai ký hiệu $C=\tfrac12(\sigma_x+\sigma_y)$, $D=\tfrac12(\sigma_x-\sigma_y)$:</p>
+<p>Từ đây ta làm việc với <b>trạng thái ứng suất phẳng</b>: chỉ có $\sigma_x$, $\sigma_y$, $\tau_{xy}$ (đúng gần đúng cho tấm mỏng chịu lực trong mặt phẳng của nó, và đúng tại các điểm trên bề mặt không chịu tải của mọi chi tiết, với trục $z$ lấy theo pháp tuyến của bề mặt). Xoay hệ trục một góc $\theta$ ngược chiều kim đồng hồ. Áp dụng công thức Cauchy với $\mathbf n=(\cos\theta,\sin\theta)$, dùng công thức nhân đôi, và viết gọn bằng hai ký hiệu $C=\tfrac12(\sigma_x+\sigma_y)$, $D=\tfrac12(\sigma_x-\sigma_y)$:</p>
 <div class="eq"><span class="tag">phép biến đổi ứng suất</span>
 $$\begin{aligned}\sigma_{x'}&=C+D\cos2\theta+\tau_{xy}\sin2\theta,\\ \tau_{x'y'}&=-D\sin2\theta+\tau_{xy}\cos2\theta.\end{aligned}$$
 </div>
@@ -237,9 +237,9 @@ $$\sigma_x=-\frac{M\,y}{I},\qquad I=\int_A y^2\,dA,\qquad \sigma_{\max}=\frac{M\
 <p>$M$ là mômen uốn tại mặt cắt, $c$ là khoảng cách từ trục trung hoà tới thớ xa nhất, $I$ là <b>mômen quán tính của mặt cắt</b>, $W=I/c$ là môđun chống uốn. Với mặt cắt chữ nhật rộng $b$, cao $h$: $I=bh^3/12$, $W=bh^2/6$.</p>
 
 <details class="proof"><summary>Suy ra $\sigma=-My/I$ và vì sao trục trung hoà đi qua trọng tâm</summary>
-<p>Dầm uốn thành cung tròn bán kính $\rho$. Thớ cách trục trung hoà $y$ (dương hướng lên) có độ dài thay đổi theo tỉ lệ $\varepsilon=-y/\rho$, nên $\sigma=E\varepsilon=-Ey/\rho$. Mặt cắt chỉ chịu mômen, không có lực dọc trục, nên</p>
-$$\int_A\sigma\,dA=-\frac{E}{\rho}\int_A y\,dA=0\ \Rightarrow\ \int_A y\,dA=0:$$
-<p>trục trung hoà đi qua trọng tâm mặt cắt. Mômen của các ứng suất quanh trục trung hoà bằng $M$:</p>
+<p>Giả sử dầm đồng chất, đàn hồi tuyến tính ($E$ như nhau trên cả mặt cắt), biến dạng nhỏ, và mômen $M\neq0$. Dầm uốn thành cung tròn bán kính $\rho$. Thớ cách trục trung hoà $y$ (dương hướng lên) có độ dài thay đổi theo tỉ lệ $\varepsilon=-y/\rho$, nên $\sigma=E\varepsilon=-Ey/\rho$. Mặt cắt chỉ chịu mômen, không có lực dọc trục, nên</p>
+$$\int_A\sigma\,dA=-\frac{E}{\rho}\int_A y\,dA=0\ \Rightarrow\ \int_A y\,dA=0$$
+<p>(chia được cho $E/\rho$ vì $M\neq0$ nên dầm thật sự cong). Vậy trục trung hoà đi qua trọng tâm mặt cắt. Nếu dầm ghép nhiều vật liệu, $E$ nằm lại trong tích phân và trục trung hoà dời về phía vật liệu cứng hơn; nếu có thêm lực dọc trục thì nó cũng không còn qua trọng tâm. Mômen của các ứng suất quanh trục trung hoà bằng $M$:</p>
 $$M=-\int_A y\,\sigma\,dA=\frac{E}{\rho}\int_A y^2\,dA=\frac{EI}{\rho}.$$
 <p>Thay $E/\rho=M/I$ vào $\sigma=-Ey/\rho$ được $\sigma=-My/I$. Đồng thời $1/\rho=M/(EI)$: tích $EI$ là độ cứng chống uốn.</p>
 </details>
@@ -305,14 +305,14 @@ $$T=\int_A r\,\tau\,dA=G\varphi'\int_A r^2\,dA=G\varphi' J,$$
 <!-- ======================================================= -->
 <h2 id="s8"><span class="num">8</span>Bình áp lực thành mỏng: vì sao xúc xích nứt dọc</h2>
 
-<p>Luộc xúc xích, vỏ nứt theo <b>chiều dọc</b>, gần như không bao giờ nứt vòng quanh. Ống nước đóng băng cũng nứt dọc. Lý do nằm trong hai phép cân bằng lực ngắn gọn cho một ống trụ bán kính $r$, thành dày $t$ (với $r/t\gtrsim10$), chịu áp suất trong $p$:</p>
+<p>Luộc xúc xích, vỏ nứt theo <b>chiều dọc</b>, gần như không bao giờ nứt vòng quanh. Ống nước đóng băng cũng nứt dọc. Lý do nằm trong hai phép cân bằng lực ngắn gọn cho một ống trụ bán kính $r$, thành dày $t$ (với $r/t\gtrsim10$), chịu áp suất trong $p$ (chênh lệch so với bên ngoài), hai đầu bịt kín, xét ở xa các chỗ nối nắp:</p>
 <div class="eq"><span class="tag">ứng suất vòng và ứng suất dọc</span>
 $$\sigma_{\text{vòng}}=\frac{p\,r}{t},\qquad \sigma_{\text{dọc}}=\frac{p\,r}{2t}.$$
 </div>
 <details class="proof"><summary>Hai phép cân bằng</summary>
 <p><b>Ứng suất vòng.</b> Cắt đôi một đoạn ống dài $L$ dọc theo đường kính. Áp suất đẩy nửa ống ra với hợp lực bằng $p$ nhân diện tích hình chiếu, $p\cdot2r\cdot L$. Hai mép cắt, mỗi mép diện tích $tL$, giữ lại: $2\,\sigma_{\text{vòng}}\,tL=2prL$.</p>
 <p><b>Ứng suất dọc.</b> Cắt ngang ống. Áp suất đẩy nắp bình với lực $p\cdot\pi r^2$; vành thép diện tích xấp xỉ $2\pi r t$ giữ lại: $\sigma_{\text{dọc}}\cdot2\pi rt=p\pi r^2$.</p>
-<p>Với bình cầu, mọi mặt cắt qua tâm đều giống mặt cắt ngang nên $\sigma=pr/(2t)$ theo mọi phương: cùng bán kính và bề dày, bình cầu chịu được áp suất gấp đôi bình trụ.</p>
+<p>Với bình cầu, mọi mặt cắt qua tâm đều giống mặt cắt ngang nên $\sigma=pr/(2t)$ theo mọi phương: cùng bán kính và bề dày, bình cầu chịu được áp suất gấp đôi bình trụ, nếu so theo ứng suất kéo lớn nhất hay theo Tresca (mục 10). Theo von Mises, tỉ số là $\sqrt3\approx1{,}73$ (xem câu hỏi cuối bài). Đây là so lúc bắt đầu chảy dẻo, chưa phải áp suất làm nổ bình.</p>
 </details>
 
 <p>Ứng suất vòng gấp đôi ứng suất dọc. Vết nứt mở ra vuông góc với ứng suất kéo lớn nhất, tức vuông góc với phương vòng, nghĩa là nó chạy <b>dọc</b> ống. Trên vòng tròn Mohr, trạng thái này là đường tròn đi qua $\sigma_2=pr/(2t)$ và $\sigma_1=pr/t$ (bạn có thể đặt thử $\sigma_x=100$, $\sigma_y=50$, $\tau_{xy}=0$ ở mục 5).</p>
@@ -324,7 +324,7 @@ $$\sigma_{\text{vòng}}=\frac{p\,r}{t},\qquad \sigma_{\text{dọc}}=\frac{p\,r}{
 <!-- ======================================================= -->
 <h2 id="s9"><span class="num">9</span>Tập trung ứng suất: một cái lỗ, gấp ba lần</h2>
 
-<p>Khoan một lỗ tròn nhỏ ở giữa một tấm rộng chịu kéo $\sigma_\infty$. Lỗ chỉ lấy đi một chút vật liệu, nên ta đoán ứng suất tăng chút ít. Sai: các "đường lực" phải vòng qua lỗ và dồn lại ở hai bên mép. Năm 1898, Kirsch giải chính xác bài toán đàn hồi phẳng này. Ứng suất vòng tại mép lỗ ($r=a$) là</p>
+<p>Khoan một lỗ tròn nhỏ ở giữa một tấm rộng chịu kéo $\sigma_\infty$. Lỗ chỉ lấy đi một chút vật liệu, nên ta đoán ứng suất tăng chút ít. Sai: các "đường lực" phải vòng qua lỗ và dồn lại ở hai bên mép. Năm 1898, Kirsch giải chính xác bài toán đàn hồi phẳng này, cho tấm rộng vô hạn bằng vật liệu đàn hồi tuyến tính đẳng hướng, chịu kéo đều một phương ở xa. Ứng suất vòng tại mép lỗ ($r=a$) là</p>
 <div class="eq"><span class="tag">mép lỗ tròn, nghiệm Kirsch</span>
 $$\sigma_{\theta\theta}(a,\theta)=\sigma_\infty\,(1-2\cos2\theta),$$
 </div>
@@ -354,7 +354,7 @@ $$\sigma_{\theta\theta}(a,\theta)=\sigma_\infty\,(1-2\cos2\theta),$$
 <!-- ======================================================= -->
 <h2 id="s10"><span class="num">10</span>Khi nào thì hỏng? Tresca và von Mises</h2>
 
-<p>Thí nghiệm kéo cho ta một con số: $\sigma_Y$. Nhưng chi tiết thật chịu trạng thái ứng suất phẳng $(\sigma_1,\sigma_2)$ bất kỳ. Làm sao so sánh? Cần một <b>tiêu chuẩn phá huỷ</b>: một hàm của trạng thái ứng suất, quy về một <b>ứng suất tương đương</b> để so với $\sigma_Y$. Với vật liệu dẻo, hai tiêu chuẩn kinh điển đều dựa trên ý "chảy dẻo là do trượt":</p>
+<p>Thí nghiệm kéo cho ta một con số: $\sigma_Y$. Nhưng chi tiết thật chịu trạng thái ứng suất phẳng $(\sigma_1,\sigma_2)$ bất kỳ. Làm sao so sánh? Cần một <b>tiêu chuẩn chảy dẻo</b> (yield criterion): một hàm của trạng thái ứng suất, quy về một <b>ứng suất tương đương</b> để so với $\sigma_Y$. Với vật liệu dẻo, hai tiêu chuẩn kinh điển đều dựa trên ý "chảy dẻo là do trượt":</p>
 <div class="eq"><span class="tag">Tresca (ứng suất cắt lớn nhất)</span>
 $$\sigma_{\text{Tr}}=\max\big(|\sigma_1|,\ |\sigma_2|,\ |\sigma_1-\sigma_2|\big)\le\sigma_Y,$$
 </div>
@@ -364,8 +364,8 @@ $$\sigma_{\text{vM}}=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\sigma_Y.$$
 <p>Ba số trong Tresca chính là đường kính của ba vòng tròn Mohr khi kể cả ứng suất chính thứ ba $\sigma_3=0$ (theo phương vuông góc với tấm): ứng suất cắt lớn nhất trong không gian là $\tfrac12\max(\ldots)$, và chảy dẻo xảy ra khi nó đạt $\sigma_Y/2$, giá trị ở thí nghiệm kéo. Von Mises tổng quát trong 3D là $$\sigma_{vM}=\sqrt{\tfrac12\big[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\big]},$$ đo phần năng lượng đàn hồi làm <em>méo</em> vật thể (phần làm thay đổi thể tích không gây chảy dẻo ở kim loại).</p>
 
 <div class="widget" id="w-yield">
-  <div class="widget-head"><span class="widget-title">Miền an toàn trong mặt phẳng ứng suất chính</span><span class="stat" id="w7-stat"></span></div>
-  <p class="widget-hint">Kéo chấm tròn để chọn trạng thái $(\sigma_1,\sigma_2)$, đơn vị là bội của $\sigma_Y$. Lục giác là biên Tresca, elip là biên von Mises; bên trong là an toàn. Các nút đặt nhanh những trạng thái quen thuộc. Tia đứt nét: tăng tải theo cùng tỉ lệ thì chạm biên ở đâu.</p>
+  <div class="widget-head"><span class="widget-title">Miền chưa chảy dẻo trong mặt phẳng ứng suất chính</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Kéo chấm tròn để chọn trạng thái $(\sigma_1,\sigma_2)$, đơn vị là bội của $\sigma_Y$. Lục giác là biên Tresca, elip là biên von Mises; bên trong là chưa chảy dẻo theo tiêu chuẩn tương ứng (chưa tính mỏi, oằn hay nứt giòn). Các nút đặt nhanh những trạng thái quen thuộc. Tia đứt nét: tăng tải theo cùng tỉ lệ thì chạm biên ở đâu.</p>
   <canvas id="yield-cv" style="height:440px"></canvas>
   <div class="controls">
     <button class="btn" data-ys="1,0">Kéo đơn</button>

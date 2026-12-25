@@ -166,6 +166,8 @@ $$\ce_\infty=r-v=\frac{b\,r+m g\sin\alpha}{\Kp+b}.$$
 
 <p>Thêm vào bộ điều khiển số hạng $\Ki\int\ce\,d\tau$. Chừng nào xe còn chậm hơn đích, tích phân còn tăng, lực kéo còn tăng. Lý luận ngược lại cho thấy vì sao khâu I xoá được sai số dư: nếu hệ đã đứng yên ở một trạng thái nào đó thì mọi thứ không đổi, kể cả tích phân. Tích phân không đổi nghĩa là đạo hàm của nó bằng 0, mà đạo hàm của $\int\ce$ chính là $\ce$. Vậy ở trạng thái ổn định, <b>sai số bắt buộc phải bằng 0</b>, dù dốc bao nhiêu, xe nặng bao nhiêu.</p>
 
+<p>Để ý chữ "nếu": lập luận chỉ nói rằng <em>khi</em> hệ đã đứng yên thì sai số bằng 0, chứ không bảo đảm hệ sẽ đứng yên được. Cần thêm ba điều: vòng kín phải ổn định (mục 6), tốc độ đặt và độ dốc không đổi, và động cơ phải đủ khoẻ. Dốc đứng tới mức lực kéo tối đa không thắng nổi trọng lực thì xe không bao giờ đạt tốc độ đặt, còn tích phân chỉ phình mãi (hoặc bị chặn lại nếu có chống tràn như mục 4.1).
+
 <p>Lực kéo cần để thắng lực cản giờ do số hạng tích phân "nhớ" và giữ, khâu P không cần sai số để tạo ra nó nữa. Cái giá phải trả là phản ứng chậm hơn và dễ vọt lố: tích phân là tổng tích luỹ, nên khi sai số đã về 0 thì nó vẫn còn lớn và đẩy hệ vượt qua đích một chút, rồi mới từ từ xả bớt.</p>
 
 <h3 id="s4-1">4.1 Tích phân tràn</h3>
@@ -244,11 +246,17 @@ $$m s^3+\Kd s^2+\Kp s+\Ki=0.$$
 <div class="eq">
 $$-i m\omega^3-\Kd\,\omega^2+i\Kp\,\omega+\Ki=0.$$
 </div>
-<p>Phần thực cho $\Ki=\Kd\,\omega^2$, phần ảo cho $\omega^2=\Kp/m$. Ghép lại, ranh giới là $\Ki=\Kd\Kp/m$, và vùng ổn định là phía có $\Ki$ nhỏ hơn:</p>
+<p>Phần thực cho $\Ki=\Kd\,\omega^2$, phần ảo cho $\omega^2=\Kp/m$. Ghép lại, ranh giới là $\Ki=\Kd\Kp/m$, và vùng ổn định là phía có $\Ki$ nhỏ hơn (phép thế $s=i\omega$ chỉ tìm ra ranh giới; vì sao phía này mới ổn định, xem chứng minh bên dưới):</p>
 <div class="eq"><span class="tag">ổn định</span>
 $$\Kp,\Ki,\Kd>0\quad\text{và}\quad \Kd\,\Kp>m\,\Ki.$$
 </div>
 <p>Đây là trường hợp riêng của tiêu chuẩn Routh–Hurwitz cho đa thức bậc ba. Nó nói lên một điều dễ nhớ: muốn dùng khâu I mạnh thì phải có đủ khâu D để giữ hệ lại. Không có khâu D ($\Kd=0$) thì không có giá trị $\Ki>0$ nào ổn định cả.</p>
+
+<details class="proof"><summary>Vì sao vùng ổn định đúng là $\Kp,\Ki,\Kd>0$ và $\Kd\Kp>m\Ki$?</summary>
+<p><b>Điều kiện cần.</b> Nếu ba nghiệm đều có phần thực âm thì đa thức phân tích được thành $m(s+a)(s^2+bs+c)$ với $a,b,c>0$ (một nghiệm thực âm $-a$ và một cặp nghiệm, thực hay phức, có tổng $-b&lt;0$ và tích $c>0$). Nhân ra, mọi hệ số đều dương, nên phải có $\Kd,\Kp,\Ki>0$.</p>
+<p><b>Trong góc $\Kd,\Kp,\Ki>0$.</b> Các nghiệm thay đổi liên tục theo hệ số, nên một nghiệm chỉ đổi phía khi đi qua trục ảo. Đi qua $s=0$ cần $\Ki=0$, bị loại; đi qua $s=\pm i\omega$ cần $\Ki=\Kd\Kp/m$ như vừa tính. Vậy trên cả miền $0&lt;\Ki&lt;\Kd\Kp/m$ (một miền liền), số nghiệm nằm bên phải trục ảo không đổi, và chỉ cần thử một điểm: $m=1$, $\Kd=\Kp=3$, $\Ki=1$ cho $s^3+3s^2+3s+1=(s+1)^3$, ba nghiệm đều bằng $-1$. Phía bên kia, $\Ki>\Kd\Kp/m$, cũng là một miền liền; thử $m=\Kd=\Kp=1$, $\Ki=2$: đa thức $s^3+s^2+s+2$ có cặp nghiệm phức xấp xỉ $0{,}18\pm1{,}20i$, phần thực dương, nên cả miền đó không ổn định.</p>
+<p><b>Trên ranh giới</b> $\Ki=\Kd\Kp/m$, đa thức phân tích thành $(ms+\Kd)(s^2+\Kp/m)$: một cặp nghiệm thuần ảo, drone dao động đều mãi, không tắt. <b>Trường hợp $\Ki=0$</b> cần tách riêng: nghiệm $s=0$ chỉ sinh ra do ta đã lấy đạo hàm hai vế; hệ thật lúc đó là PD bậc hai ở mục 5, ổn định khi $\Kp,\Kd>0$ nhưng còn độ hụt $mg/\Kp$.</p>
+</details>
 
 <div class="widget" id="w-stab">
   <div class="widget-head"><span class="widget-title">Bản đồ ổn định</span><span class="stat" id="w4-stat"></span></div>
@@ -280,7 +288,7 @@ $$\Kp,\Ki,\Kd>0\quad\text{và}\quad \Kd\,\Kp>m\,\Ki.$$
 <p>Ngoài đời ta ít khi biết phương trình chính xác của đối tượng, nên không thể tính hệ số như ở mục 6. Ziegler và Nichols đề xuất một thí nghiệm đơn giản ngay trên hệ thật:</p>
 <ol>
 <li>Tắt khâu I và khâu D, chỉ dùng khâu P.</li>
-<li>Tăng dần $\Kp$ cho tới khi hệ dao động đều, không tắt cũng không lớn dần. Ghi lại hệ số lúc đó là <b>hệ số tới hạn</b> $K_u$ và chu kỳ dao động $T_u$.</li>
+<li>Tăng dần $\Kp$ cho tới khi hệ dao động đều, không tắt cũng không lớn dần (chỉ làm được với hệ thật sự có ngưỡng dao động đều như vậy, và chịu được việc bị đẩy tới sát mất ổn định; không thử bừa trên hệ có thể gây nguy hiểm). Ghi lại hệ số lúc đó là <b>hệ số tới hạn</b> $K_u$ và chu kỳ dao động $T_u$.</li>
 <li>Đặt các hệ số theo bảng:</li>
 </ol>
 <div class="eq"><span class="tag">Ziegler–Nichols</span>

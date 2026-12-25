@@ -56,7 +56,7 @@ assets/
   vendor/katex/         KaTeX (offline)
 <bài>/index.html        nội dung bài
 <bài>/*.js, *.css       mô phỏng / style riêng của bài
-                        (quaternion/ có bộ style riêng gth.css + q.css, và theme-canvas.js
+                        (quaternion/ có style riêng q.css, và theme-canvas.js
                          đổi màu hình 3D theo giao diện)
 _drafts/                bản nháp, không đưa lên git (.gitignore)
 ```

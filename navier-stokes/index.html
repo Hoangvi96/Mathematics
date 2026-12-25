@@ -145,7 +145,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở nh
 <li><span class="sym sym-visc">Ma sát trong (độ nhớt).</span> Lớp nước phía trên chảy nhanh hơn thì kéo mặt trên đi theo, lớp phía dưới chảy chậm hơn thì níu mặt dưới lại.</li>
 <li><span class="sym sym-f">Lực bên ngoài.</span> Chủ yếu là trọng lực, ngoài ra có thể có lực Coriolis hay lực điện từ.</li>
 </ol>
-<p>Cộng các lực lại rồi cho bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén, có khối lượng riêng và độ nhớt không đổi:</p>
+<p>Cộng các lực lại rồi cho bằng <span class="sym sym-rho">khối lượng</span> × <b>gia tốc</b>, ta được phương trình Navier–Stokes cho chất lưu không nén, có khối lượng riêng và độ nhớt không đổi, và là chất lưu Newton (ứng suất nhớt tỉ lệ với tốc độ biến dạng, như nước hay không khí). Với độ nhớt hay khối lượng riêng thay đổi, hoặc chất khí bị nén mạnh, số hạng nhớt không còn gọn thành $\mu\nabla^2\mathbf u$:</p>
 
 <div class="eq big" id="eq-main"><span class="tag">Navier–Stokes</span>
 $$\crho\Big(\cdt+\cconv\Big)=\cp+\cvisc+\cf$$
@@ -160,7 +160,7 @@ $$\cdiv=0$$
 
 <p>Dòng đầu là phương trình vector, thực chất gồm ba phương trình cho ba hướng $x, y, z$. Cộng thêm điều kiện $\nabla\cdot\mathbf u=0$, ta có <b>4 phương trình cho 4 ẩn</b>: ba thành phần vận tốc và áp suất $p$.</p>
 
-<table class="t">
+<div class="tscroll"><table class="t">
 <tr><th>Ký hiệu</th><th>Tên gọi</th><th>Hiểu nôm na</th></tr>
 <tr><td>$\mathbf u$</td><td>Vận tốc (vector)</td><td>Mũi tên ở mỗi điểm: chảy về đâu, nhanh cỡ nào. Đây là <b>ẩn số chính</b>.</td></tr>
 <tr><td>$p$</td><td>Áp suất</td><td>Chất lưu ở một điểm đang "ép" mạnh tới mức nào (Pa). Đây cũng là ẩn số.</td></tr>
@@ -169,7 +169,7 @@ $$\cdiv=0$$
 <tr><td>$\nu=\mu/\rho$</td><td>Độ nhớt động học</td><td>Hay dùng khi chia cả phương trình cho $\rho$.</td></tr>
 <tr><td>$\mathbf f$</td><td>Lực khối</td><td>Lực tác dụng lên mỗi kg chất lưu từ bên ngoài, ví dụ trọng lực $\mathbf g$.</td></tr>
 <tr><td>$\nabla$</td><td>"nabla"</td><td>Toán tử đo mọi thứ thay đổi thế nào trong không gian. Mục 3 giải thích kỹ.</td></tr>
-</table>
+</table></div>
 
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Hộp đồ nghề: ba cách dùng ký hiệu ∇</h2>
@@ -308,7 +308,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
   <p class="widget-hint"><b>Kéo thả</b> hai vùng "CAO" và "THẤP". Nền đỏ là áp suất cao, nền xanh là áp suất thấp. Mũi tên là lực <span class="sym sym-p">−∇p</span>, luôn chỉ "xuống dốc" áp suất.</p>
   <canvas id="pres-cv" style="height:280px"></canvas>
 </div>
-<p>Áp suất còn đóng một vai đặc biệt: nó <b>điều phối</b> dòng chảy để điều kiện $\cdiv=0$ luôn đúng. Khi bạn đẩy nước ở một chỗ, áp suất phía trước tăng lên ngay và lan đi, báo cho phần nước xung quanh phải dạt ra. Bạn sẽ thấy điều này ở mục 6.</p>
+<p>Áp suất còn đóng một vai đặc biệt: nó <b>điều phối</b> dòng chảy để điều kiện $\cdiv=0$ luôn đúng. Khi bạn đẩy nước ở một chỗ, áp suất phía trước tăng lên, buộc phần nước xung quanh phải dạt ra. Trong mô hình không nén, áp suất không phải một tín hiệu lan dần: nó là nghiệm của một phương trình (phương trình Poisson, kèm điều kiện biên) và tự điều chỉnh tức thì trên toàn miền để giữ $\cdiv=0$. Ngoài đời, sự điều chỉnh ấy truyền đi bằng sóng âm, nhanh tới mức mô hình coi là tức thì. Bạn sẽ thấy điều này ở mục 6.</p>
 
 <!-- 4.4 -->
 <h3 id="s4-4" data-toc="4.4 Lực nhớt μ∇²u">4.4 Lực nhớt $\cvisc$</h3>
@@ -345,7 +345,7 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
 
 <!-- 4.6 -->
 <h3 id="s4-6" data-toc="4.6 Không nén ∇·u = 0">4.6 Điều kiện không nén $\cdiv=0$</h3>
-<p>Nước hầu như <b>không thể nén</b>: không ai ép được một lít nước thành nửa lít. Vì vậy chảy vào một vùng bao nhiêu thì phải chảy ra bấy nhiêu, không có chỗ nào tự sinh hay tự nuốt chất lưu. Không khí ở tốc độ thấp (dưới khoảng 1/3 tốc độ âm thanh) cũng cư xử gần như vậy.</p>
+<p>Nước hầu như <b>không thể nén</b>: không ai ép được một lít nước thành nửa lít. Vì vậy chảy vào một vùng bao nhiêu thì phải chảy ra bấy nhiêu, không có chỗ nào tự sinh hay tự nuốt chất lưu. Không khí ở tốc độ thấp (dưới khoảng 1/3 tốc độ âm thanh) cũng cư xử gần như vậy. Nói chính xác, bảo toàn khối lượng là $\partial\rho/\partial t+\nabla\cdot(\rho\mathbf u)=0$; khi $\rho$ không đổi, phương trình này rút gọn thành $\nabla\cdot\mathbf u=0$. Điều kiện đó không cấm một mẩu nước bị ép theo một hướng, chỉ buộc nó phải giãn ra theo hướng khác để thể tích giữ nguyên.</p>
 <div class="widget" id="w-div">
   <div class="widget-head"><span class="widget-title">Đếm vào – ra qua ô vuông</span></div>
   <p class="widget-hint">Ô vuông đứt nét là vùng ta "kiểm toán". Hãy so lượng hạt đi vào với lượng hạt đi ra.</p>
@@ -364,9 +364,9 @@ $$\frac{D\mathbf u}{Dt}=\cdt+\cconv$$
 <div class="eq"><span class="tag">số Reynolds</span>
 $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\text{quán tính}}}{\htmlClass{sym sym-visc}{\text{độ nhớt}}}$$
 </div>
-<p>$U$ là tốc độ dòng chảy, $L$ là kích thước vật. <b>Re nhỏ</b> thì nhớt thắng, dòng chảy êm và có trật tự (<b>chảy tầng</b>). <b>Re lớn</b> thì quán tính thắng, xoáy cuộn và rối loạn (<b>chảy rối</b>). Với nước chảy trong ống, ranh giới nằm quanh Re ≈ 2300.</p>
+<p>$U$ là tốc độ dòng chảy, $L$ là kích thước vật. <b>Re nhỏ</b> thì nhớt thắng, dòng chảy êm và có trật tự (<b>chảy tầng</b>). <b>Re lớn</b> thì quán tính thắng, xoáy cuộn và rối loạn (<b>chảy rối</b>). Với nước chảy trong ống tròn (Re tính theo đường kính ống), ranh giới thường nằm quanh Re ≈ 2300; đó là con số kinh nghiệm, mỗi hình dạng dòng chảy có ngưỡng riêng, và ngưỡng còn tuỳ dòng vào êm hay bị nhiễu nhiều.</p>
 
-<table class="t">
+<div class="tscroll"><table class="t">
 <tr><th>Tình huống</th><th>Re (cỡ)</th><th>Cảm giác</th></tr>
 <tr><td>Vi khuẩn bơi</td><td class="re">10⁻⁵</td><td>Với nó, nước đặc như hắc ín: ngừng quẫy là dừng ngay.</td></tr>
 <tr><td>Mật ong chảy khỏi thìa</td><td class="re">10⁻²</td><td>Chảy tầng, êm, chậm.</td></tr>
@@ -375,7 +375,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 <tr><td>Người bơi, ô tô chạy</td><td class="re">10⁶</td><td>Chảy rối.</td></tr>
 <tr><td>Máy bay chở khách</td><td class="re">10⁸</td><td>Rối mạnh.</td></tr>
 <tr><td>Khí quyển, bão</td><td class="re">&gt; 10¹⁰</td><td>Hỗn loạn ở mọi kích cỡ.</td></tr>
-</table>
+</table></div>
 
 <div class="widget" id="w-lbm">
   <div class="widget-head"><span class="widget-title">Đường hầm gió mini</span><span class="stat" id="re-stat"></span></div>
@@ -431,7 +431,7 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 <p><b>Thử 1: tắt "Áp suất giữ ∇·u = 0" rồi khuấy.</b> Lúc này chất lưu được phép nén lại, nên mực dồn cục ở phía trước nét khuấy và để lại khoảng trống phía sau, trông như cát chứ không như nước. Bật lại thì áp suất buộc nước phía trước dạt sang hai bên và cuộn thành <b>cặp xoáy</b>. Đây chính là việc của <span class="sym sym-p">−∇p</span>.</p>
 <p><b>Thử 2: chuyển sang chế độ "Áp suất" rồi khuấy mạnh.</b> <b style="color:var(--red)">Đỏ</b> là vùng bị dồn ép phía trước tay khuấy, <b style="color:var(--c1)">xanh</b> là vùng áp thấp phía sau và ở tâm các xoáy. Kéo độ nhớt lên cao thì xoáy tắt rất nhanh, như khuấy mật ong.</p>
 </div></div>
-<p class="small muted">Mô phỏng dùng phương pháp "Stable Fluids" của Jos Stam (1999), phương pháp kinh điển trong đồ hoạ máy tính, trên lưới 160×90 ô. Có thêm một lượng nhỏ "vorticity confinement", một kỹ thuật bù lại phần xoáy bị lưới thô làm mờ đi.</p>
+<p class="small muted">Mô phỏng dùng phương pháp "Stable Fluids" của Jos Stam (1999), phương pháp kinh điển trong đồ hoạ máy tính, trên lưới 160×90 ô. Có thêm một lượng nhỏ "vorticity confinement", một kỹ thuật bù lại phần xoáy bị lưới thô làm mờ đi. Đây là nghiệm gần đúng, có sai số do lưới và bước thời gian; nó minh hoạ cách các số hạng phối hợp với nhau chứ không chứng minh được gì về nghiệm chính xác.</p>
 
 <!-- ======================================================= -->
 <h2 id="s7"><span class="num">7</span>Phương trình này đang ở quanh bạn</h2>
@@ -451,8 +451,8 @@ $$\mathrm{Re}=\frac{\rho\,U\,L}{\mu}\;\approx\;\frac{\htmlClass{sym sym-conv}{\t
 <h2 id="s8"><span class="num">8</span>Câu hỏi trị giá 1 triệu đô la</h2>
 
 <p>Kỹ sư dùng Navier–Stokes hằng ngày, vậy mà suốt gần một thế kỷ, các nhà toán học vẫn chưa chắc phương trình này có luôn "cư xử tử tế" hay không.</p>
-<p>Câu hỏi được phát biểu như sau. Cho chất lưu ba chiều, không nén, bắt đầu từ một trạng thái <b>trơn tru</b>. Liệu lời giải có <b>trơn tru mãi mãi</b>, hay sẽ có lúc vận tốc ở một điểm nào đó vọt lên <b>vô cùng</b> sau một khoảng thời gian hữu hạn (hiện tượng <b>"nổ"</b>, hay điểm kỳ dị)?</p>
-<p>Thủ phạm chính là $\cconv$: nó có thể dồn năng lượng vào những xoáy ngày càng nhỏ và quay ngày càng nhanh. $\cvisc$ thì cố dập tắt chúng. Câu hỏi đặt ra là phe nào luôn thắng. Trong <b>hai chiều</b>, câu trả lời đã có từ lâu (Leray những năm 1930, rồi Ladyzhenskaya cuối thập niên 1950): lời giải luôn trơn tru. Khó khăn nằm ở <b>ba chiều</b>, khi xoáy có thể bị kéo giãn và xoắn lại, điều không xảy ra được trên mặt phẳng.</p>
+<p>Câu hỏi được phát biểu như sau. Cho chất lưu ba chiều, không nén, chiếm toàn bộ không gian (hoặc một hộp tuần hoàn), bắt đầu từ một trạng thái <b>trơn tru</b> và tắt đủ nhanh ở xa. Liệu lời giải có <b>trơn tru mãi mãi</b>, hay sẽ có lúc vận tốc ở một điểm nào đó vọt lên <b>vô cùng</b> sau một khoảng thời gian hữu hạn (hiện tượng <b>"nổ"</b>, hay điểm kỳ dị)?</p>
+<p>Thủ phạm chính là $\cconv$: nó không tạo thêm động năng cho cả khối chất lưu, nhưng có thể dồn năng lượng vào những xoáy ngày càng nhỏ và quay ngày càng nhanh. $\cvisc$ thì cố dập tắt chúng. Câu hỏi đặt ra là phe nào luôn thắng. Trong <b>hai chiều</b>, câu trả lời đã có từ lâu (Leray những năm 1930, rồi Ladyzhenskaya cuối thập niên 1950): với dữ liệu ban đầu trơn (và điều kiện biên hợp lý), lời giải luôn trơn tru. Khó khăn nằm ở <b>ba chiều</b>, khi xoáy có thể bị kéo giãn và xoắn lại, điều không xảy ra được trên mặt phẳng.</p>
 
 <div class="timeline">
   <div><b>1822–1845</b>: Navier, rồi Stokes, xây dựng phương trình.</div>

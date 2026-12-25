@@ -185,9 +185,9 @@ $$\cBd(\ct)=n\sum_{i=0}^{n-1} b_{i,n-1}(\ct)\,\big(\cP{i+1}-\cP{i}\big)$$
 </ul>
 
 <details class="proof"><summary>Chứng minh công thức đạo hàm</summary>
-<p>Đạo hàm một đa thức Bernstein: $\dfrac{d}{dt}b_{i,n}(t)=n\big(b_{i-1,n-1}(t)-b_{i,n-1}(t)\big)$, với quy ước $b_{-1,n-1}=b_{n,n-1}=0$. Thật vậy,</p>
+<p>Đạo hàm một đa thức Bernstein: $\dfrac{d}{dt}b_{i,n}(t)=n\big(b_{i-1,n-1}(t)-b_{i,n-1}(t)\big)$, với quy ước $b_{-1,n-1}=b_{n,n-1}=0$ (và $n\ge1$). Thật vậy,</p>
 $$\frac{d}{dt}\binom{n}{i}t^i(1-t)^{n-i}=\binom{n}{i}\big[i\,t^{i-1}(1-t)^{n-i}-(n-i)\,t^i(1-t)^{n-i-1}\big],$$
-<p>và $\binom{n}{i}i=n\binom{n-1}{i-1}$, $\binom{n}{i}(n-i)=n\binom{n-1}{i}$. Thay vào $\sum_i b_{i,n}'(t)\,P_i$ rồi đổi chỉ số ở tổng thứ nhất:</p>
+<p>và $\binom{n}{i}i=n\binom{n-1}{i-1}$, $\binom{n}{i}(n-i)=n\binom{n-1}{i}$ (khi $i=0$ hay $i=n$, số hạng có hệ số $0$ đơn giản là biến mất, không cần hiểu $t^{-1}$). Thay vào $\sum_i b_{i,n}'(t)\,P_i$ rồi đổi chỉ số ở tổng thứ nhất:</p>
 $$B'(t)=n\sum_{i=1}^{n}b_{i-1,n-1}P_i-n\sum_{i=0}^{n-1}b_{i,n-1}P_i=n\sum_{i=0}^{n-1}b_{i,n-1}(t)\,(P_{i+1}-P_i).$$
 </details>
 
@@ -221,14 +221,15 @@ $$L=\int_0^1\big|\cBd(\ct)\big|\,d\ct=\int_0^1\sqrt{x'(\ct)^2+y'(\ct)^2}\;d\ct$$
 <p>Một đường Bézier bậc cao rất khó điều khiển: kéo một điểm thì cả đường cong đều thay đổi. Vì vậy trong thực tế người ta ghép nhiều đoạn <b>bậc ba</b> nối đuôi nhau, gọi là đường <b>spline</b> Bézier. Chỗ nối giữa đoạn $\cP0\cP1\cP2\cP3$ và đoạn $Q_0Q_1Q_2Q_3$ có ba mức độ trơn:</p>
 <ul>
 <li><b>$C^0$ (liền nét):</b> $Q_0=\cP3$. Hai đoạn chạm nhau nhưng có thể tạo thành góc nhọn.</li>
-<li><b>$G^1$ (liền tiếp tuyến):</b> thêm điều kiện $\cP2,\cP3,Q_1$ thẳng hàng, với $\cP3$ nằm giữa $\cP2$ và $Q_1$ (nếu $Q_1$ nằm cùng phía với $\cP2$ thì đường cong quay ngược lại, tạo mũi nhọn). Nhìn bằng mắt thì đường cong đã trơn. Trong Illustrator, đây là "điểm neo trơn" với hai tay cầm thẳng hàng nhưng có thể dài khác nhau.</li>
-<li><b>$C^1$ (liền vận tốc):</b> thêm điều kiện $Q_1-Q_0=\cP3-\cP2$, tức hai tay cầm dài bằng nhau. Theo mục 4, vận tốc ở cuối đoạn đầu và đầu đoạn sau bằng nhau, nên một vật chạy dọc đường cong không bị giật.</li>
+<li><b>$G^1$ (liền tiếp tuyến):</b> thêm điều kiện $\cP2,\cP3,Q_1$ thẳng hàng, với $\cP3$ nằm giữa $\cP2$ và $Q_1$, tức $Q_1-Q_0=\lambda(\cP3-\cP2)$ với $\lambda&gt;0$ và hai tay cầm khác $0$ (nếu một tay cầm co về một điểm, $\cP2=\cP3$ hoặc $Q_1=Q_0$, vận tốc tại đầu mút bằng $0$ và ba điểm thẳng hàng chưa đủ để kết luận đường cong trơn; nếu $Q_1$ nằm cùng phía với $\cP2$ thì đường cong quay ngược lại, tạo mũi nhọn). Nhìn bằng mắt thì đường cong đã trơn. Trong Illustrator, đây là "điểm neo trơn" với hai tay cầm thẳng hàng nhưng có thể dài khác nhau.</li>
+<li><b>$C^1$ (liền vận tốc):</b> thêm điều kiện $Q_1-Q_0=\cP3-\cP2$, tức hai tay cầm dài bằng nhau. Theo mục 4, vận tốc ở cuối đoạn đầu và đầu đoạn sau bằng nhau, nên một vật chạy dọc đường cong không bị <b>nhảy vận tốc</b> tại điểm nối. Điều kiện này giả sử hai đoạn được chạy trong cùng một khoảng thời gian; nếu đoạn đầu mất $T_1$ giây và đoạn sau mất $T_2$ giây thì phải đòi $3(\cP3-\cP2)/T_1=3(Q_1-Q_0)/T_2$.</li>
 </ul>
-<p>Ngoài ra còn mức $C^2$ (liền gia tốc), rất quan trọng với đường ray tàu và mặt xe ô tô, vì phản chiếu ánh sáng trên thân xe chỉ mượt khi độ cong biến thiên liên tục. Đòi hỏi này dẫn tới B-spline, phần mở rộng tự nhiên của Bézier.</p>
+<p>Liền vận tốc chưa có nghĩa là không giật: gia tốc vẫn có thể nhảy bậc tại điểm nối. Ví dụ $x(t)=t$ khi $t\le 0$ và $x(t)=t+t^2$ khi $t\ge 0$ có vận tốc liền (bằng $1$ tại $t=0$) nhưng gia tốc nhảy từ $0$ lên $2$, nên độ giật tại đó là một xung vô hạn (xem bài <a href="../jerk/index.html">độ giật</a>). Muốn gia tốc liền cần $C^2$, muốn độ giật liền cần $C^3$.</p>
+<p>Mức $C^2$ (liền gia tốc) rất quan trọng với đường ray tàu và mặt xe ô tô, vì phản chiếu ánh sáng trên thân xe chỉ mượt khi độ cong biến thiên liên tục. Đòi hỏi này dẫn tới B-spline, phần mở rộng tự nhiên của Bézier.</p>
 
 <div class="widget" id="w-join">
   <div class="widget-head"><span class="widget-title">Công cụ "bút": ghép hai đoạn</span><span class="stat" id="w4-stat"></span></div>
-  <p class="widget-hint">Hai đoạn bậc ba nối nhau ở điểm neo giữa. Kéo bất kỳ điểm nào. Ở chế độ $G^1$ và $C^1$, khi bạn kéo một tay cầm, tay cầm bên kia tự điều chỉnh để giữ điều kiện. Đồ thị nhỏ bên dưới là độ lớn vận tốc dọc theo đường: ở chế độ $C^0$ và $G^1$ nó nhảy bậc tại điểm nối.</p>
+  <p class="widget-hint">Hai đoạn bậc ba nối nhau ở điểm neo giữa. Kéo bất kỳ điểm nào. Ở chế độ $G^1$ và $C^1$, khi bạn kéo một tay cầm, tay cầm bên kia tự điều chỉnh để giữ điều kiện. Đồ thị nhỏ bên dưới là độ lớn vận tốc dọc theo đường: ở chế độ $C^0$ và $G^1$ nó thường nhảy bậc tại điểm nối (chỉ không nhảy khi hai tay cầm tình cờ dài bằng nhau).</p>
   <canvas id="join-cv" style="height:360px"></canvas>
   <div class="controls">
     <button class="btn" data-jm="c0">$C^0$: chỉ liền nét</button>
@@ -309,7 +310,7 @@ $$L=\int_0^1\big|\cBd(\ct)\big|\,d\ct=\int_0^1\sqrt{x'(\ct)^2+y'(\ct)^2}\;d\ct$$
 <p>Cách trực tiếp: $\int_0^1(3t^2-3t^3)\,dt=1-\tfrac34=\tfrac14$. Cách nhanh: đây là $b_{2,3}(t)$, và mọi đa thức Bernstein bậc 3 đều có tích phân $\tfrac{1}{3+1}=\tfrac14$.</p></details>
 
 <details><summary>Trong CSS, <code>cubic-bezier(0.34, 1.56, 0.64, 1)</code> làm vật chuyển động thế nào?</summary>
-<p>Vì $y_1=1{,}56&gt;1$, đồ thị tiến độ vượt quá 1 trước khi quay về 1. Vật chạy quá vị trí đích một chút rồi lùi lại, tạo cảm giác "nảy". Toạ độ $x$ phải nằm trong $[0,1]$ để thời gian luôn tiến về phía trước, còn $y$ thì được tự do.</p></details>
+<p>Ở đây $y(t)=3(1-t)^2t\cdot1{,}56+3(1-t)t^2+t^3$, nên $y(t)-1=(1-t)^2(2{,}68\,t-1)$, dương khi $t&gt;1/2{,}68\approx0{,}37$. Vậy đồ thị tiến độ vượt quá 1 trước khi quay về 1. (Riêng việc $y_1&gt;1$ thì chưa đủ: nếu $y_2$ nhỏ, đường cong có thể không vượt 1. Lưu ý $t$ ở đây là tham số, không phải thời gian; trình duyệt phải giải $x(t)=$ thời gian rồi mới lấy $y(t)$.) Vật chạy quá vị trí đích một chút rồi lùi lại, tạo cảm giác "nảy". Toạ độ $x$ phải nằm trong $[0,1]$ để thời gian luôn tiến về phía trước, còn $y$ thì được tự do.</p></details>
 
 <div class="summary">
 <h3>5 điều cần nhớ</h3>

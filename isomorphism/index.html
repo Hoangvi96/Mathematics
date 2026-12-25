@@ -142,7 +142,7 @@ $$\cphi(a\ast b)=\cphi(a)\star\cphi(b)\qquad\text{với mọi }a,b\in\cG$$
 <p>Những đại lượng như vậy gọi là <b>bất biến</b>. Muốn chứng minh hai thứ <i>không</i> đẳng cấu, ta chỉ cần tìm một bất biến mà chúng khác nhau.</p>
 
 <h3 id="s3-3">3.3 Hai nhóm bốn phần tử khác nhau</h3>
-<p>Xét $\mathbb Z_4$ (đồng hồ 4 giờ) và <b>nhóm Klein</b> $V=\mathbb Z_2\times\mathbb Z_2$, các cặp $(a,b)$ với $a,b\in\{0,1\}$ cộng từng toạ độ mod 2. $V$ cũng là nhóm đối xứng của một hình chữ nhật: giữ nguyên, lật ngang, lật dọc, quay $180^\circ$. Cả hai đều có 4 phần tử và đều giao hoán. Nhưng trong $\mathbb Z_4$, phần tử $1$ có cấp 4 ($1,2,3,0$), còn trong $V$ mọi phần tử đều có $x+x=0$. Hai nhóm khác nhau ở bất biến "có phần tử cấp 4", nên $\mathbb Z_4\not\cong V$.</p>
+<p>Xét $\mathbb Z_4$ (đồng hồ 4 giờ) và <b>nhóm Klein</b> $V=\mathbb Z_2\times\mathbb Z_2$, các cặp $(a,b)$ với $a,b\in\{0,1\}$ cộng từng toạ độ mod 2. $V$ cũng là nhóm đối xứng của một hình chữ nhật không vuông: giữ nguyên, lật ngang, lật dọc, quay $180^\circ$. Cả hai đều có 4 phần tử và đều giao hoán. Nhưng trong $\mathbb Z_4$, phần tử $1$ có cấp 4 ($1,2,3,0$), còn trong $V$ mọi phần tử đều có $x+x=0$. Hai nhóm khác nhau ở bất biến "có phần tử cấp 4", nên $\mathbb Z_4\not\cong V$.</p>
 
 <div class="widget" id="w-cayley">
   <div class="widget-head"><span class="widget-title">Tìm đẳng cấu bằng bảng Cayley</span><span class="stat" id="w2-stat"></span></div>
@@ -168,7 +168,8 @@ $$\cphi:\ \mathbb Z_6\to\mathbb Z_2\times\mathbb Z_3,\qquad \cphi(k)=(k\bmod2,\ 
 <div class="eq"><span class="tag">định lý phần dư Trung Hoa</span>
 $$\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}\iff\gcd(m,n)=1$$
 </div>
-<p>Có thể hình dung thế này: ta đi trên một lưới $m\times n$ quấn thành hình xuyến (đi quá mép phải thì xuất hiện ở mép trái, quá mép trên thì về mép dưới), mỗi bước tiến một ô theo cả hai chiều. Đường đi phủ kín cả $mn$ ô trước khi về lại điểm đầu khi và chỉ khi $m$ và $n$ nguyên tố cùng nhau. Nếu không, đường đi quay về chỉ sau $\operatorname{lcm}(m,n)&lt;mn$ bước. Bài toán "tìm $x$ chia 3 dư 2, chia 5 dư 3, chia 7 dư 2" đã xuất hiện trong sách <i>Tôn Tử toán kinh</i> vào khoảng thế kỷ 3–5, vì thế định lý mang tên Trung Hoa.</p>
+<p>Có thể hình dung thế này: ta đi trên một lưới $m\times n$ quấn thành hình xuyến (đi quá mép phải thì xuất hiện ở mép trái, quá mép trên thì về mép dưới), mỗi bước tiến một ô theo cả hai chiều. Đường đi phủ kín cả $mn$ ô trước khi về lại điểm đầu khi và chỉ khi $m$ và $n$ nguyên tố cùng nhau. Nếu không, đường đi quay về chỉ sau $\operatorname{lcm}(m,n)&lt;mn$ bước.</p>
+<p>Biến hình ảnh này thành chứng minh ($m,n$ nguyên dương): ánh xạ $k\mapsto(k\bmod m,\ k\bmod n)$ từ $\mathbb Z_{mn}$ giữ phép cộng, và $k$ đi tới $(0,0)$ khi và chỉ khi $k$ là bội của $\operatorname{lcm}(m,n)$. Nếu $\gcd(m,n)=1$ thì $\operatorname{lcm}(m,n)=mn$, nên chỉ có $k=0$ đi tới $(0,0)$; ánh xạ là đơn ánh, mà hai bên cùng $mn$ phần tử nên nó là song ánh. Nếu $\gcd(m,n)&gt;1$, cần loại trừ <i>mọi</i> ánh xạ chứ không riêng ánh xạ này: với mọi $(a,b)$, cộng nó $\operatorname{lcm}(m,n)$ lần đều được $(0,0)$, nên không phần tử nào có cấp $mn$, trong khi $\mathbb Z_{mn}$ có phần tử $1$ cấp $mn$. Cấp của phần tử là bất biến, vậy hai nhóm không đẳng cấu. Bài toán "tìm $x$ chia 3 dư 2, chia 5 dư 3, chia 7 dư 2" đã xuất hiện trong sách <i>Tôn Tử toán kinh</i> vào khoảng thế kỷ 3–5, vì thế định lý mang tên Trung Hoa.</p>
 
 <div class="widget" id="w-torus">
   <div class="widget-head"><span class="widget-title">Đi bộ trên hình xuyến ℤₘ × ℤₙ</span><span class="stat" id="w3-stat"></span></div>
@@ -211,7 +212,7 @@ $$\log(a\cdot b)=\log a+\log b,\qquad \cphi=\log:\ (\mathbb R_{&gt;0},\times)\ \
 <div class="eq">
 $$\cphi:\ a+bx+cx^2\ \longmapsto\ (a,b,c)\in\mathbb R^3$$
 </div>
-<p>là một đẳng cấu không gian vectơ: $\cphi(p+q)=\cphi(p)+\cphi(q)$ và $\cphi(\lambda p)=\lambda\cphi(p)$. Tổng quát, <b>hai không gian vectơ hữu hạn chiều (trên cùng một trường) đẳng cấu khi và chỉ khi chúng cùng số chiều</b>. Số chiều là bất biến <i>duy nhất</i>. Nhờ vậy mọi bài toán tuyến tính trên đa thức, trên hàm, trên tín hiệu đều quy được về ma trận. Ví dụ phép lấy đạo hàm $p\mapsto p'$ trở thành phép nhân với ma trận $\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{pmatrix}$ trên các vectơ $(a,b,c)$.</p>
+<p>là một đẳng cấu không gian vectơ: $\cphi(p+q)=\cphi(p)+\cphi(q)$ và $\cphi(\lambda p)=\lambda\cphi(p)$. Tổng quát, <b>hai không gian vectơ hữu hạn chiều (trên cùng một trường) đẳng cấu khi và chỉ khi chúng cùng số chiều</b>. Số chiều là bất biến <i>duy nhất</i>. Nhờ vậy mọi bài toán tuyến tính trên đa thức, trên hàm, trên tín hiệu đều quy được về ma trận. Ví dụ, theo cơ sở $1,x,x^2$, phép lấy đạo hàm $p\mapsto p'$ trở thành phép nhân với ma trận $\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;2\\0&amp;0&amp;0\end{pmatrix}$ trên các vectơ $(a,b,c)$ (đổi cơ sở thì ma trận đổi theo). Trên một trường $F$ khác $\mathbb R$, vai trò của $\mathbb R^n$ do $F^n$ đảm nhận. Lưu ý đẳng cấu này chỉ giữ phép cộng và phép nhân với số; độ dài, góc là cấu trúc thêm mà nó không có nghĩa vụ giữ.</p>
 
 <div class="widget" id="w-poly">
   <div class="widget-head"><span class="widget-title">Đa thức ↔ mũi tên trong ℝ³</span><span class="stat" id="w5-stat"></span></div>
@@ -294,7 +295,7 @@ $$\cphi(k)=g^k\bmod p:\quad(\mathbb Z_{p-1},+)\ \xrightarrow{\ \cong\ }\ (\mathb
 <p>Câu đầu: có. Vì 2, 3, 5 đôi một nguyên tố cùng nhau nên chỉ cần áp dụng định lý phần dư Trung Hoa hai lần. Câu sau: không, vì $\gcd(2,6)=2$: mọi phần tử của $\mathbb Z_2\times\mathbb Z_6$ đều có $6x=0$, không có phần tử cấp 12.</p></details>
 
 <details><summary>$(\mathbb Z,+)$ có đẳng cấu với $(\mathbb Q,+)$ không?</summary>
-<p>Không. Mọi phần tử của $\mathbb Z$ đều là bội của 1 (nhóm <i>cyclic</i>). Trong $\mathbb Q$, không có số $r$ nào mà mọi số hữu tỉ đều là bội nguyên của $r$, vì $r/2$ không phải bội nguyên của $r$. "Được sinh bởi một phần tử" là một bất biến.</p></details>
+<p>Không. Mọi phần tử của $\mathbb Z$ đều là bội của 1 (nhóm <i>cyclic</i>). Trong $\mathbb Q$, không có số $r$ nào mà mọi số hữu tỉ đều là bội nguyên của $r$: $r=0$ chỉ sinh ra $0$, còn với $r\ne0$ thì $r/2$ không phải bội nguyên của $r$. "Được sinh bởi một phần tử" là một bất biến.</p></details>
 
 <details><summary>Với $p=53$, $g=2$: biết $2^{10}\equiv17\pmod{53}$, hãy tính $2^{20}\bmod53$ mà không lặp lại 20 phép nhân.</summary>
 <p>$2^{20}=(2^{10})^2\equiv17^2=289=5\cdot53+24\equiv24$. Nhờ những bước "bình phương" như thế mà chiều thuận tính nhanh. Còn muốn đi ngược (biết 24, tìm số mũ 20) thì không có mẹo nào tương tự.</p></details>

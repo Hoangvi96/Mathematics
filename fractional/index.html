@@ -87,7 +87,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <p>Nếu một phép toán làm hai lần liên tiếp cho ra đạo hàm, nó xứng đáng được gọi là <b>đạo hàm cấp ½</b>. Nói cách khác, ta muốn một toán tử $\cD^{1/2}$ sao cho $\cD^{1/2}\cD^{1/2}f=f'$. Tổng quát hơn, ta muốn một họ toán tử $\cD^{\cA}$ với $\cA$ thực, khớp với đạo hàm thường khi $\cA$ nguyên và thoả <b>luật số mũ</b> $\cD^{\cA}\cD^{\beta}=\cD^{\cA+\beta}$ (ít nhất trong những trường hợp đẹp).</p>
 
 <h3 id="s1-1">1.1 Ba hàm dễ đoán</h3>
-<p><b>Luỹ thừa.</b> Đạo hàm $n$ lần của $x^m$ là $m(m-1)\cdots(m-n+1)\,x^{m-n}=\dfrac{m!}{(m-n)!}x^{m-n}$. Nếu viết giai thừa bằng hàm Gamma, công thức không còn đòi $n$ phải nguyên nữa (với $m&gt;-1$; khi $m+1-\cA$ là số nguyên không dương thì $1/\Gamma=0$ và kết quả bằng 0):</p>
+<p><b>Luỹ thừa.</b> Đạo hàm $n$ lần của $x^m$ là $m(m-1)\cdots(m-n+1)\,x^{m-n}=\dfrac{m!}{(m-n)!}x^{m-n}$. Nếu viết giai thừa bằng hàm Gamma, công thức không còn đòi $n$ phải nguyên nữa (với $m&gt;-1$, $x&gt;0$, gốc tính từ 0; khi $m+1-\cA$ là số nguyên không dương thì $\Gamma$ ở mẫu có cực, ta hiểu $1/\Gamma=0$ và kết quả bằng 0):</p>
 <div class="eq"><span class="tag">luỹ thừa</span>
 $$\cD^{\cA}x^m=\frac{\Gamma(m+1)}{\Gamma(m+1-\cA)}\,x^{m-\cA}$$
 </div>
@@ -143,7 +143,7 @@ $$\cD^{\cA}\sin(\omega x)=\omega^{\cA}\sin\!\Big(\omega x+\cA\frac{\pi}{2}\Big)$
 <div class="eq">
 $$\cI^2f(x)=\int_0^x\!\!\int_0^{s}f(t)\,dt\,ds=\int_0^x f(t)\Big(\int_t^x ds\Big)dt=\int_0^x (x-t)\,f(t)\,dt$$
 </div>
-<p>Bước giữa là đổi thứ tự tích phân trên tam giác $0\le t\le s\le x$. Lặp lại $n$ lần, ta được <b>công thức Cauchy</b>:</p>
+<p>Bước giữa là đổi thứ tự tích phân trên tam giác $0\le t\le s\le x$ (hợp lệ chẳng hạn khi $f$ liên tục trên $[0,x]$, giả thiết ta dùng trong cả mục này). Lặp lại $n$ lần ($n\ge1$ nguyên), ta được <b>công thức Cauchy</b>:</p>
 <div class="eq"><span class="tag">Cauchy, 1823</span>
 $$\cI^nf(x)=\frac{1}{(n-1)!}\int_0^x (x-t)^{n-1}f(t)\,dt$$
 </div>
@@ -157,11 +157,11 @@ $$\cI^nf(x)=\frac{1}{(n-1)!}\int_0^x (x-t)^{n-1}f(t)\,dt$$
 <div class="eq"><span class="tag">Riemann–Liouville</span>
 $$\cI^{\cA}f(x)=\frac{1}{\Gamma(\cA)}\int_0^x \cK\,f(t)\,dt$$
 </div>
-<p>Ta có thể đọc công thức này như một <b>trung bình có trọng số của quá khứ</b>: giá trị $f(t)$ tại mọi thời điểm $t$ từ $0$ đến $x$ đều góp phần, với trọng số $\cK/\Gamma(\cA)$. Với $\cA=1$, trọng số bằng 1 nên mọi thời điểm trong quá khứ quan trọng như nhau. Với $\cA&gt;1$, trọng số tăng theo khoảng cách, tức quá khứ xa được coi trọng hơn. Với $0&lt;\cA&lt;1$, trọng số vọt lên ở gần $t=x$ nhưng vẫn có đuôi dài về phía quá khứ, giống một hệ "nhớ dai nhưng nhớ gần rõ hơn". Khi $\cA\to0$, toàn bộ trọng số dồn vào $t=x$ và $\cI^{\cA}f\to f$.</p>
+<p>Ta có thể đọc công thức này như một <b>tổng có trọng số của quá khứ</b> (gần giống một trung bình, chỉ khác là tổng các trọng số bằng $x^{\cA}/\Gamma(\cA+1)$ chứ không phải 1): giá trị $f(t)$ tại mọi thời điểm $t$ từ $0$ đến $x$ đều góp phần, với trọng số $\cK/\Gamma(\cA)$. Với $\cA=1$, trọng số bằng 1 nên mọi thời điểm trong quá khứ quan trọng như nhau. Với $\cA&gt;1$, trọng số tăng theo khoảng cách, tức quá khứ xa được coi trọng hơn. Với $0&lt;\cA&lt;1$, trọng số vọt lên ở gần $t=x$ nhưng vẫn có đuôi dài về phía quá khứ, giống một hệ "nhớ dai nhưng nhớ gần rõ hơn". Khi $\cA\to0$, tổng trọng số tiến về 1, toàn bộ trọng số dồn vào $t=x$ và $\cI^{\cA}f(x)\to f(x)$ (với $f$ liên tục và $x&gt;0$; riêng tại $x=0$ thì luôn có $\cI^{\cA}f(0)=0$).</p>
 <p>Thử với $f=1$: $\cI^{\cA}1=\dfrac{1}{\Gamma(\cA)}\int_0^x(x-t)^{\cA-1}dt=\dfrac{x^{\cA}}{\Gamma(\cA+1)}$. Kết quả này khớp với công thức luỹ thừa ở mục 1 nếu ta đặt "$\cD^{-\cA}=\cI^{\cA}$".</p>
 
 <div class="widget" id="w-kernel">
-  <div class="widget-head"><span class="widget-title">Tích phân cấp α là một phép lấy trung bình quá khứ</span><span class="stat" id="w2-stat"></span></div>
+  <div class="widget-head"><span class="widget-title">Tích phân cấp α: cộng dồn quá khứ có trọng số</span><span class="stat" id="w2-stat"></span></div>
   <p class="widget-hint">Ô trên: trọng số $(x-t)^{\alpha-1}/\Gamma(\alpha)$ mà điểm $x$ dùng để "nhớ" quá khứ. Ô dưới: hàm $f$ (xanh dương) và $\cI^{\alpha}f$ (cam), tính bằng tích phân số. Kéo $x$ (hoặc chạm vào ô dưới) để dời điểm quan sát. Kéo $\alpha$ về gần 0 để thấy $\cI^\alpha f$ dính sát vào $f$, về 1 để được nguyên hàm thường, hoặc lên 2 để được nguyên hàm hai lần.</p>
   <canvas id="kernel-cv" style="height:380px"></canvas>
   <div class="controls">
@@ -181,7 +181,7 @@ $$\cI^{\cA}f(x)=\frac{1}{\Gamma(\cA)}\int_0^x \cK\,f(t)\,dt$$
 $$\cI^{\cA}\cI^{\beta}f=\cI^{\cA+\beta}f\qquad(\cA,\beta&gt;0)$$
 </div>
 <details class="proof"><summary>Chứng minh: đổi thứ tự rồi gặp hàm Beta</summary>
-<p>$\cI^{\cA}\cI^{\beta}f(x)=\dfrac{1}{\Gamma(\cA)\Gamma(\beta)}\int_0^x f(t)\Big(\int_t^x (x-s)^{\cA-1}(s-t)^{\beta-1}ds\Big)dt$. Đổi biến $s=t+u(x-t)$, tích phân trong bằng $(x-t)^{\cA+\beta-1}\int_0^1(1-u)^{\cA-1}u^{\beta-1}du=(x-t)^{\cA+\beta-1}B(\cA,\beta)$. Với $B(\cA,\beta)=\dfrac{\Gamma(\cA)\Gamma(\beta)}{\Gamma(\cA+\beta)}$, các Gamma triệt tiêu và còn lại đúng $\cI^{\cA+\beta}f(x)$.</p>
+<p>$\cI^{\cA}\cI^{\beta}f(x)=\dfrac{1}{\Gamma(\cA)\Gamma(\beta)}\int_0^x f(t)\Big(\int_t^x (x-s)^{\cA-1}(s-t)^{\beta-1}ds\Big)dt$. Đổi biến $s=t+u(x-t)$, tích phân trong bằng $(x-t)^{\cA+\beta-1}\int_0^1(1-u)^{\cA-1}u^{\beta-1}du=(x-t)^{\cA+\beta-1}B(\cA,\beta)$. Với $B(\cA,\beta)=\dfrac{\Gamma(\cA)\Gamma(\beta)}{\Gamma(\cA+\beta)}$, các Gamma triệt tiêu và còn lại đúng $\cI^{\cA+\beta}f(x)$. Phép đổi thứ tự ở bước đầu hợp lệ vì khi thay $f$ bằng $|f|$ (bị chặn trên $[0,x]$), cùng phép tính này cho một tích phân hữu hạn, dù các nhân $(x-s)^{\cA-1}$, $(s-t)^{\beta-1}$ có thể không bị chặn.</p>
 </details>
 <p>Đặc biệt, $\cI^{1/2}\cI^{1/2}=\cI$: lấy tích phân cấp ½ hai lần là được một tích phân. Bên phía tích phân, mọi thứ đều đẹp, nhưng bên phía đạo hàm thì không hẳn.</p>
 
@@ -197,12 +197,12 @@ $$\cD^{\cA}f=\cD^{n}\,\cI^{\,n-\cA}f=\frac{1}{\Gamma(n-\cA)}\frac{d^n}{dx^n}\int
 <div class="eq">
 $$\cD^{1/2}\,1=\frac{d}{dx}\,\cI^{1/2}1=\frac{d}{dx}\frac{x^{1/2}}{\Gamma(3/2)}=\frac{1}{\sqrt{\pi x}}\;\ne\;0$$
 </div>
-<p><b>Đạo hàm cấp phân số của hằng số không bằng 0.</b> Thoạt nhìn thì thấy vô lý, nhưng đây là hệ quả tự nhiên của trí nhớ. Tính từ gốc $0$, hàm "bằng 1" thực ra là một hàm <i>bật lên</i> từ 0 tại thời điểm 0 (bên trái gốc, nó không tồn tại). Toán tử ghi nhớ cú bật ấy, và dấu vết $1/\sqrt{\pi x}$ phai dần theo thời gian nhưng không bao giờ mất hẳn.</p>
+<p><b>Đạo hàm Riemann–Liouville cấp phân số của hằng số không bằng 0</b> (với đạo hàm Caputo ở mục 4.3 thì bằng 0). Thoạt nhìn thì thấy vô lý, nhưng đây là hệ quả tự nhiên của trí nhớ. Tính từ gốc $0$, hàm "bằng 1" thực ra là một hàm <i>bật lên</i> từ 0 tại thời điểm 0 (bên trái gốc, nó không tồn tại). Toán tử ghi nhớ cú bật ấy, và dấu vết $1/\sqrt{\pi x}$ phai dần theo thời gian nhưng không bao giờ mất hẳn.</p>
 
 <h3 id="s4-2">4.2 Những luật không còn đúng</h3>
 <p>Trí nhớ ấy cũng có cái giá của nó:</p>
 <ul>
-  <li><b>Luật số mũ chỉ đúng có điều kiện.</b> $\cD^{\cA}\cD^{\beta}f=\cD^{\cA+\beta}f$ có thể sai khi $f$ "chạm" gốc theo kiểu không đủ trơn. Ví dụ $f=x^{-1/2}$: $\cD^{1/2}f=0$ (vì $\Gamma(0)$ ở mẫu), nên $\cD^{1/2}\cD^{1/2}f=0$, trong khi $\cD f=-\tfrac12x^{-3/2}$.</li>
+  <li><b>Luật số mũ chỉ đúng có điều kiện.</b> $\cD^{\cA}\cD^{\beta}f=\cD^{\cA+\beta}f$ có thể sai khi $f$ "chạm" gốc theo kiểu không đủ trơn. Ví dụ $f=x^{-1/2}$ trên $x&gt;0$: $\cI^{1/2}f=\Gamma(\tfrac12)=\sqrt\pi$ là hằng số nên $\cD^{1/2}f=0$ (khớp với công thức luỹ thừa, nơi $1/\Gamma(0)=0$), nên $\cD^{1/2}\cD^{1/2}f=0$, trong khi $\cD f=-\tfrac12x^{-3/2}$.</li>
   <li><b>Quy tắc Leibniz</b> $(fg)'=f'g+fg'$ trở thành một chuỗi vô hạn.</li>
   <li><b>Không cục bộ.</b> $\cD^{\cA}f(x)$ phụ thuộc vào $f$ trên cả đoạn $[0,x]$, không chỉ gần $x$.</li>
 </ul>

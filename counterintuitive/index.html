@@ -99,7 +99,8 @@
   </div>
 </div>
 
-<p><b>Lời giải.</b> Lúc chọn, bạn đúng với xác suất $1/3$. Người dẫn chương trình <em>luôn</em> mở được một cửa có dê, dù bạn chọn đúng hay sai, nên hành động của ông không làm thay đổi con số $1/3$ đó. Phần $2/3$ còn lại, vốn chia cho hai cửa kia, giờ dồn hết vào cửa duy nhất ông chừa lại. Nói cách khác: <b>đổi cửa thắng đúng khi lựa chọn ban đầu sai</b>, và điều đó xảy ra 2 lần trong 3. Với $n$ cửa, đổi thắng với xác suất $(n-1)/n$.</p>
+<p><b>Lời giải.</b> Luật chơi chuẩn là: xe được đặt ngẫu nhiên, người dẫn chương trình <em>luôn</em> mở một cửa có dê mà bạn không chọn, luôn mời bạn đổi, và khi có hai cửa dê để mở thì ông chọn ngẫu nhiên một cửa. Lúc chọn, bạn đúng với xác suất $1/3$. Nếu bạn chọn sai, cửa duy nhất ông chừa lại chắc chắn có xe; nếu bạn chọn đúng, đổi thì thua. Vậy <b>đổi cửa thắng đúng khi lựa chọn ban đầu sai</b>, và điều đó xảy ra 2 lần trong 3. Với $n$ cửa (ông mở $n-2$ cửa dê), đổi thắng với xác suất $(n-1)/n$.</p>
+<p>Luật chơi quan trọng hơn ta tưởng. Nếu ông có thói quen luôn mở cửa số 3 khi được, thì lúc bạn chọn cửa 1 mà thấy ông mở cửa 2, xe chắc chắn ở cửa 3. Con số $2/3$ là tỉ lệ thắng tính chung trên mọi ván, với luật chơi chuẩn ở trên.</p>
 
 <div class="callout idea"><div class="icon">💡</div><div>
 <b>Trực giác sai ở đâu?</b> Ta coi việc mở cửa như một sự kiện ngẫu nhiên, trong khi người dẫn chương trình <em>có thông tin</em> và hành động theo nó. Nếu ông mở bừa một cửa và tình cờ thấy dê, thì đổi hay giữ mới thật sự là 50–50. Cùng một cảnh tượng, nhưng cách nó được tạo ra quyết định xác suất.
@@ -112,7 +113,7 @@
 <b>Đoán trước đi.</b> Một lớp học cần có bao nhiêu người để khả năng có hai bạn trùng ngày sinh (cùng ngày, cùng tháng) vượt quá 50%? Một năm có 365 ngày, nên chắc phải cỡ 180 người?
 </div></div>
 
-<p>Câu trả lời là <b>23 người</b>. Với 57 người, xác suất đã là 99%. Cách tính dễ nhất là đi đường vòng: tính xác suất <em>không</em> có ai trùng. Người thứ hai khác ngày người thứ nhất với xác suất $364/365$, người thứ ba khác cả hai người trước với xác suất $363/365$, và cứ thế:</p>
+<p>Câu trả lời là <b>23 người</b>, nếu coi ngày sinh của mỗi người độc lập và đều trên 365 ngày (bỏ qua năm nhuận). Với 57 người, xác suất đã là 99%. Cách tính dễ nhất là đi đường vòng: tính xác suất <em>không</em> có ai trùng. Người thứ hai khác ngày người thứ nhất với xác suất $364/365$, người thứ ba khác cả hai người trước với xác suất $363/365$, và cứ thế:</p>
 <div class="eq"><span class="tag">xác suất có người trùng ngày sinh</span>
 $$P(n)=1-\frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365-n+1}{365}\ \approx\ 1-e^{-n(n-1)/730}.$$
 </div>
@@ -139,7 +140,7 @@ $$P(n)=1-\frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365-n+1}{365}\ \approx\ 
 <b>Đoán trước đi.</b> Trung bình cứ 10 phút có một chuyến xe buýt. Bạn ra trạm vào một thời điểm ngẫu nhiên. Trung bình bạn phải chờ bao lâu? Năm phút, vì trung bình bạn đến vào giữa hai chuyến?
 </div></div>
 
-<p>Nếu xe chạy <b>đều đặn</b> đúng 10 phút một chuyến, câu trả lời là 5 phút. Nhưng nếu xe đến <b>ngẫu nhiên</b> (kẹt xe, đèn đỏ, xe dồn cục), trung bình vẫn 10 phút một chuyến, thì thời gian chờ trung bình có thể lên tới <b>10 phút</b>, bằng cả khoảng cách trung bình giữa hai xe.</p>
+<p>Nếu xe chạy <b>đều đặn</b> đúng 10 phút một chuyến, câu trả lời là 5 phút. Nhưng nếu xe đến <b>ngẫu nhiên</b> (kẹt xe, đèn đỏ, xe dồn cục), trung bình vẫn 10 phút một chuyến, thì thời gian chờ trung bình có thể là <b>10 phút</b>, bằng cả khoảng cách trung bình giữa hai xe, và còn lâu hơn nữa nếu xe dồn cục nhiều hơn.</p>
 
 <div class="widget" id="w-bus">
   <div class="widget-head"><span class="widget-title">Một buổi sáng ở trạm xe buýt</span><span class="stat" id="w3-stat"></span></div>
@@ -152,11 +153,11 @@ $$P(n)=1-\frac{365}{365}\cdot\frac{364}{365}\cdots\frac{365-n+1}{365}\ \approx\ 
   </div>
 </div>
 
-<p><b>Lời giải.</b> Khả năng bạn rơi vào một khoảng trống tỉ lệ với <em>độ dài</em> của nó: khoảng 20 phút "hứng" khách gấp đôi khoảng 10 phút. Trong khoảng mình rơi vào, bạn chờ trung bình nửa độ dài. Gộp lại, với $G$ là độ dài một khoảng giữa hai xe:</p>
+<p><b>Lời giải.</b> Khả năng bạn rơi vào một khoảng trống tỉ lệ với <em>độ dài</em> của nó: khoảng 20 phút "hứng" khách gấp đôi khoảng 10 phút. Trong khoảng mình rơi vào, bạn chờ trung bình nửa độ dài. Gộp lại, với $G$ là độ dài một khoảng giữa hai xe (xét trong thời gian dài, các khoảng cách độc lập cùng phân phối, và bạn ra trạm vào lúc không liên quan đến lịch xe):</p>
 <div class="eq"><span class="tag">thời gian chờ trung bình</span>
 $$\mathbb E[\text{chờ}]=\frac{\mathbb E[G^2]}{2\,\mathbb E[G]}=\frac{\mathbb E[G]}{2}\left(1+\frac{\operatorname{Var}G}{\mathbb E[G]^2}\right).$$
 </div>
-<p>Xe đều đặn thì $\operatorname{Var}G=0$ và ta được 5 phút. Xe đến hoàn toàn ngẫu nhiên (khoảng cách có phân phối mũ) thì $\operatorname{Var}G=\mathbb E[G]^2$ và ta được 10 phút. Độ lệch càng lớn, chờ càng lâu.</p>
+<p>Xe đều đặn thì $\operatorname{Var}G=0$ và ta được 5 phút. Xe đến hoàn toàn ngẫu nhiên (khoảng cách có phân phối mũ) thì $\operatorname{Var}G=\mathbb E[G]^2$ và ta được 10 phút. Độ lệch càng lớn, chờ càng lâu; nếu $\mathbb E[G^2]$ vô hạn thì thời gian chờ trung bình cũng vô hạn.</p>
 
 <div class="callout idea"><div class="icon">💡</div><div>
 <b>Trực giác sai ở đâu?</b> Ta lấy mẫu một cách <b>thiên lệch</b> mà không hay biết: thời điểm ngẫu nhiên rơi vào khoảng dài nhiều hơn khoảng ngắn. Hiện tượng này gọi là <b>nghịch lý kiểm tra</b> (inspection paradox), và nó có ở khắp nơi. Lớp học bạn ngồi thường đông hơn sĩ số trung bình của trường (vì lớp đông chứa nhiều học sinh). Chuyến bay bạn đi thường đông hơn trung bình. Bạn bè của bạn trung bình có nhiều bạn hơn bạn.
@@ -185,7 +186,7 @@ $$\mathbb E[\text{chờ}]=\frac{\mathbb E[G^2]}{2\,\mathbb E[G]}=\frac{\mathbb E
 <details class="proof"><summary>Vì sao lại là 1/e?</summary>
 <p>Gọi $n$ là số ứng viên và $k$ là số người bỏ qua. Ta chọn trúng người giỏi nhất khi người đó đứng ở vị trí $i>k$ và người giỏi nhất trong $i-1$ người trước đó nằm trong nhóm $k$ người đầu (nếu không, ta đã dừng sớm ở người khác). Xác suất người giỏi nhất ở vị trí $i$ là $1/n$, xác suất có điều kiện còn lại là $k/(i-1)$:</p>
 $$P(k)=\sum_{i=k+1}^{n}\frac1n\cdot\frac{k}{i-1}=\frac kn\sum_{i=k}^{n-1}\frac1i\ \approx\ x\ln\frac1x,\qquad x=\frac kn.$$
-<p>Đạo hàm của $x\ln(1/x)$ là $\ln(1/x)-1$, bằng 0 khi $x=1/e$, và khi đó $P=1/e$.</p></details>
+<p>Công thức trên dùng cho $k\ge1$; với $k=0$ ta nhận ngay người đầu tiên và $P=1/n$. Phép xấp xỉ bằng $x\ln(1/x)$ đúng khi $n$ lớn. Đạo hàm của $x\ln(1/x)$ là $\ln(1/x)-1$, bằng 0 khi $x=1/e$, dương trước đó và âm sau đó, nên đây là cực đại, và khi đó $P=1/e$. Với mỗi $n$ cụ thể, ngưỡng tốt nhất là một số nguyên gần $n/e$ và xác suất thắng hơi lớn hơn $1/e$ một chút; $1/e$ là giới hạn khi $n\to\infty$. Lập luận này chỉ so các chiến lược "bỏ qua $k$ người"; việc không có chiến lược nào khác tốt hơn là một định lý được chứng minh bằng quy hoạch động (Lindley, 1961), không trình bày ở đây.</p></details>
 
 <div class="callout idea"><div class="icon">💡</div><div>
 <b>Trực giác sai ở đâu?</b> Ta nghĩ "nhiều lựa chọn hơn thì khó chọn đúng hơn" và nhân xác suất lên như những lần đoán độc lập. Nhưng thông tin tích luỹ: mỗi người gặp qua giúp ta biết "giỏi" nghĩa là gì. Một chiến lược tốt biến bài toán đoán mò thành bài toán dừng đúng lúc, và xác suất thành công <b>không giảm về 0</b> khi số ứng viên tăng.
@@ -294,7 +295,7 @@ $$1-\frac12+\frac13-\frac14+\frac15-\cdots=\ln2\approx0{,}693.$$
 </div>
 
 <details class="proof"><summary>Vì sao cách này luôn thành công?</summary>
-<p>Ba điều kiện: (1) các số hạng dương $1+\frac13+\frac15+\cdots$ có tổng vô hạn, nên luôn đủ "đạn" để vượt lên trên bất kỳ đích nào; (2) các số hạng âm $\frac12+\frac14+\cdots$ cũng có tổng vô hạn, nên luôn kéo xuống được; (3) các số hạng tiến về 0, nên mỗi lần vượt đích chỉ vượt một lượng ngày càng nhỏ. Vì vậy tổng dao động quanh đích với biên độ tiến về 0. Mọi số hạng đều được dùng đúng một lần, vì cả hai phía đều phải được dùng vô hạn lần.</p>
+<p>Ba điều kiện: (1) các số hạng dương $1+\frac13+\frac15+\cdots$ có tổng vô hạn, nên luôn đủ "đạn" để vượt lên trên bất kỳ đích nào; (2) các số hạng âm $\frac12+\frac14+\cdots$ cũng có tổng vô hạn, nên luôn kéo xuống được; (3) các số hạng tiến về 0, nên mỗi lần vượt đích chỉ vượt một lượng ngày càng nhỏ. Vì vậy tổng dao động quanh đích với biên độ tiến về 0. Mọi số hạng đều được dùng đúng một lần, vì cả hai phía đều phải được dùng vô hạn lần. Muốn tổng tiến ra $+\infty$ thì đổi cách một chút: lần lượt cộng số dương cho tới khi vượt $1$, trừ một số âm, cộng tiếp cho tới khi vượt $2$, trừ một số âm, và cứ thế.</p>
 <p>Điều này xảy ra với mọi chuỗi <b>hội tụ có điều kiện</b> (hội tụ, nhưng tổng các giá trị tuyệt đối thì vô hạn). Với chuỗi <b>hội tụ tuyệt đối</b>, như $1-\frac14+\frac19-\cdots$, sắp lại thế nào tổng cũng không đổi (Dirichlet).</p></details>
 
 <div class="callout idea"><div class="icon">💡</div><div>
@@ -327,7 +328,7 @@ $$1-\frac12+\frac13-\frac14+\frac15-\cdots=\ln2\approx0{,}693.$$
 </div>
 
 <div class="callout idea"><div class="icon">💡</div><div>
-<b>Trực giác sai ở đâu?</b> Ta mặc nhiên cho rằng khi mỗi người tự chọn điều tốt nhất cho mình thì cả tập thể cũng được lợi. Nhưng mỗi xe đi vào đường hẹp làm chậm tất cả những xe khác, và không ai tính chi phí đó vào lựa chọn của mình. Đây cùng họ với "thế lưỡng nan của người tù" trong lý thuyết trò chơi. Hiện tượng này được ghi nhận cả ngoài đời: một số thành phố đóng bớt đường (như Seoul khi dỡ đường cao tốc trên cao để khôi phục suối Cheonggyecheon năm 2003) mà giao thông không tệ đi như lo ngại.
+<b>Trực giác sai ở đâu?</b> Ta mặc nhiên cho rằng khi mỗi người tự chọn điều tốt nhất cho mình thì cả tập thể cũng được lợi. Nhưng mỗi xe đi vào đường hẹp làm chậm tất cả những xe khác, và không ai tính chi phí đó vào lựa chọn của mình. Nếu có một người điều phối chung phân luồng cho cả thành phố thì thêm đường không bao giờ làm tệ đi, vì cùng lắm là bỏ không dùng nó; nghịch lý chỉ đến từ việc mỗi người tự chọn. Đây cùng họ với "thế lưỡng nan của người tù" trong lý thuyết trò chơi. Hiện tượng này được ghi nhận cả ngoài đời: một số thành phố đóng bớt đường (như Seoul khi dỡ đường cao tốc trên cao để khôi phục suối Cheonggyecheon năm 2003) mà giao thông không tệ đi như lo ngại.
 </div></div>
 
 <!-- ======================================================= -->

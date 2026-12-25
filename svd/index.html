@@ -88,7 +88,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq"><span class="tag">ma trận 2×2</span>
 $$A=\begin{pmatrix} a & b\\ c & d\end{pmatrix},\qquad A\mathbf e_1=\begin{pmatrix} a\\ c\end{pmatrix},\quad A\mathbf e_2=\begin{pmatrix} b\\ d\end{pmatrix}$$
 </div>
-<p>Phép biến đổi kiểu này luôn biến đường thẳng thành đường thẳng, giữ nguyên gốc toạ độ và biến lưới ô vuông thành lưới hình bình hành đều nhau. Người ta gọi đó là phép biến đổi <b>tuyến tính</b>.</p>
+<p>Phép biến đổi kiểu này luôn giữ nguyên gốc toạ độ, biến đường thẳng thành đường thẳng (hoặc thành một điểm, nếu ma trận suy biến ép đúng hướng của đường đó về 0) và biến lưới ô vuông thành lưới hình bình hành đều nhau. Khi $\det A=0$, lưới bị ép dẹt thành các vạch trên một đường thẳng, còn ma trận 0 dồn cả mặt phẳng về gốc. Người ta gọi đó là phép biến đổi <b>tuyến tính</b>.</p>
 
 <div class="widget" id="w-map">
   <div class="widget-head"><span class="widget-title">Bẻ cong lưới toạ độ</span><span class="stat" id="w1-stat"></span></div>
@@ -109,7 +109,7 @@ $$A=\begin{pmatrix} a & b\\ c & d\end{pmatrix},\qquad A\mathbf e_1=\begin{pmatri
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Ý tưởng hình học: hình tròn thành elip</h2>
 
-<p>Tất cả các vector có độ dài đúng bằng 1 tạo thành <b>đường tròn đơn vị</b>. Cho chúng cùng đi qua ma trận $A$, ta thấy đường tròn luôn biến thành một <b>hình elip</b>, có khi dẹt hẳn thành một đoạn thẳng. Từ đó ta rút ra ba nhận xét:</p>
+<p>Tất cả các vector có độ dài đúng bằng 1 tạo thành <b>đường tròn đơn vị</b>. Cho chúng cùng đi qua ma trận $A$, ta thấy đường tròn luôn biến thành một <b>hình elip</b>, có khi dẹt hẳn thành một đoạn thẳng (khi $\det A=0$), hoặc co hẳn về một điểm (khi $A=0$). Từ đó ta rút ra ba nhận xét:</p>
 <ol class="steps">
 <li>Elip có một <b>bán trục lớn</b> và một <b>bán trục nhỏ</b>, vuông góc với nhau. Độ dài của chúng là $\csig{1}\ge\csig{2}\ge0$, gọi là các <b>giá trị kỳ dị</b> (singular values).</li>
 <li>Hướng của hai bán trục là hai vector đơn vị $\cu{1}$, $\cu{2}$ ở <b>đầu ra</b>, vuông góc với nhau.</li>
@@ -167,7 +167,7 @@ $$A=\cU\,\cSig\,\cVt$$
 <div class="eq"><span class="tag">tổng các lớp hạng 1</span>
 $$A=\csig{1}\,\cu{1}\cv{1}^{\top}+\csig{2}\,\cu{2}\cv{2}^{\top}+\dots+\csig{r}\,\cu{r}\cv{r}^{\top}$$
 </div>
-<p>Mỗi số hạng $\sigma_i\mathbf u_i\mathbf v_i^{\top}$ là một ma trận <b>hạng 1</b>, tức một "lớp" cực kỳ đơn giản vì mọi hàng của nó tỉ lệ với nhau. Do $\sigma_1$ lớn nhất, SVD tự nhiên xếp các lớp theo mức quan trọng giảm dần, và mục 5 sẽ tận dụng đúng điều này.</p>
+<p>Tổng chỉ chạy đến $r$: các số hạng ứng với $\sigma_i=0$ bằng ma trận 0 nên bị bỏ đi. Mỗi số hạng còn lại $\sigma_i\mathbf u_i\mathbf v_i^{\top}$ (với $\sigma_i&gt;0$) là một ma trận <b>hạng 1</b>, tức một "lớp" cực kỳ đơn giản vì mọi hàng của nó tỉ lệ với nhau. Do $\sigma_1$ lớn nhất, SVD tự nhiên xếp các lớp theo mức quan trọng giảm dần, và mục 5 sẽ tận dụng đúng điều này.</p>
 
 <!-- ======================================================= -->
 <h2 id="s4"><span class="num">4</span>Tìm SVD như thế nào?</h2>
@@ -182,6 +182,14 @@ $$A^{\top}A=(\cU\cSig\cVt)^{\top}(\cU\cSig\cVt)=\cV\,\cSig^{\top}\cSig\,\cVt$$
 <li>Các $\csig{i}=\sqrt{\lambda_i}$, trong đó $\lambda_i$ là <b>trị riêng</b> của $A^{\top}A$ (luôn $\ge0$).</li>
 <li>Các $\cu{i}=A\cv{i}/\csig{i}$ (với $\sigma_i&gt;0$).</li>
 </ol>
+
+<p>Lập luận trên mới cho thấy <i>nếu</i> có SVD thì tìm nó ra sao. Đi ngược lại các bước đó chính là chứng minh SVD luôn tồn tại:</p>
+<details class="proof"><summary>Chứng minh: mọi ma trận $m\times n$ đều có SVD</summary>
+<p>Ma trận $A^{\top}A$ ($n\times n$) đối xứng và $\mathbf x^{\top}A^{\top}A\mathbf x=|A\mathbf x|^2\ge0$, nên theo định lý phổ, nó có một cơ sở trực chuẩn gồm các vector riêng $\mathbf v_1,\dots,\mathbf v_n$ với trị riêng $\lambda_1\ge\dots\ge\lambda_r&gt;0=\lambda_{r+1}=\dots=\lambda_n$.</p>
+<p>Với $i\le r$, đặt $\sigma_i=\sqrt{\lambda_i}$ và $\mathbf u_i=A\mathbf v_i/\sigma_i$. Các $\mathbf u_i$ trực chuẩn, vì $\mathbf u_i^{\top}\mathbf u_j=\mathbf v_i^{\top}A^{\top}A\mathbf v_j/(\sigma_i\sigma_j)=\lambda_j\,\mathbf v_i^{\top}\mathbf v_j/(\sigma_i\sigma_j)$, bằng 1 nếu $i=j$ và bằng 0 nếu $i\ne j$. Với $i&gt;r$ thì $|A\mathbf v_i|^2=\lambda_i=0$, tức $A\mathbf v_i=\mathbf 0$.</p>
+<p>Bổ sung $\mathbf u_1,\dots,\mathbf u_r$ thành một cơ sở trực chuẩn $\mathbf u_1,\dots,\mathbf u_m$ của $\mathbb R^m$ (luôn làm được vì $r\le m$). Khi đó từng cột của $AV$ bằng cột tương ứng của $U\Sigma$: $A\mathbf v_i=\sigma_i\mathbf u_i$ với $i\le r$ và $A\mathbf v_i=\mathbf 0$ với $i&gt;r$. Vậy $AV=U\Sigma$, tức $A=U\Sigma V^{\top}$. Ở đây $r$ chính là hạng của $A$.</p>
+<p>Cách chọn không duy nhất: mỗi cặp $(\mathbf u_i,\mathbf v_i)$ có thể cùng đổi dấu, và khi có giá trị kỳ dị lặp lại (hoặc bằng 0) thì còn nhiều cách chọn cơ sở hơn nữa. Các $\sigma_i$ thì luôn duy nhất.</p>
+</details>
 
 <details class="proof"><summary>Ví dụ tính tay: $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$</summary>
 <p><b>Bước 1.</b> $A^{\top}A=\begin{pmatrix}3&4\\0&5\end{pmatrix}\begin{pmatrix}3&0\\4&5\end{pmatrix}=\begin{pmatrix}25&20\\20&25\end{pmatrix}$.</p>
@@ -202,7 +210,7 @@ $$A^{\top}A=(\cU\cSig\cVt)^{\top}(\cU\cSig\cVt)=\cV\,\cSig^{\top}\cSig\,\cVt$$
 <div class="eq"><span class="tag">xấp xỉ hạng k</span>
 $$\cAk=\sum_{i=1}^{k}\csig{i}\,\cu{i}\cv{i}^{\top}$$
 </div>
-<p><b>Định lý Eckart–Young (1936)</b> khẳng định rằng trong các ma trận có hạng không quá $k$, không ma trận nào gần $A$ hơn $\cAk$. Sai số đo theo chuẩn Frobenius đúng bằng phần năng lượng bị bỏ đi:</p>
+<p><b>Định lý Eckart–Young (1936)</b> khẳng định rằng với $k&lt;r$, trong các ma trận có hạng không quá $k$, không ma trận nào gần $A$ hơn $\cAk$ (khi $\sigma_k=\sigma_{k+1}$, có thể có nhiều ma trận tốt nhất ngang nhau). Ở đây ta chỉ trích dẫn định lý, không chứng minh. Sai số đo theo chuẩn Frobenius đúng bằng phần năng lượng bị bỏ đi:</p>
 <div class="eq"><span class="tag">Eckart–Young</span>
 $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 </div>
@@ -240,6 +248,7 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 <li>Độ lệch chuẩn dọc hướng thứ $i$ là $\csig{i}/\sqrt{N-1}$, còn tỉ lệ phương sai mà hướng đó giữ lại là $\sigma_i^2/\sum_j\sigma_j^2$.</li>
 <li>Chiếu dữ liệu lên $k$ hướng đầu là cách <b>giảm số chiều</b> mà mất ít thông tin nhất.</li>
 </ul>
+<p>Lý do: với $N\ge2$ điểm, ma trận hiệp phương sai mẫu là $X^{\top}X/(N-1)=V\,\dfrac{\Sigma^{\top}\Sigma}{N-1}\,V^{\top}$, nên $\mathbf v_i$ là vector riêng của nó với phương sai $\sigma_i^2/(N-1)$ (nếu chia cho $N$ thì phải đổi mẫu số tương ứng). Toạ độ của các điểm theo các hướng chính là các cột của $U\Sigma=XV$. Nếu các cột đo bằng những đơn vị khác nhau, người ta thường chuẩn hoá từng cột trước khi làm PCA.</p>
 
 <div class="widget" id="w-pca">
   <div class="widget-head"><span class="widget-title">Trục chính của đám mây điểm</span><span class="stat" id="w5-stat"></span></div>
@@ -277,7 +286,7 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 <details><summary>Tích $\sigma_1\sigma_2$ của ma trận 2×2 liên quan gì đến định thức?</summary>
 <p>$\sigma_1\sigma_2=|\det A|$. $U$ và $V$ là các phép quay hoặc lật, có định thức $\pm1$, nên chỉ $\Sigma$ làm thay đổi diện tích.</p></details>
 <details><summary>Giá trị kỳ dị có phải là trị riêng không?</summary>
-<p>Nói chung là không. Giá trị kỳ dị là căn bậc hai của trị riêng của $A^{\top}A$, luôn không âm và luôn tồn tại, kể cả với ma trận chữ nhật. Trị riêng của chính $A$ có thể âm, phức, hoặc không đủ (như ma trận trượt). Hai khái niệm chỉ trùng nhau khi $A$ đối xứng và nửa xác định dương.</p></details>
+<p>Nói chung là không. Giá trị kỳ dị là căn bậc hai của trị riêng của $A^{\top}A$, luôn không âm và luôn tồn tại, kể cả với ma trận chữ nhật. Trị riêng của chính $A$ có thể âm, phức, hoặc không đủ (như ma trận trượt). Với $A$ đối xứng nửa xác định dương, hai danh sách trùng nhau. Với $A$ đối xứng bất kỳ, giá trị kỳ dị là các $|\lambda_i|$ (sắp lại theo thứ tự giảm dần). Với ma trận tổng quát thì không có quan hệ đơn giản như vậy.</p></details>
 <details><summary>Ảnh 120×160, giữ $k=20$ lớp thì cần lưu bao nhiêu số?</summary>
 <p>$20\times(120+160+1)=5\,620$ số, so với $19\,200$ số của ảnh gốc, tức khoảng 29%.</p></details>
 <details><summary>Vì sao các thư viện không tính SVD bằng cách chéo hoá $A^{\top}A$?</summary>
@@ -287,7 +296,7 @@ $$\|A-\cAk\|_F=\sqrt{\csig{k+1}^2+\csig{k+2}^2+\dots+\csig{r}^2}$$
 <h3>5 điều cần nhớ</h3>
 <ol style="margin:0;padding-left:20px">
 <li>Mọi ma trận đều là <span class="sym sym-u">xoay</span> · <span class="sym sym-sig">giãn theo trục</span> · <span class="sym sym-v">xoay</span>: $A=U\Sigma V^{\top}$.</li>
-<li>Ma trận biến đường tròn đơn vị thành elip có các bán trục <span class="sym sym-sig">σ₁ ≥ σ₂ ≥ …</span> theo hướng <span class="sym sym-u">uᵢ</span>. Hướng gốc của chúng là <span class="sym sym-v">vᵢ</span>.</li>
+<li>Ma trận biến đường tròn đơn vị thành elip (có thể dẹt) có các bán trục <span class="sym sym-sig">σ₁ ≥ σ₂ ≥ …</span> theo hướng <span class="sym sym-u">uᵢ</span>. Hướng gốc của chúng là <span class="sym sym-v">vᵢ</span>.</li>
 <li>Tìm bằng tay: <span class="sym sym-v">vᵢ</span> và <span class="sym sym-sig">σᵢ²</span> là vector riêng và trị riêng của $A^{\top}A$, còn <span class="sym sym-u">uᵢ</span> $=A\mathbf v_i/\sigma_i$.</li>
 <li>$A$ là tổng các lớp hạng 1. Giữ <span class="sym sym-ak">k</span> lớp đầu cho xấp xỉ tốt nhất (Eckart–Young): nén, khử nhiễu.</li>
 <li>PCA chính là SVD của dữ liệu đã trừ trung bình: <span class="sym sym-v">vᵢ</span> là các hướng chính.</li>

@@ -167,7 +167,7 @@ $$\varphi(pq)=pq-q-p+1=(p-1)(q-1).$$
 </div>
 
 <details class="proof"><summary>Chứng minh định lý Euler (Fermat nhỏ là trường hợp $n=p$)</summary>
-<p>Gọi $r_1,\dots,r_k$ ($k=\varphi(n)$) là các số dư nguyên tố cùng nhau với $n$. Nhân tất cả với $a$: các số $ar_1,\dots,ar_k\bmod n$ vẫn nguyên tố cùng nhau với $n$, và đôi một khác nhau, vì $ar_i\equiv ar_j$ thì nhân hai vế với $a^{-1}$ được $r_i\equiv r_j$. Vậy đây chỉ là <b>cùng danh sách đó, xáo trộn thứ tự</b> (với $n=7$, $a=3$: $3,6,2,5,1,4$ là một hoán vị của $1,\dots,6$). Nhân tất cả lại:</p>
+<p>Gọi $r_1,\dots,r_k$ ($k=\varphi(n)$) là các số dư nguyên tố cùng nhau với $n$. Nhân tất cả với $a$: các số $ar_1,\dots,ar_k\bmod n$ vẫn nguyên tố cùng nhau với $n$, và đôi một khác nhau, vì $ar_i\equiv ar_j$ thì nhân hai vế với $a^{-1}$ (tồn tại vì $\gcd(a,n)=1$, xem mục 3) được $r_i\equiv r_j$. Vậy đây chỉ là <b>cùng danh sách đó, xáo trộn thứ tự</b> (với $n=7$, $a=3$: $3,6,2,5,1,4$ là một hoán vị của $1,\dots,6$). Nhân tất cả lại:</p>
 $$a^{k}\,r_1r_2\cdots r_k\equiv r_1r_2\cdots r_k\pmod n.$$
 <p>Tích $r_1\cdots r_k$ nguyên tố cùng nhau với $n$ nên có nghịch đảo; nhân hai vế với nghịch đảo đó được $a^{k}\equiv1$. ∎</p></details>
 
@@ -232,7 +232,7 @@ $$m^{ed}=m\cdot\big(m^{p-1}\big)^{k(q-1)}\equiv m\pmod p.$$
 <p>Nếu $p\mid m$ thì cả $m^{ed}$ lẫn $m$ đều chia hết cho $p$, nên $m^{ed}\equiv0\equiv m\pmod p$. Trường hợp nào cũng có $p\mid m^{ed}-m$.</p>
 <p><b>Xét modulo $q$</b>, hoàn toàn tương tự: $q\mid m^{ed}-m$.</p>
 <p><b>Ghép lại.</b> $p$ và $q$ là hai số nguyên tố khác nhau cùng chia hết $m^{ed}-m$, nên tích $pq=n$ cũng chia hết nó. Vậy $m^{ed}\equiv m\pmod n$. Vì $0\le m&lt;n$, số dư của $c^d$ khi chia cho $n$ đúng bằng $m$. ∎</p>
-<p>(Bước ghép là trường hợp đơn giản nhất của <b>định lý số dư Trung Hoa</b>: biết một số modulo $p$ và modulo $q$ thì biết nó modulo $pq$. Chứng minh cũng dùng được khi thay $\varphi$ bằng $\operatorname{lcm}(p-1,q-1)$, và các thư viện thực tế thường làm vậy để $d$ nhỏ hơn.)</p></details>
+<p>(Bước ghép là trường hợp đơn giản nhất của <b>định lý số dư Trung Hoa</b>: biết một số modulo $p$ và modulo $q$ thì biết nó modulo $pq$. Chứng minh cũng dùng được khi thay $\varphi$ bằng $\operatorname{lcm}(p-1,q-1)$, vì khi đó $ed-1$ vẫn là bội của cả $p-1$ lẫn $q-1$, và các thư viện thực tế thường làm vậy để $d$ nhỏ hơn.)</p></details>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
 <b>Giả thiết nào là thật sự cần?</b> $p\ne q$ (nếu $n=p^2$ thì $\varphi(n)=p(p-1)$, công thức khác hẳn); $\gcd(e,\varphi)=1$ (để $d$ tồn tại); và $0\le m&lt;n$ (thông điệp lớn hơn $n$ sẽ chỉ được khôi phục modulo $n$, tức là mất thông tin). Còn chuyện $m$ có chung ước với $n$ thì không ảnh hưởng tới tính đúng, dù gặp phải một $m$ như vậy nghĩa là đã tình cờ tìm ra $p$ hoặc $q$ bằng $\gcd(m,n)$, xác suất cỡ $1/p+1/q$, nhỏ không đáng kể.
@@ -258,7 +258,7 @@ $$m^{2k}=\big(m^{k}\big)^2,\qquad m^{2k+1}=\big(m^{k}\big)^2\cdot m.$$
   </div>
 </div>
 
-<p>Với khoá 2048 bit, giải mã tốn khoảng 2047 phép bình phương cộng khoảng 1000 phép nhân các số 2048 bit, việc máy tính làm trong vài mili giây. Mã hoá với $e=65537=2^{16}+1$ chỉ tốn 16 bình phương và 1 phép nhân; đó là lý do số này được chọn. Thực tế còn tăng tốc giải mã khoảng 3 đến 4 lần bằng cách tính riêng modulo $p$ và modulo $q$ rồi ghép bằng định lý số dư Trung Hoa.</p>
+<p>Với khoá 2048 bit, giải mã tốn khoảng 2047 phép bình phương cộng khoảng 1000 phép nhân các số 2048 bit (con số thứ hai là số bit 1 của $d$, trung bình chừng một nửa số bit), việc máy tính làm trong vài mili giây. Mã hoá với $e=65537=2^{16}+1$ chỉ tốn 16 bình phương và 1 phép nhân; đó là lý do số này được chọn. Thực tế còn tăng tốc giải mã khoảng 3 đến 4 lần bằng cách tính riêng modulo $p$ và modulo $q$ rồi ghép bằng định lý số dư Trung Hoa.</p>
 
 <!-- ======================================================= -->
 <h2 id="s8"><span class="num">8</span>Vì sao khó phá?</h2>
@@ -286,7 +286,7 @@ $$\exp\!\Big(\big(\sqrt[3]{64/9}+o(1)\big)(\ln n)^{1/3}(\ln\ln n)^{2/3}\Big),$$
 <p>tức là chi phí tăng chậm hơn mọi hàm mũ của số chữ số, nhưng vẫn nhanh hơn mọi đa thức. Kỷ lục công khai là RSA-250 (250 chữ số, 829 bit), phân tích năm 2020 với khoảng 2.700 năm-lõi CPU. Số 2048 bit vẫn ở rất xa tầm với của mọi máy tính cổ điển.</p>
 
 <div class="callout idea"><div class="icon">💡</div><div>
-<b>Nói cho chính xác.</b> Chưa ai chứng minh được phân tích thừa số là khó; đó là một <b>giả thuyết</b>, được tin vì hàng thế kỷ nỗ lực chưa tìm ra thuật toán đa thức trên máy cổ điển. Cũng chưa ai chứng minh được phá RSA (tìm $m$ từ $c$, $n$, $e$) nhất thiết phải phân tích $n$. Điều đã chứng minh được là chiều ngược: ai biết $d$ thì phân tích được $n$ một cách hiệu quả. Nên ít nhất, việc tìm khoá bí mật khó đúng bằng việc phân tích thừa số.
+<b>Nói cho chính xác.</b> Chưa ai chứng minh được phân tích thừa số là khó; đó là một <b>giả thuyết</b>, được tin vì hàng thế kỷ nỗ lực chưa tìm ra thuật toán đa thức trên máy cổ điển. Cũng chưa ai chứng minh được phá RSA (tìm $m$ từ $c$, $n$, $e$) nhất thiết phải phân tích $n$. Điều đã chứng minh được là chiều ngược: ai biết $d$ (ứng với $e$ đã cho) thì phân tích được $n$ một cách hiệu quả, bằng một thuật toán ngẫu nhiên dựa trên việc $ed-1$ là bội của $\operatorname{lcm}(p-1,q-1)$. Nên ít nhất, việc tìm khoá bí mật khó đúng bằng việc phân tích thừa số.
 </div></div>
 
 <!-- ======================================================= -->
@@ -296,7 +296,7 @@ $$\exp\!\Big(\big(\sqrt[3]{64/9}+o(1)\big)(\ln n)^{1/3}(\ln\ln n)^{2/3}\Big),$$
 <div class="eq"><span class="tag">ký và xác minh</span>
 $$s=m^{\kd}\bmod\kn,\qquad \text{chấp nhận khi } s^{\ke}\bmod\kn=m.$$
 </div>
-<p>Chỉ người có $d$ mới tạo được $s$ khớp, nên chữ ký chứng minh <b>ai</b> đã ký; sửa một bit của $m$ thì $s$ cũ không còn khớp, nên nó còn chứng minh văn bản <b>không bị sửa</b>. Mã hoá giữ bí mật; chữ ký giữ tính xác thực. Ngày nay đây là công việc chính của RSA: chứng chỉ của các trang web HTTPS, bản cập nhật phần mềm, chữ ký điện tử trên hợp đồng.</p>
+<p>Ý định là: không có $d$ thì khó tạo được $s$ khớp với một văn bản $m$ <em>cho trước</em> (việc đó khó như giải mã RSA), và sửa một bit của $m$ thì $s$ cũ không còn khớp. Nhưng ở dạng sách giáo khoa này, phép kiểm chỉ xác nhận một quan hệ đại số, chưa đủ để chứng minh <b>ai</b> đã ký. Kẻ giả mạo không cần $d$ vẫn tạo được cặp hợp lệ: chọn $s$ tuỳ ý rồi đặt $m=s^{\ke}\bmod\kn$; văn bản $m$ ấy thường vô nghĩa nhưng chữ ký đúng. Tính nhân trong khung dưới đây còn cho cách giả mạo tệ hơn. Chỉ khi ký theo một chuẩn có chứng minh an toàn như RSA-PSS (ký lên mã băm đã đệm), chữ ký mới thật sự bảo đảm người ký và văn bản <b>không bị sửa</b>. Mã hoá giữ bí mật; chữ ký giữ tính xác thực. Trong thực tế hai việc dùng hai cách đệm khác nhau, nên đừng hiểu ký là "mã hoá bằng khoá bí mật". Ngày nay đây là công việc chính của RSA: chứng chỉ của các trang web HTTPS, bản cập nhật phần mềm, chữ ký điện tử trên hợp đồng.</p>
 
 <div class="callout warn"><div class="icon">✍️</div><div>
 <b>Không ký thẳng văn bản.</b> Chữ ký "sách giáo khoa" có tính nhân: nếu $s_1,s_2$ là chữ ký của $m_1,m_2$ thì $s_1s_2\bmod n$ là chữ ký hợp lệ của $m_1m_2\bmod n$, nghĩa là giả mạo được chữ ký cho văn bản chưa từng được ký. Thực tế người ta ký lên <b>mã băm</b> (hash) của văn bản, đã được đệm theo chuẩn (như RSA-PSS), không ký lên chính $m$.
@@ -345,7 +345,7 @@ $$s=m^{\kd}\bmod\kn,\qquad \text{chấp nhận khi } s^{\ke}\bmod\kn=m.$$
 <li>Mật mã khoá công khai giải bài toán trao khoá: khoá mã hoá phát cho mọi người, khoá giải mã chỉ một người giữ.</li>
 <li>Modulo $n$, số $a$ có nghịch đảo khi và chỉ khi $\gcd(a,n)=1$, và Euclid mở rộng tính được nó rất nhanh.</li>
 <li>Định lý Euler $a^{\varphi(n)}\equiv1$ là lý do $(m^e)^d\equiv m\pmod n$ khi $ed\equiv1\pmod{\varphi(n)}$; chứng minh qua Fermat nhỏ và hai modulo $p$, $q$ phủ cả các $m$ không nguyên tố cùng nhau với $n$.</li>
-<li>Mọi phép tính của chủ khoá đều nhanh (Euclid, bình phương liên tiếp); thứ duy nhất chậm là phân tích $n=pq$, và đó là toàn bộ sự an toàn.</li>
+<li>Mọi phép tính của chủ khoá đều nhanh (Euclid, bình phương liên tiếp); thứ chậm là phân tích $n=pq$, và đó là nền tảng của sự an toàn (dù chưa ai chứng minh phá RSA nhất thiết phải phân tích $n$).</li>
 <li>RSA sách giáo khoa không an toàn: ngoài đời cần đệm OAEP/PSS, khoá từ 2048 bit, thư viện đã kiểm định, và nó sẽ phải nhường chỗ cho mật mã hậu lượng tử.</li>
 </ol>
 </div>

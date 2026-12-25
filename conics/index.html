@@ -151,12 +151,13 @@ $$(x+c)^2+y^2=4a^2-4a\sqrt{(x-c)^2+y^2}+(x-c)^2+y^2\ \Longleftrightarrow\ a\sqrt
 <div class="eq"><span class="tag">định nghĩa thống nhất</span>
 $$\frac{|PF|}{\operatorname{dist}(P,d)}=e.$$
 </div>
-<p>Hằng số $e\ge0$ là <b>tâm sai</b> (eccentricity), nghĩa đen là "độ lệch khỏi tâm". $e&lt;1$ cho elip, $e=1$ cho parabol, $e&gt;1$ cho hyperbol. Hình tròn là trường hợp giới hạn $e\to0$, khi đường chuẩn lùi ra xa vô cùng.</p>
+<p>Hằng số $e&gt;0$ là <b>tâm sai</b> (eccentricity), nghĩa đen là "độ lệch khỏi tâm". $e&lt;1$ cho elip, $e=1$ cho parabol, $e&gt;1$ cho hyperbol. Hình tròn không nằm trong định nghĩa này (với $e=0$ đẳng thức chỉ còn một điểm $P=F$); nó là trường hợp giới hạn $e\to0$, khi đường chuẩn lùi ra xa vô cùng. Quy ước quen dùng là gán cho hình tròn tâm sai $e=0$.</p>
 
-<p>Đặt tiêu điểm ở gốc toạ độ, đường chuẩn là đường thẳng đứng $x=p/e$ ở bên phải. Nếu $P$ có toạ độ cực $(r,\theta)$ thì $|PF|=r$ và khoảng cách tới đường chuẩn là $p/e-r\cos\theta$. Điều kiện $r=e\,(p/e-r\cos\theta)$ rút gọn thành</p>
+<p>Đặt tiêu điểm ở gốc toạ độ, đường chuẩn là đường thẳng đứng $x=p/e$ ở bên phải. Nếu $P$ có toạ độ cực $(r,\theta)$ thì $|PF|=r$ và khoảng cách tới đường chuẩn là $|p/e-r\cos\theta|$. Với những điểm nằm cùng phía đường chuẩn với tiêu điểm ($x&lt;p/e$), trị tuyệt đối bỏ đi được, và điều kiện $r=e\,(p/e-r\cos\theta)$ rút gọn thành</p>
 <div class="eq"><span class="tag">phương trình cực, tiêu điểm tại gốc</span>
 $$r(\theta)=\frac{p}{1+e\cos\theta}.$$
 </div>
+<p>Với $e\le1$, cả đường cong nằm cùng phía với tiêu điểm nên công thức trên mô tả trọn vẹn nó. Với $e&gt;1$, hyperbol còn một nhánh nằm bên kia đường chuẩn ($x&gt;p/e$); ở đó điều kiện là $r=e\,(r\cos\theta-p/e)$, tức $r=p/(e\cos\theta-1)$, xét ở những góc có $e\cos\theta&gt;1$. Đây cũng chính là công thức cực ở trên nếu cho phép $r$ âm (điểm $(r,\theta)$ với $r&lt;0$ hiểu là $(|r|,\theta+\pi)$).</p>
 <p>Số $p$ là <b>nửa tham số</b> (semi-latus rectum): bán kính tại $\theta=90^\circ$, nửa độ dài dây cung đi qua tiêu điểm và vuông góc với trục. Với elip và hyperbol, $p=b^2/a$. Một công thức, một tham số $e$ quyết định hình dạng: đó là lý do Newton có thể nói "quỹ đạo dưới lực hấp dẫn là một conic" mà không cần chia trường hợp.</p>
 
 <div class="widget" id="w-ecc">
@@ -197,7 +198,7 @@ $$r(\theta)=\frac{p}{1+e\cos\theta}.$$
 
 <details class="proof" open><summary>Chứng minh: tổng khoảng cách không đổi</summary>
 <p>Gọi $\Fa,\Fb$ là hai điểm tiếp xúc với mặt phẳng, $C_1,C_2$ là hai đường tròn tiếp xúc với mặt nón. Lấy một điểm $P$ bất kỳ trên lát cắt. Đường sinh đi qua $P$ (đoạn thẳng từ đỉnh nón qua $P$) cắt $C_1$ tại $Q_1$ và $C_2$ tại $Q_2$.</p>
-<p>Sự kiện then chốt: <b>từ một điểm nằm ngoài quả cầu, mọi đoạn tiếp tuyến tới quả cầu đều dài bằng nhau</b> (chúng là các cạnh huyền của những tam giác vuông bằng nhau, có chung cạnh nối tới tâm và một cạnh là bán kính). Đoạn $P\Fa$ tiếp xúc quả cầu thứ nhất (nằm trong mặt phẳng cắt, mà mặt phẳng này tiếp xúc quả cầu tại $\Fa$), và đoạn $PQ_1$ cũng tiếp xúc quả cầu đó (nằm trên mặt nón). Vậy $|P\Fa|=|PQ_1|$. Tương tự $|P\Fb|=|PQ_2|$. Do đó</p>
+<p>Sự kiện then chốt: <b>từ một điểm nằm ngoài quả cầu, mọi đoạn tiếp tuyến tới quả cầu đều dài bằng nhau</b> (nếu $O$ là tâm, $R$ là bán kính và $T$ là tiếp điểm thì $OT\perp PT$, nên tam giác $OTP$ vuông tại $T$ với cạnh huyền $OP$; do đó $|PT|=\sqrt{|OP|^2-R^2}$, không phụ thuộc $T$). Đoạn $P\Fa$ tiếp xúc quả cầu thứ nhất (nằm trong mặt phẳng cắt, mà mặt phẳng này tiếp xúc quả cầu tại $\Fa$), và đoạn $PQ_1$ cũng tiếp xúc quả cầu đó (nằm trên mặt nón). Vậy $|P\Fa|=|PQ_1|$. Tương tự $|P\Fb|=|PQ_2|$. Quả cầu nhỏ nằm cùng phía mặt phẳng cắt với đỉnh nón, quả cầu to nằm phía bên kia, nên trên đường sinh, điểm $P$ (chỗ đường sinh xuyên qua mặt phẳng) nằm giữa $Q_1$ và $Q_2$. Do đó</p>
 $$|P\Fa|+|P\Fb|=|PQ_1|+|PQ_2|=|Q_1Q_2|.$$
 <p>Nhưng $|Q_1Q_2|$ là khoảng cách đo dọc đường sinh giữa hai đường tròn nằm ngang $C_1$ và $C_2$, và nó như nhau với mọi đường sinh. Vậy tổng $|P\Fa|+|P\Fb|$ không phụ thuộc $P$: lát cắt là elip với tiêu điểm $\Fa,\Fb$. $\square$</p></details>
 
@@ -209,10 +210,10 @@ $$|P\Fa|+|P\Fb|=|PQ_1|+|PQ_2|=|Q_1Q_2|.$$
 </ul>
 <p>Kết hợp với $|P\Fa|=|PQ_1|$ ở trên:</p>
 $$\frac{|P\Fa|}{\operatorname{dist}(P,d_1)}=\frac{h/\cos\alpha}{h/\sin\varphi}=\frac{\sin\varphi}{\cos\alpha}.$$
-<p>Tỉ số này không phụ thuộc $P$, nên $d_1$ là đường chuẩn và tâm sai là $e=\sin\varphi/\cos\alpha$. Lập luận chỉ dùng <b>một</b> quả cầu, nên nó cũng đúng cho parabol, nơi chỉ có một quả cầu Dandelin (quả thứ hai đã "trôi ra vô cực"), và cho ta $e=1$ đúng khi $\varphi=90^\circ-\alpha$. Với hyperbol, hai quả cầu nằm ở hai nhánh nón, đường sinh qua $P$ đi qua đỉnh nằm giữa $Q_1$ và $Q_2$, và lập luận như trên cho $\bigl||P\Fa|-|P\Fb|\bigr|=|Q_1Q_2|$. $\square$</p></details>
+<p>Tỉ số này không phụ thuộc $P$, nên $d_1$ là đường chuẩn và tâm sai là $e=\sin\varphi/\cos\alpha$. Lập luận chỉ dùng <b>một</b> quả cầu, nên nó cũng đúng cho parabol, nơi chỉ có một quả cầu Dandelin (quả thứ hai đã "trôi ra vô cực"), và cho ta $e=1$ đúng khi $\varphi=90^\circ-\alpha$. Với hyperbol, hai quả cầu nằm ở hai nhánh nón và cả hai đều ở cùng phía mặt phẳng cắt với đỉnh nón. Trên đường sinh qua $P$, đỉnh nằm giữa $Q_1$ và $Q_2$, còn $P$ nằm ngoài đoạn $Q_1Q_2$ (xa đỉnh hơn tiếp điểm cùng nhánh), nên lấy hiệu thay cho tổng: $\bigl||P\Fa|-|P\Fb|\bigr|=|Q_1Q_2|$. Lập luận về đường chuẩn cần $\varphi&gt;0$: khi mặt phẳng cắt nằm ngang, lát cắt là đường tròn, mặt phẳng $\Pi_1$ song song với $\pi$ và không có đường chuẩn (đúng với "$e=0$"). $\square$</p></details>
 
 <div class="callout idea"><div class="icon">💡</div><div>
-<b>Một ví dụ quanh bạn.</b> Một quả bóng nằm trên sàn dưới ngọn đèn. Các tia sáng sượt qua quả bóng tạo thành một mặt nón có đỉnh là bóng đèn, và bóng đổ trên sàn là lát cắt của mặt nón ấy. Quả bóng chạm cả mặt nón lẫn mặt sàn: nó chính là một quả cầu Dandelin. Vì vậy <b>điểm quả bóng chạm sàn là một tiêu điểm của bóng đổ</b>, chứ không phải tâm của nó.
+<b>Một ví dụ quanh bạn.</b> Một quả bóng nằm trên sàn dưới ngọn đèn. Các tia sáng sượt qua quả bóng tạo thành một mặt nón có đỉnh là bóng đèn, và bóng đổ trên sàn là lát cắt của mặt nón ấy. Quả bóng chạm cả mặt nón lẫn mặt sàn: nó chính là một quả cầu Dandelin. Vì vậy <b>điểm quả bóng chạm sàn là một tiêu điểm của bóng đổ</b>, chứ không phải tâm của nó. (Bóng đèn phải ở ngoài quả bóng. Nếu đèn cao hơn đỉnh quả bóng, bóng đổ là elip; ngang đúng đỉnh thì là parabol; thấp hơn thì một số tia sượt đi lên, và bóng là một nhánh hyperbol trải ra xa vô hạn. Bóng đổ chỉ lấy các tia đi từ đèn xuống, nên không bao giờ có nhánh thứ hai.)
 </div></div>
 
 <!-- ======================================================= -->
@@ -239,9 +240,9 @@ $$\frac{|P\Fa|}{\operatorname{dist}(P,d_1)}=\frac{h/\cos\alpha}{h/\sin\varphi}=\
 <details class="proof"><summary>Chứng minh tính chất phản xạ của elip</summary>
 <p>Lấy $P$ trên elip và $\ell$ là tiếp tuyến tại $P$. Mọi điểm $X\ne P$ trên $\ell$ đều nằm ngoài elip (elip là đường cong lồi), nên $|X\Fa|+|X\Fb|&gt;2a=|P\Fa|+|P\Fb|$. Nghĩa là trong mọi đường gấp khúc đi từ $\Fa$, chạm $\ell$, rồi tới $\Fb$, đường qua $P$ là ngắn nhất.</p>
 <p>Bài toán "đường ngắn nhất chạm một đường thẳng" đã được Heron ở Alexandria giải: lấy đối xứng $\Fb$ qua $\ell$ thành $\Fb'$, đường ngắn nhất là đoạn thẳng $\Fa\Fb'$, và tại điểm chạm, hai đoạn hợp với $\ell$ các góc bằng nhau. Vậy $P\Fa$ và $P\Fb$ hợp với tiếp tuyến các góc bằng nhau: đó chính là luật phản xạ. $\square$</p>
-<p><b>Parabol.</b> Với $y=x^2/(4f)$, tiêu điểm $F=(0,f)$, đường chuẩn $y=-f$. Lấy $P$ trên parabol và $H$ là chân đường vuông góc từ $P$ xuống đường chuẩn, thì $|PF|=|PH|$. Tiếp tuyến tại $P$ là trung trực của $FH$ (mọi điểm khác trên tiếp tuyến cách $F$ xa hơn cách đường chuẩn), nên nó là phân giác của góc $FPH$. Tia tới song song với trục đi theo hướng ngược của $PH$, nên phản xạ thành tia $PF$. $\square$</p></details>
+<p><b>Parabol.</b> Với $y=x^2/(4f)$, tiêu điểm $F=(0,f)$, đường chuẩn $y=-f$. Lấy $P=(x_0,x_0^2/4f)$ trên parabol ($f&gt;0$) và $H=(x_0,-f)$ là chân đường vuông góc từ $P$ xuống đường chuẩn, thì $|PF|=|PH|$, nên $P$ nằm trên trung trực của $FH$. Vectơ $\overrightarrow{FH}=(x_0,-2f)$, còn tiếp tuyến tại $P$ có hệ số góc $y'=x_0/(2f)$, tức vectơ chỉ phương $(2f,x_0)$; tích vô hướng $2fx_0-2fx_0=0$. Vậy tiếp tuyến đi qua $P$ và vuông góc với $FH$: nó chính là trung trực của $FH$ (kể cả tại đỉnh $x_0=0$). Trong tam giác cân $FPH$, trung trực của đáy cũng là phân giác của góc $FPH$. Tia tới song song với trục đi theo hướng ngược của $PH$, nên phản xạ thành tia $PF$. $\square$</p></details>
 
-<p><b>Vì sao lại đến cùng lúc?</b> Với elip, mọi đường đi $\Fa\to P\to\Fb$ đều dài đúng $2a$. Với parabol, mọi đường đi từ một mặt phẳng vuông góc với trục, xuống gương, rồi về tiêu điểm, cũng dài như nhau (vì $|PF|$ bằng khoảng cách tới đường chuẩn). Một xung sóng phát ra vì thế không chỉ hội tụ về một điểm mà còn hội tụ <b>đồng pha</b>: năng lượng dồn lại tại đúng một chỗ, đúng một thời điểm.</p>
+<p><b>Vì sao lại đến cùng lúc?</b> Với elip, mọi đường đi $\Fa\to P\to\Fb$ đều dài đúng $2a$. Với parabol, mọi đường đi từ một mặt phẳng vuông góc với trục, xuống gương, rồi về tiêu điểm, cũng dài như nhau (vì $|PF|$ bằng khoảng cách tới đường chuẩn). Một xung sóng phát ra vì thế không chỉ hội tụ về một điểm mà còn hội tụ <b>đồng pha</b>: trong mô hình tia lý tưởng (cùng tốc độ truyền, gương hoàn hảo), năng lượng dồn lại tại đúng một chỗ, đúng một thời điểm. Sóng thật bị nhiễu xạ nên chỉ dồn vào một vùng nhỏ quanh tiêu điểm.</p>
 
 <div class="callout ok"><div class="icon">🩺</div><div>
 <b>Tán sỏi thận bằng sóng xung kích.</b> Máy tán sỏi ngoài cơ thể đầu tiên (thử lâm sàng ở Munich năm 1980) đặt một tia lửa điện tại một tiêu điểm của một gương hình nửa elipxoit chứa đầy nước. Bệnh nhân được đặt sao cho viên sỏi nằm đúng tiêu điểm thứ hai. Sóng xung kích đi qua mô mềm, tản ra trên đường đi nên không gây hại, rồi hội tụ đồng loạt tại viên sỏi và làm nó vỡ vụn. Cùng nguyên lý ấy cho ra các "phòng thì thầm" có trần cong gần elip (sảnh Statuary Hall ở Điện Capitol, Mỹ, là ví dụ hay được nhắc tới): đứng ở một tiêu điểm thì thầm, người ở tiêu điểm kia nghe rõ.
@@ -254,20 +255,21 @@ $$\frac{|P\Fa|}{\operatorname{dist}(P,d_1)}=\frac{h/\cos\alpha}{h/\sin\varphi}=\
 <div class="eq"><span class="tag">phương trình bậc hai hai biến</span>
 $$Ax^2+Bxy+Cy^2+Dx+Ey+F=0.$$
 </div>
-<p>Ngược lại, mọi phương trình như vậy (với $A,B,C$ không đồng thời bằng 0) đều là một conic, có thể suy biến. Câu hỏi tự nhiên: nhìn sáu hệ số, làm sao biết đó là đường nào? Câu trả lời gọn đến bất ngờ: chỉ cần ba hệ số bậc hai, qua <b>biệt thức</b></p>
+<p>Ngược lại, mọi phương trình như vậy (với $A,B,C$ không đồng thời bằng 0) đều là một conic, có thể suy biến hoặc không có điểm thực nào. Câu hỏi tự nhiên: nhìn sáu hệ số, làm sao biết đó là đường nào? Câu trả lời gọn đến bất ngờ: ba hệ số bậc hai, qua <b>biệt thức</b></p>
 <div class="eq"><span class="tag">phân loại bằng biệt thức</span>
 $$\Delta=B^2-4AC.$$
 </div>
+<p>đã cho biết <b>kiểu</b> của đường cong. Để biết chính xác tập nghiệm thực, cần thêm định thức $\delta$ của ma trận $3\times3$ đối xứng $\begin{pmatrix}A&amp;B/2&amp;D/2\\B/2&amp;C&amp;E/2\\D/2&amp;E/2&amp;F\end{pmatrix}$. Conic gọi là <b>suy biến</b> khi $\delta=0$.</p>
 <ul class="ex">
-<li>$\Delta&lt;0$: elip (hoặc suy biến thành một điểm, hoặc tập rỗng).</li>
-<li>$\Delta=0$: parabol (hoặc suy biến thành một đường thẳng kép, hai đường thẳng song song, hoặc tập rỗng).</li>
-<li>$\Delta&gt;0$: hyperbol (hoặc suy biến thành hai đường thẳng cắt nhau).</li>
+<li>$\Delta&lt;0$ (kiểu elip): nếu $\delta\ne0$ thì là elip, hoặc tập rỗng khi $(A+C)\,\delta&gt;0$ ("elip ảo", ví dụ $x^2+y^2+1=0$); nếu $\delta=0$ thì chỉ còn một điểm.</li>
+<li>$\Delta=0$ (kiểu parabol): nếu $\delta\ne0$ thì là parabol; nếu $\delta=0$ thì là hai đường thẳng song song <span style="white-space:nowrap">($x^2-1=0$)</span>, một đường thẳng kép <span style="white-space:nowrap">($x^2=0$)</span> hoặc tập rỗng <span style="white-space:nowrap">($x^2+1=0$)</span>.</li>
+<li>$\Delta&gt;0$ (kiểu hyperbol): nếu $\delta\ne0$ thì là hyperbol; nếu $\delta=0$ thì là hai đường thẳng cắt nhau.</li>
 </ul>
-<p>Trường hợp suy biến xảy ra đúng khi định thức của ma trận $3\times3$ đối xứng $\begin{pmatrix}A&amp;B/2&amp;D/2\\B/2&amp;C&amp;E/2\\D/2&amp;E/2&amp;F\end{pmatrix}$ bằng 0.</p>
+<p>Như vậy "không suy biến" chưa chắc là có điểm: $x^2+y^2+1=0$ có $\delta=1\ne0$ nhưng không có điểm thực nào.</p>
 
 <div class="widget" id="w-quad">
   <div class="widget-head"><span class="widget-title">Sáu hệ số, một đường cong</span><span class="stat" id="w5-stat"></span></div>
-  <p class="widget-hint">Kéo sáu hệ số; máy vẽ tập nghiệm của $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$ và cho biết loại đường. Các nét đứt là hai trục chính (khi conic có tâm), xoay một góc $\theta$ với $\cot2\theta=(A-C)/B$. Thử giữ $A=C=1$ rồi kéo $B$ qua $\pm2$: elip phình dần rồi vỡ thành hai đường thẳng song song (một trường hợp suy biến), sau đó thành hyperbol. Lưu ý: đường thẳng kép ($\Delta=0$, hai vế là bình phương) không đổi dấu nên không hiện trên hình.</p>
+  <p class="widget-hint">Kéo sáu hệ số; máy vẽ tập nghiệm của $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$ và cho biết loại đường. Các nét đứt là hai trục chính (khi conic có tâm), xoay một góc $\theta$ với $\cot2\theta=(A-C)/B$ (không xoay nếu $B=0$). Thử giữ $A=C=1$ rồi kéo $B$ qua $\pm2$: elip phình dần rồi vỡ thành hai đường thẳng song song (một trường hợp suy biến), sau đó thành hyperbol. Đường thẳng kép (vế trái là một bình phương, không đổi dấu) được vẽ riêng bằng nét đứt.</p>
   <canvas id="quad-cv" style="height:400px"></canvas>
   <div class="controls">
     <label class="lab" style="--c:var(--c1)">$A$ <input type="range" id="w5-A" min="-3" max="3" step="0.1" value="1"><output id="w5-A-out"></output></label>
@@ -288,7 +290,7 @@ $$\Delta=B^2-4AC.$$
 
 <p><b>Vì sao chỉ cần $B^2-4AC$?</b> Số hạng $Bxy$ chỉ nói rằng conic đang bị xoay. Viết phần bậc hai dưới dạng ma trận:</p>
 $$Ax^2+Bxy+Cy^2=\begin{pmatrix}x&amp;y\end{pmatrix}\underbrace{\begin{pmatrix}A&amp;B/2\\B/2&amp;C\end{pmatrix}}_{Q}\begin{pmatrix}x\\y\end{pmatrix},\qquad \det Q=AC-\tfrac{B^2}{4}=-\tfrac{\Delta}{4}.$$
-<p>Xoay hệ trục một góc $\theta$ biến $Q$ thành $R^{\mathsf T}QR$ với $R$ là ma trận quay, và vì $\det R=1$ nên định thức không đổi: <b>$\Delta$ là bất biến qua phép quay</b>. Phép tịnh tiến chỉ làm thay đổi $D,E,F$, không đụng tới $A,B,C$. Chọn $\theta$ sao cho $\cot2\theta=(A-C)/B$ (đó là hướng các vectơ riêng của $Q$), số hạng chéo biến mất và còn lại $\lambda_1u^2+\lambda_2v^2+\dots$, với $\lambda_1\lambda_2=\det Q=-\Delta/4$. Hai trị riêng cùng dấu ($\Delta&lt;0$): elip. Trái dấu ($\Delta&gt;0$): hyperbol. Một trị riêng bằng 0 ($\Delta=0$): chỉ còn một bình phương, tức parabol.</p>
+<p>Xoay hệ trục một góc $\theta$ biến $Q$ thành $R^{\mathsf T}QR$ với $R$ là ma trận quay, và vì $\det R=1$ nên định thức không đổi: <b>$\Delta$ là bất biến qua phép quay</b>. Phép tịnh tiến chỉ làm thay đổi $D,E,F$, không đụng tới $A,B,C$. Chọn $\theta$ sao cho $\cot2\theta=(A-C)/B$ (đó là hướng các vectơ riêng của $Q$; nếu $B=0$ thì không cần xoay), số hạng chéo biến mất và còn lại $\lambda_1u^2+\lambda_2v^2+\dots$, với $\lambda_1\lambda_2=\det Q=-\Delta/4$. Hai trị riêng cùng dấu ($\Delta&lt;0$): sau khi tịnh tiến về tâm, phương trình thành $\lambda_1u^2+\lambda_2v^2=k$, là elip, một điểm hay tập rỗng tuỳ dấu của $k$. Trái dấu ($\Delta&gt;0$): hyperbol, hoặc hai đường cắt nhau khi $k=0$. Một trị riêng bằng 0 ($\Delta=0$): chỉ còn một bình phương $\lambda_1u^2$; nếu số hạng bậc nhất theo $v$ còn lại (tương đương $\delta\ne0$) thì đó là parabol, còn nếu nó biến mất thì phương trình chỉ chứa $u$ và cho hai đường song song, đường kép hoặc tập rỗng.</p>
 
 <details class="proof"><summary>Ba ví dụ tính tay</summary>
 <p><b>$x^2+xy+y^2=3$.</b> $\Delta=1-4=-3&lt;0$: elip. $A=C$ nên $\theta=45^\circ$. Đặt $x=(u-v)/\sqrt2$, $y=(u+v)/\sqrt2$ được $\frac32u^2+\frac12v^2=3$, tức $\frac{u^2}{2}+\frac{v^2}{6}=1$: bán trục $\sqrt2\approx1{,}41$ và $\sqrt6\approx2{,}45$, trục lớn nằm dọc đường $y=-x$.</p>
@@ -333,7 +335,7 @@ $$M=E-e\sin E,\qquad r=a(1-e\cos E).$$
 <div class="eq"><span class="tag">lặp Newton cho phương trình Kepler</span>
 $$E_{k+1}=E_k-\frac{E_k-e\sin E_k-M}{1-e\cos E_k},\qquad E_0=\begin{cases}M,&amp;e&lt;0{,}8\\ \pi,&amp;e\ge0{,}8.\end{cases}$$
 </div>
-<p>Ví dụ $e=0{,}5$, $M=1$: $E_0=1$, $E_1\approx1{,}5765$, $E_2\approx1{,}50021$, $E_3\approx1{,}4987017$, $E_4\approx1{,}4987011$; số chữ số đúng gần như gấp đôi sau mỗi bước. Với cách chọn $E_0$ như trên, mọi $e\le0{,}97$ đều hội tụ tới sai số $10^{-12}$ trong tối đa khoảng 10 bước.</p>
+<p>Ví dụ $e=0{,}5$, $M=1$: $E_0=1$, $E_1\approx1{,}5765$, $E_2\approx1{,}50021$, $E_3\approx1{,}4987017$, $E_4\approx1{,}4987011$; số chữ số đúng gần như gấp đôi sau mỗi bước. Với cách chọn $E_0$ như trên (và $M$ đưa về $[0,2\pi]$), thử trên một lưới dày các giá trị $M$ và $e\le0{,}97$, bước sửa $|E_{k+1}-E_k|$ luôn xuống dưới $10^{-12}$ sau tối đa 10 bước. Đó là kiểm nghiệm bằng số chứ không phải định lý. Muốn chắc chắn tuyệt đối, có thể kết hợp với phép chia đôi: khi $e&lt;1$, hàm $E-e\sin E$ tăng ngặt (đạo hàm $1-e\cos E&gt;0$) nên nghiệm luôn duy nhất.</p>
 
 <div class="widget" id="w-kepler">
   <div class="widget-head"><span class="widget-title">Diện tích bằng nhau, thời gian bằng nhau</span><span class="stat" id="w6-stat"></span></div>
@@ -401,10 +403,10 @@ $$|PA|-|PB|=c\,\Delta t.$$
 <h3>5 điều cần nhớ</h3>
 <ol style="margin:0;padding-left:20px">
 <li>Cắt mặt nón bằng mặt phẳng không qua đỉnh cho đúng ba loại đường: elip, parabol, hyperbol, tuỳ mặt phẳng nghiêng ít hơn, bằng hay nhiều hơn đường sinh.</li>
-<li>Một định nghĩa cho cả ba: $|PF|=e\cdot\operatorname{dist}(P,d)$; trong toạ độ cực, $r=p/(1+e\cos\theta)$. Tâm sai $e$ so với 1 quyết định loại đường.</li>
+<li>Một định nghĩa cho cả ba: $|PF|=e\cdot\operatorname{dist}(P,d)$; trong toạ độ cực, $r=p/(1+e\cos\theta)$ (với hyperbol, nhánh xa ứng với $r&lt;0$). Tâm sai $e$ so với 1 quyết định loại đường.</li>
 <li>Quả cầu Dandelin chứng minh lát cắt và định nghĩa tiêu điểm là một: điểm tiếp xúc của quả cầu với mặt phẳng chính là tiêu điểm.</li>
 <li>Gương parabol gom chùm song song về tiêu điểm; gương elip gom sóng từ tiêu điểm này sang tiêu điểm kia, và đến cùng lúc.</li>
-<li>Biệt thức $B^2-4AC$ phân loại mọi phương trình bậc hai hai biến; nó bất biến qua phép quay.</li>
+<li>Biệt thức $B^2-4AC$ cho biết kiểu (elip, parabol, hyperbol) của mọi phương trình bậc hai hai biến và bất biến qua phép quay; muốn phân biệt đường thật với trường hợp suy biến hay rỗng cần thêm định thức $3\times3$.</li>
 </ol>
 </div>
 

@@ -91,7 +91,12 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq"><span class="tag">phương sai mẫu</span>
 $$s^2=\frac1{\cn-1}\sum_{i=1}^{\cn}(\cx_i-\bar{\cx})^2,\qquad\text{vì}\qquad\mathbb E\Big[\frac1{\cn}\sum(\cx_i-\bar{\cx})^2\Big]=\frac{\cn-1}{\cn}\,\sigma^2.$$
 </div>
-<p>Lý do: các điểm dữ liệu luôn nằm gần trung bình mẫu $\bar{\cx}$ của chính chúng hơn là gần trung bình thật $\mu$, vì $\bar{\cx}$ được tính ra để nằm giữa chúng. Đo độ phân tán quanh $\bar{\cx}$ vì thế đánh giá thấp $\sigma^2$, tính trung bình đúng một tỉ lệ $(\cn-1)/\cn$. Chia cho $\cn-1$ thay vì $\cn$ (gọi là <b>hiệu chỉnh Bessel</b>) bù lại đúng phần đó. Con số $\cn-1$ còn có tên là <b>bậc tự do</b>: $\cn$ độ lệch $\cx_i-\bar{\cx}$ luôn có tổng bằng 0, nên chỉ $\cn-1$ trong số chúng là tự do.</p>
+<p>Lý do: các điểm dữ liệu luôn nằm gần trung bình mẫu $\bar{\cx}$ của chính chúng hơn là gần trung bình thật $\mu$, vì $\bar{\cx}$ được tính ra để nằm giữa chúng. Đo độ phân tán quanh $\bar{\cx}$ vì thế đánh giá thấp $\sigma^2$. Trực giác này chỉ cho biết chiều lệch; con số chính xác, tính trung bình thiếu đúng một tỉ lệ $(\cn-1)/\cn$, đến từ phép tính ở khối chứng minh dưới đây. Chia cho $\cn-1$ thay vì $\cn$ (gọi là <b>hiệu chỉnh Bessel</b>) bù lại đúng phần đó. Con số $\cn-1$ còn có tên là <b>bậc tự do</b>: $\cn$ độ lệch $\cx_i-\bar{\cx}$ luôn có tổng bằng 0, nên chỉ $\cn-1$ trong số chúng là tự do.</p>
+<details class="proof"><summary>Chứng minh: $\mathbb E\big[\sum(\cx_i-\bar{\cx})^2\big]=(\cn-1)\sigma^2$</summary>
+<p>Giả sử các $\cx_i$ độc lập, cùng phân phối, kỳ vọng $\mu$, phương sai $\sigma^2$ hữu hạn, và $\cn\ge2$. Khai triển $\cx_i-\mu=(\cx_i-\bar{\cx})+(\bar{\cx}-\mu)$ rồi cộng lại, số hạng chéo biến mất vì $\sum(\cx_i-\bar{\cx})=0$:</p>
+$$\sum_{i}(\cx_i-\bar{\cx})^2=\sum_{i}(\cx_i-\mu)^2-\cn(\bar{\cx}-\mu)^2.$$
+<p>Lấy kỳ vọng: số hạng đầu cho $\cn\sigma^2$, số hạng sau cho $\cn\cdot\sigma^2/\cn=\sigma^2$ (vì độc lập nên $\operatorname{Var}\bar{\cx}=\sigma^2/\cn$). Hiệu là $(\cn-1)\sigma^2$. Nếu các $\cx_i$ tương quan với nhau thì $\operatorname{Var}\bar{\cx}$ đổi, và tỉ lệ $(\cn-1)/\cn$ cũng không còn đúng.</p>
+</details>
 
 <div class="widget" id="w-bessel">
   <div class="widget-head"><span class="widget-title">Chia cho n hay n − 1?</span><span class="stat" id="w1-stat"></span></div>
@@ -110,9 +115,9 @@ $$s^2=\frac1{\cn-1}\sum_{i=1}^{\cn}(\cx_i-\bar{\cx})^2,\qquad\text{vì}\qquad\ma
 <div class="eq"><span class="tag">khoảng tin cậy 95%</span>
 $$\Big[\ \bar{\cx}-1{,}96\,\frac{\sigma}{\sqrt{\cn}}\ ,\ \ \bar{\cx}+1{,}96\,\frac{\sigma}{\sqrt{\cn}}\ \Big]$$
 </div>
-<p>chứa $\mu$ với xác suất xấp xỉ 95% (ở đây coi $\sigma$ đã biết; thực tế thường thay $\sigma$ bằng $s$). Jerzy Neyman đưa ra khái niệm này năm 1937, và cách hiểu nó rất dễ sai. Câu "xác suất để $\mu$ nằm trong khoảng $[48{,}2;\,53{,}1]$ là 95%" là <b>sai</b>: $\mu$ là một con số cố định, nó nằm trong khoảng đó hoặc không. Cái ngẫu nhiên là chính cái khoảng. Cách nói đúng: <em>phương pháp</em> tạo khoảng này, dùng lặp lại trên nhiều mẫu, cho ra khoảng chứa $\mu$ trong 95% số lần.</p>
+<p>chứa $\mu$ với xác suất xấp xỉ 95% (đúng 95% nếu dữ liệu có phân phối chuẩn và $\sigma$ đã biết; với phân phối khác thì gần đúng nhờ giới hạn trung tâm). Thực tế thường không biết $\sigma$ và phải thay bằng $s$; khi đó, với dữ liệu chuẩn, con số $1{,}96$ phải thay bằng phân vị của phân phối Student $t$ với $\cn-1$ bậc tự do, lớn hơn $1{,}96$ rõ rệt khi $\cn$ nhỏ. Jerzy Neyman đưa ra khái niệm này năm 1937, và cách hiểu nó rất dễ sai. Câu "xác suất để $\mu$ nằm trong khoảng $[48{,}2;\,53{,}1]$ là 95%" là <b>sai</b>: $\mu$ là một con số cố định, nó nằm trong khoảng đó hoặc không. Cái ngẫu nhiên là chính cái khoảng. Cách nói đúng: <em>phương pháp</em> tạo khoảng này, dùng lặp lại trên nhiều mẫu, cho ra khoảng chứa $\mu$ trong 95% số lần.</p>
 
-<p>Đây cũng là nguồn gốc của "sai số $\pm3\%$" trong các cuộc thăm dò dư luận: với $\cn=1000$ người và tỉ lệ quanh 50%, $1{,}96\sqrt{0{,}25/1000}\approx3{,}1\%$. Muốn sai số còn 1% thì cần khoảng 9600 người: sai số giảm như $1/\sqrt{\cn}$, nên muốn chính xác gấp 3 thì phải tốn gấp 9.</p>
+<p>Đây cũng là nguồn gốc của "sai số $\pm3\%$" trong các cuộc thăm dò dư luận: với $\cn=1000$ người và tỉ lệ quanh 50%, $1{,}96\sqrt{0{,}25/1000}\approx3{,}1\%$. Con số này giả định người được hỏi chọn ngẫu nhiên thật sự; nó không tính các thiên lệch như người từ chối trả lời hay mẫu không đại diện. Khi tỉ lệ gần 0 hoặc 1, hay $\cn$ nhỏ, khoảng kiểu này cũng kém chính xác, và người ta dùng các khoảng khác (như khoảng Wilson). Muốn sai số còn 1% thì cần khoảng 9600 người: sai số giảm như $1/\sqrt{\cn}$, nên muốn chính xác gấp 3 thì phải tốn gấp 9.</p>
 
 <div class="widget" id="w-ci">
   <div class="widget-head"><span class="widget-title">Một trăm khoảng tin cậy</span><span class="stat" id="w2-stat"></span></div>
@@ -129,7 +134,7 @@ $$\Big[\ \bar{\cx}-1{,}96\,\frac{\sigma}{\sqrt{\cn}}\ ,\ \ \bar{\cx}+1{,}96\,\fr
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Định lý cơ bản của thống kê</h2>
 
-<p>Khoảng tin cậy ở trên chỉ nói về một con số, trung bình. Liệu một mẫu có cho ta biết <em>toàn bộ</em> phân phối không? Gọi $F(t)=P(X\le t)$ là hàm phân phối thật, và $F_{\cn}(t)$ là tỉ lệ điểm dữ liệu $\le t$ trong mẫu, một hàm bậc thang nhảy lên $1/\cn$ tại mỗi điểm dữ liệu. Năm 1933, Valery Glivenko và Francesco Paolo Cantelli chứng minh:</p>
+<p>Khoảng tin cậy ở trên chỉ nói về một con số, trung bình. Liệu một mẫu có cho ta biết <em>toàn bộ</em> phân phối không? Gọi $F(t)=P(X\le t)$ là hàm phân phối thật, và $F_{\cn}(t)$ là tỉ lệ điểm dữ liệu $\le t$ trong một mẫu độc lập, cùng phân phối, một hàm bậc thang nhảy lên $1/\cn$ tại mỗi điểm dữ liệu (nhảy $k/\cn$ nếu có $k$ điểm trùng nhau). Năm 1933, Valery Glivenko và Francesco Paolo Cantelli chứng minh:</p>
 <div class="eq"><span class="tag">Glivenko–Cantelli</span>
 $$\sup_{t}\,\big|F_{\cn}(t)-F(t)\big|\ \xrightarrow[\cn\to\infty]{}\ 0\qquad\text{với xác suất 1.}$$
 </div>
@@ -137,7 +142,7 @@ $$\sup_{t}\,\big|F_{\cn}(t)-F(t)\big|\ \xrightarrow[\cn\to\infty]{}\ 0\qquad\tex
 <div class="eq"><span class="tag">DKW</span>
 $$P\Big(\sup_t|F_{\cn}(t)-F(t)|>\varepsilon\Big)\le2e^{-2\cn\varepsilon^2}.$$
 </div>
-<p>Từ đó có một "dải tin cậy 95%" bao quanh $F_{\cn}$ với bề rộng $\varepsilon=\sqrt{\ln40/(2\cn)}\approx1{,}36/\sqrt{\cn}$, và nó không phụ thuộc gì vào hình dạng của $F$.</p>
+<p>Từ đó có một "dải tin cậy" (độ tin cậy ít nhất 95%) $F_{\cn}\pm\varepsilon$, cắt lại trong $[0,1]$, với nửa bề rộng $\varepsilon=\sqrt{\ln40/(2\cn)}\approx1{,}36/\sqrt{\cn}$, và nó không phụ thuộc gì vào hình dạng của $F$.</p>
 
 <div class="widget" id="w-gc">
   <div class="widget-head"><span class="widget-title">Hàm phân phối thực nghiệm</span><span class="stat" id="w3-stat"></span></div>
@@ -179,7 +184,7 @@ $$\frac{L(\cx\mid H_1)}{L(\cx\mid H_0)}>k,$$
 <div class="eq"><span class="tag">bình phương tối thiểu</span>
 $$\hat b=\frac{\sum(\cx_i-\bar{\cx})(y_i-\bar y)}{\sum(\cx_i-\bar{\cx})^2},\qquad\hat a=\bar y-\hat b\,\bar{\cx}.$$
 </div>
-<p>Vì sao bình phương mà không phải trị tuyệt đối? <b>Định lý Gauss–Markov</b> trả lời: nếu sai số có trung bình 0, cùng phương sai và không tương quan với nhau, thì trong mọi ước lượng tuyến tính không chệch, bình phương tối thiểu có phương sai nhỏ nhất. Ước lượng này được gọi là <b>BLUE</b> (best linear unbiased estimator). Đáng chú ý là định lý không đòi sai số phải có phân phối chuẩn.</p>
+<p>Vì sao bình phương mà không phải trị tuyệt đối? <b>Định lý Gauss–Markov</b> trả lời: nếu mô hình đúng là tuyến tính, các $\cx_i$ cố định và không bằng nhau hết, sai số có trung bình 0, cùng phương sai và không tương quan với nhau, thì trong mọi ước lượng tuyến tính (theo các $y_i$) không chệch, bình phương tối thiểu có phương sai nhỏ nhất. Định lý không nói gì về các ước lượng phi tuyến; khi sai số có đuôi dày, những cách khác có thể tốt hơn. Ước lượng này được gọi là <b>BLUE</b> (best linear unbiased estimator). Đáng chú ý là định lý không đòi sai số phải có phân phối chuẩn.</p>
 
 <p>Chữ "hồi quy" (regression) đến từ Francis Galton. Năm 1886, khi so chiều cao của cha mẹ và con cái, ông thấy con của cha mẹ rất cao thường thấp hơn cha mẹ, và con của cha mẹ rất thấp thường cao hơn. Ông gọi hiện tượng đó là "hồi quy về mức trung bình". Đó không phải là một quy luật sinh học bí ẩn mà là hệ quả thống kê thuần tuý: khi hai đại lượng tương quan không hoàn hảo, giá trị cực đoan của cái này đi kèm với giá trị bớt cực đoan hơn của cái kia. Nhiều "hiệu quả" của các biện pháp áp dụng sau một đợt kết quả tệ bất thường thật ra chỉ là hồi quy về trung bình.</p>
 
@@ -196,13 +201,18 @@ $$\hat b=\frac{\sum(\cx_i-\bar{\cx})(y_i-\bar y)}{\sum(\cx_i-\bar{\cx})^2},\qqua
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Hợp lý cực đại và bất đẳng thức Cramér–Rao</h2>
 
-<p>Năm 1922, Ronald Fisher đề xuất một nguyên tắc chung để ước lượng bất kỳ tham số nào: chọn $\chat$ làm cho dữ liệu đã thấy <b>khả dĩ nhất</b>. Hàm <b>hợp lý</b> $L(\cth)=P(\text{dữ liệu}\mid\cth)$ được xem như hàm của $\cth$, và $\chat$ là điểm cực đại của nó. Với đồng xu tung $\cn$ lần được $k$ mặt ngửa, $L(\cth)=\cth^k(1-\cth)^{\cn-k}$ đạt cực đại tại $\chat=k/\cn$, đúng như trực giác.</p>
+<p>Năm 1922, Ronald Fisher đề xuất một nguyên tắc chung để ước lượng bất kỳ tham số nào: chọn $\chat$ làm cho dữ liệu đã thấy <b>khả dĩ nhất</b>. Hàm <b>hợp lý</b> $L(\cth)=P(\text{dữ liệu}\mid\cth)$ (với dữ liệu liên tục thì dùng mật độ thay cho xác suất) được xem như hàm của $\cth$, và $\chat$ là điểm cực đại của nó. Với đồng xu tung $\cn$ lần được $k$ mặt ngửa, $L(\cth)=\cth^k(1-\cth)^{\cn-k}$ đạt cực đại tại $\chat=k/\cn$, đúng như trực giác.</p>
 
-<p>Ước lượng tốt đến đâu thì là hết mức? Harald Cramér (1946) và C. R. Rao (1945) chứng minh độc lập một giới hạn dưới cho mọi ước lượng không chệch:</p>
+<p>Ước lượng tốt đến đâu thì là hết mức? Harald Cramér (1946) và C. R. Rao (1945) chứng minh độc lập một giới hạn dưới cho mọi ước lượng không chệch, với $\cn$ quan sát độc lập cùng phân phối và một tham số $\cth$, miễn là mô hình đủ "chính quy" (xem khối chứng minh bên dưới):</p>
 <div class="eq"><span class="tag">Cramér–Rao</span>
 $$\operatorname{Var}(\chat)\ \ge\ \frac1{\cn\,I(\cth)},\qquad I(\cth)=\mathbb E\Big[\Big(\frac{\partial}{\partial\cth}\ln f(X\mid\cth)\Big)^2\Big].$$
 </div>
-<p>Con số $I(\cth)$, gọi là <b>thông tin Fisher</b>, đo mỗi quan sát mang bao nhiêu thông tin về $\cth$; nó lớn khi hàm hợp lý nhọn. Với đồng xu, $I(\cth)=1/(\cth(1-\cth))$, nên không ước lượng không chệch nào có phương sai dưới $\cth(1-\cth)/\cn$. Và $\chat=k/\cn$ đạt đúng giới hạn đó. Tổng quát hơn, dưới các điều kiện chính quy (mô hình trơn theo $\cth$, tham số xác định được từ dữ liệu, miền giá trị của $X$ không phụ thuộc $\cth$), khi $\cn$ lớn, ước lượng hợp lý cực đại nhất quán và có phân phối xấp xỉ chuẩn với phương sai tiến về đúng giới hạn Cramér–Rao: về lâu dài không có cách ước lượng nào tốt hơn.</p>
+<p>Con số $I(\cth)$, gọi là <b>thông tin Fisher</b>, đo mỗi quan sát mang bao nhiêu thông tin về $\cth$; nó lớn khi hàm hợp lý nhọn. Với đồng xu, $I(\cth)=1/(\cth(1-\cth))$, nên không ước lượng không chệch nào có phương sai dưới $\cth(1-\cth)/\cn$. Và $\chat=k/\cn$ đạt đúng giới hạn đó.</p>
+<details class="proof"><summary>Phác thảo chứng minh, và khi nào nó hỏng</summary>
+<p>Gọi $S=\frac{\partial}{\partial\cth}\ln L(\cth)$ là đạo hàm của log hợp lý theo $\cth$ (gọi là <em>score</em>). Nếu được phép đổi thứ tự đạo hàm và tích phân thì $\mathbb E[S]=0$, $\operatorname{Var}S=\cn I(\cth)$, và với $\chat$ không chệch, đạo hàm hai vế của $\mathbb E[\chat]=\cth$ cho $\operatorname{Cov}(\chat,S)=1$. Bất đẳng thức Cauchy–Schwarz cho $1=\operatorname{Cov}(\chat,S)^2\le\operatorname{Var}(\chat)\operatorname{Var}(S)$, chính là Cramér–Rao.</p>
+<p>Bước "đổi thứ tự đạo hàm và tích phân" cần các điều kiện chính quy, quan trọng nhất là miền giá trị của $X$ không phụ thuộc $\cth$, và $0&lt;I(\cth)&lt;\infty$. Với $X$ đều trên $[0,\cth]$, điều đó hỏng: công thức cho cận $\cth^2/\cn$, nhưng ước lượng không chệch $\frac{\cn+1}{\cn}\max_i\cx_i$ có phương sai $\cth^2/(\cn(\cn+2))$, nhỏ hơn hẳn. Với ước lượng chệch, cận phải sửa lại; nhiều tham số thì cận có dạng ma trận.</p>
+</details>
+<p> Tổng quát hơn, dưới các điều kiện chính quy (mô hình trơn theo $\cth$, tham số xác định được từ dữ liệu, miền giá trị của $X$ không phụ thuộc $\cth$), khi $\cn$ lớn, ước lượng hợp lý cực đại nhất quán và có phân phối xấp xỉ chuẩn với phương sai tiến về đúng giới hạn Cramér–Rao: khi $\cn$ lớn, đó là mức chính xác tốt nhất mà các ước lượng thông thường có thể hy vọng (trừ vài trường hợp đặc biệt về mặt kỹ thuật).</p>
 
 <div class="widget" id="w-mle">
   <div class="widget-head"><span class="widget-title">Hàm hợp lý nhọn dần</span><span class="stat" id="w6-stat"></span></div>
@@ -219,7 +229,7 @@ $$\operatorname{Var}(\chat)\ \ge\ \frac1{\cn\,I(\cth)},\qquad I(\cth)=\mathbb E\
 
 <p>Với trung bình, ta có công thức $\sigma/\sqrt{\cn}$ cho sai số. Nhưng với trung vị, hệ số tương quan, hay một thống kê phức tạp bất kỳ thì sao? Năm 1979, Bradley Efron đưa ra một ý tưởng đơn giản đến bất ngờ: coi chính mẫu như là quần thể. Lấy ngẫu nhiên <em>có hoàn lại</em> $\cn$ điểm từ mẫu, tính thống kê, lặp lại hàng nghìn lần. Độ phân tán của các giá trị thu được xấp xỉ độ phân tán của thống kê đó qua các mẫu thật.</p>
 
-<p>Tên gọi đến từ thành ngữ "tự kéo mình lên bằng dây giày" (pull oneself up by one's bootstraps): có vẻ như không thể, vì ta chỉ có một mẫu. Lý do trực giác để nó hoạt động là định lý Glivenko–Cantelli ở mục 3: phân phối thực nghiệm $F_{\cn}$ gần với $F$, nên lấy mẫu từ $F_{\cn}$ gần giống lấy mẫu từ $F$. Đó chưa phải là một chứng minh: bootstrap chỉ đáng tin khi thống kê phụ thuộc đủ "trơn" vào phân phối (trung bình, trung vị của phân phối liên tục đều ổn), và có thể sai hẳn, chẳng hạn với giá trị lớn nhất của mẫu. Bootstrap biến sức mạnh tính toán thành độ chính xác thống kê, và chỉ trở nên thực tế khi máy tính đủ rẻ.</p>
+<p>Tên gọi đến từ thành ngữ "tự kéo mình lên bằng dây giày" (pull oneself up by one's bootstraps): có vẻ như không thể, vì ta chỉ có một mẫu. Lý do trực giác để nó hoạt động là định lý Glivenko–Cantelli ở mục 3: phân phối thực nghiệm $F_{\cn}$ gần với $F$, nên lấy mẫu từ $F_{\cn}$ gần giống lấy mẫu từ $F$. Đó chưa phải là một chứng minh: bootstrap chỉ đáng tin khi thống kê phụ thuộc đủ "trơn" vào phân phối (trung bình là ổn; trung vị cũng ổn nếu phân phối có mật độ liên tục và dương quanh trung vị), và có thể sai hẳn, chẳng hạn với giá trị lớn nhất của mẫu. Bootstrap như trên cũng giả định các điểm dữ liệu độc lập; dữ liệu theo thời gian cần biến thể khác, như lấy lại theo từng khối. Bootstrap biến sức mạnh tính toán thành độ chính xác thống kê, và chỉ trở nên thực tế khi máy tính đủ rẻ.</p>
 
 <div class="widget" id="w-boot">
   <div class="widget-head"><span class="widget-title">Bootstrap cho trung vị</span><span class="stat" id="w7-stat"></span></div>
@@ -235,18 +245,18 @@ $$\operatorname{Var}(\chat)\ \ge\ \frac1{\cn\,I(\cth)},\qquad I(\cth)=\mathbb E\
 
 <p>Một nghiên cứu năm 1986 so sánh hai phương pháp điều trị sỏi thận. Kết quả gộp chung: phương pháp B thành công 83%, phương pháp A chỉ 78%. Có vẻ B tốt hơn. Nhưng tách theo kích thước sỏi thì A thắng ở <b>cả hai</b> nhóm:</p>
 
-<table class="simpson">
+<div class="tscroll"><table class="simpson">
 <thead><tr><th></th><th>Phương pháp A</th><th>Phương pháp B</th></tr></thead>
 <tbody>
 <tr><td>Sỏi nhỏ</td><td><b>93%</b> (81/87)</td><td>87% (234/270)</td></tr>
 <tr><td>Sỏi lớn</td><td><b>73%</b> (192/263)</td><td>69% (55/80)</td></tr>
 <tr class="tot"><td>Gộp chung</td><td>78% (273/350)</td><td><b>83%</b> (289/350)</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <p>Không có phép tính nào sai. Bí mật nằm ở chỗ ca khó (sỏi lớn) phần lớn được điều trị bằng A, còn ca dễ phần lớn bằng B. Kích thước sỏi là một <b>biến gây nhiễu</b>: nó vừa ảnh hưởng tới việc chọn phương pháp, vừa ảnh hưởng tới kết quả. Gộp số liệu lại thì B được "ưu ái" vì nhận nhiều ca dễ. Edward Simpson mô tả hiện tượng này năm 1951. Ví dụ nổi tiếng nhất là tuyển sinh sau đại học ở Đại học Berkeley năm 1973: tỉ lệ nhận nam (44%) cao hơn hẳn nữ (35%), nhưng tách theo khoa thì phần lớn các khoa nhận nữ với tỉ lệ ngang hoặc cao hơn; nữ đơn giản nộp nhiều hơn vào những khoa khó vào.</p>
 
-<p>Bài học: thống kê không tự trả lời câu hỏi nhân quả. Câu trả lời đúng ("nên tách hay nên gộp") phụ thuộc vào cấu trúc nhân quả phía sau dữ liệu, thứ mà chỉ con số thì không cho biết. Đó là lý do các thử nghiệm lâm sàng phải <b>phân nhóm ngẫu nhiên</b>, một ý tưởng khác của Fisher: tung đồng xu để chọn ai nhận thuốc thì cắt đứt mọi đường ảnh hưởng của biến gây nhiễu.</p>
+<p>Bài học: thống kê không tự trả lời câu hỏi nhân quả. Câu trả lời đúng ("nên tách hay nên gộp") phụ thuộc vào cấu trúc nhân quả phía sau dữ liệu, thứ mà chỉ con số thì không cho biết. Đó là lý do các thử nghiệm lâm sàng phải <b>phân nhóm ngẫu nhiên</b>, một ý tưởng khác của Fisher: tung đồng xu để chọn ai nhận thuốc thì cắt đứt mọi đường ảnh hưởng của biến gây nhiễu lên việc chọn thuốc, nên về trung bình hai nhóm cân bằng về mọi đặc điểm, kể cả những đặc điểm không đo được (với một mẫu cụ thể vẫn có thể lệch chút ít do may rủi).</p>
 
 <!-- ======================================================= -->
 <h2 id="s9"><span class="num">9</span>Lịch sử một ý tưởng</h2>
@@ -287,7 +297,7 @@ $$\operatorname{Var}(\chat)\ \ge\ \frac1{\cn\,I(\cth)},\qquad I(\cth)=\mathbb E\
 <div class="summary">
 <h3>5 điều cần nhớ</h3>
 <ol style="margin:0;padding-left:20px">
-<li>Một ước lượng là một đại lượng ngẫu nhiên. Phương sai mẫu chia cho $\cn-1$ vì tổng bình phương độ lệch quanh $\bar{\cx}$ luôn không lớn hơn quanh $\mu$.</li>
+<li>Một ước lượng là một đại lượng ngẫu nhiên. Phương sai mẫu chia cho $\cn-1$ vì với mẫu độc lập, tổng bình phương độ lệch quanh $\bar{\cx}$ có trung bình đúng bằng $(\cn-1)\sigma^2$.</li>
 <li>Khoảng tin cậy 95% nói về phương pháp, không nói về một khoảng cụ thể. Sai số giảm như $1/\sqrt{\cn}$.</li>
 <li>Glivenko–Cantelli: mẫu đủ lớn cho thấy cả phân phối, và đó là nền móng của bootstrap.</li>
 <li>Khi $H_0$ đúng, p-value có phân phối đều: thử 20 lần thì khả năng có ít nhất một lần "có ý nghĩa" đã khoảng 64%. Neyman–Pearson: kiểm định mạnh nhất dựa trên tỉ số hợp lý.</li>

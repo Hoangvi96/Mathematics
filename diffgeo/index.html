@@ -91,11 +91,11 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq"><span class="tag">độ cong</span>
 $$\ck=\frac{d\theta}{ds}.$$
 </div>
-<p>Với đường tròn bán kính $r$, đi hết chu vi $2\pi r$ thì hướng quay đủ $2\pi$, nên $\ck=1/r$, khớp với định nghĩa trên. Khi đường cong cho dưới dạng $(x(t),y(t))$ với tham số $t$ bất kỳ, quy đổi ra ta được</p>
+<p>Với đường tròn bán kính $r$, đi hết chu vi $2\pi r$ thì hướng quay đủ $2\pi$, nên $\ck=1/r$, khớp với định nghĩa trên. Khi đường cong cho dưới dạng $(x(t),y(t))$ với tham số $t$ bất kỳ (đủ trơn và vận tốc $(x',y')$ không bao giờ bằng 0), quy đổi ra ta được</p>
 <div class="eq"><span class="tag">công thức tính</span>
 $$\ck=\frac{x'y''-y'x''}{\big(x'^2+y'^2\big)^{3/2}}.$$
 </div>
-<p>Dấu của $\ck$ cho biết đường đang rẽ trái (dương) hay rẽ phải (âm). Điểm $\ck$ đổi dấu là <b>điểm uốn</b>, nơi vòng tròn mật tiếp "lật" sang phía bên kia và bán kính của nó lớn vô hạn.</p>
+<p>Dấu của $\ck$ cho biết đường đang rẽ trái (dương) hay rẽ phải (âm), nên nó phụ thuộc vào chiều ta đi: cùng một đường tròn, đi ngược chiều kim đồng hồ có $\ck=1/r$, đi xuôi chiều có $\ck=-1/r$. Điểm $\ck$ đổi dấu là <b>điểm uốn</b>, nơi vòng tròn mật tiếp "lật" sang phía bên kia. Tại đó $\ck=0$ và không có vòng tròn mật tiếp (có thể coi là bán kính lớn vô hạn, vòng tròn suy biến thành tiếp tuyến). Ngược lại, $\ck=0$ chưa chắc là điểm uốn: $y=x^4$ có $\ck=0$ tại gốc nhưng $\ck$ không đổi dấu.</p>
 
 <div class="widget" id="w-osc">
   <div class="widget-head"><span class="widget-title">Vòng tròn mật tiếp</span><span class="stat" id="w1-stat"></span></div>
@@ -117,7 +117,7 @@ $$\ck=\frac{x'y''-y'x''}{\big(x'^2+y'^2\big)^{3/2}}.$$
 <div class="eq"><span class="tag">dựng lại đường cong</span>
 $$x(s)=x_0+\int_0^s\cos\theta\,ds,\qquad y(s)=y_0+\int_0^s\sin\theta\,ds.$$
 </div>
-<p>Đây là <b>định lý cơ bản của đường cong phẳng</b>: hàm $\ck(s)$ xác định đường cong, chỉ sai khác một phép dời hình (chọn điểm đầu và hướng đầu). Người lái xe làm đúng phép tích phân này: góc đánh lái quyết định độ cong, và cả con đường đi qua chỉ là tích phân của các góc lái.</p>
+<p>Đây là <b>định lý cơ bản của đường cong phẳng</b>: hàm độ cong có dấu $\ck(s)$ (liên tục) xác định đường cong, chỉ sai khác một phép dời hình giữ hướng, tức tịnh tiến và quay (chọn điểm đầu và hướng đầu). Nếu chỉ biết $|\ck|$ thì chưa đủ, vì không biết lúc nào rẽ trái, lúc nào rẽ phải. Người lái xe làm đúng phép tích phân này: góc đánh lái quyết định độ cong (gần đúng, khi góc lái nhỏ), và cả con đường đi qua chỉ là tích phân của các góc lái.</p>
 
 <h3 id="s2-1">2.1 Đường xoắn ốc Euler trên đường cao tốc</h3>
 <p>Khi xe chạy với tốc độ $v$ trên một đường có độ cong $\ck$, hành khách chịu gia tốc ngang $a=v^2\ck$. Nếu đường thẳng nối thẳng vào một cung tròn, độ cong nhảy từ $0$ lên $1/r$ ngay lập tức, gia tốc ngang cũng nhảy theo, và tài xế phải giật vô lăng một góc ngay tại điểm nối. Ở 80 km/h với cung bán kính 250 m, cú nhảy ấy là khoảng 2 m/s², đủ để người ngồi trong xe bị xô sang một bên.</p>
@@ -147,11 +147,11 @@ $$x(s)=x_0+\int_0^s\cos\theta\,ds,\qquad y(s)=y_0+\int_0^s\sin\theta\,ds.$$
 <div class="eq"><span class="tag">Frenet–Serret</span>
 $$\frac{d\mathbf T}{ds}=\ck\,\mathbf N,\qquad \frac{d\mathbf N}{ds}=-\ck\,\mathbf T+\ct\,\mathbf B,\qquad \frac{d\mathbf B}{ds}=-\ct\,\mathbf N.$$
 </div>
-<p>$\ck$ đo tốc độ $\mathbf T$ quay về phía $\mathbf N$; $\ct$ đo tốc độ mặt phẳng cong (mặt phẳng chứa $\mathbf T,\mathbf N$) lật quanh $\mathbf T$. Một đường cong có $\ct=0$ ở mọi điểm là đường cong phẳng. Cũng như trước, hai hàm $\ck(s)$ và $\ct(s)$ xác định hoàn toàn đường cong. Với đường xoắn ốc $(a\cos t,\,a\sin t,\,bt)$, cả hai đều là hằng số:</p>
+<p>$\ck$ đo tốc độ $\mathbf T$ quay về phía $\mathbf N$; $\ct$ đo tốc độ mặt phẳng cong (mặt phẳng chứa $\mathbf T,\mathbf N$) lật quanh $\mathbf T$. Ở đây $\ck=|d\mathbf T/ds|\ge0$, và khung Frenet chỉ xác định được ở những chỗ $\ck&gt;0$ (đường cong cần trơn ít nhất cấp 3): trên một đoạn thẳng, $\mathbf N$ không có hướng nào ưu tiên nên $\ct$ cũng không xác định. Trên một đoạn liền mà $\ck&gt;0$ và $\ct=0$ ở mọi điểm, đường cong nằm trong một mặt phẳng. (Điều kiện $\ck&gt;0$ là cần: hai cung phẳng nằm trong hai mặt phẳng khác nhau, nối với nhau bằng một đoạn thẳng, không phải đường cong phẳng.) Cũng như trước, hai hàm $\ck(s)&gt;0$ và $\ct(s)$ xác định hoàn toàn đường cong, sai khác một phép dời hình giữ hướng. Với đường xoắn ốc $(a\cos t,\,a\sin t,\,bt)$, cả hai đều là hằng số:</p>
 <div class="eq"><span class="tag">đường xoắn ốc</span>
 $$\ck=\frac{a}{a^2+b^2},\qquad \ct=\frac{b}{a^2+b^2}.$$
 </div>
-<p>Ngoài đường tròn và đường thẳng (trường hợp $\ct=0$ hoặc $\ck=0$), đường xoắn ốc là đường cong duy nhất có cả $\ck$ và $\ct$ không đổi, và vì thế nó xuất hiện khắp nơi trong tự nhiên: một chuỗi phân tử lặp lại cùng một liên kết, cùng một góc, sẽ tự cuộn thành đường xoắn ốc.</p>
+<p>Ngoài đường tròn ($\ck&gt;0$ không đổi, $\ct=0$), đường xoắn ốc là đường cong duy nhất có $\ck&gt;0$ và $\ct\ne0$ đều không đổi, và vì thế nó xuất hiện khắp nơi trong tự nhiên: một chuỗi phân tử lặp lại cùng một liên kết, cùng một góc, sẽ tự cuộn thành đường xoắn ốc.</p>
 
 <div class="widget" id="w-frenet">
   <div class="widget-head"><span class="widget-title">Khung Frenet chạy dọc đường cong</span><span class="stat" id="w3-stat"></span></div>
@@ -199,7 +199,7 @@ $$\cK=\ck_1\ck_2.$$
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Định lý tuyệt diệu: miếng pizza và tấm bản đồ</h2>
 
-<p>Hai độ cong chính được định nghĩa bằng cách nhìn mặt cong từ bên ngoài: chúng phụ thuộc vào việc mặt cong được đặt trong không gian ba chiều thế nào. Một tờ giấy phẳng có $\ck_1=\ck_2=0$; cuộn nó thành ống, một độ cong chính thành $1/r$. Nhưng con kiến bò trên tờ giấy không nhận ra sự khác biệt: mọi khoảng cách đo dọc tờ giấy vẫn giữ nguyên.</p>
+<p>Hai độ cong chính được định nghĩa bằng cách nhìn mặt cong từ bên ngoài: chúng phụ thuộc vào việc mặt cong được đặt trong không gian ba chiều thế nào. Một tờ giấy phẳng có $\ck_1=\ck_2=0$; cuộn nó thành ống, một độ cong chính thành $1/r$. Nhưng con kiến bò trên tờ giấy không nhận ra sự khác biệt: mọi khoảng cách đo dọc tờ giấy vẫn giữ nguyên, ít nhất là trong từng vùng nhỏ. (Nếu dán hai mép lại thành ống thì có thêm đường tắt vòng qua chỗ dán, nên khoảng cách giữa hai điểm xa nhau có thể ngắn đi.)</p>
 
 <p>Năm 1827, Gauss chứng minh một điều làm chính ông ngạc nhiên đến mức đặt tên nó là <b>Theorema Egregium</b>, "định lý tuyệt diệu": dù $\ck_1$ và $\ck_2$ riêng lẻ phụ thuộc vào cách đặt, <b>tích $\cK=\ck_1\ck_2$ chỉ phụ thuộc vào cách đo độ dài trên mặt</b>. Con kiến, chỉ bằng thước dây, tính ra được $\cK$. Một cách đo cụ thể: vẽ đường tròn bán kính $\rho$ (đo dọc mặt) quanh một điểm, rồi đo chu vi $C(\rho)$ của nó. Khi đó</p>
 <div class="eq"><span class="tag">đo K từ bên trong</span>
@@ -218,7 +218,7 @@ $$C(\rho)=2\pi\rho\Big(1-\frac{\cK}{6}\rho^2+\cdots\Big).$$
 
 <p>Trên mặt cong, vai trò của đường thẳng thuộc về <b>đường trắc địa</b>: đường đi ngắn nhất giữa hai điểm khi chỉ được đi trên mặt. Trên mặt cầu, đó là các cung tròn lớn, và các chuyến bay đường dài bay theo chúng: chuyến bay từ Hà Nội sang châu Âu vòng lên khá cao về phía bắc, vì trên địa cầu đó mới là đường ngắn nhất.</p>
 
-<p>Một tam giác có ba cạnh là đường trắc địa có tổng ba góc không còn bằng $\pi$. Định lý <b>Gauss–Bonnet</b> cho biết chính xác phần chênh lệch:</p>
+<p>Một tam giác có ba cạnh là đường trắc địa nói chung có tổng ba góc khác $\pi$. Định lý <b>Gauss–Bonnet</b> cho biết chính xác phần chênh lệch, với điều kiện tam giác không tự cắt và bao một miền không có lỗ (đồng phôi với hình tròn), các $\ca_i$ là góc trong của miền đó:</p>
 <div class="eq"><span class="tag">Gauss–Bonnet</span>
 $$\ca_1+\ca_2+\ca_3-\pi=\iint_{\text{tam giác}}\cK\,dA.$$
 </div>
@@ -244,12 +244,13 @@ $$\iint_S\cK\,dA=2\pi\,(2-2g).$$
 <!-- ======================================================= -->
 <h2 id="s7"><span class="num">7</span>Vận chuyển song song và con lắc Foucault</h2>
 
-<p>Trên mặt phẳng, mang một mũi tên đi một vòng mà không xoay nó, khi quay về mũi tên chỉ đúng hướng cũ. Trên mặt cong thì không. "Không xoay" trên mặt cong có nghĩa là mũi tên luôn nằm trong mặt tiếp xúc và không quay quanh pháp tuyến; cách mang như vậy gọi là <b>vận chuyển song song</b>. Đi hết một vòng kín, mũi tên lệch đi một góc, gọi là <b>độ lệch quay vòng</b> (holonomy), và theo Gauss–Bonnet góc đó đúng bằng tổng độ cong bên trong vòng:</p>
+<p>Trên mặt phẳng, mang một mũi tên đi một vòng mà không xoay nó, khi quay về mũi tên chỉ đúng hướng cũ. Trên mặt cong thì không. "Không xoay" trên mặt cong có nghĩa là mũi tên luôn nằm trong mặt tiếp xúc và không quay quanh pháp tuyến; cách mang như vậy gọi là <b>vận chuyển song song</b>. Đi hết một vòng kín, mũi tên lệch đi một góc, gọi là <b>độ lệch quay vòng</b> (holonomy), và theo Gauss–Bonnet góc đó (tính sai khác một bội của $2\pi$, dấu theo chiều đi vòng) đúng bằng tổng độ cong bên trong vòng:</p>
 <div class="eq"><span class="tag">holonomy</span>
 $$\Delta\ca=\iint_{\text{bên trong}}\cK\,dA.$$
 </div>
+<p>Công thức này dành cho vòng kín đơn bao quanh một miền không có lỗ. Với một vòng không bao miền nào, chẳng hạn vòng quanh thân một mặt trụ hay mặt nón, không có "bên trong" để lấy tích phân; trên mặt nón, mũi tên vẫn có thể bị lệch dù $\cK=0$ ở mọi điểm của vòng đi.</p>
 
-<p>Con lắc Foucault là một mũi tên như thế. Mặt phẳng dao động của con lắc không bị lực nào làm xoay quanh phương thẳng đứng, nên nó được Trái Đất "mang song song" dọc vĩ tuyến mỗi ngày một vòng. Chỏm cầu phía trên vĩ tuyến $\lambda$ có diện tích $2\pi R^2(1-\sin\lambda)$, nên sau một ngày, so với mặt đất, mặt phẳng dao động đã xoay một góc</p>
+<p>Con lắc Foucault là một mũi tên như thế. Mặt phẳng dao động của con lắc không bị lực nào làm xoay quanh phương thẳng đứng, nên nó được Trái Đất "mang song song" dọc vĩ tuyến mỗi ngày một vòng (đây là mô hình lý tưởng; nói chính xác, Trái Đất quay một vòng so với các vì sao trong một ngày sao, khoảng 23 giờ 56 phút). Chỏm cầu phía trên vĩ tuyến $\lambda$ có diện tích $2\pi R^2(1-\sin\lambda)$, nên sau một ngày, so với mặt đất, mặt phẳng dao động đã xoay một góc</p>
 <div class="eq"><span class="tag">con lắc Foucault</span>
 $$2\pi(1-\sin\lambda)\equiv-2\pi\sin\lambda \pmod{2\pi}.$$
 </div>

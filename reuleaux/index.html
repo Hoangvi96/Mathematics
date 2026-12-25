@@ -129,12 +129,12 @@ $$L=3\cdot \ca\cdot\frac{\pi}{3}=\pi \ca.$$
 <p>Đúng bằng chu vi hình tròn đường kính $\ca$. Mục 4 sẽ cho thấy đây không phải chuyện trùng hợp.</p>
 
 <h3 id="s2-1">2.1 Vì sao bề rộng không đổi?</h3>
-<p>Lấy một điểm $P$ bất kỳ trên cung $BC$. Cung này có tâm $A$, nên $AP=\ca$, và đường thẳng qua $P$ vuông góc với $AP$ tiếp xúc với cung tại $P$. Kẻ thêm đường thẳng qua $A$, cũng vuông góc với $AP$. Ta sẽ thấy mọi điểm $Q$ của hình nằm giữa hai đường song song này:</p>
+<p>Lấy một điểm $P$ bất kỳ trên cung $BC$. Cung này có tâm $A$, nên $AP=\ca$, và đường thẳng qua $P$ vuông góc với $AP$ tiếp xúc với cung tại $P$. Kẻ thêm đường thẳng qua $A$, cũng vuông góc với $AP$. Ta sẽ thấy mọi điểm $Q$ của hình nằm giữa hai đường song song này (tại hai đầu cung, hình có một góc nhọn nên tiếp tuyến không duy nhất, nhưng lập luận dưới đây vẫn cho một cặp đường tựa):</p>
 <ul>
 <li>$Q$ thuộc hình tròn tâm $A$ bán kính $\ca$, nên hình chiếu của $AQ$ lên hướng $AP$ không vượt quá $\ca$. Vậy $Q$ không vượt qua đường thẳng đi qua $P$.</li>
 <li>$Q$ thuộc hai hình tròn tâm $B$ và tâm $C$, mà cả hai đường tròn này đều đi qua $A$, nên $Q$ nằm trong góc $120^\circ$ tại $A$ tạo bởi hai tiếp tuyến của chúng tại $A$. Góc này chứa góc $BAC$ và rộng hơn nó $30^\circ$ về mỗi phía. Tia $AP$ nằm trong góc $BAC$, nên góc giữa $AQ$ và $AP$ không quá $60^\circ+30^\circ=90^\circ$. Hình chiếu của $AQ$ lên hướng $AP$ vì thế không âm, tức $Q$ không vượt sang phía bên kia đường thẳng qua $A$.</li>
 </ul>
-<p>Vậy hai đường ấy là hai đường tựa, và chúng cách nhau đúng $\ca$. Khi $P$ chạy hết cung $BC$, hướng $AP$ quét một góc $60^\circ$. Ba đỉnh cho ba góc như vậy, cộng lại là $180^\circ$, mà một cặp đường tựa theo hướng $\cth$ cũng là cặp đường tựa theo hướng $\cth+180^\circ$. Thế là mọi hướng đều được tính tới, và bề rộng theo hướng nào cũng bằng $\ca$.</p>
+<p>Vậy hai đường ấy là hai đường tựa, và chúng cách nhau đúng $\ca$. Khi $P$ chạy hết cung $BC$, hướng $AP$ quét một góc $60^\circ$. Ba đỉnh cho ba góc như vậy, cộng lại là $180^\circ$, và nhờ tính đối xứng của tam giác đều, ba góc này nối tiếp nhau mà không chồng lên nhau (xét theo modulo $180^\circ$). Một cặp đường tựa theo hướng $\cth$ cũng là cặp đường tựa theo hướng $\cth+180^\circ$. Thế là mọi hướng đều được tính tới, và bề rộng theo hướng nào cũng bằng $\ca$.</p>
 
 <p>Lập luận này còn cho thêm một chi tiết hữu ích: tại mọi thời điểm, một đường tựa chạm hình ở một <b>đỉnh</b>, còn đường kia chạm vào <b>cung đối diện</b>. Ta sẽ dùng nó ở mục 6.</p>
 
@@ -167,11 +167,11 @@ $$L=\int_0^{\pi} w(\cth)\,d\cth.$$
 <div class="eq">
 $$\int_0^{\pi}\ell\,|\cos(\cth-\alpha)|\,d\cth=2\ell.$$
 </div>
-<p>Giờ lấy một đa giác lồi có các cạnh dài $\ell_1,\dots,\ell_n$. Chiếu đa giác xuống một đường thẳng, ta được một đoạn, và mỗi điểm của đoạn ấy bị hình chiếu các cạnh phủ đúng hai lần: một lần từ "nửa trên", một lần từ "nửa dưới" của đa giác. Vì thế bề rộng của đa giác bằng nửa tổng hình chiếu các cạnh,</p>
+<p>Giờ lấy một đa giác lồi có các cạnh dài $\ell_1,\dots,\ell_n$. Chiếu đa giác xuống một đường thẳng, ta được một đoạn, và mỗi điểm của đoạn ấy, trừ hữu hạn điểm là hình chiếu của các đỉnh, bị hình chiếu các cạnh phủ đúng hai lần: một lần từ "nửa trên", một lần từ "nửa dưới" của đa giác. Vì thế bề rộng của đa giác bằng nửa tổng hình chiếu các cạnh,</p>
 <div class="eq">
 $$w(\cth)=\frac12\sum_{i=1}^{n}\ell_i\,|\cos(\cth-\alpha_i)|,\qquad \int_0^{\pi}w(\cth)\,d\cth=\frac12\sum_{i=1}^{n}2\ell_i=L.$$
 </div>
-<p>Một đường cong lồi bất kỳ là giới hạn của các đa giác lồi, nên công thức vẫn đúng. Bây giờ, nếu $w(\cth)=\ca$ với mọi $\cth$ thì tích phân chỉ còn là $\pi\ca$:</p>
+<p>Một đường cong lồi bất kỳ là giới hạn của các đa giác lồi nội tiếp, nên công thức vẫn đúng. (Để chuyển qua giới hạn cần hai sự kiện: chu vi các đa giác nội tiếp hội tụ về chu vi của đường cong, và bề rộng theo mọi hướng hội tụ đều, nên tích phân cũng hội tụ.) Bây giờ, nếu $w(\cth)=\ca$ với mọi $\cth$ thì tích phân chỉ còn là $\pi\ca$:</p>
 <div class="eq"><span class="tag">Barbier</span>
 $$w(\cth)\equiv \ca\quad\Longrightarrow\quad L=\pi \ca.$$
 </div>
@@ -221,16 +221,17 @@ $$\frac{\pi-\sqrt3}{2}\,\ca^2\ \le\ S\ \le\ \frac{\pi}{4}\,\ca^2.$$
 <div class="eq">
 $$\ch(\cth)+\ch(\cth+\pi)=w(\cth)=\ca.$$
 </div>
-<p>Một công thức cổ điển cho biết <b>bán kính cong</b> tại điểm tựa theo hướng $\cth$ là $\crho(\cth)=\ch(\cth)+\ch''(\cth)$. Lấy đạo hàm hai lần đẳng thức trên được $\ch''(\cth)+\ch''(\cth+\pi)=0$, nên</p>
+<p>Một công thức cổ điển cho biết <b>bán kính cong</b> tại điểm tựa theo hướng $\cth$ là $\crho(\cth)=\ch(\cth)+\ch''(\cth)$, khi biên đủ trơn. (Với tam giác Reuleaux, $\ch$ chỉ trơn từng khúc: tại mỗi đỉnh, cả một khoảng hướng $\cth$ có chung điểm tựa và $\crho=0$ ở đó.) Lấy đạo hàm hai lần đẳng thức trên được $\ch''(\cth)+\ch''(\cth+\pi)=0$, nên</p>
 <div class="eq"><span class="tag">hai điểm đối nhau</span>
 $$\crho(\cth)+\crho(\cth+\pi)=\ca.$$
 </div>
 <p>Với tam giác Reuleaux, đẳng thức này nói đúng điều ta đã thấy ở mục 2.1: một bên chạm ở đỉnh, nơi $\crho=0$, bên kia chạm vào cung, nơi $\crho=\ca$.</p>
 
-<p>Khi con lăn quay thêm một góc nhỏ $d\varphi$ mà không trượt, điểm chạm đất lăn đi một đoạn $\crho_{\text{dưới}}\,d\varphi$, còn điểm chạm ván lăn đi $\crho_{\text{trên}}\,d\varphi$. Tấm ván đi so với mặt đất một đoạn bằng tổng hai đoạn đó:</p>
+<p>Cách chắc chắn nhất để tính quãng đường của tấm ván là dùng vận tốc, và cách này đúng cả khi con lăn chạm bằng đỉnh. Con lăn là một vật rắn quay với vận tốc góc $\omega=d\varphi/dt$. Gọi $C$ là điểm chạm đất; vì không trượt, điểm của con lăn tại $C$ đứng yên, nên mọi điểm $P$ của con lăn có vận tốc là $\omega$ nhân với vectơ $P-C$ xoay đi $90^\circ$. Thành phần nằm ngang của vận tốc đó có độ lớn $|\omega|$ nhân với <em>độ cao</em> của $P$ so với $C$, không phụ thuộc $P$ lệch sang trái hay phải bao nhiêu. Điểm chạm ván cao hơn $C$ đúng $\ca$, nên có vận tốc ngang $\ca\,|\omega|$. Không trượt với tấm ván nghĩa là tấm ván đi cùng vận tốc ngang đó, vậy</p>
 <div class="eq">
-$$d x_{\text{ván}}=(\crho_{\text{dưới}}+\crho_{\text{trên}})\,d\varphi=\ca\,d\varphi\qquad\Longrightarrow\qquad x_{\text{ván}}=\ca\,\varphi.$$
+$$\frac{dx_{\text{ván}}}{dt}=\ca\,\frac{d\varphi}{dt}\qquad\Longrightarrow\qquad x_{\text{ván}}=\ca\,\varphi.$$
 </div>
+<p>Đẳng thức $\crho_{\text{dưới}}+\crho_{\text{trên}}=\ca$ ở trên cho một cách nhìn khác: khi con lăn quay thêm $d\varphi$, <em>vị trí tiếp xúc</em> (không phải một điểm cố định của con lăn) dịch đi $\crho_{\text{dưới}}\,d\varphi$ dọc mặt đất và $\crho_{\text{trên}}\,d\varphi$ dọc tấm ván, tổng cộng $\ca\,d\varphi$. Khi con lăn chạm bằng đỉnh, $\crho=0$: vị trí tiếp xúc đứng yên trên đất, nhưng con lăn vẫn quay quanh đỉnh đó.</p>
 <p>Con lăn tròn đường kính $\ca$ cũng cho đúng $x_{\text{ván}}=\ca\varphi$. Vậy là về mặt đẩy ván, mọi con lăn có cùng bề rộng đều như nhau, kể cả về tốc độ.</p>
 
 <div class="widget" id="w-roll">

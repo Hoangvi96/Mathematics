@@ -146,7 +146,7 @@ $$\cG(2)=1\cdot\cG(1)=1,\quad \cG(3)=2\cdot\cG(2)=2,\quad\dots,\quad \cG(n+1)=n\
 </div>
 
 <h3 id="s3-3">3.3 Đạo hàm của Γ và hằng số Euler</h3>
-<p>Lấy đạo hàm theo $\cx$ dưới dấu tích phân (được phép vì tích phân của đạo hàm, $\int_0^\infty t^{x-1}\ln t\,e^{-t}dt$, hội tụ đều theo $x$ trên mỗi đoạn $[a,b]\subset(0,\infty)$) và dùng $\frac{d}{dx}t^{x-1}=t^{x-1}\ln t$, ta được:</p>
+<p>Lấy đạo hàm theo $\cx$ dưới dấu tích phân (được phép vì với $x$ trong một đoạn $[a,b]\subset(0,\infty)$, đạo hàm theo $x$ của hàm dưới dấu tích phân bị chặn bởi hàm khả tích $|\ln t|\,(t^{a-1}+t^{b-1})\,e^{-t}$ không phụ thuộc $x$) và dùng $\frac{d}{dx}t^{x-1}=t^{x-1}\ln t$, ta được:</p>
 <div class="eq"><span class="tag">đạo hàm</span>
 $$\cG'(\cx)=\int_0^\infty t^{x-1}\ln t\;e^{-t}\,dt,\qquad \cG''(\cx)=\int_0^\infty t^{x-1}(\ln t)^2e^{-t}\,dt&gt;0$$
 </div>
@@ -168,7 +168,7 @@ $$\cG\!\left(\tfrac12\right)=\int_0^\infty t^{-1/2}e^{-t}\,dt=\int_0^\infty \fra
 <div class="eq"><span class="tag">tích phân Gauss</span>
 $$\Big(\int_{-\infty}^{\infty}e^{-x^2}dx\Big)^2=\iint_{\mathbb R^2}e^{-(x^2+y^2)}\,dx\,dy=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}\,r\,dr\,d\theta=2\pi\cdot\tfrac12=\pi$$
 </div>
-<p>Vậy $\Gamma(\tfrac12)=\sqrt\pi$ và $\left(\tfrac12\right)!=\Gamma(\tfrac32)=\tfrac12\sqrt\pi\approx0{,}8862$. Nhờ phương trình hàm, ta tính được Γ tại mọi điểm bán nguyên: $\Gamma(n+\tfrac12)=\dfrac{(2n)!}{4^n\,n!}\sqrt\pi$. Số $\pi$ vốn sinh ra từ đường tròn, và nó có mặt trong giai thừa vì có một đường tròn "trốn" bên trong tích phân Gauss.</p>
+<p>Vậy $\Gamma(\tfrac12)=\sqrt\pi$ và $\left(\tfrac12\right)!=\Gamma(\tfrac32)=\tfrac12\sqrt\pi\approx0{,}8862$. Nhờ phương trình hàm, ta tính được Γ tại mọi điểm bán nguyên: $\Gamma(n+\tfrac12)=\dfrac{(2n)!}{4^n\,n!}\sqrt\pi$ với $n=0,1,2,\dots$ Số $\pi$ vốn sinh ra từ đường tròn, và nó có mặt trong giai thừa vì có một đường tròn "trốn" bên trong tích phân Gauss.</p>
 
 <h3 id="s4-2">4.2 Đi ngược về số âm</h3>
 <p>Tích phân Euler chỉ hội tụ khi $\cx&gt;0$. Nhưng phương trình hàm viết ngược lại, $\cG(\cx)=\dfrac{\cG(\cx+1)}{\cx}$, lại cho phép ta <b>định nghĩa</b> Γ cho số âm. Chẳng hạn, muốn biết $\Gamma(-0{,}5)$ thì lấy $\Gamma(0{,}5)/(-0{,}5)=-2\sqrt\pi$. Lặp lại nhiều lần, ta phủ được cả trục số, trừ những điểm mà phép chia gặp số 0:</p>
@@ -205,16 +205,16 @@ $$\cG(\cx)\,\cG(1-\cx)=\frac{\pi}{\sin(\pi \cx)}$$
 <li>$\ln f$ là hàm <b>lồi</b>.</li>
 </ol>
 </div></div>
-<p>Điều kiện 3 nghĩa là $\ln f$ cong lên đều đặn, không lượn sóng. Các đường "giả" trong widget mục 1 đều vi phạm nó: phần $c\sin(\pi x)$ làm $\ln f$ lúc cong lên lúc cong xuống. (Chúng cũng không thoả điều kiện 2, vì $\sin\pi(x+1)=-\sin\pi x$. Nhưng kể cả khi thay bằng nhân tử chu kỳ 1 như $1+c\sin(2\pi x)$, vốn giữ nguyên điều kiện 1 và 2, thì điều kiện 3 vẫn bị phá vì cùng lý do dưới đây.) Với $c$ rất nhỏ, chỗ cong xuống có thể chưa hiện ra trên đoạn $[0,5]$, nhưng độ cong của $\ln\Gamma$ giảm dần về 0 khi $x$ lớn, nên xét trên cả nửa trục dương thì mọi $c\ne0$ đều làm mất tính lồi. Γ thoả điều kiện này vì $(\ln\Gamma)''(x)=\psi'(x)=\sum_{k=0}^\infty\dfrac{1}{(x+k)^2}&gt;0$.</p>
+<p>Điều kiện 3 nghĩa là $\ln f$ cong lên đều đặn, không lượn sóng. Các đường "giả" trong widget mục 1 đều vi phạm nó: phần $c\sin(\pi x)$ làm $\ln f$ lúc cong lên lúc cong xuống. (Chúng cũng không thoả điều kiện 2, vì $\sin\pi(x+1)=-\sin\pi x$. Nhưng kể cả khi thay bằng nhân tử chu kỳ 1 như $1+c\sin(2\pi x)$ với $0&lt;|c|&lt;1$ (để hàm vẫn dương), vốn giữ nguyên điều kiện 1 và 2, thì điều kiện 3 vẫn bị phá vì cùng lý do dưới đây: $\ln(1+c\sin2\pi x)$ tuần hoàn và khác hằng, nên đạo hàm cấp hai của nó có tích phân trên mỗi chu kỳ bằng 0 và phải âm ở đâu đó trong mỗi chu kỳ, với cùng một độ sâu.) Với $c$ rất nhỏ, chỗ cong xuống có thể chưa hiện ra trên đoạn $[0,5]$, nhưng độ cong của $\ln\Gamma$ giảm dần về 0 khi $x$ lớn, nên xét trên cả nửa trục dương thì mọi $c\ne0$ đều làm mất tính lồi. Γ thoả điều kiện này vì $(\ln\Gamma)''=\dfrac{\Gamma\Gamma''-\Gamma'^2}{\Gamma^2}\ge0$: theo bất đẳng thức Cauchy–Schwarz áp dụng cho hai công thức tích phân ở mục 3.3, $\Gamma'(x)^2\le\Gamma(x)\,\Gamma''(x)$. (Chính xác hơn, $(\ln\Gamma)''(x)=\psi'(x)=\sum_{k=0}^\infty\dfrac{1}{(x+k)^2}&gt;0$.)</p>
 
 <details class="proof"><summary>Ý tưởng chứng minh: lồi logarit ép giá trị vào một khe hẹp</summary>
 <p>Giả sử $f$ thoả ba điều kiện, $0&lt;x\le1$ và $n$ là số nguyên dương. Vì $\ln f$ lồi, độ dốc của các dây cung tăng dần. So sánh dây cung trên các đoạn $[n,n+1]$, $[n+1,n+1+x]$ và $[n+1,n+2]$:</p>
 $$\ln n\;\le\;\frac{\ln f(n+1+x)-\ln f(n+1)}{x}\;\le\;\ln(n+1).$$
 <p>Dùng $f(n+1)=n!$ và $f(n+1+x)=(x+n)(x+n-1)\cdots x\,f(x)$ (điều kiện 2), rồi lấy mũ:</p>
 $$\frac{n!\,n^x}{x(x+1)\cdots(x+n)}\;\le\;f(x)\;\le\;\frac{n!\,(n+1)^x}{x(x+1)\cdots(x+n)}.$$
-<p>Tỉ số giữa hai vế ngoài là $\big(\tfrac{n+1}{n}\big)^x\to1$. Vậy $f(x)$ bị kẹp và buộc phải bằng giới hạn</p>
+<p>Tỉ số giữa hai vế ngoài là $\big(\tfrac{n+1}{n}\big)^x\to1$. Vì $f(x)$ là một số dương cố định nằm giữa, vế trái bị kẹp giữa $f(x)\big(\tfrac{n}{n+1}\big)^x$ và $f(x)$, nên vế trái tiến tới $f(x)$ khi $n\to\infty$. Vậy $f(x)$ buộc phải bằng giới hạn</p>
 $$f(x)=\lim_{n\to\infty}\frac{n!\;n^{x}}{x(x+1)\cdots(x+n)},$$
-<p>không còn chỗ cho lựa chọn nào khác. Giới hạn này là <b>công thức tích của Gauss</b>, cũng là tích vô hạn mà Euler tìm ra năm 1729. Với $x&gt;1$, ta dùng điều kiện 2 để đưa về $(0,1]$.</p>
+<p>không còn chỗ cho lựa chọn nào khác. Giới hạn này là <b>công thức tích của Gauss</b>, cũng là tích vô hạn mà Euler tìm ra năm 1729. Với $x&gt;1$, điều kiện 2 quy $f(x)$ về giá trị tại một điểm trong $(0,1]$, nên hai hàm thoả ba điều kiện mà trùng nhau trên $(0,1]$ thì trùng nhau trên cả $(0,\infty)$. Cuối cùng, vì chính Γ thoả ba điều kiện (đoạn trên), hàm duy nhất ấy là Γ.</p>
 </details>
 
 <!-- ======================================================= -->

@@ -511,7 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           lines.forEach(([t, c], i) => label(ctx, t, lx, ly + i * 16, { size: 11.5, color: c, weight: 700 }));
         }
-        setHTML($("w7-stat"), `σ<sub>Tr</sub> = ${vn(st, 2)}σ<sub>Y</sub> · σ<sub>vM</sub> = ${vn(sv, 2)}σ<sub>Y</sub> · ${sv > 1 && st > 1 ? "<b style='color:" + COL.red + "'>chảy dẻo</b>" : st > 1 ? "chỉ Tresca báo chảy" : "an toàn"}`);
+        setHTML($("w7-stat"), `σ<sub>Tr</sub> = ${vn(st, 2)}σ<sub>Y</sub> · σ<sub>vM</sub> = ${vn(sv, 2)}σ<sub>Y</sub> · ${sv > 1 && st > 1 ? "<b style='color:" + COL.red + "'>chảy dẻo</b>" : st > 1 ? "chỉ Tresca báo chảy" : "chưa chảy dẻo"}`);
       },
     });
   })();

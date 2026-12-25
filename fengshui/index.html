@@ -163,7 +163,7 @@ $$\cc\equiv J+9\pmod{10},\qquad \cz\equiv J+1\pmod{12}.$$
 <p>Với $J=2451545$: $\cc\equiv4$ là Mậu, $\cz\equiv6$ là Ngọ. Ngày 1/1/2000 là ngày <b>Mậu Ngọ</b>. Như vậy, muốn biết can chi của một ngày thì không cần đến lịch âm: nó chỉ phụ thuộc vào số thứ tự của ngày.</p>
 
 <h3 id="s3-2">3.2 Ngũ hổ độn và ngũ thử độn: phép nhân 2 modulo 10</h3>
-<p>Tháng âm lịch luôn có chi cố định: tháng Giêng là Dần, tháng 2 là Mão, …, tức chi tháng $m$ là $m+1\pmod{12}$. Can của tháng thì tra bằng bài thơ "ngũ hổ độn": năm Giáp, Kỷ thì tháng Giêng là Bính Dần; năm Ất, Canh thì Mậu Dần; năm Bính, Tân thì Canh Dần; Đinh, Nhâm thì Nhâm Dần; Mậu, Quý thì Giáp Dần. Viết thành số, cả bài thơ chỉ là</p>
+<p>Tháng âm lịch luôn có chi cố định: tháng Giêng là Dần, tháng 2 là Mão, …, tức chi tháng $m$ là $m+1\pmod{12}$. (Quy ước không hoàn toàn thống nhất: khi lập Bát tự, nhiều trường phái tính tháng theo tiết khí, bắt đầu từ Lập xuân, chứ không theo ngày mùng 1 âm lịch; tháng nhuận thường dùng can chi của tháng chính đứng trước. Bài này và widget dưới đây dùng tháng âm lịch thường.) Can của tháng thì tra bằng bài thơ "ngũ hổ độn": năm Giáp, Kỷ thì tháng Giêng là Bính Dần; năm Ất, Canh thì Mậu Dần; năm Bính, Tân thì Canh Dần; Đinh, Nhâm thì Nhâm Dần; Mậu, Quý thì Giáp Dần. Viết thành số, cả bài thơ chỉ là</p>
 <div class="eq"><span class="tag">tháng</span>
 $$\cc_{\text{tháng Giêng}}\equiv2\,\cc_{\text{năm}}+2\pmod{10}.$$
 </div>
@@ -238,7 +238,7 @@ $$\text{sinh}:\ \ch\mapsto \ch+1,\qquad \text{khắc}:\ \ch\mapsto \ch+2\pmod 5.
 <div class="eq"><span class="tag">lục hợp</span>
 $$\cz\ \text{hợp với}\ 1-\cz\pmod{12}.$$
 </div>
-<p>Đây không phải phép tịnh tiến mà là một <b>phép phản xạ</b>: trên mặt đồng hồ, nó là phép lấy đối xứng qua trục đi giữa Tý–Sửu và giữa Ngọ–Mùi. Tịnh tiến (như $\cz\mapsto\cz+6$ của lục xung) và phản xạ cùng nhau tạo thành nhóm nhị diện $D_{12}$, nhóm đối xứng của hình 12 cạnh đều. Phép phản xạ này đảo ngược chiều quay. Ngược lại, phép tịnh tiến hầu như luôn phá vỡ các cặp lục hợp: dời cả hai chi đi $t$ bước thì tổng của chúng tăng thêm $2t$, nên chỉ có $t=0$ và $t=6$ giữ được tổng $\equiv 1 \pmod{12}$.</p>
+<p>Đây không phải phép tịnh tiến mà là một <b>phép phản xạ</b>: trên mặt đồng hồ, nó là phép lấy đối xứng qua trục đi giữa Tý–Sửu và giữa Ngọ–Mùi. Mười hai phép tịnh tiến $\cz\mapsto\cz+t$ (lục xung là trường hợp $t=6$) cùng mười hai phép phản xạ $\cz\mapsto c-\cz$ tạo thành nhóm nhị diện $D_{12}$ gồm 24 phần tử, nhóm đối xứng của hình 12 cạnh đều. Chỉ cần hai phép $\cz\mapsto\cz+1$ và $\cz\mapsto 1-\cz$ là sinh ra cả nhóm. Lưu ý: riêng $\cz\mapsto\cz+6$ và $\cz\mapsto 1-\cz$ thì không đủ, vì hai phép này giao hoán với nhau và chỉ sinh ra nhóm con 4 phần tử. Phép phản xạ này đảo ngược chiều quay. Ngược lại, phép tịnh tiến hầu như luôn phá vỡ các cặp lục hợp: dời cả hai chi đi $t$ bước thì tổng của chúng tăng thêm $2t$, nên chỉ có $t=0$ và $t=6$ giữ được tổng $\equiv 1 \pmod{12}$.</p>
 
 <div class="widget" id="w-z12">
   <div class="widget-head"><span class="widget-title">Mặt đồng hồ 12 chi và các nhóm con của ℤ₁₂</span><span class="stat" id="w4-stat"></span></div>
@@ -342,7 +342,7 @@ $$\F_2^3=\{0,1\}^3,\qquad\text{với phép cộng từng thành phần modulo 2}
 <div class="eq">
 $$\begin{array}{ccc}4&9&2\\3&5&7\\8&1&6\end{array}$$
 </div>
-<p>Đây là ma phương 3 × 3 <b>duy nhất</b>, nếu coi các bản xoay và lật là một. Chứng minh ngắn: tổng 1 + … + 9 = 45, nên mỗi hàng có tổng 15. Bốn đường đi qua ô giữa (hàng giữa, cột giữa, hai chéo) cộng lại là $45+3\cdot(\text{ô giữa})=60$, nên ô giữa là 5. Số 9 không thể ở góc (một góc nằm trên ba đường, nhưng 9 chỉ có hai cách viết 15 = 9 + 1 + 5 = 9 + 2 + 4), nên 9 ở cạnh, và mọi thứ còn lại bị ép theo. Nhóm đối xứng của hình vuông, nhóm nhị diện $D_4$ có 8 phần tử, cho ra đúng 8 bản Lạc thư.</p>
+<p>Đây là ma phương 3 × 3 <b>duy nhất</b>, nếu coi các bản xoay và lật là một. Chứng minh ngắn: tổng 1 + … + 9 = 45, nên mỗi hàng có tổng 15. Bốn đường đi qua ô giữa (hàng giữa, cột giữa, hai chéo) cộng lại là $45+3\cdot(\text{ô giữa})=60$, nên ô giữa là 5. Số 9 không thể ở góc (một góc nằm trên ba đường, nhưng 9 chỉ có hai cách viết 15 = 9 + 1 + 5 = 9 + 2 + 4), nên 9 ở giữa một cạnh. Vì ô giữa là 5, hai ô đối xứng qua tâm luôn có tổng 10. Xoay hình cho 9 nằm giữa hàng trên; khi đó 1 nằm giữa hàng dưới. Hai góc hàng trên có tổng $15-9=6$, mà 1 và 5 đã dùng nên chúng phải là 2 và 4; lật trái phải nếu cần để 4 ở bên trái. Hai góc dưới đối diện nên lần lượt là 8 và 6, rồi hai ô giữa cạnh trái, phải buộc là $15-4-8=3$ và $15-2-6=7$. Vậy chỉ có một lời giải, sai khác một phép xoay hoặc lật. Nhóm đối xứng của hình vuông, nhóm nhị diện $D_4$ có 8 phần tử, cho ra đúng 8 bản Lạc thư.</p>
 
 <h3 id="s8-2">8.2 Phi tinh là phép tịnh tiến trong ℤ₉</h3>
 <p>Trong phái Huyền không, chín cung của Lạc thư ứng với tám hướng và trung tâm, và chín "sao" Nhất Bạch, Nhị Hắc, Tam Bích, Tứ Lục, Ngũ Hoàng, Lục Bạch, Thất Xích, Bát Bạch, Cửu Tử bay qua các cung. Đường bay là thứ tự 5 → 6 → 7 → 8 → 9 → 1 → 2 → 3 → 4 của chính Lạc thư: giữa → Tây Bắc → Tây → Đông Bắc → Nam → Bắc → Tây Nam → Đông → Đông Nam. Khi sao $k$ nhập trung cung và bay thuận, cung có số Lạc thư $L$ nhận sao</p>

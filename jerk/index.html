@@ -150,7 +150,7 @@ $$\cj=\frac{1}{m}\,\frac{dF}{dt}.$$
 <div class="eq"><span class="tag">lắc dư sau khi tăng gia tốc</span>
 $$\theta_{\text{dư}}=\frac{a}{g}\left|\frac{\sin(\omega T/2)}{\omega T/2}\right|,\qquad \omega=\sqrt{g/L}.$$
 </div>
-<p>Thừa số bên phải luôn nhỏ hơn 1 và giảm dần khi $T$ dài ra. Điều bất ngờ là nó bằng <b>đúng 0</b> khi $\omega T/2=\pi$, tức khi $T$ bằng đúng một chu kỳ dao động: dây nghiêng sang vị trí mới mà không lắc chút nào.</p>
+<p>Với $T>0$, thừa số bên phải luôn nhỏ hơn 1 (khi $T\to0$ nó tiến về 1, đúng trường hợp bật ngay). Nó không giảm đều: nó bị kẹp dưới đường bao $\dfrac{2}{\omega T}$ (đường bao này giảm dần), còn bản thân thừa số thì lên xuống như sóng, chạm 0 rồi nhô lên lại. Điều bất ngờ là nó bằng <b>đúng 0</b> khi $\omega T/2=\pi$, tức khi $T$ bằng đúng một chu kỳ dao động: dây nghiêng sang vị trí mới mà không lắc chút nào. Kéo $T$ dài thêm thành $1{,}5$ chu kỳ thì lắc dư lại xuất hiện, khoảng $0{,}21\,a/g$, rồi về 0 lần nữa ở $T$ bằng hai chu kỳ.</p>
 
 <div class="widget" id="w-train">
   <div class="widget-head"><span class="widget-title">Tàu khởi hành và dừng lại</span><span class="stat" id="w2-stat"></span></div>
@@ -186,7 +186,7 @@ $$\theta(T)-\theta^*=\frac{a}{g}\cdot\frac{\sin\omega T}{\omega T},\qquad \dot\t
 <tr><td>gia tốc $\ca$</td><td>tăng</td><td>$a_{\max}$</td><td>giảm về 0</td><td>0</td><td>giảm</td><td>$-a_{\max}$</td><td>về 0</td></tr>
 <tr><td>vận tốc $\cv$</td><td colspan="3">tăng theo hình chữ S</td><td>$v_{\max}$</td><td colspan="3">giảm theo hình chữ S</td></tr>
 </table></div>
-<p>Bộ điều khiển chỉ cần ba con số: $v_{\max}$, $a_{\max}$ và $J$. Đổi lại, lần di chuyển kéo dài thêm một chút so với biên dạng hình thang, cỡ $a_{\max}/J$. Đây là sự đánh đổi quen thuộc trong máy móc: <b>nhanh hơn một chút hay êm hơn nhiều</b>. Với thang máy, độ giật ảnh hưởng tới cảm giác của khách không kém gì gia tốc, nên luôn bị giới hạn.</p>
+<p>Bộ điều khiển chỉ cần ba con số: $v_{\max}$, $a_{\max}$ và $J$. Bảng trên là trường hợp quãng đường đủ dài để đạt cả $a_{\max}$ lẫn $v_{\max}$; với lần di chuyển ngắn, các giai đoạn "đứng" (2, 4, 6) co lại thành độ dài 0 và gia tốc hay vận tốc không kịp chạm giới hạn. Trong trường hợp đủ dài đó, lần di chuyển kéo dài thêm đúng $a_{\max}/J$ so với biên dạng hình thang có cùng $v_{\max}$, $a_{\max}$. Đây là sự đánh đổi quen thuộc trong máy móc: <b>nhanh hơn một chút hay êm hơn nhiều</b>. Với thang máy, độ giật ảnh hưởng tới cảm giác của khách không kém gì gia tốc, nên luôn bị giới hạn.</p>
 
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Đường cong trên mặt đất: đường clothoid</h2>
@@ -195,6 +195,7 @@ $$\theta(T)-\theta^*=\frac{a}{g}\cdot\frac{\sin\omega T}{\omega T},\qquad \dot\t
 <div class="eq"><span class="tag">độ giật ngang</span>
 $$j_n=\frac{d}{dt}\big(v^2\kappa\big)=v^3\,\frac{d\kappa}{d\sigma}.$$
 </div>
+<p>Đây là tốc độ thay đổi của <em>độ lớn</em> gia tốc ngang. Vector độ giật đầy đủ còn có thêm một thành phần dọc đường bằng $-v^3\kappa^2$, vì hướng của gia tốc hướng tâm quay theo xe; thành phần này luôn hữu hạn, kể cả khi độ cong nhảy bậc, nên thủ phạm gây xung vô hạn là $j_n$.</p>
 <p>Một đoạn thẳng ($\kappa=0$) nối thẳng vào cung tròn ($\kappa=1/R$) thì độ cong nhảy bậc, gia tốc ngang nhảy bậc, độ giật ngang vô hạn: hành khách bị xô sang một bên ngay lúc vào cua. Cách chữa là chèn giữa hai đoạn một đường có <b>độ cong tăng tuyến tính</b> theo độ dài cung:</p>
 <div class="eq"><span class="tag">đường clothoid (xoắn ốc Euler)</span>
 $$\kappa(\sigma)=\frac{\sigma}{R\,L_s},\qquad 0\le\sigma\le L_s.$$
@@ -233,7 +234,9 @@ $$\cx(t)=D\,\big(10\tau^3-15\tau^4+6\tau^5\big).$$
 <details class="proof"><summary>Vì sao lời giải là đa thức? (phương trình Euler–Lagrange)</summary>
 <p>Giả sử $\cx$ là cực tiểu và $\eta(t)$ là một hàm nhỏ bất kỳ thoả $\eta=\dot\eta=\ddot\eta=0$ ở hai đầu, để $\cx+\varepsilon\eta$ vẫn thoả điều kiện biên. Đạo hàm của $\int(\dddot x+\varepsilon\dddot\eta)^2dt$ theo $\varepsilon$ tại $\varepsilon=0$ phải bằng 0:</p>
 $$\int_0^T\dddot x\,\dddot\eta\,dt=0.$$
-<p>Tích phân từng phần ba lần (các số hạng biên triệt tiêu nhờ điều kiện của $\eta$) được $-\int_0^T x^{(6)}\eta\,dt=0$ với mọi $\eta$, nên $x^{(6)}\equiv0$ (nếu $x$ đủ trơn): $x$ là đa thức bậc không quá 5. Sáu hệ số được xác định bởi sáu điều kiện biên, và ta được đúng đa thức ở trên. Hàm cần cực tiểu là bình phương nên lồi, vì vậy điểm dừng này đúng là cực tiểu.</p>
+<p>Tích phân từng phần ba lần (các số hạng biên triệt tiêu nhờ điều kiện của $\eta$) được $-\int_0^T x^{(6)}\eta\,dt=0$ với mọi $\eta$, nên $x^{(6)}\equiv0$ (nếu $x$ đủ trơn): $x$ là đa thức bậc không quá 5. Sáu hệ số được xác định bởi sáu điều kiện biên, và ta được đúng đa thức ở trên. Ngược lại, gọi đa thức đó là $x^*$ và lấy bất kỳ $x=x^*+\eta$ thoả cùng điều kiện biên. Phép tích phân từng phần trên (với $x^*$ có $x^{*(6)}=0$) cho $\int_0^T\dddot x^*\dddot\eta\,dt=0$, nên</p>
+$$\begin{aligned}\int_0^T\dddot x^{\,2}dt&=\int_0^T(\dddot x^*)^2dt+\int_0^T\dddot\eta^{\,2}dt\\&\ge\int_0^T(\dddot x^*)^2dt.\end{aligned}$$
+<p>Dấu bằng chỉ khi $\dddot\eta\equiv0$, tức $\eta$ là đa thức bậc 2, mà $\eta=\dot\eta=\ddot\eta=0$ tại $t=0$ ép $\eta\equiv0$. Vậy $x^*$ là cực tiểu duy nhất (với $T$ cố định).</p>
 <p>Tổng quát: cực tiểu hoá $\int(x^{(n)})^2dt$ với $n$ điều kiện ở mỗi đầu cho $x^{(2n)}=0$, một đa thức bậc $2n-1$.</p></details>
 
 <p>Đổi bậc đạo hàm trong tiêu chí, ta được cả một họ quỹ đạo:</p>
@@ -293,7 +296,7 @@ $$\int_0^T\dddot x\,\dddot\eta\,dt=0.$$
 <!-- ======================================================= -->
 <h2 id="s10"><span class="num">10</span>Vật lý cơ bản: vì sao tự nhiên ưa cấp hai</h2>
 
-<p>Gần như mọi định luật cơ bản của vật lý (Newton, Maxwell, Schrödinger, Einstein) đều là phương trình cấp hai theo thời gian, hoặc thấp hơn. Có một lý do toán học sâu cho điều đó: <b>định lý Ostrogradsky</b> (1850). Nếu một hệ được mô tả bằng hàm Lagrange phụ thuộc thật sự vào gia tốc (không thể khử đi bằng tích phân từng phần), thì năng lượng của nó <b>không bị chặn dưới</b>: có những trạng thái có năng lượng âm tuỳ ý. Một hệ như thế, khi tương tác với thứ khác, có thể vừa tự tăng tốc mãi vừa đẩy năng lượng cho bên kia. Lý thuyết cơ bản nào có đạo hàm cấp cao thường phải trả giá bằng sự bất ổn định này.</p>
+<p>Gần như mọi định luật cơ bản của vật lý (Newton, Maxwell, Schrödinger, Einstein) đều là phương trình cấp hai theo thời gian, hoặc thấp hơn. Có một lý do toán học sâu cho điều đó: <b>định lý Ostrogradsky</b> (1850). Nếu một hệ được mô tả bằng hàm Lagrange phụ thuộc thật sự vào gia tốc (không thể khử đi bằng tích phân từng phần) và <em>không suy biến</em> theo gia tốc (nói nôm na: từ hàm Lagrange giải ngược ra được gia tốc, không có ràng buộc nào triệt tiêu bớt bậc tự do), thì năng lượng của nó, tức hàm Hamilton, phụ thuộc tuyến tính vào một trong các xung lượng nên <b>không bị chặn dưới</b>: có những trạng thái có năng lượng âm tuỳ ý. Một hệ như thế, khi tương tác với thứ khác, có thể vừa tự tăng tốc mãi vừa đẩy năng lượng cho bên kia. Định lý không nói mọi nghiệm đều bùng nổ, và các lý thuyết suy biến có thể tránh được nó; nhưng lý thuyết cơ bản nào có đạo hàm cấp cao thường phải trả giá bằng sự bất ổn định này.</p>
 
 <p>Ngoại lệ nổi tiếng nhất là <b>lực Abraham–Lorentz</b>. Một điện tích $q$ khi gia tốc thì phát xạ sóng điện từ, mất năng lượng, nên chịu một lực hãm tỉ lệ với chính <em>độ giật</em> của nó:</p>
 <div class="eq"><span class="tag">lực phản xạ bức xạ</span>

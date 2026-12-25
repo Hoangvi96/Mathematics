@@ -84,7 +84,8 @@ $$x=\sqrt[3]{\frac q2+\sqrt{\frac{q^2}{4}-\frac{p^3}{27}}}\;+\;\sqrt[3]{\frac q2
 <details class="proof"><summary>Công thức này từ đâu ra?</summary>
 <p>Đặt $x=u+v$. Khai triển: $x^3=u^3+v^3+3uv(u+v)=u^3+v^3+3uv\,x$. So với $x^3=px+q$, chỉ cần chọn $u,v$ sao cho</p>
 $$3uv=p,\qquad u^3+v^3=q.$$
-<p>Khi đó $u^3$ và $v^3$ có tổng $q$, tích $p^3/27$, nên chúng là hai nghiệm của phương trình bậc hai $t^2-qt+p^3/27=0$, tức $t=\tfrac q2\pm\sqrt{q^2/4-p^3/27}$. Lấy căn bậc ba rồi cộng lại là ra công thức.</p></details>
+<p>Khi đó $u^3$ và $v^3$ có tổng $q$, tích $p^3/27$, nên chúng là hai nghiệm của phương trình bậc hai $t^2-qt+p^3/27=0$, tức $t=\tfrac q2\pm\sqrt{q^2/4-p^3/27}$. Lấy căn bậc ba rồi cộng lại là ra công thức.</p>
+<p><b>Cẩn thận khi ghép cặp.</b> Mỗi số phức khác 0 có ba căn bậc ba, và hai căn trong công thức không được chọn độc lập: điều kiện là $uv=p/3$, chứ không chỉ $(uv)^3=(p/3)^3$. Ghép bừa có thể sai: với $x^3=3x+2$ ta có $u^3=v^3=1$, nhưng $u=1$, $v=\omega=e^{2\pi i/3}$ cho $x=1+\omega$, không phải nghiệm (vì $uv=\omega\ne1$). Cách đúng: khi $p\ne0$, chọn một căn bậc ba $u$ của $\tfrac q2+\sqrt{q^2/4-p^3/27}$ (số này khác 0) rồi đặt $v=p/(3u)$; ba nghiệm là $\omega^ku+\omega^{-k}v$ với $k=0,1,2$. Khi $p=0$ phương trình chỉ là $x^3=q$.</p></details>
 
 <p>Bây giờ thử với $x^3=15x+4$. Ta có $p=15$, $q=4$, và biểu thức dưới căn bậc hai là $4-125=-121$. Công thức cho ra</p>
 <div class="eq"><span class="tag">một nghiệm "không tồn tại"?</span>
@@ -99,7 +100,7 @@ $$(2+i)^3=8+12i+6i^2+i^3=8+12i-6-i=2+11i.$$
 <p>Tương tự $(2-i)^3=2-11i$. Vậy $x=(2+i)+(2-i)=4$. Phần "ảo" triệt tiêu hoàn toàn, để lại đúng nghiệm thực. Số phức xuất hiện không phải như một nghiệm mới, mà như một <b>công cụ trung gian</b> không thể thiếu để đi tới một đáp số thực.</p>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
-<b>Không thể né được.</b> Có thể bạn nghĩ chỉ cần một công thức khéo hơn là tránh được căn số âm. Không phải vậy. Năm 1891 Otto Hölder chứng minh: nếu một đa thức bậc ba hệ số hữu tỉ, bất khả quy trên $\mathbb Q$, có ba nghiệm thực, thì <em>không có cách nào</em> viết các nghiệm chỉ bằng căn thức của số thực. Trường hợp này được gọi là <em>casus irreducibilis</em>. Muốn viết nghiệm bằng căn, bắt buộc phải đi qua số phức.
+<b>Không thể né được.</b> Có thể bạn nghĩ chỉ cần một công thức khéo hơn là tránh được căn số âm. Không phải vậy. Năm 1891 Otto Hölder chứng minh: nếu một đa thức bậc ba hệ số hữu tỉ, bất khả quy trên $\mathbb Q$, có ba nghiệm thực, thì <em>không có cách nào</em> viết các nghiệm chỉ bằng căn thức của số thực. Trường hợp này được gọi là <em>casus irreducibilis</em>. Muốn viết nghiệm bằng căn, bắt buộc phải đi qua số phức. (Ví dụ $x^3=15x+4$ ở trên thực ra khả quy, vì có nghiệm $4$, nên đoán nghiệm rồi phân tích nhân tử cũng giải được; định lý nói về những phương trình như $x^3=3x+1$. Định lý cũng chỉ cấm căn thức thực: lời giải lượng giác ở mục 5 vẫn viết nghiệm bằng $\cos$ mà không cần $i$.)
 </div></div>
 
 <!-- ======================================================= -->
@@ -135,7 +136,7 @@ $$(a,b)\cdot(c,d)=(ac-bd,\ ad+bc).$$
 <div class="eq"><span class="tag">quy tắc nhân</span>
 $$r_1(\cos\varphi_1+i\sin\varphi_1)\cdot r_2(\cos\varphi_2+i\sin\varphi_2)=r_1r_2\big(\cos(\varphi_1+\varphi_2)+i\sin(\varphi_1+\varphi_2)\big).$$
 </div>
-<p>Nói bằng lời: <b>mô-đun nhân với nhau, góc cộng với nhau</b>. Vậy nhân mọi điểm với $w$ là phép biến hình "quay một góc $\arg w$ quanh gốc, rồi phóng to $|w|$ lần". Đặc biệt:</p>
+<p>Nói bằng lời: <b>mô-đun nhân với nhau, góc cộng với nhau</b>. Vậy nhân mọi điểm với $w$ là phép biến hình "quay một góc $\arg w$ quanh gốc, rồi phóng to $|w|$ lần" (với $w\ne0$; nhân với $0$ thì dồn mọi điểm về gốc). Đặc biệt:</p>
 <ul class="ex">
 <li>Nhân với $i$ (mô-đun 1, góc $90^\circ$) là <b>quay một góc vuông</b> ngược chiều kim đồng hồ.</li>
 <li>Nhân với $i$ hai lần là quay $180^\circ$, tức là đổi dấu. Đó là toàn bộ ý nghĩa của $i^2=-1$.</li>
@@ -235,15 +236,16 @@ $$z_k=\rho^{1/n}\,e^{i(\alpha+2\pi k)/n},\qquad k=0,1,\dots,n-1.$$
 <div class="eq"><span class="tag">định lý cơ bản của đại số</span>
 $$\text{Mọi đa thức } p(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0,\ n\ge1,\ a_k\in\mathbb C\ \text{ đều có nghiệm trong }\mathbb C.$$
 </div>
+<p>(Đa thức có hệ số đầu khác 1 thì chia cho hệ số đầu là về dạng này.)</p>
 <p>Chia dần cho $z-z_1$, $z-z_2$, … ta được $p(z)=(z-z_1)(z-z_2)\cdots(z-z_n)$: đa thức bậc $n$ có đúng $n$ nghiệm, kể cả bội. Một lần mở rộng từ $\mathbb R$ sang $\mathbb C$ là đủ cho mọi phương trình đa thức. Gauss đưa ra chứng minh đầu tiên được chấp nhận rộng rãi năm 1799 (về sau người ta thấy nó vẫn còn một lỗ hổng tô pô nhỏ); ngày nay có hàng chục cách chứng minh. Dưới đây là cách trực quan nhất, dùng <b>số vòng quấn</b> (winding number).</p>
 
 <p>Cho $z$ chạy một vòng trên đường tròn $|z|=r$ và theo dõi điểm $p(z)$. Nó vẽ ra một đường cong khép kín. Nếu đường cong không đi qua $0$, ta đếm được nó quấn quanh $0$ bao nhiêu vòng; gọi số đó là $W(r)$.</p>
 <ul class="ex">
-<li><b>$r$ rất nhỏ:</b> $p(z)\approx p(0)=a_0$. Nếu $a_0\ne0$, đường cong là một vòng tí hon quanh $a_0$, không bao quanh $0$, nên $W=0$.</li>
+<li><b>$r$ rất nhỏ:</b> $p(z)\approx p(0)=a_0$. Nếu $a_0=0$ thì $z=0$ đã là nghiệm, xong. Nếu $a_0\ne0$, đường cong là một vòng tí hon quanh $a_0$, không bao quanh $0$, nên $W=0$.</li>
 <li><b>$r$ rất lớn:</b> $p(z)=z^n\big(1+\tfrac{a_{n-1}}{z}+\dots\big)$, ngoặc gần bằng 1, nên $p(z)$ đi gần như $z^n$, mà $z^n$ quấn quanh $0$ đúng $n$ vòng. Vậy $W=n$.</li>
-<li><b>Ở giữa:</b> khi $r$ thay đổi liên tục, đường cong biến dạng liên tục. Số vòng quấn là số nguyên nên chỉ có thể nhảy khi đường cong <em>đi qua</em> $0$, tức là khi có $z$ trên đường tròn với $p(z)=0$.</li>
+<li><b>Ở giữa:</b> khi $r$ thay đổi liên tục, đường cong biến dạng liên tục. Số vòng quấn không đổi khi đường cong biến dạng liên tục mà không chạm $0$ (xem khối chứng minh bên dưới), nên chỉ có thể nhảy khi đường cong <em>đi qua</em> $0$, tức là khi có $z$ trên đường tròn với $p(z)=0$.</li>
 </ul>
-<p>Từ $0$ lên $n\ge1$ thì phải nhảy ít nhất một lần, nên $p$ phải có nghiệm. Thực ra còn hơn: $W(r)$ đúng bằng số nghiệm (kể cả bội) nằm trong hình tròn $|z|&lt;r$. Đây là <b>nguyên lý acgumen</b> trong giải tích phức.</p>
+<p>Nói cách khác: nếu $p$ không có nghiệm nào thì $W(r)$ xác định với mọi $r&gt;0$ và không bao giờ đổi, nhưng nó lại bằng $0$ khi $r$ nhỏ và bằng $n\ge1$ khi $r$ lớn, vô lý. Vậy $p$ phải có nghiệm. Thực ra còn hơn: khi không có nghiệm nào nằm trên đường tròn, $W(r)$ đúng bằng số nghiệm (kể cả bội) nằm trong hình tròn $|z|&lt;r$. Đây là <b>nguyên lý acgumen</b> trong giải tích phức, ở đây chỉ trích dẫn chứ không chứng minh, và chứng minh trên không cần đến nó.</p>
 
 <div class="widget" id="w-fta">
   <div class="widget-head"><span class="widget-title">Ảnh của đường tròn $|z|=r$ qua $p$</span><span class="stat" id="w4-stat"></span></div>
@@ -326,7 +328,7 @@ $$z_{k+1}=z_k^2+c.$$
 
 <div class="widget" id="w-mand">
   <div class="widget-head"><span class="widget-title">Bấm chọn $c$, xem quỹ đạo</span><span class="stat" id="w7-stat"></span></div>
-  <p class="widget-hint">Màu tối là $M$ (sau tối đa 60 bước lặp); vùng ngoài được tô theo số bước để vượt quá 2. Bấm (hoặc kéo) để chọn $c$: đường gấp khúc là quỹ đạo $0, c, c^2+c,\dots$ Trong "thân tim" lớn, quỹ đạo xoắn vào một điểm; trong hình tròn bên trái nó nhảy qua lại giữa hai điểm; ra ngoài thì vọt đi.</p>
+  <p class="widget-hint">Màu tối là hình xấp xỉ của $M$: những $c$ chưa vượt quá 2 sau 60 bước lặp (chưa thoát thì chưa chắc đã thuộc $M$); vùng ngoài được tô theo số bước để vượt quá 2. Bấm (hoặc kéo) để chọn $c$: đường gấp khúc là quỹ đạo $0, c, c^2+c,\dots$ Trong "thân tim" lớn, quỹ đạo xoắn vào một điểm; trong hình tròn bên trái nó nhảy qua lại giữa hai điểm; ra ngoài thì vọt đi.</p>
   <canvas id="mand-cv" class="drag" style="height:360px"></canvas>
   <div class="controls">
     <button class="btn" data-c="-0.2,0.3">$c=-0{,}2+0{,}3i$</button>

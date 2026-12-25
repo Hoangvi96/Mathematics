@@ -89,7 +89,7 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq">
 $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{T'=-k\,(T-T_{\text{phòng}})}_{\text{định luật làm nguội Newton}}\qquad\underbrace{m\,x''=-k\,x}_{\text{lò xo}}$$
 </div>
-<p>Nghiệm ở đây không phải một con số mà là cả một <b>hàm</b>, và thường có vô số nghiệm như thế: $\cdy=\cy$ có nghiệm $\cy=Ce^x$ với mọi hằng số $C$. Muốn chọn ra một nghiệm cụ thể, ta cần thêm <b>điều kiện ban đầu</b>, chẳng hạn $\cy(0)=2$. Phương trình cấp $n$ cần $n$ điều kiện. Với lò xo, ta phải biết cả vị trí lẫn vận tốc lúc đầu.</p>
+<p>Nghiệm ở đây không phải một con số mà là cả một <b>hàm</b>, và thường có vô số nghiệm như thế: $\cdy=\cy$ có nghiệm $\cy=Ce^x$ với mọi hằng số $C$. Muốn chọn ra một nghiệm cụ thể, ta cần thêm <b>điều kiện ban đầu</b>, chẳng hạn $\cy(0)=2$. Phương trình cấp $n$ viết được ở dạng $\cy^{(n)}=f(x,\cy,\cy',\dots,\cy^{(n-1)})$, với $f$ đủ tốt (xem mục 1.2), cần đúng $n$ điều kiện: giá trị của $\cy,\cy',\dots,\cy^{(n-1)}$ tại một điểm. Với lò xo, ta phải biết cả vị trí lẫn vận tốc lúc đầu.</p>
 
 <h3 id="s1-1">1.1 Nhìn phương trình như một bản đồ độ dốc</h3>
 <p>Phương trình cấp 1 dạng $\cdy=f(x,\cy)$ cho biết tại mỗi điểm $(x,y)$ của mặt phẳng, đồ thị nghiệm đi qua đó phải có độ dốc đúng bằng $f(x,y)$. Vẽ tại mỗi điểm một gạch nhỏ có độ dốc ấy, ta được <b>trường hướng</b>. Giải phương trình khi đó giống như vẽ một đường cong luôn tiếp xúc với các gạch, như chiếc lá trôi theo dòng nước.</p>
@@ -109,7 +109,8 @@ $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{
 </div>
 
 <h3 id="s1-2">1.2 Có nghiệm không, và có duy nhất không?</h3>
-<p>Câu hỏi nghe có vẻ triết lý nhưng lại rất thực tế: nếu một mô hình vật lý có hai nghiệm cùng điều kiện ban đầu, nó không dự đoán được gì. <b>Định lý Cauchy–Lipschitz</b> (hay Picard–Lindelöf) khẳng định rằng nếu $f$ liên tục và không thay đổi quá đột ngột theo $y$ (điều kiện Lipschitz, chẳng hạn khi $\partial f/\partial y$ bị chặn), thì qua mỗi điểm có <b>đúng một</b> nghiệm, ít nhất trong một khoảng gần điểm đó. Về mặt hình học, các đường nghiệm trong trường hướng không bao giờ cắt nhau.</p>
+<p>Câu hỏi nghe có vẻ triết lý nhưng lại rất thực tế: nếu một mô hình vật lý có hai nghiệm cùng điều kiện ban đầu, nó không dự đoán được gì. <b>Định lý Cauchy–Lipschitz</b> (hay Picard–Lindelöf) khẳng định rằng nếu $f$ liên tục và không thay đổi quá đột ngột theo $y$ (điều kiện Lipschitz, chẳng hạn khi $\partial f/\partial y$ bị chặn), thì qua mỗi điểm có <b>đúng một</b> nghiệm, ít nhất trong một khoảng gần điểm đó. (Chỉ cần các điều kiện này đúng trong một vùng quanh điểm đang xét.) Về mặt hình học, trong vùng thoả điều kiện, các đường nghiệm trong trường hướng không bao giờ cắt nhau hay chạm nhau.</p>
+<p>Thiếu điều kiện Lipschitz thì tính duy nhất có thể mất. Phương trình $\cdy=\sqrt{|\cy|}$ với $\cy(0)=0$ có nghiệm $\cy\equiv0$, nhưng với mọi $c\ge0$, hàm nằm yên ở 0 đến $x=c$ rồi đi lên theo $\cy=\tfrac14(x-c)^2$ cũng là nghiệm. Ở đây $\sqrt{|y|}$ dốc đứng tại $y=0$ nên điều kiện Lipschitz không thoả.</p>
 <p>Cụm "trong một khoảng" không hề thừa. Nghiệm của $\cdy=x^2+\cy^2$ với $\cy(0)=0$ tồn tại và duy nhất, nhưng lại tiến ra vô cực khi $x\to2{,}0031\ldots$, nên không thể kéo dài mãi.</p>
 
 <!-- ======================================================= -->
@@ -138,7 +139,7 @@ $$\underbrace{\cdy=k\,\cy}_{\text{tăng trưởng, phân rã}}\qquad\underbrace{
 <div class="eq"><span class="tag">tách biến</span>
 $$\frac{dy}{dx}=g(x)\,h(y)\quad\Longrightarrow\quad\int\frac{dy}{h(y)}=\int g(x)\,dx+C$$
 </div>
-<p>Phép chia cho $h(y)$ làm rơi mất các nghiệm hằng: nếu $h(y_0)=0$ thì $\cy\equiv y_0$ cũng là một nghiệm, cần thêm vào tay.</p>
+<p>Phép chia cho $h(y)$ làm rơi mất các nghiệm hằng: nếu $h(y_0)=0$ thì $\cy\equiv y_0$ cũng là một nghiệm, cần thêm vào tay. Khi $h$ đủ tốt (chẳng hạn có đạo hàm liên tục) thì thế là đủ, vì theo mục 1.2 không nghiệm nào khác chạm được vào nghiệm hằng. Còn nếu $h$ không thoả điều kiện Lipschitz tại $y_0$, như $\sqrt{|y|}$ ở mục 1.2, thì còn có những nghiệm "ghép": nằm yên ở $y_0$ một lúc rồi mới rời đi.</p>
 <p>Ví dụ quan trọng nhất là $\cdy=k\cy$: $\int dy/y=\int k\,dx$ cho $\ln|y|=kx+C$, tức $\cy=\cy_0e^{kx}$ (giá trị $\cy_0=0$ trả lại nghiệm $\cy\equiv0$ bị mất khi chia cho $y$). Với $k&gt;0$ đó là <b>tăng trưởng mũ</b> (lãi kép, vi khuẩn), với $k&lt;0$ là <b>phân rã mũ</b>.</p>
 
 <div class="callout idea"><div class="icon">💡</div><div>
@@ -161,7 +162,7 @@ $$\cy(x)=\frac{1}{\mu(x)}\Big(\int\mu(x)\,\cq(x)\,dx+C\Big),\qquad\mu=e^{\int p\
 <div class="eq"><span class="tag">Bernoulli</span>
 $$\cdy+p(x)\,\cy=\cq(x)\,\cy^{\,n},\qquad n\ne0,1$$
 </div>
-<p>Số hạng $y^n$ khiến phương trình trở thành phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ (ở những chỗ $y\ne0$) rồi nhân với $1-n$, ta được</p>
+<p>Số hạng $y^n$ khiến phương trình trở thành phi tuyến. Mẹo của Leibniz (1696): đặt $z=y^{1-n}$. Khi đó $z'=(1-n)y^{-n}y'$, và chia phương trình cho $y^n$ (ở những chỗ $y\ne0$; nếu $n$ không nguyên thì $y^n$ thường chỉ có nghĩa khi $y&gt;0$, nên ta làm việc trên miền $y&gt;0$) rồi nhân với $1-n$, ta được</p>
 <div class="eq">
 $$z'+(1-n)\,p(x)\,z=(1-n)\,\cq(x)$$
 </div>
@@ -170,14 +171,14 @@ $$z'+(1-n)\,p(x)\,z=(1-n)\,\cq(x)$$
 <div class="eq"><span class="tag">logistic</span>
 $$\cdy=r\,\cy\Big(1-\frac{\cy}{K}\Big)\qquad\xrightarrow{\ z=1/y\ }\qquad z'=-r\,z+\frac rK$$
 </div>
-<p>Đây là phương trình Bernoulli với $n=2$. Phương trình theo $z$ thực chất chỉ là định luật làm nguội Newton: $z$ tiến về $1/K$ theo hàm mũ. Đổi ngược lại, ta được</p>
+<p>Đây là phương trình Bernoulli với $n=2$. Phương trình theo $z$ thực chất chỉ là định luật làm nguội Newton: $z$ tiến về $1/K$ theo hàm mũ. Đổi ngược lại, với $\cy_0&gt;0$ (còn $\cy_0=0$ cho nghiệm $\cy\equiv0$), ta được</p>
 <div class="eq">
 $$\cy(t)=\frac{K}{1+\big(K/\cy_0-1\big)e^{-rt}}$$
 </div>
 
 <div class="widget" id="w-bern">
   <div class="widget-head"><span class="widget-title">Mẹo Bernoulli: đường chữ S hoá thành đường mũ</span><span class="stat" id="w2-stat"></span></div>
-  <p class="widget-hint">Bên trái là nghiệm logistic $y(t)$, có dạng chữ S và tiến về sức chứa $K$. Bên phải là cùng nghiệm ấy sau khi đổi biến $z=1/y$: một đường mũ đơn giản tiến về $1/K$. Kéo các thanh trượt: dù $y_0$ lớn hơn hay nhỏ hơn $K$, bên phải luôn là một đường mũ.</p>
+  <p class="widget-hint">Bên trái là nghiệm logistic $y(t)$, tiến về sức chứa $K$: có dạng chữ S khi $y_0&lt;K/2$, còn nếu $y_0&gt;K$ thì nghiệm giảm dần về $K$. Bên phải là cùng nghiệm ấy sau khi đổi biến $z=1/y$: một đường mũ đơn giản tiến về $1/K$. Kéo các thanh trượt: dù $y_0$ lớn hơn hay nhỏ hơn $K$, bên phải luôn là một đường mũ.</p>
   <canvas id="bern-cv" style="height:280px"></canvas>
   <div class="controls">
     <label class="lab" style="--c:var(--c4)">$r$ <input type="range" id="w2-r" min="0.2" max="2" step="0.01" value="0.8"><output id="w2-r-out"></output></label>
@@ -190,7 +191,7 @@ $$\cy(t)=\frac{K}{1+\big(K/\cy_0-1\big)e^{-rt}}$$
 <div class="eq"><span class="tag">Riccati</span>
 $$\cdy=q_0(x)+q_1(x)\,\cy+q_2(x)\,\cy^{\,2}$$
 </div>
-<p>So với Bernoulli, phương trình này có thêm số hạng tự do $q_0$, và chính số hạng ấy khiến nó nói chung <b>không</b> giải được bằng công thức (Liouville đã chứng minh điều này cho $y'=x^2+y^2$). Dù vậy, ta vẫn có hai lối thoát:</p>
+<p>So với Bernoulli, phương trình này có thêm số hạng tự do $q_0$, và chính số hạng ấy khiến nó nói chung <b>không</b> giải được bằng các hàm sơ cấp và tích phân của chúng (Liouville đã chứng minh điều này cho $y'=x^2+y^2$). Dù vậy, ta vẫn có hai lối thoát:</p>
 <ul>
   <li><b>Biết trước một nghiệm.</b> Nếu đoán được một nghiệm riêng $y_1$, đặt $\cy=y_1+1/z$ thì phương trình theo $z$ là tuyến tính. Một nghiệm mở khoá tất cả các nghiệm còn lại.</li>
   <li><b>Lên cấp 2.</b> Đặt $\cy=-u'/(q_2u)$, phương trình Riccati trở thành một phương trình <b>tuyến tính cấp 2</b> theo $u$. Với $y'=x^2+y^2$ đó là $u''+x^2u=0$, có nghiệm là hàm Bessel. Nghiệm $y$ nổ ra vô cực đúng tại các không điểm của $u$, và đó là hiện tượng bạn đã thấy ở mô phỏng đầu bài.</li>
@@ -239,7 +240,7 @@ $$a\,r^2+b\,r+c=0$$
 <p>Vì phương trình tuyến tính, tổng hai nghiệm cũng là nghiệm: tập nghiệm là một <b>không gian vectơ hai chiều</b>, đẳng cấu với $\mathbb R^2$ qua điều kiện ban đầu $(\cy(0),\cy'(0))$ (xem <a href="../isomorphism/index.html">bài Đẳng cấu</a>).</p>
 
 <h3 id="s4-1">4.1 Khi có vế phải</h3>
-<p>Với phương trình không thuần nhất $a\cy''+b\cy'+c\cy=\cf(x)$, nghiệm tổng quát bằng <b>nghiệm tổng quát của phương trình thuần nhất</b> cộng <b>một nghiệm riêng</b> bất kỳ. Ta tìm nghiệm riêng bằng cách đoán dạng (khi $\cf$ là đa thức, hàm mũ, sin, cos) hoặc dùng phương pháp biến thiên hằng số của Lagrange. Mục 5.4 dùng đúng điều này để hiểu cộng hưởng.</p>
+<p>Với phương trình không thuần nhất $a\cy''+b\cy'+c\cy=\cf(x)$, nghiệm tổng quát bằng <b>nghiệm tổng quát của phương trình thuần nhất</b> cộng <b>một nghiệm riêng</b> bất kỳ. Ta tìm nghiệm riêng bằng cách đoán dạng (khi $\cf$ là đa thức, hàm mũ, sin, cos; nếu dạng đoán trùng với một nghiệm của phương trình thuần nhất thì nhân thêm $x$, hoặc $x^2$ nếu đó là nghiệm kép) hoặc dùng phương pháp biến thiên hằng số của Lagrange. Mục 5.4 dùng đúng điều này để hiểu cộng hưởng.</p>
 
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Dao động</h2>
@@ -335,9 +336,10 @@ $$L\,q''+R\,q'+\frac1C\,q=E(t)$$
 
 <p>Phần lớn phương trình gặp trong thực tế (con lắc góc lớn, quỹ đạo ba vật, khí hậu, dịch tễ) không có nghiệm dạng công thức. Khi đó ta giải gần đúng, tiến từng bước nhỏ $h$.</p>
 <ul>
-  <li><b>Phương pháp Euler</b> (1768): đi theo độ dốc tại điểm hiện tại, $y_{n+1}=y_n+h\,f(x_n,y_n)$. Đơn giản, nhưng sai số tỉ lệ với $h$: muốn chính xác gấp 10 phải bước nhỏ gấp 10.</li>
-  <li><b>Runge–Kutta bậc 4 (RK4)</b>: mỗi bước "thăm dò" độ dốc ở bốn điểm rồi lấy trung bình có trọng số. Sai số tỉ lệ với $h^4$: bước nhỏ gấp 10 thì chính xác gấp $10\,000$. Mọi mô phỏng trong bài này đều dùng RK4.</li>
+  <li><b>Phương pháp Euler</b> (1768): đi theo độ dốc tại điểm hiện tại, $y_{n+1}=y_n+h\,f(x_n,y_n)$. Đơn giản, nhưng sai số tích luỹ trên một khoảng thời gian cố định tỉ lệ với $h$ (sai số mỗi bước cỡ $h^2$): muốn chính xác gấp 10 phải bước nhỏ gấp khoảng 10.</li>
+  <li><b>Runge–Kutta bậc 4 (RK4)</b>: mỗi bước "thăm dò" độ dốc ở bốn điểm rồi lấy trung bình có trọng số. Sai số tích luỹ tỉ lệ với $h^4$: bước nhỏ gấp 10 thì chính xác gấp khoảng $10\,000$. Mọi mô phỏng trong bài này đều dùng RK4.</li>
 </ul>
+<p>Hai quy luật này là tiệm cận khi $h$ nhỏ, với $f$ đủ trơn. Với phương trình "cứng" (stiff), nơi có những thành phần tắt cực nhanh, phương pháp hiện có thể mất ổn định nếu $h$ chưa đủ nhỏ; còn khi $h$ quá nhỏ thì sai số làm tròn của máy tính lại chiếm phần lớn.</p>
 <p>Với dao động $x''=-x$, phương pháp Euler mắc một lỗi có hệ thống: mỗi bước nhân bán kính trong mặt phẳng pha với $\sqrt{1+h^2}&gt;1$, nên vật "tự tăng năng lượng" và quỹ đạo xoắn ốc ra ngoài thay vì khép thành vòng tròn.</p>
 
 <div class="widget" id="w-num">

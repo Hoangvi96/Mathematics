@@ -79,7 +79,7 @@
 <li><b>Chọn một thước đo cho kích thước đầu vào</b>, gọi là $n$: số phần tử cần sắp xếp, số chữ số của một số, số thành phố cần ghé.</li>
 <li><b>Đếm số bước cơ bản</b> (phép so sánh, phép cộng, một lần đọc ô nhớ), mỗi bước coi như tốn một đơn vị thời gian. Kết quả là một hàm $T(n)$.</li>
 </ul>
-<p>Ví dụ: tính tổng $n$ số bằng một vòng lặp cần $n$ phép cộng, nên $T(n)=n$. Kiểm tra trong $n$ số có hai số nào bằng nhau bằng cách so mọi cặp cần $\binom n2=\tfrac{n(n-1)}2$ phép so sánh. Hai con số này nói lên điều mà đồng hồ không nói được: nếu dữ liệu tăng gấp 10, cách thứ nhất chậm đi 10 lần, cách thứ hai chậm đi khoảng 100 lần, <b>trên mọi máy</b>.</p>
+<p>Ví dụ: tính tổng $n$ số bằng một vòng lặp cần $n$ phép cộng, nên $T(n)=n$. Kiểm tra trong $n$ số có hai số nào bằng nhau bằng cách so mọi cặp cần $\binom n2=\tfrac{n(n-1)}2$ phép so sánh. Hai con số này nói lên điều mà đồng hồ không nói được: nếu dữ liệu tăng gấp 10, cách thứ nhất chậm đi 10 lần, cách thứ hai chậm đi khoảng 100 lần, <b>trên mọi máy</b> (gần đúng thôi: bộ nhớ đệm và chi phí phụ có thể làm lệch con số khi chạy thật).</p>
 
 <div class="callout info"><div class="icon">📏</div><div>
 <b>Mô hình tính toán.</b> Giả định "mỗi bước cơ bản tốn hằng số thời gian" chỉ hợp lý khi các số nằm gọn trong một từ máy (64 bit chẳng hạn). Khi số rất lớn, như các số hàng nghìn chữ số trong mật mã, ta phải đếm cả số phép tính trên <em>từng chữ số</em>, và kích thước đầu vào là số chữ số chứ không phải giá trị của số.
@@ -104,7 +104,7 @@ $$f(n)=\Theta\big(g(n)\big)\iff f=O(g)\ \text{ và }\ f=\Omega(g).$$
 
 <p><b>Ví dụ.</b> $3n^2+5n+7=\Theta(n^2)$. Chặn trên: với $n\ge1$ thì $5n\le5n^2$ và $7\le7n^2$, nên $3n^2+5n+7\le15n^2$; chọn $c=15$, $n_0=1$. Chặn dưới: hiển nhiên $3n^2+5n+7\ge3n^2$; chọn $c=3$. Ngược lại, $n^2\ne O(n)$: nếu có $n^2\le cn$ với mọi $n\ge n_0$ thì $n\le c$ với mọi $n$ đủ lớn, vô lý.</p>
 
-<p>Trong thực hành, cách nhanh nhất là dùng giới hạn của tỉ số:</p>
+<p>Trong thực hành, cách nhanh nhất là dùng giới hạn của tỉ số (với $f\ge0$ và $g&gt;0$ từ một lúc nào đó, như mọi hàm đếm bước):</p>
 <div class="eq"><span class="tag">tiêu chuẩn giới hạn</span>
 $$\lim_{n\to\infty}\frac{f(n)}{g(n)}=L\ \Longrightarrow\ \begin{cases}f=\Theta(g) & \text{nếu } 0&lt;L&lt;\infty,\\[2pt] f=O(g)\ \text{nhưng}\ f\ne\Omega(g) & \text{nếu } L=0,\\[2pt] f=\Omega(g)\ \text{nhưng}\ f\ne O(g) & \text{nếu } L=\infty.\end{cases}$$
 </div>
@@ -220,7 +220,7 @@ $$C(n)=n\lceil\log_2n\rceil-2^{\lceil\log_2n\rceil}+1\ \le\ n\log_2n,$$
 <details class="proof"><summary>Vì sao sắp xếp trộn tốn $\Theta(n\log n)$</summary>
 <p>Trộn hai dãy đã xếp có tổng độ dài $m$ cần nhiều nhất $m-1$ phép so sánh: mỗi phép so sánh đưa đúng một phần tử ra dãy kết quả, và phần tử cuối cùng không cần so. Vậy với $n=2^k$:</p>
 $$C(n)\le2\,C(n/2)+n-1,\qquad C(1)=0.$$
-<p>Hình dung cây đệ quy: tầng thứ $j$ có $2^j$ bài toán con, mỗi bài kích thước $n/2^j$, tổng chi phí trộn ở mỗi tầng chưa tới $n$. Có $k=\log_2n$ tầng, nên tổng chưa tới $n\log_2n$. Giải chính xác: $C(n)=n\log_2n-n+1$ khi $n=2^k$ (thử lại bằng quy nạp: $2\big(\tfrac n2(k-1)-\tfrac n2+1\big)+n-1=nk-n+1$).</p>
+<p>Hình dung cây đệ quy: tầng thứ $j$ có $2^j$ bài toán con, mỗi bài kích thước $n/2^j$, tổng chi phí trộn ở mỗi tầng chưa tới $n$. Có $k=\log_2n$ tầng, nên tổng chưa tới $n\log_2n$. Nếu dấu bằng xảy ra ở mọi lần trộn, hệ thức cho đúng $n\log_2n-n+1$ khi $n=2^k$ (thử lại bằng quy nạp: $2\big(\tfrac n2(k-1)-\tfrac n2+1\big)+n-1=nk-n+1$), nên luôn có $C(n)\le n\log_2n-n+1$. Cận này đạt được: xếp các phần tử có thứ hạng lẻ vào nửa trái, thứ hạng chẵn vào nửa phải, rồi làm tiếp như vậy trong từng nửa; khi trộn, hai nửa xen kẽ nhau đến tận cuối nên lần trộn nào cũng tốn đủ $m-1$ phép so sánh. Vậy trường hợp xấu nhất đúng bằng $n\log_2n-n+1$. (Với $n$ bất kỳ, hệ thức là $C(n)=C(\lfloor n/2\rfloor)+C(\lceil n/2\rceil)+n-1$ và nghiệm là $n\lceil\log_2n\rceil-2^{\lceil\log_2n\rceil}+1$.) Cận dưới $\Omega(n\log n)$ cho <em>mọi</em> thuật toán so sánh ở mục sau cũng xác nhận $\Theta(n\log n)$.</p>
 </details>
 
 <!-- ======================================================= -->
@@ -251,7 +251,7 @@ $$\log_2 n!\ \ge\ \frac n2\log_2\frac n2\ =\ \frac n2\log_2n-\frac n2\ \ge\ \fra
 <p>Vậy $\log_2n!=\Omega(n\log n)$, và cùng với chặn trên ta có $\Theta(n\log n)$. (Công thức Stirling cho chính xác hơn: $\log_2n!=n\log_2n-n\log_2e+O(\log n)$.)</p>
 </details>
 
-<p>Đối chiếu số liệu: với $n=10$, cận dưới là $\lceil\log_2 10!\rceil=22$, sắp xếp trộn dùng tối đa 25; với $n=1000$, cận dưới là $8.530$, trộn dùng tối đa $8.977$. Sắp xếp trộn chỉ hơn cận lý thuyết vài phần trăm. Chứng minh trên còn mở rộng được cho trường hợp trung bình: độ sâu trung bình của các lá cũng ít nhất $\log_2 n!$.</p>
+<p>Đối chiếu số liệu: với $n=10$, cận dưới là $\lceil\log_2 10!\rceil=22$, sắp xếp trộn dùng tối đa 25; với $n=1000$, cận dưới là $8.530$, trộn dùng tối đa $8.977$. Sắp xếp trộn chỉ hơn cận lý thuyết vài phần trăm. Chứng minh trên còn mở rộng được cho trường hợp trung bình (mọi hoán vị đồng khả năng): độ sâu trung bình của $n!$ lá ứng với các hoán vị cũng ít nhất $\log_2 n!$. Lý do: các độ sâu $d_i$ của lá trong cây nhị phân thoả $\sum_i2^{-d_i}\le1$, và theo bất đẳng thức AM–GM, $2^{-\bar d}\le\frac1{n!}\sum_i2^{-d_i}\le\frac1{n!}$.</p>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
 <b>Đọc kỹ giả thiết.</b> Định lý chỉ nói về thuật toán <em>chỉ dùng phép so sánh</em>. Nếu biết thêm về dữ liệu, chẳng hạn là các số nguyên từ 0 đến $k$, thì "sắp xếp đếm" (counting sort) chạy trong $O(n+k)$: nó không so sánh, mà dùng giá trị làm chỉ số mảng. Không mâu thuẫn gì cả; chỉ là một mô hình tính toán khác.
@@ -289,7 +289,7 @@ $$T(n)=a\,T(n/b)+f(n),\qquad a\ge1,\ b>1,$$
 <details class="proof"><summary>Phác thảo chứng minh định lý thợ (khi $n$ là luỹ thừa của $b$)</summary>
 <p>Mở hệ thức ra: tầng $j$ của cây đệ quy có $a^j$ bài toán con, mỗi bài kích thước $n/b^j$, nên</p>
 $$T(n)=\Theta(n^{p})+\sum_{j=0}^{\log_bn-1}a^j f\!\left(\frac n{b^j}\right).$$
-<p>(Số hạng đầu là chi phí ở $n^p$ lá.) <b>Trường hợp 2:</b> mỗi số hạng của tổng bằng $a^j\,\Theta\big((n/b^j)^p\big)=\Theta(n^p)$ vì $a^j/b^{jp}=1$. Có $\log_bn$ số hạng nên tổng là $\Theta(n^p\log n)$. <b>Trường hợp 1:</b> các số hạng tạo thành một cấp số nhân tăng dần (công bội $b^{\varepsilon}>1$), nên tổng bị chi phối bởi số hạng cuối, cỡ $n^p$. <b>Trường hợp 3:</b> điều kiện $af(n/b)\le cf(n)$ cho thấy số hạng thứ $j$ không vượt $c^jf(n)$, một cấp số nhân giảm dần, nên tổng là $\Theta(f(n))$. Chi tiết với $\lfloor\cdot\rfloor$, $\lceil\cdot\rceil$ xem Cormen và cộng sự, Mục 4.6.</p>
+<p>(Số hạng đầu là chi phí ở $n^p$ lá.) <b>Trường hợp 2:</b> mỗi số hạng của tổng bằng $a^j\,\Theta\big((n/b^j)^p\big)=\Theta(n^p)$ vì $a^j/b^{jp}=1$. Có $\log_bn$ số hạng nên tổng là $\Theta(n^p\log n)$. <b>Trường hợp 1:</b> vì $f(m)\le Cm^{p-\varepsilon}$, số hạng thứ $j$ không vượt $C\,n^{p-\varepsilon}b^{j\varepsilon}$. Các cận này tạo thành một cấp số nhân tăng dần (công bội $b^{\varepsilon}>1$), tổng bị chi phối bởi số hạng cuối, cỡ $n^p$; nên tổng là $O(n^p)$, và cùng với phần lá $\Theta(n^p)$ ta được $T(n)=\Theta(n^p)$. <b>Trường hợp 3:</b> điều kiện $af(n/b)\le cf(n)$ cho thấy số hạng thứ $j$ không vượt $c^jf(n)$, một cấp số nhân giảm dần, nên tổng là $O(f(n))$; số hạng $j=0$ chính là $f(n)$, còn phần lá $n^p$ nhỏ hơn $f(n)$, nên $T(n)=\Theta(f(n))$. (Ở đây ngầm giả sử $f\ge0$ và $T(1)$ là hằng số dương.) Chi tiết với $\lfloor\cdot\rfloor$, $\lceil\cdot\rceil$ xem Cormen và cộng sự, Mục 4.6.</p>
 </details>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
@@ -319,7 +319,7 @@ $$\mathbb E[C_n]=\sum_{i&lt;j}\frac2{j-i+1}=\sum_{d=1}^{n-1}(n-d)\frac2{d+1}=2(n
 <div class="eq"><span class="tag">tổng chi phí n lần thêm</span>
 $$\underbrace{n}_{\text{ghi}}+\underbrace{1+2+4+\cdots+2^{\lceil\log_2n\rceil-1}}_{\text{chép khi mở rộng}}\ &lt;\ n+2n=3n.$$
 </div>
-<p>Trung bình mỗi lần thêm tốn chưa tới 3 bước, dù thỉnh thoảng có một lần rất đắt. Ta nói thao tác thêm có <b>chi phí khấu hao</b> (amortized cost) $O(1)$. Khác với trường hợp trung bình, ở đây không có xác suất nào: đây là cam kết cho <em>mọi</em> chuỗi thao tác. Nhưng nếu mỗi lần chỉ mở rộng thêm một lượng cố định $k$ ô, tổng chi phí chép là cỡ $n^2/(2k)$, nghĩa là khấu hao $\Theta(n)$ mỗi lần.</p>
+<p>Trung bình mỗi lần thêm tốn chưa tới 3 bước, dù thỉnh thoảng có một lần rất đắt. Ta nói thao tác thêm có <b>chi phí khấu hao</b> (amortized cost) $O(1)$. Khác với trường hợp trung bình, ở đây không có xác suất nào: đây là cam kết cho <em>mọi</em> chuỗi thao tác thêm bắt đầu từ mảng rỗng (nếu còn xoá và thu nhỏ mảng thì phải phân tích lại). Nhưng nếu mỗi lần chỉ mở rộng thêm một lượng cố định $k$ ô, tổng chi phí chép là cỡ $n^2/(2k)$, nghĩa là khấu hao $\Theta(n)$ mỗi lần.</p>
 
 <div class="widget" id="w-amort">
   <div class="widget-head"><span class="widget-title">Thêm phần tử vào mảng động</span><span class="stat" id="w5-stat"></span></div>
@@ -337,7 +337,7 @@ $$\underbrace{n}_{\text{ghi}}+\underbrace{1+2+4+\cdots+2^{\lceil\log_2n\rceil-1}
 <!-- ======================================================= -->
 <h2 id="s9"><span class="num">9</span>Bùng nổ tổ hợp, P và NP</h2>
 
-<p><b>Bài toán người bán hàng</b> (TSP): cho $n$ thành phố và khoảng cách giữa từng cặp, tìm hành trình ngắn nhất đi qua mỗi thành phố đúng một lần rồi quay về. Cách "trâu bò" là thử hết: cố định điểm xuất phát, mỗi hành trình được đếm hai lần (đi xuôi và đi ngược), nên có</p>
+<p><b>Bài toán người bán hàng</b> (TSP): cho $n$ thành phố và khoảng cách giữa từng cặp, tìm hành trình ngắn nhất đi qua mỗi thành phố đúng một lần rồi quay về. Cách "trâu bò" là thử hết: cố định điểm xuất phát; nếu khoảng cách hai chiều như nhau (TSP đối xứng, $n\ge3$) thì mỗi hành trình được đếm hai lần (đi xuôi và đi ngược), nên có</p>
 <div class="eq"><span class="tag">số hành trình khác nhau</span>
 $$\frac{(n-1)!}{2}\qquad\big(n=10:\ 181.440;\quad n=15:\ \approx4{,}4\cdot10^{10};\quad n=20:\ \approx6{,}1\cdot10^{16}\big).$$
 </div>
@@ -356,7 +356,7 @@ $$\frac{(n-1)!}{2}\qquad\big(n=10:\ 181.440;\quad n=15:\ \approx4{,}4\cdot10^{10
 <p>Vậy có thuật toán nào giải TSP trong thời gian đa thức không? Không ai biết. Câu hỏi này được đóng khung chính xác như sau, cho các <b>bài toán quyết định</b> (trả lời có hoặc không, chẳng hạn "có hành trình nào dài không quá $L$ không?"):</p>
 <ul class="ex">
 <li><b>P</b> là lớp các bài toán quyết định <em>giải</em> được trong thời gian đa thức $O(n^k)$, với $n$ là độ dài đầu vào.</li>
-<li><b>NP</b> là lớp các bài toán mà khi câu trả lời là "có", tồn tại một <em>bằng chứng</em> (lời giải gợi ý) <em>kiểm tra</em> được trong thời gian đa thức. Với TSP: đưa ra một hành trình, ta cộng độ dài trong $O(n)$ là biết nó có ngắn hơn $L$ hay không. Rõ ràng $\mathrm P\subseteq\mathrm{NP}$.</li>
+<li><b>NP</b> là lớp các bài toán mà khi câu trả lời là "có", tồn tại một <em>bằng chứng</em> (lời giải gợi ý) <em>kiểm tra</em> được trong thời gian đa thức. Với TSP: đưa ra một hành trình, ta kiểm nó ghé mỗi thành phố đúng một lần rồi cộng $n$ độ dài là biết nó có ngắn hơn $L$ hay không; tất cả đa thức theo độ dài đầu vào (tính bằng bit). Rõ ràng $\mathrm P\subseteq\mathrm{NP}$.</li>
 <li><b>NP-đầy đủ</b> (NP-complete) là các bài toán trong NP mà <em>mọi</em> bài toán NP khác đều quy về được nó trong thời gian đa thức. Cook (1971) và Levin (độc lập, 1973) chứng minh bài toán thoả được công thức logic (SAT) là NP-đầy đủ; năm 1972 Karp chỉ ra thêm 21 bài toán, trong đó có bài toán chu trình Hamilton, từ đó suy ra ngay phiên bản quyết định của TSP cũng NP-đầy đủ. Ngày nay danh sách có hàng nghìn bài.</li>
 </ul>
 
@@ -365,7 +365,7 @@ $$\frac{(n-1)!}{2}\qquad\big(n=10:\ 181.440;\quad n=15:\ \approx4{,}4\cdot10^{10
 </div></div>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
-<b>Những điều thường bị nói quá.</b> (1) NP <em>không</em> viết tắt của "không đa thức" (non-polynomial) mà của "đa thức không đơn định" (nondeterministic polynomial). (2) "NP-đầy đủ" không có nghĩa là <em>đã chứng minh</em> phải mất thời gian mũ; chỉ là chưa ai tìm được cách nhanh. (3) NP-đầy đủ nói về trường hợp xấu nhất: nhiều bộ dữ liệu thực tế của TSP hay SAT vẫn được giải tốt, và có thuật toán xấp xỉ bảo đảm chất lượng (như Christofides cho TSP có bất đẳng thức tam giác, hành trình dài không quá 1,5 lần tối ưu). (4) Mã hoá RSA dựa vào độ khó của bài toán phân tích ra thừa số nguyên tố, nhưng bài này <em>không</em> được biết là NP-đầy đủ; dù $\mathrm P\ne\mathrm{NP}$ được chứng minh thì cũng chưa suy ra RSA an toàn.
+<b>Những điều thường bị nói quá.</b> (1) NP <em>không</em> viết tắt của "không đa thức" (non-polynomial) mà của "đa thức không đơn định" (nondeterministic polynomial). (2) "NP-đầy đủ" không có nghĩa là <em>đã chứng minh</em> phải mất thời gian mũ; chỉ là chưa ai tìm được cách nhanh. (3) NP-đầy đủ nói về trường hợp xấu nhất: nhiều bộ dữ liệu thực tế của TSP hay SAT vẫn được giải tốt, và có thuật toán xấp xỉ bảo đảm chất lượng (như Christofides cho TSP đối xứng có bất đẳng thức tam giác, hành trình dài không quá 1,5 lần tối ưu). (4) Mã hoá RSA dựa vào độ khó của bài toán phân tích ra thừa số nguyên tố, nhưng bài này <em>không</em> được biết là NP-đầy đủ; dù $\mathrm P\ne\mathrm{NP}$ được chứng minh thì cũng chưa suy ra RSA an toàn.
 </div></div>
 
 <!-- ======================================================= -->

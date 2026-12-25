@@ -144,7 +144,7 @@ $$\frac{dx}{d\pt}=\rr\,(1-\cos\pt),\qquad \frac{dy}{d\pt}=\rr\sin\pt,\qquad \cve
 <div class="eq"><span class="tag">tiếp tuyến</span>
 $$\frac{dy}{dx}=\frac{\sin\pt}{1-\cos\pt}=\frac{2\sin\frac{\pt}{2}\cos\frac{\pt}{2}}{2\sin^2\frac{\pt}{2}}=\cot\frac{\pt}{2}$$
 </div>
-<p>Khi $\pt\to0$, $\cot\frac{\pt}{2}\to\infty$ nên tiếp tuyến dựng đứng, và đó là lý do có mũi nhọn. Từ đây còn suy ra một hệ quả hình học rất đẹp mà Descartes đã tìm ra: <b>tiếp tuyến tại $P$ luôn đi qua đỉnh của bánh xe</b>, còn pháp tuyến đi qua điểm tiếp đất.</p>
+<p>Khi $\pt\to0$, $\cot\frac{\pt}{2}\to\infty$ nên tiếp tuyến dựng đứng, và đó là lý do có mũi nhọn. (Tại chính mũi nhọn, vector vận tốc bằng $0$ nên không chia được; tiếp tuyến ở đó hiểu theo giới hạn.) Từ đây còn suy ra một hệ quả hình học rất đẹp mà Descartes đã tìm ra: <b>tiếp tuyến tại $P$ luôn đi qua đỉnh của bánh xe</b>, còn pháp tuyến đi qua điểm tiếp đất.</p>
 
 <h3 id="s3-2">3.2 Tích phân: độ dài và diện tích</h3>
 <p>Độ dài một vòm là tích phân của vận tốc theo thời gian:</p>
@@ -210,7 +210,7 @@ $$\frac{\sin\theta_1}{\cvel_1}=\frac{\sin\theta_2}{\cvel_2}$$
 <div class="eq"><span class="tag">Snell qua mọi lớp</span>
 $$\frac{\sin\theta}{\cvel}=\text{hằng số}$$
 </div>
-<p>Cho các lớp mỏng dần tới không, đường gấp khúc của tia sáng trở thành một đường cong trơn. Đó cũng là con đường nhanh nhất của hạt cườm.</p>
+<p>Cho các lớp mỏng dần tới không, đường gấp khúc của tia sáng trở thành một đường cong trơn. Đó là <b>ứng viên</b> cho con đường nhanh nhất của hạt cườm: lập luận này chỉ cho biết đường nhanh nhất, nếu có, phải thoả định luật Snell tại mọi điểm.</p>
 
 <div class="widget" id="w-snell">
   <div class="widget-head"><span class="widget-title">Tia sáng qua các lớp ngày càng "loãng"</span><span class="stat" id="w3-stat"></span></div>
@@ -231,7 +231,7 @@ $$\frac{1}{\sqrt{1+y'^2}\,\sqrt{2gy}}=k\quad\Longrightarrow\quad y\,\big(1+y'^2\
 <div class="eq">
 $$y\,(1+y'^2)=2\rr\sin^2\frac{\pt}{2}\cdot\frac{1}{\sin^2\frac{\pt}{2}}=2\rr\qquad\checkmark$$
 </div>
-<p>Vậy đường nhanh nhất là một cycloid úp ngược, xuất phát với tiếp tuyến dựng đứng tại $A$. Hằng số $\rr$ được chọn sao cho đường đi qua $B$. Bernoulli viết rằng ông đã "giải một bài toán cơ học bằng quang học". Cách nhìn ấy mở đường cho mối liên hệ sâu xa giữa hai ngành, về sau được Hamilton phát triển.</p>
+<p>Vậy đường nhanh nhất, nếu tồn tại, phải là một cycloid úp ngược, xuất phát với tiếp tuyến dựng đứng tại $A$. Hằng số $\rr$ được chọn sao cho đường đi qua $B$ trong vòm đầu tiên ($0&lt;\pt_B&lt;2\pi$, không đi qua mũi nhọn nào ở giữa); vì tỉ số $y/x=\frac{1-\cos\pt}{\pt-\sin\pt}$ giảm ngặt từ $+\infty$ về $0$ trên khoảng này, cách chọn ấy là duy nhất. Bernoulli viết rằng ông đã "giải một bài toán cơ học bằng quang học". Cách nhìn ấy mở đường cho mối liên hệ sâu xa giữa hai ngành, về sau được Hamilton phát triển.</p>
 
 <details class="proof"><summary>Cách của Jakob Bernoulli, Euler, Lagrange: phương trình Euler–Lagrange</summary>
 <p>Với tích phân dạng $\int F(y,y')\,dx$ mà $F$ không chứa $x$, phương trình Euler–Lagrange có tích phân đầu (đồng nhất thức Beltrami):</p>
@@ -239,6 +239,12 @@ $$F-y'\,\frac{\partial F}{\partial y'}=\text{hằng số}.$$
 <p>Với $F=\dfrac{\sqrt{1+y'^2}}{\sqrt{y}}$ ta có $\dfrac{\partial F}{\partial y'}=\dfrac{y'}{\sqrt y\sqrt{1+y'^2}}$, nên</p>
 $$F-y'\frac{\partial F}{\partial y'}=\frac{1+y'^2-y'^2}{\sqrt y\sqrt{1+y'^2}}=\frac{1}{\sqrt{y\,(1+y'^2)}}=\text{hằng số},$$
 <p>tức lại được $y(1+y'^2)=\text{hằng số}$. Hai con đường, quang học và biến phân, dẫn tới cùng một phương trình.</p>
+</details>
+
+<p>Cả hai cách trên chỉ cho <b>điều kiện cần</b>: chúng tìm ra đường duy nhất có thể là nhanh nhất. Cuộc đua ở mục 4 cũng chỉ so cycloid với vài đường cụ thể. Để chắc chắn cycloid nhanh hơn <i>mọi</i> đường cong khác từ $A$ tới $B$ (hạt xuất phát đứng yên tại $A$, trọng trường đều, không ma sát, $B$ thấp hơn $A$), cần thêm một bước chứng minh điều kiện đủ. Bước này đã được làm chặt chẽ và là một định lý chuẩn của phép tính biến phân (xem sách của Troutman và bài của Sussmann, Willems trong phần tài liệu tham khảo).</p>
+
+<details class="proof"><summary>Phác thảo chứng minh điều kiện đủ</summary>
+<p>Các cycloid xuất phát từ $A$ với mọi bán kính $\rr&gt;0$, mỗi cái lấy trong vòm đầu tiên, phủ kín góc phần tư $x&gt;0,\ y&gt;0$ và không cắt nhau: qua mỗi điểm có đúng một cycloid (đây chính là tính duy nhất của $\rr$ nói ở trên). Một họ đường cực trị như vậy gọi là một <b>trường</b> (field of extremals). Thêm nữa, $F(y,p)=\sqrt{1+p^2}/\sqrt{y}$ lồi ngặt theo $p$. Điều kiện đủ của Weierstrass nói rằng khi một đường cực trị nằm trong một trường và $F$ lồi theo $y'$, đường đó cho tích phân nhỏ hơn mọi đường khác nối cùng hai đầu mút trong miền của trường. Hai đầu mút đặc biệt (tại $A$ có $y=0$ nên hàm dưới dấu tích phân có kỳ dị) đòi hỏi thêm một bước giới hạn mà ta không trình bày ở đây; xem sách của Troutman.</p>
 </details>
 
 <h3 id="s5-4">5.4 Thời gian trên cycloid</h3>
@@ -251,7 +257,7 @@ $$d\cT=\frac{ds}{\cvel}=\sqrt{\frac{\rr}{g}}\;d\pt\qquad\Longrightarrow\qquad \c
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Tính đẳng thời: mọi viên bi chạm đáy cùng lúc</h2>
 
-<p>Lật ngược vòm cycloid thành một chiếc máng. Thả một viên bi ở gần đáy, nó chỉ cần đi một đoạn ngắn nhưng đi chậm. Thả ở trên cao, nó phải đi xa nhưng lấy được nhiều đà. Huygens phát hiện ra rằng với cycloid, hai yếu tố này bù trừ nhau <b>hoàn hảo</b>: thả ở đâu thì viên bi cũng xuống tới đáy sau đúng</p>
+<p>Lật ngược vòm cycloid thành một chiếc máng. Thả một viên bi ở gần đáy, nó chỉ cần đi một đoạn ngắn nhưng đi chậm. Thả ở trên cao, nó phải đi xa nhưng lấy được nhiều đà. Huygens phát hiện ra rằng với cycloid, hai yếu tố này bù trừ nhau <b>hoàn hảo</b>: thả viên bi từ trạng thái đứng yên (bỏ qua ma sát) ở đâu trên máng, trừ chính đáy, thì nó cũng xuống tới đáy sau đúng</p>
 <div class="eq"><span class="tag">đẳng thời (Huygens, 1659)</span>
 $$\cT=\pi\sqrt{\frac{\rr}{g}}$$
 </div>
@@ -342,6 +348,7 @@ $$\ddot s=-\frac{g}{4\rr}\,s\qquad\Longrightarrow\qquad s(\cT)=s_0\cos\Big(\sqrt
 <li>P. J. Nahin, <em>When Least Is Best</em>, Princeton University Press, 2004. (Brachistochrone, nguyên lý Fermat, phép tính biến phân.)</li>
 <li>G. F. Simmons, <em>Calculus with Analytic Geometry</em>, 2nd ed., McGraw-Hill, 1996. (Cycloid, brachistochrone, tautochrone.)</li>
 <li>J. Stillwell, <em>Mathematics and Its History</em>, 3rd ed., Springer, 2010. (Bối cảnh lịch sử của giải tích thế kỷ 17.)</li>
+<li>J. L. Troutman, <em>Variational Calculus and Optimal Control: Optimization with Elementary Convexity</em>, 2nd ed., Springer, 1996. (Chứng minh chặt chẽ cycloid là đường nhanh nhất; mục 5.)</li>
 </ol>
 
 <footer class="page">

@@ -84,7 +84,8 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <!-- ======================================================= -->
 <h2 id="s1"><span class="num">1</span>Từ chuỗi đến biến đổi</h2>
 
-<p>Một tín hiệu lặp lại với chu kỳ $T$ chỉ chứa các tần số $\frac1T, \frac2T, \frac3T,\dots$ Trên trục tần số, chúng là những "vạch" cách đều nhau $\frac1T$. Bây giờ hãy kéo chu kỳ dài ra, bạn sẽ thấy các vạch <b>xích lại gần nhau</b>. Khi $T\to\infty$, tín hiệu không còn lặp lại nữa, chỉ còn <b>một</b> xung duy nhất, và các vạch dày đặc tới mức thành một <b>đường cong liền</b>. Đường cong đó chính là biến đổi Fourier.</p>
+<p>Lấy một xung cố định rồi cho nó lặp lại với chu kỳ $T$. Tín hiệu tuần hoàn này chỉ chứa các tần số $0,\ \pm\frac1T,\ \pm\frac2T,\dots$ Trên trục tần số, chúng là những "vạch" cách đều nhau $\frac1T$. Bây giờ hãy kéo chu kỳ dài ra, bạn sẽ thấy các vạch <b>xích lại gần nhau</b>. Khi $T\to\infty$, tín hiệu không còn lặp lại nữa, chỉ còn <b>một</b> xung duy nhất, và các vạch dày đặc tới mức thành một <b>đường cong liền</b>. Đường cong đó chính là biến đổi Fourier của xung.</p>
+<p>Chính xác hơn: nếu xung nằm gọn trong một chu kỳ thì hệ số thứ $k$ của chuỗi Fourier dạng phức (kể cả $k=0$ và $k$ âm) đúng bằng $\frac1T\hat f\!\left(\frac kT\right)$, với $\hat f$ định nghĩa ở mục 2. Nhân với $T$, các vạch nằm đúng trên đường cong $\hat f$, còn chuỗi Fourier của tín hiệu trở thành một tổng Riemann với bước $\frac1T$, tiến tới tích phân ngược ở mục 2 (khi xung đủ tốt, chẳng hạn khả tích tuyệt đối).</p>
 
 <div class="widget" id="w-limit">
   <div class="widget-head"><span class="widget-title">Kéo dài chu kỳ</span><span class="stat" id="w1-stat"></span></div>
@@ -182,7 +183,16 @@ $$\cft{t}=\int_{-\infty}^{\infty}\cfh{\cxi}\;e^{+2\pi i\cxi t}\,d\cxi$$
 <div class="eq"><span class="tag">bất đẳng thức Heisenberg–Gabor</span>
 $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 </div>
-<p class="small muted">Ở đây $\Delta t$ và $\Delta\xi$ là độ lệch chuẩn của $|f(t)|^2$ và $|\hat f(\xi)|^2$ (coi như hai phân bố xác suất sau khi chuẩn hoá). Dấu bằng xảy ra khi và chỉ khi $f$ là hàm Gauss (có thể dịch theo thời gian và theo tần số).</p>
+<p class="small muted">Ở đây $f\neq0$ là tín hiệu bình phương khả tích, $\Delta t$ và $\Delta\xi$ là độ lệch chuẩn của $|f(t)|^2$ và $|\hat f(\xi)|^2$ (coi như hai phân bố xác suất sau khi chuẩn hoá; nếu một trong hai bằng $\infty$ thì bất đẳng thức hiển nhiên đúng). Dấu bằng xảy ra khi và chỉ khi $f$ là hàm Gauss $e^{-ct^2}$ với $c>0$ (có thể nhân hằng số, dịch theo thời gian và theo tần số).</p>
+<details class="proof"><summary>Phác thảo chứng minh</summary>
+<p>Dịch thời gian và dịch tần số (nhân với $e^{2\pi i\xi_0t}$) không làm đổi $\Delta t$, $\Delta\xi$, nên có thể giả sử cả hai phân bố có tâm tại 0, và chuẩn hoá $\int|f|^2dt=1$. Giả sử thêm $f$ đủ trơn và tắt nhanh để tích phân từng phần được. Khi đó</p>
+$$\begin{aligned}
+1=\int|f|^2\,dt&=-\int t\,\big(|f|^2\big)'\,dt\\
+&=-2\,\mathrm{Re}\int t\,\overline{f(t)}\,f'(t)\,dt\\
+&\le2\Big(\int t^2|f|^2dt\Big)^{1/2}\Big(\int|f'|^2dt\Big)^{1/2}.
+\end{aligned}$$
+<p>Bước cuối là bất đẳng thức Cauchy–Schwarz. Thừa số đầu là $\Delta t$. Theo Parseval và tính chất "đạo hàm thành phép nhân" ở mục 5, $\int|f'|^2dt=\int|2\pi\xi\hat f(\xi)|^2d\xi=4\pi^2\Delta\xi^2$. Vậy $1\le4\pi\,\Delta t\,\Delta\xi$. Dấu bằng trong Cauchy–Schwarz (cùng với phần thực) đòi $f'(t)=-c\,t\,f(t)$ với $c>0$, mà nghiệm của phương trình này chính là hàm Gauss $f=Ae^{-ct^2/2}$.</p>
+</details>
 <ul class="ex">
 <li><b>Âm nhạc:</b> một nốt nhạc gõ cực nhanh ("tách") nghe không rõ cao độ. Muốn nghe rõ cao độ, nốt phải ngân đủ lâu.</li>
 <li><b>Radar và sonar:</b> xung càng ngắn thì đo khoảng cách càng chính xác, nhưng cần dải tần càng rộng.</li>
@@ -201,6 +211,7 @@ $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 <tr><td>$(f*g)(t)$ (tích chập)</td><td>$\hat f(\xi)\,\hat g(\xi)$</td><td>Làm mờ, vọng âm, bộ lọc… đều là tích chập, và trong miền tần số chúng chỉ là <b>phép nhân</b>.</td></tr>
 <tr><td>$\int|f(t)|^2dt$</td><td>$\int|\hat f(\xi)|^2d\xi$</td><td><b>Parseval:</b> năng lượng không đổi khi đổi miền.</td></tr>
 </table>
+<p class="small muted">Các dòng trên đúng khi những tích phân liên quan có nghĩa: chẳng hạn $f$, $g$ khả tích tuyệt đối cho tích chập, $a\neq0$ cho phép co giãn, $f$ và $f'$ khả tích cho dòng đạo hàm, $f$ bình phương khả tích cho Parseval.</p>
 
 <div class="callout key"><div class="icon">🔑</div><div>
 <b>Vì sao kỹ sư mê biến đổi Fourier?</b> Câu trả lời nằm ở dòng "đạo hàm thành phép nhân". Phương trình nhiệt $\partial_t u=\kappa\,\partial_x^2 u$ trong miền tần số trở thành $\partial_t\hat u=-4\pi^2\kappa\xi^2\,\hat u$: mỗi tần số tự tắt dần, không dính dáng gì tới tần số khác. Đó cũng là điều Fourier đã phát hiện với chuỗi ở <a href="../fourier-series/index.html#s6">bài 1</a>.
@@ -234,7 +245,7 @@ $$\Delta t\cdot\Delta\cxi\;\ge\;\frac{1}{4\pi}$$
 <div class="eq"><span class="tag">DFT</span>
 $$F_k=\sum_{n=0}^{N-1} f_n\,e^{-2\pi i\,kn/N},\qquad k=0,1,\dots,N-1$$
 </div>
-<p>Nếu tính thẳng theo công thức, ta cần khoảng $N^2$ phép nhân. Năm 1965, Cooley và Tukey công bố thuật toán <b>FFT</b> (Fast Fourier Transform): bằng cách liên tục chia đôi bài toán, nó chỉ cần khoảng $N\log_2 N$ phép tính. (Về sau người ta phát hiện Gauss đã dùng ý tưởng tương tự từ khoảng năm 1805, nhưng không công bố.)</p>
+<p>DFT chỉ là một xấp xỉ của biến đổi Fourier: nó chỉ thấy một đoạn tín hiệu hữu hạn và ngầm coi đoạn đó lặp lại tuần hoàn; với tần số lấy mẫu $f_s$, nó chỉ phân biệt được các tần số dưới $f_s/2$ (tần số Nyquist), còn tần số cao hơn bị "gập" xuống thành tần số thấp (hiện tượng chồng phổ, aliasing). Nếu tính thẳng theo công thức, ta cần khoảng $N^2$ phép nhân. Năm 1965, Cooley và Tukey công bố thuật toán <b>FFT</b> (Fast Fourier Transform): bằng cách liên tục chia đôi bài toán, nó chỉ cần khoảng $N\log_2 N$ phép tính. (Về sau người ta phát hiện Gauss đã dùng ý tưởng tương tự từ khoảng năm 1805, nhưng không công bố.)</p>
 
 <table class="t">
 <tr><th>Số mẫu N</th><th>DFT trực tiếp (~N²)</th><th>FFT (~N log₂N)</th><th>Nhanh hơn</th></tr>
@@ -296,7 +307,7 @@ $$F_k=\sum_{n=0}^{N-1} f_n\,e^{-2\pi i\,kn/N},\qquad k=0,1,\dots,N-1$$
 <h2 id="s9"><span class="num">9</span>Tự kiểm tra</h2>
 
 <details><summary>Biến đổi Fourier khác chuỗi Fourier ở điểm nào?</summary>
-<p>Chuỗi Fourier dành cho tín hiệu tuần hoàn và chỉ chứa các tần số rời rạc $n/T$. Biến đổi Fourier dành cho tín hiệu bất kỳ, và phổ là một hàm liên tục theo $\xi$. Có thể coi nó là giới hạn của chuỗi khi chu kỳ $T\to\infty$.</p></details>
+<p>Chuỗi Fourier dành cho tín hiệu tuần hoàn và chỉ chứa các tần số rời rạc $n/T$. Biến đổi Fourier dành cho tín hiệu không cần lặp lại; với tín hiệu khả tích tuyệt đối (như một xung), phổ là một hàm liên tục theo $\xi$. Có thể coi nó là giới hạn của chuỗi khi chu kỳ $T\to\infty$. Còn những tín hiệu kéo dài mãi như hằng số hay sóng cos thuần thì phổ gồm các gai delta, như trong bảng ở mục 3.</p></details>
 <details><summary>Trong "máy quấn", vì sao trọng tâm lệch xa khi ξ trùng tần số của tín hiệu?</summary>
 <p>Khi tốc độ quấn khớp với nhịp của tín hiệu, mỗi lần tín hiệu lên đỉnh thì điểm quấn lại ở cùng một hướng. Các đỉnh dồn về một phía nên trọng tâm lệch. Khi không khớp, các đỉnh rải đều quanh vòng tròn và triệt tiêu nhau.</p></details>
 <details><summary>Ghi âm một nốt nhạc dài 0,01 giây. Có đo được tần số chính xác tới 1 Hz không?</summary>

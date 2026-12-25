@@ -133,7 +133,7 @@ $$\text{Đồ thị phẳng liên thông}\ \Longrightarrow\ \cV-\cE+\cF=2.$$
 
 <p><b>Chứng minh</b> (quy nạp theo số cạnh $\cE$).</p>
 <ul>
-<li><b>Đồ thị không có chu trình</b>, tức là một <b>cây</b>. Một cây có $\cV$ đỉnh thì có đúng $\cV-1$ cạnh. Lý do: cây có ít nhất hai đỉnh, nên luôn có một <em>lá</em> (đỉnh chỉ có một cạnh); bỏ lá cùng cạnh của nó thì được một cây nhỏ hơn, và cứ thế bỏ dần cho tới khi còn một đỉnh. Một cây không bao quanh vùng nào, nên chỉ có một mặt là mặt ngoài. Vậy $\cV-(\cV-1)+1=2$.</li>
+<li><b>Đồ thị không có chu trình</b>, tức là một <b>cây</b>. Một cây có $\cV$ đỉnh thì có đúng $\cV-1$ cạnh và đúng một mặt. Nếu $\cV=1$ thì cây không có cạnh nào và mặt phẳng chỉ có một mặt. Nếu $\cV\ge2$ thì cây luôn có một <em>lá</em> (đỉnh chỉ có một cạnh): đầu mút của một đường đi dài nhất là lá. Bỏ lá cùng cạnh của nó thì được một cây nhỏ hơn, $\cV$ và $\cE$ cùng giảm 1, còn số mặt không đổi, vì hai bên của cạnh lá thuộc cùng một mặt (đi vòng qua đầu lá là sang được bên kia). Cứ thế bỏ dần cho tới khi còn một đỉnh. Vậy $\cV-(\cV-1)+1=2$.</li>
 <li><b>Đồ thị có chu trình.</b> Chọn một cạnh $e$ nằm trên chu trình đó. Theo <b>định lý đường cong Jordan</b>, chu trình (một đường cong khép kín không tự cắt) chia mặt phẳng thành hai miền, miền trong và miền ngoài. Hai bên của $e$ vì thế thuộc về hai mặt khác nhau. Xoá $e$ đi thì đồ thị vẫn liên thông (giữa hai đầu của $e$ vẫn còn phần còn lại của chu trình), $\cE$ giảm 1, còn hai mặt hai bên $e$ nhập làm một nên $\cF$ cũng giảm 1. Hiệu $\cV-\cE+\cF$ giữ nguyên, và theo giả thiết quy nạp nó bằng 2.</li>
 </ul>
 
@@ -178,31 +178,31 @@ $$\text{Mọi khối đa diện lồi:}\quad \cV-\cE+\cF=2.$$
 <div class="eq"><span class="tag">điều kiện cho khối đều</span>
 $$\frac1p+\frac1q=\frac12+\frac1{\cE}>\frac12.$$
 </div>
-<p>Vì $p,q\ge3$ nên chỉ có năm cặp thoả mãn: $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$, $(5,3)$. Đó lần lượt là tứ diện, bát diện, lập phương, hai mươi mặt và mười hai mặt. Lập luận này chỉ dùng đến tổ hợp (số mặt ở mỗi đỉnh, số cạnh mỗi mặt), nên nó còn cho biết mọi khối đa diện lồi có cấu trúc "đều" như vậy, kể cả khi các mặt không phải đa giác đều, cũng chỉ có thể có một trong năm bộ $(\cV,\cE,\cF)$ của năm khối Platon.</p>
+<p>Vì $p,q\ge3$ nên chỉ có năm cặp thoả mãn: $(3,3)$, $(3,4)$, $(4,3)$, $(3,5)$, $(5,3)$. Đó lần lượt là tứ diện, bát diện, lập phương, hai mươi mặt và mười hai mặt. Lập luận này chỉ dùng đến tổ hợp (số mặt ở mỗi đỉnh, số cạnh mỗi mặt), nên nó còn cho biết mọi khối đa diện lồi có cấu trúc "đều" như vậy, kể cả khi các mặt không phải đa giác đều, cũng chỉ có thể có một trong năm bộ $(\cV,\cE,\cF)$ của năm khối Platon. Nói cho chính xác, công thức Euler chỉ cho thấy có <em>không quá</em> năm khả năng; việc mỗi cặp $(p,q)$ được hiện thực bởi một khối Platon là phần dựng hình (đã có từ thời Euclid), còn việc mỗi cặp ứng với đúng một khối đều, sai khác kích thước, là một lập luận hình học riêng.</p>
 
 <h3 id="s4-2">4.2 Quả bóng đá có đúng 12 miếng ngũ giác</h3>
 <p>Một quả bóng ghép từ $P$ miếng ngũ giác và $H$ miếng lục giác, mỗi đỉnh là chỗ gặp nhau của đúng ba miếng. Đếm như trên: $2\cE=5P+6H=3\cV$, và $\cF=P+H$. Thay vào công thức Euler:</p>
 <div class="eq"><span class="tag">luôn là 12</span>
 $$\frac{5P+6H}{3}-\frac{5P+6H}{2}+P+H=\frac P6=2\ \Longrightarrow\ P=12.$$
 </div>
-<p>Số lục giác $H$ thì tuỳ ý (trừ $H=1$), nhưng số ngũ giác luôn là 12. Điều này đúng cho quả bóng đá ($H=20$), cho phân tử fullerene $\mathrm{C}_{60}$ và mọi "lồng" carbon cùng kiểu, cho vỏ của nhiều loại virus, và cho mái vòm trắc địa có các đỉnh bậc ba. Muốn uốn một tấm lục giác thành mặt kín thì phải chèn vào đúng 12 "khuyết tật" ngũ giác.</p>
+<p>Công thức Euler không ràng buộc gì số lục giác $H$; việc dựng được một khối như vậy với mọi $H\ge0$ trừ $H=1$ là một định lý riêng (Grünbaum và Motzkin, 1963). Còn số ngũ giác thì luôn là 12, miễn là các miếng ghép lại thành một mặt kín dạng mặt cầu. Điều này đúng cho quả bóng đá ($H=20$), cho phân tử fullerene $\mathrm{C}_{60}$ và mọi "lồng" carbon cùng kiểu, cho vỏ của nhiều loại virus, và cho mái vòm trắc địa có các đỉnh bậc ba. Muốn uốn một tấm lục giác thành mặt kín thì phải chèn vào đúng 12 "khuyết tật" ngũ giác.</p>
 
 <h3 id="s4-3">4.3 Có những đồ thị không vẽ phẳng được</h3>
-<p>Lấy một đồ thị phẳng liên thông, không có cạnh lặp và không có khuyên, với $\cV\ge3$. Biên của mỗi mặt có ít nhất 3 cạnh, còn mỗi cạnh nằm trên biên của nhiều nhất 2 mặt, nên $3\cF\le2\cE$. Thay vào công thức Euler, ta được</p>
+<p>Lấy một đồ thị phẳng liên thông, không có cạnh lặp và không có khuyên, với $\cV\ge3$. Đi một vòng quanh biên của từng mặt và đếm số cạnh gặp phải, cạnh nào có hai bên cùng thuộc một mặt (như cạnh cầu nối) thì đếm hai lần. Tổng các số đếm đúng bằng $2\cE$, vì mỗi cạnh có hai bên. Mỗi mặt có số đếm ít nhất 3 (số đếm 1 là khuyên, số đếm 2 là cạnh lặp hoặc đồ thị chỉ có 2 đỉnh). Vậy $3\cF\le2\cE$. Thay vào công thức Euler, ta được</p>
 <div class="eq"><span class="tag">giới hạn số cạnh</span>
 $$\cE\le3\cV-6.$$
 </div>
-<p>Đồ thị đầy đủ $K_5$ (5 đỉnh, mọi cặp đều được nối) có $10$ cạnh, nhiều hơn $3\cdot5-6=9$, nên không thể vẽ trên mặt phẳng mà không có cạnh cắt nhau. Với bài toán "ba nhà, ba giếng" $K_{3,3}$, đồ thị không có tam giác nên mỗi mặt có ít nhất 4 cạnh, do đó $\cE\le2\cV-4=8$, mà $K_{3,3}$ có tới 9 cạnh. Năm 1930, Kazimierz Kuratowski chứng minh rằng hai đồ thị này, theo một nghĩa chính xác, là những vật cản duy nhất cho tính phẳng.</p>
+<p>Đồ thị đầy đủ $K_5$ (5 đỉnh, mọi cặp đều được nối) có $10$ cạnh, nhiều hơn $3\cdot5-6=9$, nên không thể vẽ trên mặt phẳng mà không có cạnh cắt nhau. Với bài toán "ba nhà, ba giếng" $K_{3,3}$, đồ thị không có tam giác (mọi chu trình có độ dài chẵn) nên theo cách đếm trên, mỗi mặt có số đếm ít nhất 4, do đó $\cE\le2\cV-4=8$, mà $K_{3,3}$ có tới 9 cạnh. Năm 1930, Kazimierz Kuratowski chứng minh rằng hai đồ thị này, theo một nghĩa chính xác, là những vật cản duy nhất cho tính phẳng.</p>
 
 <h3 id="s4-4">4.4 Sáu màu là đủ để tô bản đồ</h3>
-<p>Từ $\cE\le3\cV-6$ suy ra tổng bậc các đỉnh $2\cE\le6\cV-12<6\cV$. Bất đẳng thức này vẫn đúng khi đồ thị không liên thông, vì có thể nối các mảnh lại bằng thêm cạnh. Vậy mọi đồ thị phẳng có một đỉnh bậc không quá 5. Tạm bỏ đỉnh đó, tô màu phần còn lại (quy nạp), rồi trả nó về với một màu khác năm hàng xóm: sáu màu là đủ để tô các đỉnh sao cho hai đỉnh kề nhau khác màu. Áp dụng cho đồ thị có mỗi nước trên bản đồ là một đỉnh, ta được "sáu màu là đủ để tô bản đồ". Percy Heawood (1890) giảm xuống năm màu bằng một lập luận khéo hơn. Bốn màu thì phải đợi đến năm 1976, khi Kenneth Appel và Wolfgang Haken chứng minh được với sự trợ giúp của máy tính.</p>
+<p>Từ $\cE\le3\cV-6$ suy ra tổng bậc các đỉnh $2\cE\le6\cV-12&lt;6\cV$. Bất đẳng thức này vẫn đúng khi đồ thị không liên thông, vì có thể nối các mảnh lại bằng thêm cạnh (còn khi $\cV\le6$ thì hiển nhiên mọi đỉnh có bậc không quá 5). Vậy mọi đồ thị phẳng có một đỉnh bậc không quá 5. Tạm bỏ đỉnh đó, tô màu phần còn lại (quy nạp), rồi trả nó về với một màu khác năm hàng xóm: sáu màu là đủ để tô các đỉnh sao cho hai đỉnh kề nhau khác màu. Áp dụng cho đồ thị có mỗi nước trên bản đồ là một đỉnh, hai nước nối nhau khi có chung một đoạn biên giới (chung một điểm thì không tính), ta được "sáu màu là đủ để tô bản đồ", với giả thiết mỗi nước là một vùng liền. Percy Heawood (1890) giảm xuống năm màu bằng một lập luận khéo hơn. Bốn màu thì phải đợi đến năm 1976, khi Kenneth Appel và Wolfgang Haken chứng minh được với sự trợ giúp của máy tính.</p>
 
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Mặt cong và số quai: χ = 2 − 2g</h2>
 
 <p>Bây giờ ta quên khối đa diện đi và nhìn vào bề mặt của nó như một mặt cong. Chia một mặt kín (mặt cầu, mặt xuyến…) thành các ô đa giác cong, ghép với nhau dọc theo cạnh, sao cho mỗi cạnh nằm giữa đúng hai ô và mỗi ô là một mảnh "không có lỗ", trông như một hình tròn bị bóp méo. Cách chia như vậy gọi là một <b>phân hoạch ô</b> của mặt. Đếm $\cV$, $\cE$, $\cF$ của nó như với khối đa diện, ta được $\cchi$ của mặt. Có hai sự thật làm cho định nghĩa này có nghĩa:</p>
 <ul>
-<li><b>Chia nhỏ không làm đổi $\cchi$.</b> Thêm một đỉnh vào giữa một cạnh thì $\cV$ và $\cE$ cùng tăng 1. Kẻ một đường chéo chia đôi một ô thì $\cE$ và $\cF$ cùng tăng 1. Mọi cách chia mịn hơn đều là chuỗi các bước như thế.</li>
+<li><b>Chia nhỏ không làm đổi $\cchi$.</b> Thêm một đỉnh vào giữa một cạnh thì $\cV$ và $\cE$ cùng tăng 1. Kẻ một đường chéo chia đôi một ô thì $\cE$ và $\cF$ cùng tăng 1. Thêm một đỉnh bên trong một ô và nối nó với một đỉnh trên biên ô thì $\cV$ và $\cE$ cùng tăng 1. Mọi cách chia mịn hơn (với hữu hạn ô) đều là chuỗi các bước như thế.</li>
 <li><b>Hai phân hoạch bất kỳ có một phân hoạch chung mịn hơn cả hai.</b> Nếu các cạnh đủ "tử tế" (chẳng hạn trơn từng khúc) thì chỉ cần chồng hai phân hoạch lên nhau. Trong trường hợp tổng quát, khi các cạnh có thể cắt nhau vô hạn lần, khẳng định này cần những công cụ mạnh hơn: định lý của Tibor Radó (1925) rằng mọi mặt đều chia được thành tam giác, hoặc lý thuyết đồng điều ở mục 9.</li>
 </ul>
 
@@ -235,7 +235,7 @@ $$\cchi=2-2g.$$
 
 <p>Mặt thu được có một ô duy nhất là phần trong của đa giác. Mỗi cặp cạnh dán với nhau trở thành một cạnh. Các đỉnh của đa giác bị dán thành những lớp, mỗi lớp là một đỉnh. Với xuyến, cả bốn góc hình vuông dồn về một điểm, nên $\cchi=1-2+1=0$, đúng như công thức $2-2g$ với $g=1$.</p>
 
-<p>Đổi chiều một mũi tên là sang một thế giới khác. Chữ "$a\,b\,a\,b^{-1}$" cho ra <b>chai Klein</b> (Felix Klein, 1882): một mặt kín chỉ có <em>một phía</em>, và không thể đặt vào không gian ba chiều mà không tự cắt. Chữ "$a\,b\,a\,b$" cho ra <b>mặt phẳng xạ ảnh</b> với $\cchi=1$. Mặt gọi là <b>định hướng được</b> nếu trên đó không có đường nào biến một vòng tròn nhỏ quay ngược chiều kim đồng hồ thành quay xuôi chiều. Với mặt dán từ một đa giác, điều này xảy ra khi và chỉ khi mỗi chữ cái xuất hiện một lần cùng chiều và một lần ngược chiều. Nếu chỉ dán một cặp cạnh và để hở các cạnh còn lại, ta được mặt <b>có biên</b>, như hình trụ hay <b>dải Möbius</b> (August Möbius và Johann Listing, 1858).</p>
+<p>Đổi chiều một mũi tên là sang một thế giới khác. Chữ "$a\,b\,a\,b^{-1}$" cho ra <b>chai Klein</b> (Felix Klein, 1882): một mặt kín chỉ có <em>một phía</em>, và không thể đặt vào không gian ba chiều mà không tự cắt. Chữ "$a\,b\,a\,b$" cho ra <b>mặt phẳng xạ ảnh</b> với $\cchi=1$. Mặt gọi là <b>định hướng được</b> nếu trên đó không có đường nào biến một vòng tròn nhỏ quay ngược chiều kim đồng hồ thành quay xuôi chiều. Với mặt kín dán từ một đa giác (mỗi chữ cái xuất hiện đúng hai lần), điều này xảy ra khi và chỉ khi mỗi chữ cái xuất hiện một lần cùng chiều và một lần ngược chiều. Nếu chỉ dán một cặp cạnh và để hở các cạnh còn lại, ta được mặt <b>có biên</b>, như hình trụ hay <b>dải Möbius</b> (August Möbius và Johann Listing, 1858).</p>
 
 <div class="widget" id="w-glue">
   <div class="widget-head"><span class="widget-title">Dán cạnh đa giác</span><span class="stat" id="w4-stat"></span></div>
@@ -254,7 +254,7 @@ $$\cchi=2-2g.$$
   </div>
 </div>
 
-<p>Kết quả quan trọng nhất ở đây là <b>định lý phân loại mặt</b>: mọi mặt kín liên thông đồng phôi với đúng một trong các mặt sau:</p>
+<p>Kết quả quan trọng nhất ở đây là <b>định lý phân loại mặt</b> (ở đây ta chỉ trích dẫn, không chứng minh): mọi mặt kín liên thông, tức mọi mặt hai chiều compact, liên thông, không có biên, đồng phôi với đúng một trong các mặt sau:</p>
 <ul>
 <li>mặt cầu, hoặc tổng liên thông của $g\ge1$ mặt xuyến (định hướng được, $\cchi=2-2g$);</li>
 <li>tổng liên thông của $k\ge1$ mặt phẳng xạ ảnh (không định hướng được, $\cchi=2-k$).</li>
@@ -276,7 +276,7 @@ $$\delta(v)=2\pi-(\text{tổng các góc của các mặt tại } v).$$
 $$\sum_v\delta(v)=2\pi\cV-\sum_{\text{mặt}}(n-2)\pi=2\pi\cV-2\pi\cE+2\pi\cF=2\pi\cchi.$$
 </div>
 
-<p>Lập luận này đúng cho mọi mặt kín ghép từ các đa giác phẳng, không cần lồi. Ở "khung tranh" (mục 1) và ở tấm ván $g$ lỗ (mục 5), các góc lõm ở mép lỗ có góc khuyết <em>âm</em>, bù trừ đúng với các góc lồi để tổng bằng $2\pi\cchi$. Hãy bật nút "góc khuyết" ở mục 5 để thấy điều đó.</p>
+<p>Lập luận này đúng cho mọi mặt kín ghép từ các đa giác phẳng, không cần lồi, miễn là mỗi mặt là một đa giác không tự cắt và không có lỗ (để dùng được công thức $(n-2)\pi$). Ở "khung tranh" (mục 1) và ở tấm ván $g$ lỗ (mục 5), các góc lõm ở mép lỗ có góc khuyết <em>âm</em>, bù trừ đúng với các góc lồi để tổng bằng $2\pi\cchi$. Hãy bật nút "góc khuyết" ở mục 5 để thấy điều đó.</p>
 
 <p>Trên một mặt cong trơn, độ cong không dồn vào các đỉnh mà trải đều ra khắp mặt. Đại lượng thay cho góc khuyết là <b>độ cong Gauss</b> $K=k_1k_2$, tích của hai độ cong chính tại mỗi điểm (xem bài <a href="../diffgeo/index.html">Hình học vi phân</a>). $K>0$ ở chỗ mặt cong như quả bóng, $K<0$ ở chỗ mặt cong như yên ngựa, và cộng dồn $K$ trên cả mặt thì được:</p>
 
@@ -300,7 +300,7 @@ $$\iint_M K\,dA=2\pi\,\cchi(M)\qquad\text{với mọi mặt trơn } M \text{ kí
 <!-- ======================================================= -->
 <h2 id="s8"><span class="num">8</span>Trường vectơ và định lý quả bóng lông</h2>
 
-<p>Gắn vào mỗi điểm của một mặt một mũi tên tiếp xúc với mặt, sao cho mũi tên thay đổi liên tục từ điểm này sang điểm bên cạnh: đó là một <b>trường vectơ</b>. Hướng gió trên mặt Trái Đất hay hướng chải của những sợi lông trên một quả bóng là các ví dụ. Những điểm mũi tên co về độ dài 0 gọi là <b>điểm kỳ dị</b>. Đi một vòng nhỏ ngược chiều kim đồng hồ quanh một điểm kỳ dị cô lập và đếm xem mũi tên quay được bao nhiêu vòng, ta được <b>chỉ số</b> của điểm ấy: nguồn, điểm hút và tâm xoáy đều có chỉ số $+1$, còn điểm yên ngựa có chỉ số $-1$ (mũi tên quay ngược chiều với chiều đi).</p>
+<p>Gắn vào mỗi điểm của một mặt một mũi tên tiếp xúc với mặt, sao cho mũi tên thay đổi liên tục từ điểm này sang điểm bên cạnh: đó là một <b>trường vectơ</b>. Hướng gió trên mặt Trái Đất hay hướng chải của những sợi lông trên một quả bóng là các ví dụ. Những điểm mũi tên co về độ dài 0 gọi là <b>điểm kỳ dị</b> (chính xác hơn là các điểm không của trường: trường vẫn xác định ở đó, chỉ là bằng 0). Đi một vòng nhỏ ngược chiều kim đồng hồ quanh một điểm kỳ dị cô lập và đếm xem mũi tên quay được bao nhiêu vòng, ta được <b>chỉ số</b> của điểm ấy: nguồn, điểm hút và tâm xoáy đều có chỉ số $+1$, còn điểm yên ngựa có chỉ số $-1$ (mũi tên quay ngược chiều với chiều đi).</p>
 
 <div class="eq"><span class="tag">định lý Poincaré–Hopf</span>
 $$\sum_{\text{điểm kỳ dị}}\operatorname{ind}=\cchi(M)\qquad\text{với mọi trường vectơ liên tục có hữu hạn điểm kỳ dị trên mặt kín } M.$$

@@ -117,7 +117,7 @@ $$\sum_i p_i\,(x_i-c)=0\iff c=\sum_i p_i\,x_i=\E[X].$$
 
 <p><b>Trung vị</b> (median) là điểm chia đôi xác suất: một số $m$ sao cho $P(X\le m)\ge\tfrac12$ và $P(X\ge m)\ge\tfrac12$. Với dữ liệu đã sắp xếp, đó là giá trị đứng giữa (hoặc trung bình hai giá trị giữa nếu số điểm chẵn). <b>Mốt</b> (mode) là giá trị có xác suất, hay mật độ, lớn nhất: giá trị "hay gặp nhất".</p>
 
-<p>Với phân phối đối xứng một đỉnh như phân phối chuẩn, ba con số trùng nhau. Chúng tách ra khi phân phối lệch. Thu nhập là ví dụ kinh điển: phần lớn mọi người ở mức vừa phải, một số ít có thu nhập rất cao. Chín người có thu nhập $7,8,9,10,11,12,13,15,18$ (triệu đồng một tháng) có trung bình $11{,}4$ và trung vị $11$. Thêm một người thu nhập 500 triệu vào nhóm: trung bình vọt lên $60{,}3$, trung vị chỉ nhích lên $11{,}5$. Chín trên mười người có thu nhập thấp hơn "thu nhập trung bình" của nhóm.</p>
+<p>Với phân phối đối xứng một đỉnh như phân phối chuẩn, ba con số trùng nhau (miễn là kỳ vọng tồn tại; mục 8 có một phản ví dụ). Chúng tách ra khi phân phối lệch. Thu nhập là ví dụ kinh điển: phần lớn mọi người ở mức vừa phải, một số ít có thu nhập rất cao. Chín người có thu nhập $7,8,9,10,11,12,13,15,18$ (triệu đồng một tháng) có trung bình $11{,}4$ và trung vị $11$. Thêm một người thu nhập 500 triệu vào nhóm: trung bình vọt lên $60{,}3$, trung vị chỉ nhích lên $11{,}5$. Chín trên mười người có thu nhập thấp hơn "thu nhập trung bình" của nhóm.</p>
 
 <div class="widget" id="w-inc">
   <div class="widget-head"><span class="widget-title">Một người giàu bước vào phòng</span><span class="stat" id="w2-stat"></span></div>
@@ -132,7 +132,7 @@ $$\sum_i p_i\,(x_i-c)=0\iff c=\sum_i p_i\,x_i=\E[X].$$
 <p>Trung vị <b>bền vững</b> (robust): phải dời quá nửa số điểm đi thật xa thì nó mới chạy theo. Trung bình thì chỉ cần dời một điểm. Đó là lý do thống kê thu nhập, giá nhà, thời gian chờ thường báo cáo trung vị.</p>
 
 <div class="callout warn"><div class="icon">⚠️</div><div>
-<b>Một "quy tắc" trong sách không phải định lý.</b> Nhiều sách viết: phân phối lệch phải thì mốt &lt; trung vị &lt; trung bình. Điều này thường đúng với các phân phối liên tục một đỉnh quen thuộc, nhưng không đúng nói chung, nhất là với phân phối rời rạc hoặc nhiều đỉnh (von Hippel, 2005). Điều luôn đúng thì yếu hơn: khoảng cách giữa trung bình và trung vị không vượt quá một độ lệch chuẩn.
+<b>Một "quy tắc" trong sách không phải định lý.</b> Nhiều sách viết: phân phối lệch phải thì mốt &lt; trung vị &lt; trung bình. Điều này thường đúng với các phân phối liên tục một đỉnh quen thuộc, nhưng không đúng nói chung, nhất là với phân phối rời rạc hoặc nhiều đỉnh (von Hippel, 2005). Điều luôn đúng thì yếu hơn: khoảng cách giữa trung bình và trung vị (bất kỳ trung vị nào, nếu có nhiều) không vượt quá một độ lệch chuẩn.
 </div></div>
 
 <details class="proof"><summary>Chứng minh: $|\mu-m|\le\sigma$</summary>
@@ -172,11 +172,12 @@ $$\E|X-d|-\E|X-c|\ \ge\ (d-c)\big[P(X\le c)-P(X>c)\big].$$
 </details>
 
 <p>Phương sai cũng cho một cam kết <b>bất kể hình dạng phân phối</b>: bất đẳng thức Chebyshev (1867).</p>
-<div class="eq"><span class="tag">Chebyshev, với mọi k &gt; 0</span>
+<div class="eq"><span class="tag">Chebyshev, với mọi k &gt; 0 và 0 &lt; σ &lt; ∞</span>
 $$P\big(|X-\mu|\ge k\sigma\big)\le\frac1{k^2}.$$
 </div>
 <details class="proof"><summary>Chứng minh</summary>
-<p>Đặt $A$ là sự kiện $|X-\mu|\ge k\sigma$. Trên $A$ có $(X-\mu)^2\ge k^2\sigma^2$; ngoài $A$ thì $(X-\mu)^2\ge0$. Gộp lại, $(X-\mu)^2\ge k^2\sigma^2\,\mathbf 1_A$ ở mọi nơi. Lấy kỳ vọng hai vế: $\sigma^2\ge k^2\sigma^2\,P(A)$, chia cho $k^2\sigma^2$ là xong.</p>
+<p>Đặt $A$ là sự kiện $|X-\mu|\ge k\sigma$. Trên $A$ có $(X-\mu)^2\ge k^2\sigma^2$; ngoài $A$ thì $(X-\mu)^2\ge0$. Gộp lại, $(X-\mu)^2\ge k^2\sigma^2\,\mathbf 1_A$ ở mọi nơi. Lấy kỳ vọng hai vế: $\sigma^2\ge k^2\sigma^2\,P(A)$, chia cho $k^2\sigma^2$ (dương, vì $k>0$ và $\sigma>0$) là xong.</p>
+<p>Điều kiện $\sigma>0$ không thừa: nếu $X$ luôn bằng $\mu$ thì $\sigma=0$, sự kiện $|X-\mu|\ge k\sigma$ thành $|X-\mu|\ge0$, luôn xảy ra, nên xác suất bằng $1$, lớn hơn $1/k^2$ khi $k>1$. Dạng $P(|X-\mu|\ge a)\le\sigma^2/a^2$ với $a>0$ thì đúng cả khi $\sigma=0$.</p>
 </details>
 <p>Với $k=2$: mọi phân phối có phương sai hữu hạn đều đặt ít nhất $75\%$ xác suất trong khoảng $\mu\pm2\sigma$. Với phân phối chuẩn con số thật là khoảng $95{,}4\%$, nên cận Chebyshev khá thô, nhưng nó không thể làm tốt hơn nếu chỉ biết $\mu$ và $\sigma$. Bài <a href="../probability/index.html#s3">Xác suất</a> có mô phỏng so cận này với xác suất thật, và dùng nó để chứng minh luật số lớn.</p>
 
@@ -211,11 +212,11 @@ $$Q(p)=\inf\{x:\ F(x)\ge p\},\qquad 0&lt;p&lt;1.$$
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Độ lệch và độ nhọn: hình dạng</h2>
 
-<p>Để nói về hình dạng mà không bị vị trí và độ phân tán chi phối, ta <b>chuẩn hoá</b>: $Z=(X-\mu)/\sigma$ có kỳ vọng 0 và phương sai 1. Hai mômen tiếp theo của $Z$ là</p>
+<p>Để nói về hình dạng mà không bị vị trí và độ phân tán chi phối, ta <b>chuẩn hoá</b>: $Z=(X-\mu)/\sigma$ có kỳ vọng 0 và phương sai 1. Hai mômen tiếp theo của $Z$ (cần $\sigma>0$, và mômen bậc ba, bậc bốn hữu hạn) là</p>
 <div class="eq"><span class="tag">độ lệch và độ nhọn (Pearson)</span>
 $$\gamma_1=\E\big[Z^3\big]=\frac{\mu_3}{\sigma^3},\qquad \kappa=\E\big[Z^4\big]=\frac{\mu_4}{\sigma^4}.$$
 </div>
-<p><b>Độ lệch</b> (skewness) $\gamma_1$: lập phương giữ dấu, nên đuôi phải dài kéo $\gamma_1$ dương, đuôi trái dài kéo nó âm; phân phối đối xứng có $\gamma_1=0$ (chiều ngược lại không đúng). Phân phối mũ có $\gamma_1=2$. <b>Độ nhọn</b> (kurtosis) $\kappa$ của phân phối chuẩn bằng 3, nên người ta hay dùng <b>độ nhọn vượt</b> $\kappa-3$. Vì $\E[Z^4]\ge(\E[Z^2])^2=1$, luôn có $\kappa\ge1$.</p>
+<p><b>Độ lệch</b> (skewness) $\gamma_1$: lập phương giữ dấu, nên đuôi phải dài kéo $\gamma_1$ dương, đuôi trái dài kéo nó âm; phân phối đối xứng có $\gamma_1=0$ nếu mômen bậc ba tồn tại (chiều ngược lại không đúng). Câu "đuôi nào dài thì kéo dấu theo" là trực giác chứ không phải định lý: dấu của $\gamma_1$ không phải lúc nào cũng khớp với phía có đuôi dài hơn. Phân phối mũ có $\gamma_1=2$. <b>Độ nhọn</b> (kurtosis) $\kappa$ của phân phối chuẩn bằng 3, nên người ta hay dùng <b>độ nhọn vượt</b> $\kappa-3$. Vì $\E[Z^4]\ge(\E[Z^2])^2=1$, luôn có $\kappa\ge1$.</p>
 
 <p>Cái tên "độ nhọn" gây hiểu lầm suốt hơn một thế kỷ. Sách thường nói kurtosis lớn nghĩa là đỉnh nhọn. Peter Westfall (2014) chỉ ra rằng điều này sai: kurtosis hầu như chỉ đo <b>đuôi</b>. Lý do nằm ở một bất đẳng thức đơn giản. Tách $\E[Z^4]$ thành phần trong và phần ngoài đoạn $|Z|\le1$:</p>
 <div class="eq"><span class="tag">phần "đỉnh" đóng góp không quá 1</span>
@@ -249,7 +250,7 @@ $$M_X(t)=\E\big[e^{tX}\big]=\sum_{k\ge0}\frac{\E[X^k]}{k!}\,t^k,\qquad M_X^{(k)}
 </div>
 <p>chừng nào kỳ vọng còn hữu hạn với $t$ trong một khoảng quanh 0. Hai tính chất khiến nó hữu ích. Một: nếu $X,Y$ độc lập thì $M_{X+Y}(t)=M_X(t)\,M_Y(t)$, nên tổng các biến độc lập trở thành tích, dễ hơn nhiều so với tích chập. Hai: <b>định lý duy nhất</b>: nếu $M_X$ và $M_Y$ hữu hạn và bằng nhau trên một khoảng $(-h,h)$ với $h>0$, thì $X$ và $Y$ có cùng phân phối. Ví dụ $M(t)=e^{\mu t+\sigma^2t^2/2}$ chỉ có thể là của phân phối chuẩn $\N(\mu,\sigma^2)$.</p>
 
-<p>Câu hỏi tự nhiên: nếu hai phân phối có <b>cùng mọi mômen</b>, chúng có trùng nhau không? Đây là <b>bài toán mômen</b>, và câu trả lời là <b>không nhất thiết</b>. Phản ví dụ nổi tiếng là phân phối <b>log-chuẩn</b>: $X=e^Y$ với $Y\sim\N(0,1)$, có mật độ $f(x)=\dfrac{1}{x\sqrt{2\pi}}e^{-(\ln x)^2/2}$ trên $x>0$ và mômen $\E[X^n]=e^{n^2/2}$. Heyde (1963) chỉ ra rằng với mọi $a\in[-1,1]$,</p>
+<p>Câu hỏi tự nhiên: nếu hai phân phối có <b>cùng mọi mômen</b>, chúng có trùng nhau không? Đây là <b>bài toán mômen</b>, và câu trả lời là <b>không nhất thiết</b>. Phản ví dụ nổi tiếng là phân phối <b>log-chuẩn</b>: $X=e^Y$ với $Y\sim\N(0,1)$, có mật độ $f(x)=\dfrac{1}{x\sqrt{2\pi}}e^{-(\ln x)^2/2}$ trên $x>0$ và mômen $\E[X^n]=e^{n^2/2}$ với $n=0,1,2,\dots$ Heyde (1963) chỉ ra rằng với mọi $a\in[-1,1]$,</p>
 <div class="eq"><span class="tag">cùng mọi mômen với log-chuẩn</span>
 $$f_a(x)=f(x)\,\big[1+a\sin(2\pi\ln x)\big],\qquad x>0,$$
 </div>
@@ -270,9 +271,9 @@ $$a\!\int_{-\infty}^{\infty}e^{ny}\varphi(y)\sin(2\pi y)\,dy=a\,e^{n^2/2}\!\int_
 <div class="eq"><span class="tag">mật độ Cauchy chuẩn tắc</span>
 $$f(x)=\frac{1}{\pi(1+x^2)},\qquad \int_0^{A}\frac{x\,dx}{\pi(1+x^2)}=\frac{\ln(1+A^2)}{2\pi}\xrightarrow[A\to\infty]{}\infty .$$
 </div>
-<p>Mật độ đối xứng quanh 0, trông như một cái chuông bình thường. Nhưng đuôi chỉ giảm như $1/x^2$, nên $\E|X|=\infty$ và <b>kỳ vọng không tồn tại</b>: không phải bằng 0, mà là không xác định. Phương sai và mọi mômen bậc cao cũng vậy. Hệ quả: trung bình của $n$ biến Cauchy độc lập lại có đúng phân phối Cauchy chuẩn tắc, không hề co lại khi $n$ tăng. Luật số lớn không áp dụng được.</p>
+<p>Mật độ đối xứng quanh 0, trông như một cái chuông bình thường. Nhưng đuôi chỉ giảm như $1/x^2$, nên $\E|X|=\infty$ và <b>kỳ vọng không tồn tại</b>: không phải bằng 0, mà là không xác định. Phương sai và mọi mômen bậc cao cũng vậy. Hệ quả: trung bình của $n$ biến Cauchy chuẩn tắc độc lập lại có đúng phân phối Cauchy chuẩn tắc, không hề co lại khi $n$ tăng. Luật số lớn không áp dụng được.</p>
 
-<p>Nhưng <b>trung vị</b> thì vẫn tồn tại (bằng 0), và trung vị mẫu hội tụ về nó, với sai số cỡ $\pi/(2\sqrt n)$. Một con số bền vững có thể cứu ta ở chỗ trung bình bó tay.</p>
+<p>Nhưng <b>trung vị</b> thì vẫn tồn tại (bằng 0), và trung vị mẫu hội tụ về nó; khi $n$ lớn, độ lệch chuẩn của trung vị mẫu xấp xỉ $\pi/(2\sqrt n)$. Một con số bền vững có thể cứu ta ở chỗ trung bình bó tay.</p>
 
 <div class="widget" id="w-cauchy">
   <div class="widget-head"><span class="widget-title">Trung bình chạy và trung vị chạy</span><span class="stat" id="w6-stat"></span></div>
@@ -296,7 +297,7 @@ $$f(x)=\frac{1}{\pi(1+x^2)},\qquad \int_0^{A}\frac{x\,dx}{\pi(1+x^2)}=\frac{\ln(
 <div class="eq"><span class="tag">hiệp phương sai và tương quan</span>
 $$\operatorname{Cov}(X,Y)=\E\big[(X-\mu_X)(Y-\mu_Y)\big],\qquad \rho=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1].$$
 </div>
-<p>Cận $|\rho|\le1$ là bất đẳng thức Cauchy–Schwarz, và $|\rho|=1$ khi và chỉ khi $Y$ là hàm bậc nhất của $X$ (với xác suất 1). Từ đây cũng có công thức đầy đủ $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}(X,Y)$. Nhưng $\rho$ <b>chỉ đo quan hệ tuyến tính</b>. Lấy $X\sim\N(0,1)$ và $Y=X^2$: $Y$ hoàn toàn được quyết định bởi $X$, vậy mà $\operatorname{Cov}(X,Y)=\E[X^3]=0$. Không tương quan không có nghĩa là độc lập.</p>
+<p>Hệ số $\rho$ chỉ định nghĩa được khi cả hai phương sai hữu hạn và dương. Cận $|\rho|\le1$ là bất đẳng thức Cauchy–Schwarz, và $|\rho|=1$ khi và chỉ khi $Y=aX+b$ với $a\ne0$ (với xác suất 1). Từ đây cũng có công thức đầy đủ $\operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}(X,Y)$. Nhưng $\rho$ <b>chỉ đo quan hệ tuyến tính</b>. Lấy $X\sim\N(0,1)$ và $Y=X^2$: $Y$ hoàn toàn được quyết định bởi $X$, vậy mà $\operatorname{Cov}(X,Y)=\E[X^3]=0$. Không tương quan không có nghĩa là độc lập.</p>
 
 <p>Năm 1973, Francis Anscombe dựng bốn bộ dữ liệu, mỗi bộ 11 điểm, để nhắc mọi người điều đó. Cả bốn có cùng trung bình $\bar x=9$, phương sai mẫu $s_x^2=11$, $\bar y\approx7{,}50$, $s_y^2$ từ $4{,}12$ đến $4{,}13$, hệ số tương quan $r\approx0{,}816$ và đường hồi quy $y\approx3{,}00+0{,}500\,x$ (đến hai, ba chữ số thập phân). Nhìn bảng số thì giống hệt nhau. Nhìn hình thì không.</p>
 
@@ -356,7 +357,7 @@ $$\operatorname{Cov}(X,Y)=\E\big[(X-\mu_X)(Y-\mu_Y)\big],\qquad \rho=\frac{\oper
 <ol style="margin:0;padding-left:20px">
 <li>Kỳ vọng là trọng tâm, phương sai là mômen quán tính quanh trọng tâm; $\E(X-c)^2=\operatorname{Var}X+(\mu-c)^2$.</li>
 <li>Trung bình tối ưu cho sai số bình phương nhưng nhạy với ngoại lai; trung vị tối ưu cho sai số tuyệt đối và bền vững. Luôn có $|\mu-m|\le\sigma$.</li>
-<li>Chebyshev: $P(|X-\mu|\ge k\sigma)\le1/k^2$ cho mọi phân phối có phương sai hữu hạn.</li>
+<li>Chebyshev: $P(|X-\mu|\ge k\sigma)\le1/k^2$ cho mọi $k>0$ và mọi phân phối có phương sai hữu hạn, dương.</li>
 <li>Kurtosis đo đuôi chứ không đo độ nhọn của đỉnh: vùng $|Z|\le1$ góp không quá 1. Mọi mômen bằng nhau vẫn chưa chắc cùng phân phối (log-chuẩn).</li>
 <li>Các con số có thể không tồn tại (Cauchy) hoặc giống hệt nhau cho những dữ liệu khác hẳn nhau (Anscombe): hãy vẽ dữ liệu ra.</li>
 </ol>

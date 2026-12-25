@@ -89,9 +89,9 @@ Rê chuột lên một ký hiệu có màu để thấy nó xuất hiện ở đ
 <div class="eq"><span class="tag">tiên đề Kolmogorov</span>
 $$P(A)\ge0,\qquad P(\Omega)=1,\qquad P\Big(\bigcup_i A_i\Big)=\sum_i P(A_i)\ \text{ khi các } A_i \text{ (hữu hạn hoặc đếm được) đôi một rời nhau.}$$
 </div>
-<p>Chỉ vậy thôi. Mọi định lý trong bài đều suy ra từ ba dòng này. Các tiên đề không trả lời xác suất "là" gì (tần suất trong rất nhiều lần thử, hay mức độ tin tưởng của một người), và đó là chủ ý: cả hai cách hiểu đều tuân theo cùng một bộ quy tắc.</p>
+<p>Chỉ vậy thôi. Mọi định lý trong bài đều suy ra từ ba dòng này, cộng với giả thiết mô hình của từng bài toán (chẳng hạn các lần tung độc lập, cùng phân phối). Về kỹ thuật, "biến cố" là các tập con thuộc một họ $\mathcal F$ đủ tốt (một σ-đại số) của $\Omega$; với không gian vô hạn, không phải tập con nào cũng gán được xác suất. Các tiên đề không trả lời xác suất "là" gì (tần suất trong rất nhiều lần thử, hay mức độ tin tưởng của một người), và đó là chủ ý: cả hai cách hiểu đều tuân theo cùng một bộ quy tắc.</p>
 
-<p>Trực giác về xác suất thường sai một cách đáng ngạc nhiên. Ví dụ quen thuộc là <b>nghịch lý ngày sinh</b>: trong một lớp 23 người, khả năng có hai người trùng ngày sinh đã vượt 50% (chính xác là 50,7%). Lý do là ta không so một người với 22 người còn lại, mà so mọi cặp với nhau, và 23 người tạo thành $\binom{23}2=253$ cặp.</p>
+<p>Trực giác về xác suất thường sai một cách đáng ngạc nhiên. Ví dụ quen thuộc là <b>nghịch lý ngày sinh</b>: trong một lớp 23 người, khả năng có hai người trùng ngày sinh đã vượt 50% (chính xác là 50,7%, nếu coi ngày sinh của mỗi người độc lập và đều trên 365 ngày, bỏ qua năm nhuận). Lý do là ta không so một người với 22 người còn lại, mà so mọi cặp với nhau, và 23 người tạo thành $\binom{23}2=253$ cặp.</p>
 
 <!-- ======================================================= -->
 <h2 id="s2"><span class="num">2</span>Định lý Bayes: kết quả xét nghiệm dương tính</h2>
@@ -118,11 +118,11 @@ $$P(\text{bệnh}\mid +)=\frac{P(+\mid\text{bệnh})\,P(\text{bệnh})}{P(+\mid\
 <!-- ======================================================= -->
 <h2 id="s3"><span class="num">3</span>Bất đẳng thức Chebyshev</h2>
 
-<p>Nếu chỉ biết kỳ vọng $\cmu$ và độ lệch chuẩn $\csig$ của một đại lượng ngẫu nhiên $X$, ta nói được gì về khả năng $X$ đi xa khỏi $\cmu$? Pafnuty Chebyshev trả lời năm 1867, cho <b>mọi</b> phân phối:</p>
+<p>Nếu chỉ biết kỳ vọng $\cmu$ và độ lệch chuẩn $\csig$ của một đại lượng ngẫu nhiên $X$, ta nói được gì về khả năng $X$ đi xa khỏi $\cmu$? Pafnuty Chebyshev trả lời năm 1867, cho <b>mọi</b> phân phối có phương sai hữu hạn và dương ($0&lt;\csig&lt;\infty$), với mọi $k>0$:</p>
 <div class="eq"><span class="tag">Chebyshev</span>
 $$P\big(|X-\cmu|\ge k\csig\big)\le\frac1{k^2}.$$
 </div>
-<p>Chứng minh chỉ một dòng. Với $X\ge0$, <b>bất đẳng thức Markov</b> cho $P(X\ge a)\le\mathbb E[X]/a$, vì $X\ge a\cdot\mathbf 1_{X\ge a}$. Áp dụng cho $(X-\cmu)^2$ với $a=k^2\csig^2$ là xong. Ví dụ: dù phân phối có hình dạng kỳ quặc đến đâu, khả năng lệch quá $3\csig$ cũng không vượt quá $1/9\approx11\%$. Với phân phối chuẩn con số thật nhỏ hơn nhiều (0,27%), nên Chebyshev thường rất "thô". Nhưng nó đúng với mọi phân phối, và có những phân phối đạt đúng dấu bằng.</p>
+<p>Chứng minh chỉ một dòng. Với $X\ge0$ và $a>0$, <b>bất đẳng thức Markov</b> cho $P(X\ge a)\le\mathbb E[X]/a$, vì $X\ge a\cdot\mathbf 1_{X\ge a}$. Áp dụng cho $(X-\cmu)^2$ với $a=k^2\csig^2>0$ là xong. (Nếu $\csig=0$ thì $X$ luôn bằng $\cmu$, sự kiện $|X-\cmu|\ge0$ chắc chắn xảy ra và cận $1/k^2$ sai khi $k>1$; khi đó nên dùng dạng $P(|X-\cmu|\ge a)\le\csig^2/a^2$ với $a>0$.) Ví dụ: dù phân phối có hình dạng kỳ quặc đến đâu, khả năng lệch quá $3\csig$ cũng không vượt quá $1/9\approx11\%$. Với phân phối chuẩn con số thật nhỏ hơn nhiều (0,27%), nên Chebyshev thường rất "thô". Nhưng nó đúng với mọi phân phối, và có những phân phối đạt đúng dấu bằng.</p>
 
 <div class="widget" id="w-cheb">
   <div class="widget-head"><span class="widget-title">Cận Chebyshev và xác suất thật</span><span class="stat" id="w2-stat"></span></div>
@@ -144,11 +144,11 @@ $$P\big(|X-\cmu|\ge k\csig\big)\le\frac1{k^2}.$$
 <div class="eq"><span class="tag">luật số lớn (yếu)</span>
 $$P\big(|\cX-\cmu|\ge\varepsilon\big)\le\frac{\csig^2}{\cn\,\varepsilon^2}\ \xrightarrow[\cn\to\infty]{}\ 0.$$
 </div>
-<p>Đó là <b>luật yếu</b>: với mỗi $\cn$ lớn, $\cX$ khó lòng lệch xa. <b>Luật mạnh</b>, do Kolmogorov chứng minh trọn vẹn năm 1930, khẳng định nhiều hơn: với xác suất 1, cả dãy $\cX$ hội tụ về $\cmu$, chỉ cần $\mathbb E|X|<\infty$.</p>
+<p>Đó là <b>luật yếu</b>: với mỗi $\cn$ lớn, $\cX$ khó lòng lệch xa. <b>Luật mạnh</b>, do Kolmogorov chứng minh trọn vẹn năm 1930, khẳng định nhiều hơn: với xác suất 1, cả dãy $\cX$ hội tụ về $\cmu$, chỉ cần các $X_i$ độc lập, cùng phân phối và $\mathbb E|X_1|&lt;\infty$. Giả thiết độc lập không bỏ được: nếu mọi $X_i$ đều bằng cùng một biến $Z$ thì $\cX=Z$ mãi mãi, không tiến về $\mathbb E Z$.</p>
 
-<p>Luật số lớn là lý do sòng bạc luôn thắng. Với cửa đỏ/đen ở bàn roulette châu Âu, người chơi thắng với xác suất $18/37$, nên mỗi đồng cược mất trung bình $1/37\approx2{,}7\%$. Một ván thì ai cũng có thể thắng; một triệu ván thì nhà cái gần như chắc chắn thu về khoảng 2,7% tổng tiền cược.</p>
+<p>Luật số lớn là lý do về lâu dài sòng bạc luôn thắng. Với cửa đỏ/đen ở bàn roulette châu Âu, người chơi thắng với xác suất $18/37$, nên mỗi đồng cược mất trung bình $1/37\approx2{,}7\%$. Một ván thì ai cũng có thể thắng; một triệu ván thì nhà cái gần như chắc chắn thu về khoảng 2,7% tổng tiền cược.</p>
 
-<p>Luật số lớn cũng có điều kiện. Phân phối <b>Cauchy</b> (tỉ số của hai biến chuẩn tắc độc lập) có đuôi dày đến mức kỳ vọng không tồn tại, và trung bình của $\cn$ biến Cauchy lại có đúng phân phối Cauchy, không hề co lại. Lấy trung bình bao nhiêu lần cũng vô ích.</p>
+<p>Luật số lớn cũng có điều kiện. Phân phối <b>Cauchy</b> (tỉ số của hai biến chuẩn tắc độc lập) có đuôi dày đến mức kỳ vọng không tồn tại, và trung bình của $\cn$ biến Cauchy chuẩn tắc độc lập lại có đúng phân phối Cauchy chuẩn tắc, không hề co lại. Lấy trung bình bao nhiêu lần cũng vô ích.</p>
 
 <div class="widget" id="w-lln">
   <div class="widget-head"><span class="widget-title">Trung bình chạy của nhiều chuỗi thử</span><span class="stat" id="w3-stat"></span></div>
@@ -165,7 +165,7 @@ $$P\big(|\cX-\cmu|\ge\varepsilon\big)\le\frac{\csig^2}{\cn\,\varepsilon^2}\ \xri
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Định lý giới hạn trung tâm</h2>
 
-<p>Luật số lớn nói $\cX$ tiến về $\cmu$. Câu hỏi tiếp theo: các sai lệch $\cX-\cmu$, phóng to lên $\sqrt{\cn}$ lần, có hình dạng gì? Câu trả lời là một trong những kết quả đáng kinh ngạc nhất của toán học: <b>luôn là hình chuông</b>, bất kể phân phối ban đầu ra sao, miễn là các $X_i$ độc lập, cùng phân phối và có phương sai hữu hạn.</p>
+<p>Luật số lớn nói $\cX$ tiến về $\cmu$. Câu hỏi tiếp theo: các sai lệch $\cX-\cmu$, phóng to lên $\sqrt{\cn}$ lần, có hình dạng gì? Câu trả lời là một trong những kết quả đáng kinh ngạc nhất của toán học: <b>luôn là hình chuông</b>, bất kể phân phối ban đầu ra sao, miễn là các $X_i$ độc lập, cùng phân phối và có phương sai hữu hạn, dương ($0&lt;\csig&lt;\infty$; nếu $\csig=0$ thì $\cX=\cmu$ luôn và không có gì để chuẩn hoá).</p>
 <div class="eq"><span class="tag">giới hạn trung tâm</span>
 $$\frac{\sqrt{\cn}\,(\cX-\cmu)}{\csig}\ \xrightarrow{\ \text{phân phối}\ }\ \mathcal N(0,1),\qquad\text{tức}\qquad P\!\left(\frac{\sqrt{\cn}(\cX-\cmu)}{\csig}\le z\right)\to\int_{-\infty}^z\frac{e^{-t^2/2}}{\sqrt{2\pi}}\,dt.$$
 </div>
@@ -202,7 +202,7 @@ $$\frac{\sqrt{\cn}\,(\cX-\cmu)}{\csig}\ \xrightarrow{\ \text{phân phối}\ }\ \
 <!-- ======================================================= -->
 <h2 id="s6"><span class="num">6</span>Luật số hiếm của Poisson</h2>
 
-<p>Không phải giới hạn nào cũng là hình chuông. Xét một sự kiện hiếm: mỗi trong $\cn$ lần thử có xác suất rất nhỏ $p$, sao cho số lần xảy ra trung bình $\lambda=\cn p$ là một số vừa phải. Khi $\cn\to\infty$, số lần xảy ra có <b>phân phối Poisson</b>:</p>
+<p>Không phải giới hạn nào cũng là hình chuông. Xét một sự kiện hiếm: mỗi trong $\cn$ lần thử có xác suất rất nhỏ $p$, sao cho số lần xảy ra trung bình $\lambda=\cn p$ là một số vừa phải. Khi $\cn\to\infty$ và $p=\lambda/\cn$ (giữ $\lambda$ cố định), với mỗi $k$ cố định, số lần xảy ra tiến về <b>phân phối Poisson</b>:</p>
 <div class="eq"><span class="tag">Poisson</span>
 $$\binom{\cn}{k}\Big(\frac\lambda{\cn}\Big)^k\Big(1-\frac\lambda{\cn}\Big)^{\cn-k}\ \xrightarrow[\cn\to\infty]{}\ e^{-\lambda}\frac{\lambda^k}{k!}.$$
 </div>
@@ -226,7 +226,12 @@ $$\binom{\cn}{k}\Big(\frac\lambda{\cn}\Big)^k\Big(1-\frac\lambda{\cn}\Big)^{\cn-
 <li>Trên đường thẳng (1 chiều) và mặt phẳng (2 chiều): <b>có</b>, với xác suất 1. Thậm chí anh ta sẽ quay về vô số lần.</li>
 <li>Trong không gian 3 chiều: <b>không</b>. Xác suất quay về chỉ khoảng $34\%$; với xác suất 66% anh ta lạc mãi.</li>
 </ul>
-<p>Shizuo Kakutani tóm tắt bằng một câu: "Người say rượu rồi sẽ về được nhà, nhưng con chim say thì có thể lạc mãi mãi." Lý do nằm ở một chuỗi số. Xác suất đang ở gốc sau $2m$ bước tỉ lệ với $m^{-d/2}$ trong $d$ chiều, và số lần quay về trung bình là tổng của chuỗi đó. Chuỗi $\sum m^{-1/2}$ và $\sum m^{-1}$ phân kỳ, còn $\sum m^{-3/2}$ hội tụ.</p>
+<p>Shizuo Kakutani tóm tắt bằng một câu: "Người say rượu rồi sẽ về được nhà, nhưng con chim say thì có thể lạc mãi mãi." Lý do nằm ở một chuỗi số. Với bước ngẫu nhiên đơn giản (mỗi bước đi một ô theo một trong $2d$ hướng, đồng khả năng), xác suất đang ở gốc sau $2m$ bước xấp xỉ tỉ lệ với $m^{-d/2}$ khi $m$ lớn, và số lần quay về trung bình là tổng của chuỗi đó. Chuỗi $\sum m^{-1/2}$ và $\sum m^{-1}$ phân kỳ, còn $\sum m^{-3/2}$ hội tụ.</p>
+<details class="proof"><summary>Vì sao "số lần quay về trung bình vô hạn" lại nghĩa là chắc chắn quay về</summary>
+<p>Chỉ biết kỳ vọng vô hạn thì chưa đủ: một biến ngẫu nhiên luôn nhận giá trị hữu hạn vẫn có thể có kỳ vọng vô hạn. Cần thêm một quan sát. Gọi $f$ là xác suất quay về gốc ít nhất một lần, $N$ là số lần quay về. Mỗi khi về đến gốc, bước ngẫu nhiên bắt đầu lại từ đầu, các bước sau độc lập với quá khứ. Muốn về $k$ lần thì phải về lần đầu, rồi từ đó lại về thêm $k-1$ lần nữa, nên $P(N\ge k)=f^k$. Do đó</p>
+$$\mathbb E[N]=\sum_{k\ge1}P(N\ge k)=\sum_{k\ge1}f^k,$$
+<p>bằng $f/(1-f)$, hữu hạn, khi $f&lt;1$, và vô hạn chỉ khi $f=1$. Mặt khác $\mathbb E[N]$ cũng bằng tổng các xác suất đang ở gốc sau $n$ bước, $n=1,2,\dots$ Vậy chuỗi phân kỳ đúng khi $f=1$. Khi $f=1$ thì $P(N\ge k)=1$ với mọi $k$: người say quay về vô số lần với xác suất 1. Trong 3 chiều, $f\approx0{,}34$ nên trung bình chỉ quay về khoảng $0{,}34/0{,}66\approx0{,}52$ lần.</p>
+</details>
 
 <div class="widget" id="w-walk">
   <div class="widget-head"><span class="widget-title">Người say rượu và con chim say</span><span class="stat" id="w7-stat"></span></div>
@@ -277,10 +282,10 @@ $$\binom{\cn}{k}\Big(\frac\lambda{\cn}\Big)^k\Big(1-\frac\lambda{\cn}\Big)^{\cn-
 <div class="summary">
 <h3>5 điều cần nhớ</h3>
 <ol style="margin:0;padding-left:20px">
-<li>Mọi thứ suy ra từ ba tiên đề Kolmogorov. Trực giác về xác suất thì hay sai: 23 người đã đủ để hơn 50% có hai người trùng ngày sinh.</li>
+<li>Mọi thứ xây trên ba tiên đề Kolmogorov. Trực giác về xác suất thì hay sai: 23 người đã đủ để hơn 50% có hai người trùng ngày sinh.</li>
 <li>Bayes: $P(A\mid B)\propto P(B\mid A)P(A)$. Với bệnh hiếm, phần lớn kết quả dương tính là dương tính giả.</li>
-<li>Chebyshev: $P(|X-\cmu|\ge k\csig)\le1/k^2$ cho mọi phân phối. Từ đó, $\operatorname{Var}(\cX)=\csig^2/\cn$ cho luật số lớn: trung bình hội tụ về $\cmu$ (trừ khi đuôi quá dày, như Cauchy).</li>
-<li>Giới hạn trung tâm: $\sqrt{\cn}(\cX-\cmu)/\csig$ tiến về $\mathcal N(0,1)$ với mọi phân phối có phương sai hữu hạn. Vì thế hình chuông có mặt khắp nơi.</li>
+<li>Chebyshev: $P(|X-\cmu|\ge k\csig)\le1/k^2$ cho mọi $k>0$ và mọi phân phối có $0&lt;\csig&lt;\infty$. Từ đó, $\operatorname{Var}(\cX)=\csig^2/\cn$ cho luật số lớn: trung bình hội tụ về $\cmu$ (trừ khi đuôi quá dày, như Cauchy).</li>
+<li>Giới hạn trung tâm: $\sqrt{\cn}(\cX-\cmu)/\csig$ tiến về $\mathcal N(0,1)$ với mọi phân phối có phương sai hữu hạn, dương (mẫu độc lập, cùng phân phối). Vì thế hình chuông có mặt khắp nơi.</li>
 <li>Sự kiện hiếm cho phân phối Poisson; bước ngẫu nhiên quay về gốc chắc chắn trong 1 và 2 chiều, nhưng chỉ khoảng 34% trong 3 chiều.</li>
 </ol>
 </div>

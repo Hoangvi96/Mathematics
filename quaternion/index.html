@@ -148,7 +148,7 @@ Phép nhân trên $\HH$ là phép nhân song tuyến tính (phân phối với p
 <p>$\HH$ <strong>không giao hoán</strong>: $ij=k$ nhưng $ji=-k$. Tuy vậy phép nhân vẫn <strong>kết hợp</strong> $(pq)r=p(qr)$, và các số thực giao hoán với mọi quaternion. Ta đồng nhất $\R\subset\HH$ (các $w+0i+0j+0k$) và $\C\subset\HH$ (các $w+xi$). Như vậy $\HH$ chứa $\C$ như một đại số con, nhưng bên trong $\HH$ còn rất nhiều bản sao khác của $\C$ (xem §2.4).</p></div>
 
 <details class="proof"><summary>Kiểm tra tính kết hợp</summary>
-<p>Do song tuyến tính, chỉ cần kiểm tra $(ab)c=a(bc)$ với $a,b,c\in\{1,i,j,k\}$. Nếu một trong ba là $1$ thì hiển nhiên. Với $a,b,c\in\{i,j,k\}$ có $27$ trường hợp. Ví dụ $(ij)k=k\cdot k=-1$ và $i(jk)=i\cdot i=-1$; $(ij)j=kj=-i$ và $i(jj)=-i$; $(ii)j=-j$ và $i(ij)=ik=-j$. Một cách gọn hơn là dùng §2.6: $\HH$ đẳng cấu với một đại số ma trận $2\times2$ phức, mà phép nhân ma trận vốn đã kết hợp. <span class="qed">∎</span></p></details>
+<p>Do song tuyến tính, chỉ cần kiểm tra $(ab)c=a(bc)$ với $a,b,c\in\{1,i,j,k\}$. Nếu một trong ba là $1$ thì hiển nhiên. Với $a,b,c\in\{i,j,k\}$ có $27$ trường hợp, phải kiểm đủ cả 27. Ví dụ $(ij)k=k\cdot k=-1$ và $i(jk)=i\cdot i=-1$; $(ij)j=kj=-i$ và $i(jj)=-i$; $(ii)j=-j$ và $i(ij)=ik=-j$. Một cách gọn hơn là dùng §2.6: $\HH$ đẳng cấu với một đại số con thực 4 chiều của $M_2(\C)$, mà phép nhân ma trận vốn đã kết hợp (chứng minh ở §2.6 không dùng đến tính kết hợp của $\HH$). <span class="qed">∎</span></p></details>
 
 <h3 id="s2-2">2.2 Dạng vô hướng–vectơ và công thức tích</h3>
 <p>Viết $q=w+xi+yj+zk$ thành cặp $q=(w,\vv v)$ với <em>phần thực</em> $\Re q=w\in\R$ và <em>phần ảo</em> (phần vectơ) $\vv v=(x,y,z)\in\R^3$, đồng nhất với $xi+yj+zk$. Ta gọi quaternion có $w=0$ là <strong>thuần ảo</strong>, và ký hiệu tập các quaternion này là $\Im\HH\cong\R^3$.</p>
@@ -213,7 +213,7 @@ $$(a_1^2+a_2^2+a_3^2+a_4^2)(b_1^2+b_2^2+b_3^2+b_4^2)=c_1^2+c_2^2+c_3^2+c_4^2,$$
 trong đó $c_1=a_1b_1-a_2b_2-a_3b_3-a_4b_4$, $c_2=a_1b_2+a_2b_1+a_3b_4-a_4b_3$, $c_3=a_1b_3-a_2b_4+a_3b_1+a_4b_2$, $c_4=a_1b_4+a_2b_3-a_3b_2+a_4b_1$. Euler đã biết đẳng thức này từ năm 1748, gần một thế kỷ trước Hamilton. Nói gọn: tích của hai tổng bốn bình phương lại là một tổng bốn bình phương. §5.5 sẽ dùng điều này để chứng minh định lý Lagrange.</p></div>
 
 <div class="box rem"><div class="box-title">Nhận xét 2.8</div>
-<p>Vì không có tính giao hoán, ký hiệu $p/q$ trở nên mơ hồ: $pq^{-1}$ và $q^{-1}p$ nói chung khác nhau. Phương trình $ax=b$ có nghiệm duy nhất $x=a^{-1}b$, còn $xa=b$ có nghiệm $x=ba^{-1}$.</p></div>
+<p>Vì không có tính giao hoán, ký hiệu $p/q$ trở nên mơ hồ: $pq^{-1}$ và $q^{-1}p$ nói chung khác nhau. Với $a\ne0$, phương trình $ax=b$ có nghiệm duy nhất $x=a^{-1}b$, còn $xa=b$ có nghiệm duy nhất $x=ba^{-1}$. (Nếu $a=0$ thì phương trình vô nghiệm khi $b\ne0$, và mọi $x$ đều là nghiệm khi $b=0$.)</p></div>
 
 <h3 id="s2-4" data-toc="2.4 Căn bậc hai của −1">2.4 Căn bậc hai của $-1$</h3>
 <div class="box prop"><div class="box-title">Mệnh đề 2.9</div>
@@ -240,7 +240,7 @@ $$S^3=\{q\in\HH:\abs q=1\}$$
 là mặt cầu 3 chiều trong $\R^4$. Theo Định lý 2.6, $S^3$ đóng với phép nhân và nghịch đảo ($q^{-1}=\qc q$), nên là một <strong>nhóm</strong>. Hơn nữa đó là một nhóm Lie compact, và như ta sẽ thấy, nó đóng vai trò của $S^1$ trong mặt phẳng, nhưng cho không gian 3 chiều.</p>
 
 <div class="box rem"><div class="box-title">Nhận xét 2.12 <span class="name">(Tôpô)</span></div>
-<p>Theo định lý của Adams (1960), chỉ các mặt cầu $S^0,S^1,S^3,S^7$ có phép nhân liên tục với phần tử đơn vị; trong đó chỉ $S^0,S^1,S^3$ là nhóm ($S^7$ đến từ octonion, phép nhân không kết hợp). Vì thế phép quay trong 3 chiều mới có cấu trúc đại số đẹp như vậy, điều mà các số chiều khác không có được.</p></div>
+<p>Theo định lý của Adams (1960), chỉ các mặt cầu $S^0,S^1,S^3,S^7$ có phép nhân liên tục với phần tử đơn vị; trong đó chỉ $S^0,S^1,S^3$ là nhóm tôpô. Phép nhân của $S^7$ đến từ octonion và không kết hợp, nhưng riêng điều đó chưa loại trừ mọi cấu trúc nhóm khác trên $S^7$; việc $S^7$ không phải nhóm tôpô là một định lý riêng (dựa trên lý thuyết nhóm Lie). Vì thế phép quay trong 3 chiều mới có cấu trúc đại số đẹp như vậy, điều mà các số chiều khác không có được.</p></div>
 
 <h3 id="s2-6">2.6 Biểu diễn bằng ma trận</h3>
 <div class="box thm"><div class="box-title">Định lý 2.13 <span class="name">($\HH$ như ma trận phức $2\times2$)</span></div>
@@ -251,7 +251,7 @@ $$\SU=\{A\in M_2(\C):A^*A=I,\ \det A=1\}.$$</p></div>
 <details class="proof"><summary>Chứng minh</summary>
 <p>$\rho$ tuyến tính thực và đơn ánh (đọc lại được $w,x,y,z$ từ ma trận). Ta có
 $$\rho(i)=\begin{pmatrix}i_\C&0\\0&-i_\C\end{pmatrix},\quad \rho(j)=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad \rho(k)=\begin{pmatrix}0&i_\C\\i_\C&0\end{pmatrix}.$$
-Tính trực tiếp: $\rho(i)^2=\rho(j)^2=\rho(k)^2=-I$ và $\rho(i)\rho(j)=\begin{pmatrix}0&i_\C\\i_\C&0\end{pmatrix}=\rho(k)$, do đó $\rho(i)\rho(j)\rho(k)=\rho(k)^2=-I$. Các ma trận này thoả quy tắc Hamilton, nên $\rho$ bảo toàn phép nhân (vì phép nhân trên $\HH$ được xác định hoàn toàn bởi quy tắc đó). Định thức: $(w^2+x^2)+(y^2+z^2)$. Liên hợp: chuyển vị liên hợp của $\rho(q)$ có các phần tử $w-xi_\C$, $-y-zi_\C$, $y-zi_\C$, $w+xi_\C$, đúng là $\rho(w-xi-yj-zk)$. Cuối cùng, ma trận trong $\SU$ có dạng $\begin{pmatrix}\alpha&\beta\\-\bar\beta&\bar\alpha\end{pmatrix}$ với $\abs\alpha^2+\abs\beta^2=1$, đúng là ảnh của $S^3$. <span class="qed">∎</span></p></details>
+Tính trực tiếp: $\rho(i)^2=\rho(j)^2=\rho(k)^2=-I$ và $\rho(i)\rho(j)=\begin{pmatrix}0&i_\C\\i_\C&0\end{pmatrix}=\rho(k)$, do đó $\rho(i)\rho(j)\rho(k)=\rho(k)^2=-I$. Tương tự, $\rho(j)\rho(k)=\rho(i)$, $\rho(k)\rho(i)=\rho(j)$, còn khi đổi thứ tự thì được dấu trừ: $\rho(j)\rho(i)=-\rho(k)$, $\rho(k)\rho(j)=-\rho(i)$, $\rho(i)\rho(k)=-\rho(j)$. Vậy $\rho(ab)=\rho(a)\rho(b)$ với mọi $a,b\in\{1,i,j,k\}$, khớp từng ô của bảng nhân. Vì phép nhân trên $\HH$ được định nghĩa bằng bảng nhân và tính song tuyến tính, suy ra $\rho(pq)=\rho(p)\rho(q)$ với mọi $p,q$; bước này không cần biết trước $\HH$ kết hợp. Từ đó $\rho((pq)r)=\rho(p)\rho(q)\rho(r)=\rho(p(qr))$, và vì $\rho$ đơn ánh nên $(pq)r=p(qr)$. Định thức: $(w^2+x^2)+(y^2+z^2)$. Liên hợp: chuyển vị liên hợp của $\rho(q)$ có các phần tử $w-xi_\C$, $-y-zi_\C$, $y-zi_\C$, $w+xi_\C$, đúng là $\rho(w-xi-yj-zk)$. Cuối cùng, ma trận trong $\SU$ có dạng $\begin{pmatrix}\alpha&\beta\\-\bar\beta&\bar\alpha\end{pmatrix}$ với $\abs\alpha^2+\abs\beta^2=1$, đúng là ảnh của $S^3$. <span class="qed">∎</span></p></details>
 
 <p>Cũng có biểu diễn thực $4\times4$: phép nhân trái $L_p:q\mapsto pq$ là ánh xạ tuyến tính trên $\R^4$, với $p=w+xi+yj+zk$ có ma trận
 $$L_p=\begin{pmatrix}w&-x&-y&-z\\x&w&-z&y\\y&z&w&-x\\z&-y&x&w\end{pmatrix}.$$
@@ -260,7 +260,7 @@ Khi $\abs p=1$, $L_p$ là ma trận trực giao (do $\abs{pq}=\abs q$). Khi lậ
 <h3 id="s2-7">2.7 Định lý Frobenius</h3>
 <div class="box thm"><div class="box-title">Định lý 2.14 <span class="name">(Frobenius, 1877)</span></div>
 <p>Mọi đại số chia kết hợp hữu hạn chiều trên $\R$ đều đẳng cấu với một trong ba đại số $\R$, $\C$ hoặc $\HH$.</p></div>
-<p>Nếu bỏ tính kết hợp còn có thêm octonion $\mathbb O$ (8 chiều), và định lý Hurwitz nói $\R,\C,\HH,\mathbb O$ là các đại số chuẩn hoá duy nhất. Mỗi bước nhân đôi số chiều mất một tính chất: $\R\to\C$ mất thứ tự, $\C\to\HH$ mất tính giao hoán, $\HH\to\mathbb O$ mất tính kết hợp. Vậy $\HH$ là trạm cuối cùng mà ta còn làm "đại số thông thường" được (kết hợp, chia được).</p>
+<p>Nếu bỏ tính kết hợp còn có thêm octonion $\mathbb O$ (8 chiều), và định lý Hurwitz nói $\R,\C,\HH,\mathbb O$ là các đại số thực hữu hạn chiều duy nhất có phần tử đơn vị và một chuẩn Euclid có tính nhân $\abs{xy}=\abs x\abs y$. Mỗi bước nhân đôi số chiều mất một tính chất: $\R\to\C$ mất thứ tự, $\C\to\HH$ mất tính giao hoán, $\HH\to\mathbb O$ mất tính kết hợp. Vậy $\HH$ là trạm cuối cùng mà ta còn làm "đại số thông thường" được (kết hợp, chia được).</p>
 
 <!-- ===================================================== -->
 <h2 id="s3" data-toc="3. Quaternion và phép quay trong ℝ³"><span class="num">3</span>Quaternion và phép quay trong $\R^3$</h2>
@@ -343,7 +343,8 @@ $$R(q)=\begin{pmatrix}1-2(y^2+z^2)&2(xy-wz)&2(xz+wy)\\2(xy+wz)&1-2(x^2+z^2)&2(yz
 $$\SO\cong S^3/\{\pm1\}\cong\SU/\{\pm I\}\cong\R P^3,$$
 và mỗi phép quay ứng với đúng <strong>hai</strong> quaternion đơn vị $\pm q$.</p></div>
 <details class="proof"><summary>Chứng minh</summary>
-<p>Đồng cấu: Mệnh đề 3.4. Toàn ánh: theo định lý Euler, mọi phép quay là quay góc $\theta$ quanh trục $\vv u$ nào đó, và Định lý 3.1 cho $q$ tương ứng. Hạt nhân: $R_q=\mathrm{id}$ nghĩa là $q\vv v=\vv v q$ với mọi $\vv v$ thuần ảo; theo Mệnh đề 2.10 thì $q\in\R$, kết hợp $\abs q=1$ cho $q=\pm1$. Vậy $R_p=R_q\iff pq^{-1}=\pm1\iff p=\pm q$. <span class="qed">∎</span></p></details>
+<p>Đồng cấu: Mệnh đề 3.4. Toàn ánh: theo định lý Euler, mọi phép quay là quay góc $\theta$ quanh trục $\vv u$ nào đó, và Định lý 3.1 cho $q$ tương ứng. Hạt nhân: $R_q=\mathrm{id}$ nghĩa là $q\vv v=\vv v q$ với mọi $\vv v$ thuần ảo; theo Mệnh đề 2.10 thì $q\in\R$, kết hợp $\abs q=1$ cho $q=\pm1$. Vậy $R_p=R_q\iff pq^{-1}=\pm1\iff p=\pm q$.</p>
+<p>Các đẳng cấu trên mới là đẳng cấu nhóm. Để thấy $R$ là một phủ kép theo nghĩa tôpô (mỗi điểm của $\SO$ có lân cận mà tạo ảnh là hai mảnh rời nhau, mỗi mảnh đồng phôi với lân cận đó), ta tính vi phân tại $1$: với $\vv v\in\Im\HH=T_1S^3$, $\frac{\mathrm d}{\mathrm dt}\big|_{t=0}R_{\exp(t\vv v)}(\vv x)=\vv v\vv x-\vv x\vv v=2\,\vv v\times\vv x$. Ánh xạ $\vv v\mapsto(\vv x\mapsto2\vv v\times\vv x)$ là song ánh tuyến tính từ $\Im\HH$ lên không gian các ma trận phản đối xứng $3\times3$ (đều 3 chiều), nên theo định lý hàm ngược, $R$ là vi phôi địa phương quanh $1$, và nhờ $R_{qp}=R_qR_p$, quanh mọi điểm. Một ánh xạ toàn ánh, vi phôi địa phương từ không gian compact $S^3$, mỗi thớ gồm hai điểm, là phủ hai lá. <span class="qed">∎</span></p></details>
 
 <p>Một hệ quả khó tin: đi theo đường $\alpha\mapsto q(\alpha)=\cos\frac\alpha2+\vv u\sin\frac\alpha2$ từ $\alpha=0$ đến $360^\circ$, vật quay đúng một vòng và trở về vị trí cũ, nhưng quaternion đi từ $1$ đến $-1$, tức là <em>chưa</em> khép kín. Phải quay tiếp đến $720^\circ$ thì $q$ mới về $1$. Về mặt tôpô: vòng lặp "quay $360^\circ$" trong $\SO$ không co rút được về một điểm, còn vòng "quay $720^\circ$" thì co rút được; $\pi_1(\SO)=\Z/2$. Đó cũng là bản chất của "trò thắt lưng" (belt trick) của Dirac và "trò khay bánh" (plate trick).</p>
 
@@ -424,7 +425,7 @@ Chuỗi hội tụ tuyệt đối trong $\HH\cong\R^4$ vì $\abs{q^n}=\abs q^n$ 
 <div class="box thm" id="dl-exp"><div class="box-title">Định lý 4.2 <span class="name">(Công thức Euler cho quaternion)</span></div>
 <p>Với $q=s+\vv v$, $\vv v\ne\vv0$, đặt $\vv u=\vv v/\abs{\vv v}$. Khi đó
 $$\exp(s+\vv v)=e^s\big(\cos\abs{\vv v}+\vv u\sin\abs{\vv v}\big).$$
-Đặc biệt $\exp(\vv u\varphi)=\cos\varphi+\vv u\sin\varphi$ với mọi $\vv u\in S^2$, và quaternion quay trong Định lý 3.1 là $q=\exp\!\big(\tfrac\theta2\vv u\big)$.</p></div>
+Đặc biệt $\exp(\vv u\varphi)=\cos\varphi+\vv u\sin\varphi$ với mọi $\vv u\in S^2$, và quaternion quay trong Định lý 3.1 là $q=\exp\!\big(\tfrac\theta2\vv u\big)$. (Khi $\vv v=\vv0$ thì trục $\vv u$ không xác định, nhưng công thức chỉ còn $\exp s=e^s$.)</p></div>
 <details class="proof"><summary>Chứng minh</summary>
 <p>Số thực $s$ giao hoán với $\vv v$, nên như với ma trận giao hoán: $\exp(s+\vv v)=e^s\exp(\vv v)$ (nhân hai chuỗi hội tụ tuyệt đối và dùng khai triển nhị thức, vốn đúng khi hai phần tử giao hoán). Với $\varphi=\abs{\vv v}$ có $\vv v=\varphi\vv u$ và $\vv u^2=-1$, nên $\vv v^{2m}=(-1)^m\varphi^{2m}$, $\vv v^{2m+1}=(-1)^m\varphi^{2m+1}\vv u$. Tách chuỗi theo chỉ số chẵn/lẻ:
 $$\exp\vv v=\sum_m\frac{(-1)^m\varphi^{2m}}{(2m)!}+\vv u\sum_m\frac{(-1)^m\varphi^{2m+1}}{(2m+1)!}=\cos\varphi+\vv u\sin\varphi.\qquad\blacksquare$$</p></details>
@@ -447,7 +448,7 @@ $$\log q=\ln\abs q+\vv u\,\varphi,\qquad q^t=\exp(t\log q)=\abs q^t(\cos t\varph
 <div class="box prop"><div class="box-title">Mệnh đề 4.5</div>
 <p>Nếu $q(t)\in S^3$ với mọi $t$ thì $\dot q\,\qc q$ và $\qc q\,\dot q$ là thuần ảo. Nói cách khác, không gian tiếp xúc của $S^3$ tại $q$ là $T_qS^3=\Im\HH\cdot q=q\cdot\Im\HH$.</p></div>
 <details class="proof"><summary>Chứng minh</summary>
-<p>Đạo hàm của tích vẫn theo quy tắc Leibniz, <em>giữ nguyên thứ tự</em> các thừa số (chứng minh như với tích ma trận, vì phép nhân song tuyến tính). Đạo hàm $q\qc q=1$: $\dot q\qc q+q\dot{\qc q}=0$. Nhưng $q\dot{\qc q}=\overline{\dot q\qc q}$, nên $\dot q\qc q+\overline{\dot q\qc q}=2\Re(\dot q\qc q)=0$. Tương tự với $\qc q\dot q$. <span class="qed">∎</span></p></details>
+<p>Đạo hàm của tích vẫn theo quy tắc Leibniz, <em>giữ nguyên thứ tự</em> các thừa số (chứng minh như với tích ma trận, vì phép nhân song tuyến tính). Đạo hàm $q\qc q=1$: $\dot q\qc q+q\dot{\qc q}=0$. Nhưng $q\dot{\qc q}=\overline{\dot q\qc q}$, nên $\dot q\qc q+\overline{\dot q\qc q}=2\Re(\dot q\qc q)=0$. Tương tự với $\qc q\dot q$. Điều này cho $T_qS^3\subset\Im\HH\cdot q$. Chiều ngược lại: với mọi $\vv v$ thuần ảo, đường cong $t\mapsto\exp(t\vv v)q$ nằm trên $S^3$ (Định lý 4.2) và có vận tốc $\vv v q$ tại $t=0$, nên $\Im\HH\cdot q\subset T_qS^3$. Với $q\cdot\Im\HH$ làm tương tự bằng $q\exp(t\vv v)$. <span class="qed">∎</span></p></details>
 
 <div class="box thm" id="dl-dongnghoc"><div class="box-title">Định lý 4.6 <span class="name">(Phương trình động học quaternion)</span></div>
 <p>Đặt $\boldsymbol\omega=2\,\dot q\,\qc q\in\Im\HH$. Khi đó mọi điểm $\vv v(t)=q\vv v_0\qc q$ của vật thoả
@@ -471,7 +472,7 @@ $$\abs{q_{n+1}}=\sqrt{1+\tfrac{\abs{\boldsymbol\omega}^2\Delta t^2}4}\;\abs{q_n}
 nên $\abs{q_n}$ tăng theo cấp số nhân, bất kể $\Delta t$ nhỏ đến đâu.</p>
 <p>(c) Bước "ánh xạ mũ" $q_{n+1}=\exp\!\big(\tfrac{\Delta t}2\boldsymbol\omega_n\big)q_n$ giữ $\abs{q_n}=1$ chính xác (sai khác chỉ do làm tròn máy), và đúng tuyệt đối khi $\boldsymbol\omega$ hằng.</p></div>
 <details class="proof"><summary>Chứng minh</summary>
-<p>(a) $\frac{\mathrm d}{\mathrm dt}\exp(\frac t2\boldsymbol\omega)=\frac12\boldsymbol\omega\exp(\frac t2\boldsymbol\omega)$: đạo hàm từng số hạng của chuỗi, hợp lệ vì mọi luỹ thừa của $\boldsymbol\omega$ giao hoán với nhau. Theo Định lý 4.2, $\exp(\frac t2\boldsymbol\omega)$ là phép quay góc $t\abs{\boldsymbol\omega}$ quanh $\boldsymbol\omega/\abs{\boldsymbol\omega}$.</p>
+<p>(a) $\frac{\mathrm d}{\mathrm dt}\exp(\frac t2\boldsymbol\omega)=\frac12\boldsymbol\omega\exp(\frac t2\boldsymbol\omega)$: đạo hàm từng số hạng của chuỗi. Bước này hợp lệ vì chuỗi các đạo hàm $\sum\frac{n}{2}\boldsymbol\omega\frac{(t\boldsymbol\omega/2)^{n-1}}{n!}$ hội tụ đều trên mọi đoạn bị chặn (bị chặn bởi chuỗi của hàm $e^{\abs{\boldsymbol\omega}T/2}$), còn công thức đạo hàm của từng số hạng đúng vì mọi luỹ thừa của $\boldsymbol\omega$ giao hoán với nhau. Nếu $\boldsymbol\omega=\vv0$ thì $q$ hằng và không có trục quay nào cả. Theo Định lý 4.2, $\exp(\frac t2\boldsymbol\omega)$ là phép quay góc $t\abs{\boldsymbol\omega}$ quanh $\boldsymbol\omega/\abs{\boldsymbol\omega}$.</p>
 <p>(b) $q_{n+1}=(1+\frac{\Delta t}2\boldsymbol\omega)q_n$, nên $\abs{q_{n+1}}=\abs{1+\frac{\Delta t}2\boldsymbol\omega}\abs{q_n}$. Với $\boldsymbol\omega$ thuần ảo, $\abs{1+\vv a}^2=1+\abs{\vv a}^2$.</p>
 <p>(c) $\exp$ của một quaternion thuần ảo có chuẩn $1$ (Định lý 4.2), và chuẩn có tính nhân. Khi $\boldsymbol\omega$ hằng, áp dụng (a) trên từng đoạn $[t_n,t_{n+1}]$. <span class="qed">∎</span></p></details>
 
@@ -502,6 +503,8 @@ $$q_0(\qc q_0q_1)^t=q_0\cos t\Omega+(q_0\vv u)\sin t\Omega.$$
 Từ $q_1=q_0(\cos\Omega+\vv u\sin\Omega)$ suy ra $q_0\vv u=\dfrac{q_1-q_0\cos\Omega}{\sin\Omega}$. Thay vào:
 $$q_0\cos t\Omega+\frac{(q_1-q_0\cos\Omega)\sin t\Omega}{\sin\Omega}=\frac{q_0(\sin\Omega\cos t\Omega-\cos\Omega\sin t\Omega)+q_1\sin t\Omega}{\sin\Omega}=\frac{\sin((1-t)\Omega)\,q_0+\sin(t\Omega)\,q_1}{\sin\Omega}.$$
 Hai vectơ $q_0$ và $q_0\vv u$ trực chuẩn trong $\R^4$ (vì $L_{q_0}$ trực giao và $1\perp\vv u$), nên $t\mapsto q_0\cos t\Omega+q_0\vv u\sin t\Omega$ là đường tròn lớn, tốc độ $\Omega$. Đạo hàm: $\dot q=q\cdot(\Omega\vv u)$, so với Định lý 4.6 ($\dot q=\frac12q\boldsymbol\omega_b$) cho $\boldsymbol\omega_b=2\Omega\vv u$ không đổi. <span class="qed">∎</span></p></details>
+
+<p>Vài chú ý. Luỹ thừa $(\qc q_0q_1)^t$ lấy theo nhánh chính của Định nghĩa 4.4; nó xác định duy nhất vì với $\Omega\in(0,\pi)$ thì $\qc q_0q_1$ không phải số thực. "Vận tốc góc" $2\Omega$ ở đây tính theo tham số $t\in[0,1]$, gấp đôi tốc độ $\Omega$ trên $S^3$. Hai trường hợp biên: nếu $\Omega=0$ ($q_1=q_0$) thì đường nội suy là hằng, cũng là giới hạn của công thức; nếu $\Omega=\pi$ ($q_1=-q_0$) thì trên $S^3$ có vô số cung tròn lớn nối hai điểm, nhưng $\pm q_0$ là cùng một hướng nên đường ngắn nhất trong $\SO$ là đứng yên. Sau khi đã đổi dấu để $\ip{q_0}{q_1}\ge0$, nếu $\ip{q_0}{q_1}=0$ thì hai hướng lệch nhau đúng $180^\circ$ và có hai phép quay ngắn nhất ngang nhau (quanh $\vv u$ và quanh $-\vv u$), nên không có tính duy nhất.</p>
 
 <p>Hai cách thường gặp nhưng kém hơn: <strong>NLERP</strong> (nội suy tuyến tính rồi chuẩn hoá, $q=\frac{(1-t)q_0+tq_1}{\abs{\cdot}}$) đi đúng cùng cung tròn lớn nhưng tốc độ không đều (nhanh ở giữa); còn <strong>nội suy góc Euler</strong> thì đi một đường hoàn toàn khác, thường uốn éo và tốc độ thất thường.</p>
 
@@ -534,7 +537,7 @@ $$\frac{\mathrm d}{\mathrm dt}e^{q(t)}=\int_0^1e^{sq}\,\dot q\,e^{(1-s)q}\,\math
 Cũng vì lý do này mà bước tích phân ở §4.3 cập nhật bằng phép <em>nhân</em> $q_{n+1}=\exp(\frac{\Delta t}2\boldsymbol\omega)q_n$, chứ không cộng các vectơ quay.</p>
 
 <h3 id="s4-6">4.6 Hàm biến quaternion: có "chỉnh hình" không?</h3>
-<p>Với hàm phức, khả vi theo nghĩa $\lim_{h\to0}h^{-1}(f(z+h)-f(z))$ dẫn tới lý thuyết hàm chỉnh hình rất phong phú. Bắt chước y hệt trên $\HH$ thì thất bại: các hàm $f:\HH\to\HH$ có giới hạn $\lim_{h\to0}h^{-1}(f(q+h)-f(q))$ tồn tại tại mọi điểm chỉ là các hàm dạng $f(q)=a+qb$ (kết quả cổ điển, xem Sudbery, 1979). Ngay cả $f(q)=q^2$ cũng không "khả vi" theo nghĩa này, vì $(q+h)^2-q^2=qh+hq+h^2$ và $h^{-1}(qh+hq)$ phụ thuộc vào hướng của $h$.</p>
+<p>Với hàm phức, khả vi theo nghĩa $\lim_{h\to0}h^{-1}(f(z+h)-f(z))$ dẫn tới lý thuyết hàm chỉnh hình rất phong phú. Bắt chước y hệt trên $\HH$ thì thất bại: các hàm $f:\HH\to\HH$ có giới hạn $\lim_{h\to0}h^{-1}(f(q+h)-f(q))$ tồn tại tại mọi điểm của một miền mở liên thông chỉ là các hàm dạng $f(q)=a+qb$ (kết quả cổ điển, xem Sudbery, 1979). Ngay cả $f(q)=q^2$ cũng không "khả vi" theo nghĩa này, vì $(q+h)^2-q^2=qh+hq+h^2$ và $h^{-1}(qh+hq)$ phụ thuộc vào hướng của $h$.</p>
 <p>Lối thoát của Fueter (1935) là thay điều kiện giới hạn bằng phương trình Cauchy–Riemann–Fueter
 $$\frac{\partial f}{\partial w}+i\frac{\partial f}{\partial x}+j\frac{\partial f}{\partial y}+k\frac{\partial f}{\partial z}=0.$$
 Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển chuỗi luỹ thừa riêng, và mỗi thành phần đều điều hoà. Một hướng khác gần đây là lý thuyết hàm <em>chính quy lát cắt</em> (slice regular, Gentili–Struppa 2006): lý thuyết này chỉ đòi hỏi $f$ chỉnh hình trên từng mặt phẳng phức $\C_{\vv u}$, và lớp hàm thu được chứa mọi chuỗi luỹ thừa $\sum q^na_n$.</p>
@@ -584,11 +587,18 @@ Các hàm "chính quy Fueter" có công thức tích phân Cauchy, khai triển 
 <h3 id="s5-5">5.5 Lý thuyết số: định lý bốn bình phương của Lagrange</h3>
 <div class="box thm"><div class="box-title">Định lý 5.1 <span class="name">(Lagrange, 1770)</span></div>
 <p>Mọi số tự nhiên đều là tổng của bốn số chính phương.</p></div>
-<p>Dưới đây là phác thảo chứng minh bằng quaternion. Nhờ đẳng thức Euler (Ví dụ 2.7), tập các tổng bốn bình phương đóng với phép nhân, nên chỉ cần chứng minh cho số nguyên tố $p$. Xét vành các <strong>số nguyên Hurwitz</strong>
+<p>Dưới đây là chứng minh bằng quaternion. Nhờ đẳng thức Euler (Ví dụ 2.7), tập các tổng bốn bình phương đóng với phép nhân, nên chỉ cần chứng minh cho số nguyên tố $p$. Xét vành các <strong>số nguyên Hurwitz</strong>
 $$\mathcal H=\Big\{a+bi+cj+dk:\ a,b,c,d\in\Z\ \text{hoặc}\ a,b,c,d\in\Z+\tfrac12\Big\}.$$
-Vành này có phép chia có dư (theo chuẩn), nên mọi ideal một phía đều chính. Nguyên lý chuồng bồ câu cho ta $x,y$ với $1+x^2+y^2\equiv0\pmod p$. Từ đó $p$ không thể "bất khả quy" trong $\mathcal H$, nên $p=\alpha\bar\alpha=\abs\alpha^2$ với $\alpha\in\mathcal H$, rồi ta điều chỉnh để $\alpha$ có toạ độ nguyên. Ví dụ cụ thể: $7=2^2+1^2+1^2+1^2$, $15=3^2+2^2+1^2+1^2$, và
+Ý chính: nguyên lý chuồng bồ câu cho $x,y$ với $1+x^2+y^2\equiv0\pmod p$; nhờ phép chia có dư trong $\mathcal H$, điều này buộc $p=\abs\delta^2$ với một $\delta\in\mathcal H$, rồi ta điều chỉnh để $\delta$ có toạ độ nguyên. Các bước chi tiết nằm trong khối chứng minh dưới đây (theo Hardy–Wright, chương XX, và Conway–Smith, chương 5). Ví dụ cụ thể: $7=2^2+1^2+1^2+1^2$, $15=3^2+2^2+1^2+1^2$, và
 $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 (Kiểm tra bằng nút “7 · 15 = 105” trong máy tính ở §2.2.)</p>
+<details class="proof"><summary>Chứng minh chi tiết cho số nguyên tố $p$</summary>
+<p>Ký hiệu $N(q)=\abs q^2$. Với $q\in\mathcal H$, $N(q)$ là số nguyên (nếu bốn toạ độ đều thuộc $\Z+\frac12$ thì $N(q)$ là tổng bốn số lẻ bình phương chia 4). Trường hợp $p=2=1^2+1^2+0^2+0^2$ là hiển nhiên, nên giả sử $p$ lẻ.</p>
+<p><b>Bước 1 (chuồng bồ câu).</b> Khi $x$ chạy từ $0$ đến $\frac{p-1}2$, các số $x^2$ cho $\frac{p+1}2$ số dư khác nhau modulo $p$ (vì $x^2\equiv x'^2$ kéo theo $x\equiv\pm x'$). Tương tự, các số $-1-y^2$ cũng cho $\frac{p+1}2$ số dư khác nhau. Tổng cộng $p+1$ số dư nhưng chỉ có $p$ giá trị, nên có $x^2\equiv-1-y^2$. Đặt $\alpha=1+xi+yj$: khi đó $p$ chia hết $N(\alpha)=1+x^2+y^2$, nhưng $\alpha/p$ và $\bar\alpha/p$ không thuộc $\mathcal H$ (toạ độ thực $\pm1/p$ không nguyên, không nửa nguyên).</p>
+<p><b>Bước 2 (chia có dư).</b> Mọi quaternion $h$ cách một phần tử nào đó của $\mathcal H$ một khoảng có bình phương không quá $\frac12$: nếu $d_1,\dots,d_4\in[0,\frac12]$ là khoảng cách từ các toạ độ của $h$ tới số nguyên gần nhất, thì khoảng cách tới điểm nửa nguyên gần nhất là $\frac12-d_i$, và $\min\big(\sum d_i^2,\sum(\frac12-d_i)^2\big)\le\frac12\sum\big(d_i^2+(\frac12-d_i)^2\big)\le\frac12$. Áp dụng cho $h=ab^{-1}$ ($b\ne0$): có $c\in\mathcal H$ với $a=cb+r$, $N(r)=N(h-c)N(b)\le\frac12N(b)&lt;N(b)$.</p>
+<p><b>Bước 3 (ideal chính).</b> Xét $I=\{\lambda p+\mu\alpha:\lambda,\mu\in\mathcal H\}$ và chọn $\delta\in I$, $\delta\ne0$, có chuẩn nhỏ nhất. Với mọi $x\in I$, chia có dư $x=c\delta+r$ thì $r=x-c\delta\in I$ và $N(r)&lt;N(\delta)$, nên $r=0$. Vậy mọi phần tử của $I$ có dạng $c\delta$. Nói riêng $p=\gamma\delta$ và $\alpha=\beta\delta$. Lấy chuẩn: $p^2=N(\gamma)N(\delta)$, nên $N(\delta)\in\{1,p,p^2\}$.</p>
+<p><b>Bước 4 (loại hai trường hợp).</b> Nếu $N(\delta)=p^2$ thì $N(\gamma)=1$, $\gamma$ khả nghịch trong $\mathcal H$ (nghịch đảo là $\bar\gamma$), nên $\alpha=\beta\gamma^{-1}p$ và $\alpha/p\in\mathcal H$, mâu thuẫn. Nếu $N(\delta)=1$ thì $1=\bar\delta\delta\in I$, tức $1=\lambda p+\mu\alpha$. Nhân phải với $\bar\alpha$: $\bar\alpha=p\big(\lambda\bar\alpha+\mu\,N(\alpha)/p\big)$, nên $\bar\alpha/p\in\mathcal H$, cũng mâu thuẫn. Vậy $N(\delta)=p$.</p>
+<p><b>Bước 5 (về toạ độ nguyên).</b> Nếu $\delta$ có toạ độ nửa nguyên, chọn dấu trong $\varepsilon=\frac12(\pm1\pm i\pm j\pm k)$ sao cho mỗi toạ độ của $\delta-\varepsilon$ là số nguyên chẵn, tức $\delta=2\beta'+\varepsilon$ với $\beta'$ có toạ độ nguyên. Khi đó $\delta\bar\varepsilon=\beta'(2\bar\varepsilon)+\varepsilon\bar\varepsilon=\beta'(2\bar\varepsilon)+1$ có toạ độ nguyên (vì $2\bar\varepsilon$ có toạ độ nguyên), và $N(\delta\bar\varepsilon)=N(\delta)=p$. Viết $\delta\bar\varepsilon=a+bi+cj+dk$ ta được $p=a^2+b^2+c^2+d^2$. <span class="qed">∎</span></p></details>
 
 <h3 id="s5-6">5.6 Một thư viện quaternion tối giản</h3>
 <p>Mọi hình minh hoạ trong trang này chỉ chạy trên chừng ấy dòng mã (rút gọn từ <code>quaternion/quat3d.js</code>):</p>
@@ -668,7 +678,7 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 <div class="box exo"><div class="box-title">Bài 6</div>
 <p>Chứng minh rằng ánh xạ $(p,q)\mapsto(\vv v\mapsto p\vv vq^{-1})$ từ $S^3\times S^3$ vào $\mathrm{SO}(4)$ (tác động trên cả $\HH\cong\R^4$) là toàn ánh với hạt nhân $\{(1,1),(-1,-1)\}$. (Gợi ý: một phép quay $A\in\mathrm{SO}(4)$ với $A(1)=1$ giữ $\Im\HH$, nên là $R_q$ với $q$ nào đó; trường hợp tổng quát, đặt $a=A(1)$ và xét $\vv v\mapsto\qc a A(\vv v)$.)</p></div>
 <details class="solution"><summary>Lời giải</summary>
-<p>Ánh xạ $\vv v\mapsto p\vv vq^{-1}$ bảo toàn chuẩn, tuyến tính, và có định thức $+1$ (theo cùng lý luận liên thông như Bài 3). Toàn ánh: cho $A\in\mathrm{SO}(4)$, đặt $a=A(1)\in S^3$ và $B(\vv v)=\qc aA(\vv v)$. Khi đó $B\in\mathrm{SO}(4)$, $B(1)=1$, nên $B$ giữ phần bù trực giao $\Im\HH$ và hạn chế lên đó thuộc $\SO$. Theo Định lý 3.5, $B(\vv v)=q\vv v\qc q$ với $q\in S^3$ nào đó (đẳng thức cũng đúng với $\vv v=1$). Vậy $A(\vv v)=aq\vv v\qc q=p\vv vq^{-1}$ với $p=aq$. Hạt nhân: $p\vv vq^{-1}=\vv v$ với mọi $\vv v$; lấy $\vv v=1$ được $p=q$, rồi $q$ thuộc tâm nên $q=\pm1$. Do đó $\mathrm{SO}(4)\cong(S^3\times S^3)/\{\pm(1,1)\}$. <span class="qed">∎</span></p></details>
+<p>Ký hiệu $T_{p,q}(\vv v)=p\vv vq^{-1}$. Đây là đồng cấu nhóm từ $S^3\times S^3$ (nhân theo từng thành phần): $T_{p,q}T_{a,b}(\vv v)=p\,a\vv vb^{-1}q^{-1}=(pa)\vv v(qb)^{-1}=T_{pa,qb}(\vv v)$. Ánh xạ $T_{p,q}$ bảo toàn chuẩn, tuyến tính, và có định thức $+1$ (theo cùng lý luận liên thông như Bài 3). Toàn ánh: cho $A\in\mathrm{SO}(4)$, đặt $a=A(1)\in S^3$ và $B(\vv v)=\qc aA(\vv v)$. Khi đó $B\in\mathrm{SO}(4)$, $B(1)=1$, nên $B$ giữ phần bù trực giao $\Im\HH$ và hạn chế lên đó thuộc $\SO$. Theo Định lý 3.5, $B(\vv v)=q\vv v\qc q$ với $q\in S^3$ nào đó (đẳng thức cũng đúng với $\vv v=1$). Vậy $A(\vv v)=aq\vv v\qc q=p\vv vq^{-1}$ với $p=aq$. Hạt nhân: $p\vv vq^{-1}=\vv v$ với mọi $\vv v$; lấy $\vv v=1$ được $p=q$, rồi $q$ thuộc tâm nên $q=\pm1$. Do đó $\mathrm{SO}(4)\cong(S^3\times S^3)/\{\pm(1,1)\}$. <span class="qed">∎</span></p></details>
 
 <div class="summary">
 <h3>5 điều cần nhớ</h3>
@@ -691,6 +701,7 @@ $$(2+i+j+k)(3+2i+j+k)=2+7i+6j+4k\ \Rightarrow\ 105=2^2+7^2+6^2+4^2.$$
 <ol class="refs">
 <li>W. R. Hamilton, <em>Lectures on Quaternions</em>, 1853.</li>
 <li>J. H. Conway, D. A. Smith, <em>On Quaternions and Octonions</em>, A K Peters, 2003. (Số nguyên Hurwitz, Frobenius, Hurwitz.)</li>
+<li>G. H. Hardy, E. M. Wright, <em>An Introduction to the Theory of Numbers</em>, Oxford University Press, chương XX. (Chứng minh định lý bốn bình phương bằng quaternion.)</li>
 <li>K. Shoemake, “Animating rotation with quaternion curves”, SIGGRAPH 1985. (SLERP, đường cong Bézier trên $S^3$; SQUAD xuất hiện sau, trong ghi chú khoá học SIGGRAPH 1987 của Shoemake.)</li>
 <li>J. B. Kuipers, <em>Quaternions and Rotation Sequences</em>, Princeton University Press, 1999. (Hàng không vũ trụ.)</li>
 <li>J. Solà, “Quaternion kinematics for the error-state Kalman filter”, arXiv:1711.02508, 2017.</li>

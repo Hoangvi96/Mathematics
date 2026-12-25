@@ -289,10 +289,23 @@ document.addEventListener("DOMContentLoaded", () => {
     function det3({ A, B, C, D, E, F }) { const m = [[A, B / 2, D / 2], [B / 2, C, E / 2], [D / 2, E / 2, F]]; return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]); }
     function classify(k) {
       const { A, B, C } = k, dl = B * B - 4 * A * C, dt = det3(k), dg = Math.abs(dt) < 1e-9;
-      if (Math.abs(A) < 1e-9 && Math.abs(B) < 1e-9 && Math.abs(C) < 1e-9) return ["không còn bậc hai", COL.muted];
+      if (Math.abs(A) < 1e-9 && Math.abs(B) < 1e-9 && Math.abs(C) < 1e-9) {
+        // không còn bậc hai: Dx + Ey + F = 0
+        if (Math.abs(k.D) > 1e-9 || Math.abs(k.E) > 1e-9) return ["không còn bậc hai: một đường thẳng", COL.muted];
+        return [Math.abs(k.F) > 1e-9 ? "không còn bậc hai: rỗng" : "0 = 0: cả mặt phẳng", COL.muted];
+      }
       if (dl < -1e-9) return dg ? ["một điểm (suy biến)", COL.muted] : (A + C) * dt < 0 ? [Math.abs(A - C) < 1e-9 && Math.abs(B) < 1e-9 ? "đường tròn" : "elip", COL.c1] : ["rỗng (elip ảo)", COL.muted];
       if (dl > 1e-9) return dg ? ["hai đường thẳng cắt nhau", COL.c2] : ["hyperbol", COL.c4];
-      return dg ? ["hai đường song song, đường kép hoặc rỗng", COL.c2] : ["parabol", COL.c3];
+      if (!dg) return ["parabol", COL.c3];
+      // Δ = 0, suy biến: sau khi xoay còn λu² + D'u + F = 0 với λ = A + C, D'² = D² + E²
+      const s = k.D * k.D + k.E * k.E - 4 * (A + C) * k.F;
+      return s > 1e-9 ? ["hai đường thẳng song song", COL.c2] : s < -1e-9 ? ["rỗng (hai đường song song ảo)", COL.muted] : ["đường thẳng kép", COL.c2];
+    }
+    // Δ = 0, suy biến, s = 0: vế trái là λ(n·X + c)², trả về đường thẳng n·X = −k/(2λ)
+    function doubleLine({ A, B, C, D, E }) {
+      const lam = A + C; let n = Math.hypot(A, B / 2) > Math.hypot(B / 2, C) ? [A, B / 2] : [B / 2, C];
+      const L = Math.hypot(n[0], n[1]); n = [n[0] / L, n[1] / L];
+      return { n, c: -(D * n[0] + E * n[1]) / (2 * lam) };
     }
     const term = (c, s, first) => { if (Math.abs(c) < 1e-9) return ""; const sg = c < 0 ? "−" : first ? "" : "+", m = Math.abs(c), num = s && Math.abs(m - 1) < 1e-9 ? "" : vn(m, 1).replace(/,0$/, ""); return (first ? sg : " " + sg + " ") + num + s; };
     canvas("quad-cv", [380, 400], {
@@ -321,6 +334,12 @@ document.addEventListener("DOMContentLoaded", () => {
           dot(ctx, c[0], c[1], 3.5, COL.muted);
         }
         drawSegs(ctx, segs, (i, j) => [i * w / nx, j * h / ny], { color: kcol, lw: 3 });
+        if (kind === "một điểm (suy biến)" && geo) { const c = M(geo.cx, geo.cy); dot(ctx, c[0], c[1], 5, COL.ink); }
+        if (kind === "đường thẳng kép") {
+          const { n, c } = doubleLine(K), p0 = M(c * n[0], c * n[1]), L = 2 * (w + h), dx = -n[1], dy = n[0];
+          ctx.save(); ctx.strokeStyle = kcol; ctx.lineWidth = 3; ctx.setLineDash([10, 6]); ctx.beginPath();
+          ctx.moveTo(p0[0] - L * dx, p0[1] + L * dy); ctx.lineTo(p0[0] + L * dx, p0[1] - L * dy); ctx.stroke(); ctx.restore();
+        }
         let eq = term(K.A, "x²", true); eq += term(K.B, "xy", !eq); eq += term(K.C, "y²", !eq); eq += term(K.D, "x", !eq); eq += term(K.E, "y", !eq); eq += term(K.F, "", !eq);
         eq = (eq || "0") + " = 0";
         ctx.fillStyle = rgba(COL.faint, 0.85); ctx.font = "600 12.5px " + FX.FONT; const tw = ctx.measureText(eq).width; ctx.fillRect(6, 4, tw + 12, 20);

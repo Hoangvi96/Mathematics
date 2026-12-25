@@ -165,7 +165,7 @@ $$\underbrace{2\cdot\tfrac12\cdot1}_{\text{đảo 2}\,\to\,\text{đảo 3}}=1=\u
 $$\sum_{\smp}\tgt(\smp)\,T(\smp\to\smp')=\sum_{\smp}\tgt(\smp')\,T(\smp'\to\smp)=\tgt(\smp')\sum_{\smp}T(\smp'\to\smp)=\tgt(\smp').$$
 <p>Đẳng thức đầu dùng cân bằng chi tiết. Đẳng thức cuối đúng vì từ $\smp'$ kiểu gì cũng phải đi đâu đó (kể cả đứng yên), nên tổng các xác suất bằng 1. Vậy ngày mai phân phối vẫn là $\tgt$.</p></details>
 
-<p>Có phân phối dừng thôi thì chưa đủ; xích còn phải thật sự hội tụ về đó. Với không gian hữu hạn, cần thêm hai điều: từ mọi nơi đều tới được mọi nơi (<b>bất khả quy</b>), và xích không bị kẹt trong một nhịp lặp đều đặn (<b>không tuần hoàn</b>). Khi đó trung bình dọc theo <em>một</em> đường đi dài hội tụ về $\E_{\tgt}[f]$. Đây là luật số lớn cho các mẫu không độc lập, gọi là <b>định lý ergodic</b>. Trên không gian liên tục cần những phiên bản tổng quát hơn của hai điều kiện trên (chẳng hạn tính hồi quy Harris, <em>Harris recurrence</em>), và Metropolis–Hastings với đề xuất chuẩn thường thoả mãn chúng.</p>
+<p>Có phân phối dừng thôi thì chưa đủ; xích còn phải thật sự hội tụ về đó. Với không gian hữu hạn, nếu từ mọi nơi đều tới được mọi nơi (<b>bất khả quy</b>) thì trung bình dọc theo <em>một</em> đường đi dài hội tụ về $\E_{\tgt}[f]$. Đây là luật số lớn cho các mẫu không độc lập, gọi là <b>định lý ergodic</b>. Muốn mạnh hơn, phân phối của vị trí ở bước thứ $n$ tiến về $\tgt$ từ mọi điểm xuất phát, thì cần thêm xích không bị kẹt trong một nhịp lặp đều đặn (<b>không tuần hoàn</b>). Ví dụ xích hai trạng thái luôn nhảy $0\to1\to0\to\cdots$: tỉ lệ thời gian ở mỗi trạng thái tiến về $\tfrac12$, nhưng vị trí ở bước $n$ thì không hội tụ. Trên không gian liên tục cần những phiên bản tổng quát hơn của hai điều kiện trên (chẳng hạn tính hồi quy Harris, <em>Harris recurrence</em>), và Metropolis–Hastings với đề xuất chuẩn thoả mãn chúng dưới những điều kiện nhẹ (chẳng hạn $\tgt$ là một phân phối xác suất thật, có mật độ dương và liên tục).</p>
 
 <!-- ======================================================= -->
 <h2 id="s5"><span class="num">5</span>Thuật toán Metropolis–Hastings</h2>
@@ -179,12 +179,12 @@ $$\sum_{\smp}\tgt(\smp)\,T(\smp\to\smp')=\sum_{\smp}\tgt(\smp')\,T(\smp'\to\smp)
 <div class="eq"><span class="tag">Metropolis–Hastings</span>
 $$\acc(\smp\to\smp')=\min\left(1,\ \frac{\tgt(\smp')\,\prp(\smp\mid\smp')}{\tgt(\smp)\,\prp(\smp'\mid\smp)}\right)$$
 </div>
-<p>Hằng số $Z$ có mặt ở cả $\tgt(\smp')$ lẫn $\tgt(\smp)$ nên bị <b>triệt tiêu</b>. Nếu $\prp$ đối xứng, như nhiễu chuẩn, thì hai thừa số $\prp$ cũng triệt tiêu và chỉ còn $\min(1,\tgt(\smp')/\tgt(\smp))$, đúng luật đi của ông chính trị gia.</p>
+<p>Hằng số $Z$ có mặt ở cả $\tgt(\smp')$ lẫn $\tgt(\smp)$ nên bị <b>triệt tiêu</b>. Xích được khởi động ở một điểm có $\tgt(\smp)>0$; khi đó mẫu số luôn dương, và đề xuất nào rơi vào chỗ $\tgt(\smp')=0$ thì có $\acc=0$, bị từ chối, nên xích không bao giờ rời vùng $\tgt>0$. Nếu $\prp$ đối xứng, như nhiễu chuẩn, thì hai thừa số $\prp$ cũng triệt tiêu và chỉ còn $\min(1,\tgt(\smp')/\tgt(\smp))$, đúng luật đi của ông chính trị gia.</p>
 
 <details class="proof"><summary>Chứng minh: Metropolis–Hastings thoả cân bằng chi tiết</summary>
 <p>Với $\smp\ne\smp'$, $T(\smp\to\smp')=\prp(\smp'\mid\smp)\,\acc(\smp\to\smp')$. Nhân với $\tgt(\smp)$ và đưa vào trong dấu min:</p>
 $$\tgt(\smp)\,T(\smp\to\smp')=\min\big(\tgt(\smp)\,\prp(\smp'\mid\smp),\ \tgt(\smp')\,\prp(\smp\mid\smp')\big).$$
-<p>Vế phải không đổi khi hoán đổi $\smp$ và $\smp'$, nên vế trái cũng vậy. Đó chính là cân bằng chi tiết.</p></details>
+<p>Vế phải không đổi khi hoán đổi $\smp$ và $\smp'$, nên vế trái cũng vậy. Đó chính là cân bằng chi tiết. Với $\smp=\smp'$ đẳng thức hiển nhiên đúng; xác suất ở lại $T(\smp\to\smp)$ chỉ là phần còn lại để tổng các xác suất đi từ $\smp$ bằng 1. (Trên không gian liên tục, "ở lại" là một khối xác suất dồn vào đúng điểm $\smp$, không phải một mật độ, nhưng lập luận vẫn như vậy.)</p></details>
 
 <p>Chỉ có một tham số phải chỉnh: độ dài bước $\sigma$. Bước quá ngắn thì gần như lần nào cũng được nhận nhưng xích bò từng chút. Bước quá dài thì gần như lần nào cũng nhảy ra chỗ xác suất thấp và bị từ chối. Tỉ lệ nhận cao <b>không</b> có nghĩa là tốt. Với đề xuất chuẩn và phân phối đủ "đẹp" (chẳng hạn các toạ độ độc lập và cùng phân phối), tỉ lệ nhận tốt nhất vào khoảng 44% khi chỉ có một chiều (con số tìm bằng tính toán số), và giảm dần về 23,4% khi số chiều tăng lên vô hạn (một định lý tiệm cận).</p>
 
@@ -212,7 +212,7 @@ $$\tgt(\smp)\,T(\smp\to\smp')=\min\big(\tgt(\smp)\,\prp(\smp'\mid\smp),\ \tgt(\s
 <p>Định lý chỉ hứa rằng xích sẽ hội tụ khi số bước tiến ra vô cùng, chứ không cho biết 10.000 bước đã đủ hay chưa. Trong thực hành, có ba việc cần làm.</p>
 <ul class="ex">
 <li><b>Bỏ đoạn khởi động (burn-in).</b> Điểm xuất phát do ta chọn bừa, nên những bước đầu chưa đại diện cho $\tgt$.</li>
-<li><b>Đếm số mẫu hiệu dụng (ESS).</b> Hai mẫu liền nhau thường rất giống nhau, nên 10.000 bước có thể chỉ đáng giá vài trăm mẫu độc lập. Với $\rho_k$ là tương quan giữa hai điểm cách nhau $k$ bước:
+<li><b>Đếm số mẫu hiệu dụng (ESS)</b>, tính riêng cho từng đại lượng cần ước lượng. Hai mẫu liền nhau thường rất giống nhau, nên 10.000 bước có thể chỉ đáng giá vài trăm mẫu độc lập. Với $\rho_k$ là tương quan giữa hai điểm cách nhau $k$ bước:
 $$\text{ESS}=\frac{N}{1+2\sum_{k\ge1}\rho_k}.$$</li>
 <li><b>Chạy nhiều xích từ các điểm xa nhau.</b> Nếu mọi xích kể cùng một câu chuyện thì ta yên tâm hơn. Chỉ số $\hat R$ của Gelman và Rubin so sánh độ phân tán khi gộp tất cả các xích với độ phân tán bên trong từng xích; $\hat R$ càng gần 1 càng tốt. Năm 2021, Vehtari và cộng sự đưa ra một phiên bản cải tiến của chỉ số này và khuyến nghị giữ nó dưới 1,01.</li>
 </ul>
@@ -244,7 +244,7 @@ $$\smp_1\sim\tgt(\smp_1\mid\smp_2),\qquad\smp_2\sim\tgt(\smp_2\mid\smp_1),\qquad
 <p>Đây là một trường hợp riêng của Metropolis–Hastings với $\acc=1$: không bao giờ bị từ chối, không có $\sigma$ phải chỉnh. Đổi lại, ta phải biết cách rút mẫu từ các phân phối có điều kiện. Thêm nữa, xích chỉ đi được theo phương ngang và dọc, nên vẫn chậm khi các biến tương quan mạnh.</p>
 
 <h3 id="s7b">HMC: thả một viên bi trượt trên địa hình</h3>
-<p>Coi $-\log\tgt(\smp)$ là độ cao của một địa hình: nơi xác suất lớn là thung lũng. Đặt một viên bi tại $\smp$, búng nó theo một hướng ngẫu nhiên, để nó trượt theo định luật Newton một lúc rồi lấy chỗ nó tới làm đề xuất. <b>Đạo hàm</b> $\nabla\log\tgt$ đóng vai trò lực kéo, giữ viên bi trong vùng xác suất cao, nên dù đi rất xa, đề xuất vẫn thường được nhận. Bước nhận/từ chối ở cuối chỉ để bù sai số do mô phỏng chuyển động bằng những bước rời rạc.</p>
+<p>Coi $-\log\tgt(\smp)$ là độ cao của một địa hình: nơi xác suất lớn là thung lũng. Đặt một viên bi tại $\smp$, búng nó theo một hướng ngẫu nhiên, để nó trượt theo định luật Newton một lúc rồi lấy chỗ nó tới làm đề xuất. <b>Đạo hàm</b> $\nabla\log\tgt$ đóng vai trò lực kéo, giữ viên bi trong vùng xác suất cao, nên dù đi rất xa, đề xuất vẫn thường được nhận. Bước nhận/từ chối ở cuối chỉ để bù sai số do mô phỏng chuyển động bằng những bước rời rạc: với $H$ là tổng "độ cao" $-\log\tgt$ và động năng của viên bi, đề xuất được nhận với xác suất $\min(1,e^{-\Delta H})$. Nếu mô phỏng chính xác thì $H$ bảo toàn và đề xuất luôn được nhận. Công thức này chỉ đúng vì cú búng được rút ngẫu nhiên, độc lập (thường theo phân phối chuẩn), và sơ đồ bước rời rạc tiêu chuẩn (leapfrog, kèm đảo chiều vận tốc ở cuối) đảo ngược được và bảo toàn thể tích. HMC cũng cần biến liên tục để lấy đạo hàm, nên không dùng trực tiếp cho biến rời rạc.</p>
 <p>HMC ra đời năm 1987, trong ngành vật lý hạt. Phiên bản tự chỉnh độ dài quỹ đạo, <b>NUTS</b>, là thuật toán mặc định của Stan và PyMC. HMC hợp với Machine Learning vì đạo hàm đã có sẵn nhờ vi phân tự động (autodiff), cũng chính là công cụ dùng để huấn luyện mạng nơ-ron.</p>
 
 <div class="widget" id="w-alg">
@@ -368,7 +368,7 @@ $$P(\smp_i=+1\mid\text{phần còn lại})=\frac{1}{1+e^{-2\left(\beta\sum_{j\si
 <div class="eq"><span class="tag">Langevin</span>
 $$\smp_{t+1}=\smp_t+\frac{\epsilon}{2}\,\nabla\log\tgt(\smp_t)+\sqrt{\epsilon}\;\xi_t,\qquad\xi_t\sim\N(0,I).$$
 </div>
-<p>Bỏ số hạng nhiễu đi, ta được phương pháp leo dốc (gradient ascent): leo lên một đỉnh rồi dừng ở đó. Giữ lại nhiễu, ta được một thuật toán lấy mẫu: xích ghé mọi nơi theo đúng tỉ lệ xác suất (gần đúng, sai số nhỏ dần khi $\epsilon\to0$). Tối ưu và lấy mẫu chỉ cách nhau một số hạng. Năm 2011, Max Welling và Yee Whye Teh tính đạo hàm trên một lô dữ liệu nhỏ thay vì toàn bộ dữ liệu, và được <b>SGLD</b>: gần như y hệt SGD, chỉ thêm một lượng nhiễu vừa đúng.</p>
+<p>Bỏ số hạng nhiễu đi, ta được phương pháp leo dốc (gradient ascent): leo lên một đỉnh rồi dừng ở đó. Giữ lại nhiễu, ta được một thuật toán lấy mẫu: xích ghé mọi nơi theo đúng tỉ lệ xác suất (gần đúng: với $\epsilon$ cố định, xích dừng ở một phân phối hơi lệch khỏi $\tgt$, sai số nhỏ dần khi $\epsilon\to0$; muốn chính xác thì thêm bước nhận/từ chối Metropolis, gọi là MALA). Tối ưu và lấy mẫu chỉ cách nhau một số hạng. Năm 2011, Max Welling và Yee Whye Teh tính đạo hàm trên một lô dữ liệu nhỏ thay vì toàn bộ dữ liệu, và được <b>SGLD</b>: gần như y hệt SGD, chỉ thêm một lượng nhiễu vừa đúng, với bước $\epsilon$ giảm dần để sai số do rời rạc hoá và do lô nhỏ tắt đi.</p>
 
 <!-- ======================================================= -->
 <h2 id="s11"><span class="num">11</span>Khi nào không nên dùng MCMC?</h2>
