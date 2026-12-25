@@ -1,0 +1,5 @@
+/* ==========================================================
+   Đường tròn và tứ giác nội tiếp — style riêng của bài
+   ========================================================== */
+#insc-cv, #vertex-cv, #quad-cv, #power-cv, #ptol-cv, #simson-cv, #nine-cv { touch-action: pan-y; }
+.callout.key > .icon { font-weight: 700; }

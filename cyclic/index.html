@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="cyclic" data-page="cyclic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đường tròn và tứ giác nội tiếp">
+<meta property="og:description" content="Góc nội tiếp, góc tạo bởi tiếp tuyến và dây cung, góc có đỉnh trong và ngoài đường tròn, tứ giác nội tiếp và các dấu hiệu nhận biết, phương tích, trục đẳng phương, định lý Ptolemy, công thức Brahmagupta, đường thẳng Simson và đường tròn chín điểm, mỗi phần một mô phỏng kéo thả.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/cyclic/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/cyclic.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Đường tròn và tứ giác nội tiếp">
+<meta name="twitter:card" content="summary_large_image">
+<title>Đường tròn và tứ giác nội tiếp</title>
+<meta name="description" content="Hình học đường tròn cho học sinh lớp 9 và THPT: góc nội tiếp và góc ở tâm (chứng minh đủ ba trường hợp), góc tạo bởi tiếp tuyến và dây cung, góc có đỉnh bên trong và bên ngoài đường tròn, tứ giác nội tiếp và các dấu hiệu nhận biết, cung chứa góc, phương tích, trục đẳng phương, định lý và bất đẳng thức Ptolemy, công thức Brahmagupta, đường thẳng Simson, đường tròn chín điểm, bài tập kiểu đề thi vào lớp 10.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="cyclic.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="cyclic.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../trig-identities/index.html">Bài liên quan: Lượng giác bằng hình →</a>
+  <a class="back" href="../pww/index.html">Bài liên quan: Chứng minh không dùng lời →</a>
+  <h4>Đường tròn và tứ giác nội tiếp</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Hình học</p>
+  <h1>Đường tròn và tứ giác nội tiếp</h1>
+  <p class="lead">Đặt hai điểm $A$, $B$ trên một đường tròn rồi đứng ở một điểm bất kỳ trên cung còn lại mà nhìn đoạn $AB$: bạn luôn thấy nó dưới <b>cùng một góc</b>, đi đâu trên cung ấy cũng vậy. Gần như toàn bộ hình học đường tròn ở lớp 9 và THPT mọc ra từ một sự thật đơn giản đó: góc nội tiếp, tứ giác nội tiếp, phương tích, định lý Ptolemy, đường thẳng Simson, đường tròn chín điểm. Bài này đi qua từng thứ, mỗi thứ một hình để bạn tự kéo, và mỗi định lý một chứng minh đủ chặt để dùng trong bài thi.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="cyclic" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Điểm $M$ chạy trên cung lớn, nhưng góc nội tiếp $\widehat{AMB}$ vẫn đứng yên ở $50^\circ$, đúng bằng nửa góc ở tâm $\widehat{AOB}=100^\circ$ cùng chắn cung $AB$ (tô cam).</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">1. Góc nội tiếp</span>
+    <span class="box">2. Tiếp tuyến, đỉnh trong, đỉnh ngoài</span>
+    <span class="box">3. Tứ giác nội tiếp</span>
+    <span class="box">4. Dấu hiệu nhận biết</span>
+    <span class="box">5. Hình nào nội tiếp được</span>
+    <span class="box">6. Phương tích</span>
+    <span class="box">7. Ptolemy, Brahmagupta</span>
+    <span class="box">8. Simson</span>
+    <span class="box">9. Chín điểm</span>
+    <span class="box">10. Bài tập</span>
+  </div>
+</div>
+
+<div class="callout info"><div class="icon">📐</div><div>
+<b>Quy ước.</b> Góc đo bằng độ, như sách giáo khoa ($180^\circ$ ứng với $\pi$ radian). $(O;R)$ là đường tròn tâm $O$ bán kính $R$. $\widehat{AMB}$ là góc thường (không có hướng), nằm giữa $0^\circ$ và $180^\circ$. Cung $AB$ viết là $\cung{AB}$, số đo của nó là $\sd\cung{AB}$. Khi một chứng minh cần <b>góc có hướng</b>, bài sẽ nói rõ.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Góc ở tâm và góc nội tiếp</h2>
+
+<p>Cho đường tròn $(O)$ và hai điểm $A$, $B$ trên đó. Hai điểm này chia đường tròn thành hai cung. <b>Góc ở tâm</b> $\widehat{AOB}$ (đỉnh ở tâm) chắn cung nhỏ, và ta định nghĩa:</p>
+<ul class="ex">
+<li>số đo cung nhỏ $AB$ bằng số đo góc ở tâm $\widehat{AOB}$;</li>
+<li>số đo cung lớn bằng $360^\circ$ trừ số đo cung nhỏ; nửa đường tròn có số đo $180^\circ$.</li>
+</ul>
+<p><b>Góc nội tiếp</b> là góc có đỉnh $M$ nằm trên đường tròn và hai cạnh chứa hai dây cung $MA$, $MB$. Cung $AB$ nằm bên trong góc (cung không chứa $M$) gọi là <b>cung bị chắn</b>. Nó có thể là cung nhỏ hoặc cung lớn, tuỳ $M$ đứng ở đâu.</p>
+
+<div class="eq"><span class="tag">định lý góc nội tiếp</span>
+$$\widehat{AMB}=\tfrac12\,\sd\cung{AB}\quad(\text{cung bị chắn}).$$
+</div>
+<p>Khi cung bị chắn là cung nhỏ, điều này nói rằng <b>góc nội tiếp bằng nửa góc ở tâm cùng chắn cung đó</b>.</p>
+
+<div class="widget" id="w-insc">
+  <div class="widget-head"><span class="widget-title">Góc nội tiếp không đổi trên một cung</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Kéo $M$ trên đường tròn: khi $M$ còn ở cùng một cung, góc $\widehat{AMB}$ (cam) không đổi và bằng nửa số đo cung bị chắn (tím). Kéo $M$ sang cung kia: góc đổi thành $180^\circ-\alpha$. Kéo $A$, $B$ để đổi cung. Kéo $M$ sát $A$: dây $MA$ biến thành tiếp tuyến tại $A$ (mục 2).</p>
+  <canvas id="insc-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w1-run">Cho M chạy</button>
+    <button class="btn" data-ab="90">cung $AB$ = $90^\circ$</button>
+    <button class="btn" data-ab="180">$AB$ là đường kính</button>
+    <button class="btn" data-ab="240">cung $AB$ = $240^\circ$</button>
+  </div>
+</div>
+
+<details class="proof"><summary>Chứng minh định lý góc nội tiếp (đủ ba trường hợp)</summary>
+<p>Gọi $\alpha=\widehat{AMB}$. Dùng một sự kiện về tam giác cân: vì $OM=OA=OB=R$ nên các tam giác $OMA$, $OMB$ cân tại $O$.</p>
+<p><b>Trường hợp 1: tâm $O$ nằm trên một cạnh</b>, chẳng hạn trên $MA$ (khi đó $MA$ là đường kính). Góc $\widehat{AOB}$ là góc ngoài tại $O$ của tam giác cân $OMB$, nên bằng tổng hai góc trong không kề với nó: $\widehat{AOB}=\widehat{OMB}+\widehat{OBM}=2\,\widehat{OMB}=2\alpha$. Cung bị chắn $AB$ là cung nhỏ (nó nằm trong nửa đường tròn không chứa $M$), nên $\sd\cung{AB}=\widehat{AOB}=2\alpha$.</p>
+<p><b>Trường hợp 2: tâm $O$ nằm bên trong góc $\widehat{AMB}$.</b> Kẻ đường kính $MN$. Tia $MN$ nằm giữa hai tia $MA$, $MB$, nên $N$ thuộc cung bị chắn $AB$ và $\alpha=\widehat{AMN}+\widehat{NMB}$. Áp dụng trường hợp 1 cho hai góc này (tâm nằm trên cạnh $MN$): $\widehat{AMN}=\frac12\sd\cung{AN}$, $\widehat{NMB}=\frac12\sd\cung{NB}$. Cộng lại, $\alpha=\frac12(\sd\cung{AN}+\sd\cung{NB})=\frac12\sd\cung{AB}$. Trường hợp này gồm cả khi góc nội tiếp tù: cung bị chắn khi đó là cung lớn và vẫn chứa $N$.</p>
+<p><b>Trường hợp 3: tâm $O$ nằm bên ngoài góc $\widehat{AMB}$.</b> Lại kẻ đường kính $MN$; lần này hai tia $MA$, $MB$ nằm cùng phía với $MN$, giả sử tia $MA$ nằm giữa $MN$ và $MB$. Khi đó $A$ nằm trên cung $NB$ (cung không chứa $M$), $\alpha=\widehat{NMB}-\widehat{NMA}$, và theo trường hợp 1: $\alpha=\frac12(\sd\cung{NB}-\sd\cung{NA})=\frac12\sd\cung{AB}$.</p>
+<p>Ba trường hợp vét hết mọi vị trí của $O$ so với góc, nên định lý đúng với mọi góc nội tiếp.</p></details>
+
+<p>Từ định lý rút ngay ra ba hệ quả hay dùng nhất của cả chương:</p>
+<ul class="ex">
+<li><b>Các góc nội tiếp cùng chắn một cung thì bằng nhau.</b> Mọi điểm $M$ trên cùng một cung nhìn $AB$ dưới cùng một góc. Các góc nội tiếp chắn hai cung bằng nhau cũng bằng nhau.</li>
+<li><b>Hai điểm ở hai cung khác nhau nhìn $AB$ dưới hai góc bù nhau</b>: $\alpha+\alpha'=\frac12(\sd\cung{AB}_\text{nhỏ}+\sd\cung{AB}_\text{lớn})=\frac12\cdot360^\circ=180^\circ$. Đây là mầm của tứ giác nội tiếp (mục 3).</li>
+<li><b>Góc nội tiếp chắn nửa đường tròn là góc vuông</b> (định lý Thales). Ngược lại, nếu $\widehat{AMB}=90^\circ$ thì $M$ nằm trên đường tròn đường kính $AB$: trung điểm $I$ của cạnh huyền $AB$ cách đều $A$, $B$, $M$.</li>
+</ul>
+
+<div class="callout tip"><div class="icon">🔗</div><div>
+Bổ đề "dây cung bằng đường kính nhân sin góc nội tiếp" và định lý sin $a=2R\sin A$ đều là hệ quả trực tiếp của định lý này. Bài <a href="../trig-identities/index.html">Lượng giác bằng hình</a> dùng chúng để chứng minh các công thức cộng, nhân đôi, chia đôi chỉ bằng hình vẽ.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Tiếp tuyến, đỉnh bên trong, đỉnh bên ngoài</h2>
+
+<p>Góc nội tiếp có đỉnh nằm <b>trên</b> đường tròn. Dời đỉnh đi đâu khác, góc vẫn đo được bằng các cung, chỉ đổi công thức.</p>
+
+<p><b>Góc tạo bởi tia tiếp tuyến và dây cung.</b> Cho $Ax$ là tia tiếp tuyến tại $A$ và $AB$ là một dây. Góc $\widehat{xAB}$ bằng nửa số đo cung $AB$ nằm bên trong góc ấy. Có thể hình dung đây là góc nội tiếp $\widehat{MAB}$ khi điểm $M$ trượt dần tới $A$ (với $M$ ở ngoài cung bị chắn): dây $AM$ xoay dần thành tiếp tuyến, còn cung bị chắn thì không đổi. Hình dung giới hạn này giúp nhớ công thức; chứng minh chặt thì như sau.</p>
+
+<details class="proof"><summary>Chứng minh: góc tạo bởi tiếp tuyến và dây bằng nửa cung bị chắn</summary>
+<p>Kẻ đường kính $AA'$. Tiếp tuyến vuông góc với bán kính, nên $\widehat{xAA'}=90^\circ$. Gọi $\beta=\widehat{xAB}$ và xét trường hợp $\beta&lt;90^\circ$ (tia $AB$ nằm giữa $Ax$ và $AA'$). Tam giác $ABA'$ vuông tại $B$ (Thales), nên $\widehat{BA'A}=90^\circ-\widehat{BAA'}=90^\circ-(90^\circ-\beta)=\beta$. Góc nội tiếp $\widehat{BA'A}$ chắn cung $AB$ nằm trong góc $\widehat{xAB}$, nên $\beta=\frac12\sd\cung{AB}$. Trường hợp $\beta=90^\circ$: $AB$ là đường kính, cung bị chắn là nửa đường tròn. Trường hợp $\beta&gt;90^\circ$: góc kề bù $\widehat{x'AB}=180^\circ-\beta&lt;90^\circ$ chắn cung còn lại, áp dụng trường hợp đầu rồi lấy $360^\circ$ trừ đi.</p></details>
+
+<p><b>Góc có đỉnh bên trong đường tròn.</b> Hai dây $AC$ và $BD$ cắt nhau tại $P$ nằm trong đường tròn. Góc $\widehat{APB}$ và góc đối đỉnh $\widehat{CPD}$ chắn hai cung $AB$ và $CD$ (mỗi cung nằm trong một góc). Khi đó</p>
+<div class="eq"><span class="tag">đỉnh bên trong: nửa tổng</span>
+$$\widehat{APB}=\tfrac12\big(\sd\cung{AB}+\sd\cung{CD}\big).$$
+</div>
+<p><b>Góc có đỉnh bên ngoài đường tròn.</b> Từ $P$ nằm ngoài đường tròn kẻ hai cát tuyến $PAC$ và $PBD$ (với $A$ nằm giữa $P$ và $C$, $B$ nằm giữa $P$ và $D$). Góc $\widehat{CPD}$ chắn cung lớn $CD$ (phía xa) và cung nhỏ $AB$ (phía gần):</p>
+<div class="eq"><span class="tag">đỉnh bên ngoài: nửa hiệu</span>
+$$\widehat{CPD}=\tfrac12\big(\sd\cung{CD}-\sd\cung{AB}\big).$$
+</div>
+<p>Công thức vẫn đúng khi một hoặc cả hai cát tuyến được thay bằng tiếp tuyến (khi đó hai giao điểm trùng nhau thành tiếp điểm).</p>
+
+<details class="proof"><summary>Chứng minh hai công thức</summary>
+<p><b>Đỉnh bên trong.</b> Nối $B$ với $C$. Góc $\widehat{APB}$ là góc ngoài tại $P$ của tam giác $PBC$, nên $\widehat{APB}=\widehat{PCB}+\widehat{PBC}=\widehat{ACB}+\widehat{DBC}$. Đây là hai góc nội tiếp chắn lần lượt cung $AB$ và cung $CD$, nên tổng của chúng bằng $\frac12\sd\cung{AB}+\frac12\sd\cung{CD}$.</p>
+<p><b>Đỉnh bên ngoài.</b> Nối $A$ với $D$. Trong tam giác $PAD$, góc $\widehat{CAD}$ là góc ngoài tại $A$, nên $\widehat{CAD}=\widehat{APD}+\widehat{ADP}$, tức $\widehat{CPD}=\widehat{CAD}-\widehat{ADB}$. Hai góc nội tiếp $\widehat{CAD}$ và $\widehat{ADB}$ chắn cung $CD$ và cung $AB$, cho $\widehat{CPD}=\frac12\sd\cung{CD}-\frac12\sd\cung{AB}$. Với tiếp tuyến, thay góc nội tiếp tương ứng bằng góc tạo bởi tiếp tuyến và dây, lập luận giữ nguyên.</p></details>
+
+<div class="widget" id="w-vertex">
+  <div class="widget-head"><span class="widget-title">Từ nửa tổng sang nửa hiệu</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Kéo đỉnh $P$ từ trong ra ngoài đường tròn. Hai đường thẳng qua $P$ cắt đường tròn; cung xanh và cung đỏ là hai cung bị chắn. Bên trong, góc bằng nửa <b>tổng</b> hai cung; bên ngoài, nửa <b>hiệu</b>; đúng trên đường tròn, cung đỏ co về 0 và ta có lại góc nội tiếp. Thanh trượt đổi độ mở của góc.</p>
+  <canvas id="vertex-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c2)">độ mở <input type="range" id="w2-phi" min="10" max="80" step="1" value="35"><output id="w2-phi-out"></output></label>
+    <button class="btn" id="w2-in">Đặt P bên trong</button>
+    <button class="btn" id="w2-out">Đặt P bên ngoài</button>
+  </div>
+</div>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Một công thức cho cả ba.</b> Nếu quy ước cung "phía gần" mang dấu âm khi $P$ ở ngoài, thì cả ba trường hợp gộp thành "góc bằng nửa tổng hai cung bị chắn". Khi $P$ đi từ trong ra ngoài, cung phía gần co lại, bằng 0 đúng lúc $P$ chạm đường tròn (góc nội tiếp), rồi "mở ngược" thành số âm. Đây cũng là lý do sách giáo khoa xếp ba loại góc này cạnh nhau.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Tứ giác nội tiếp: hai góc đối bù nhau</h2>
+
+<p>Một tứ giác gọi là <b>nội tiếp đường tròn</b> nếu bốn đỉnh của nó cùng nằm trên một đường tròn (đường tròn ngoại tiếp tứ giác). Ở mục 5 ta sẽ thấy tứ giác nội tiếp bắt buộc phải lồi; trong mục này, "tứ giác $ABCD$" là tứ giác lồi với các đỉnh theo thứ tự đó.</p>
+
+<div class="eq"><span class="tag">định lý và định lý đảo</span>
+$$ABCD\ \text{nội tiếp}\iff\widehat{A}+\widehat{C}=180^\circ$$
+</div>
+<p>(và khi đó cũng có $\widehat{B}+\widehat{D}=180^\circ$, vì tổng bốn góc của tứ giác là $360^\circ$).</p>
+
+<p><b>Chiều thuận</b> là hệ quả thứ hai của mục 1: $B$ và $D$ nằm ở hai cung khác nhau tạo bởi $A$ và $C$, nên chúng nhìn $AC$ dưới hai góc bù nhau. Viết rõ: $\widehat{ABC}=\frac12\sd\cung{ADC}$, $\widehat{ADC}=\frac12\sd\cung{ABC}$, cộng lại được $\frac12\cdot360^\circ$.</p>
+
+<p><b>Chiều đảo</b> khó hơn và là thứ bạn sẽ dùng nhiều nhất trong bài thi. Chứng minh dưới đây còn cho thêm một thông tin: nếu tổng hai góc đối không phải $180^\circ$ thì nó cho biết điểm thứ tư nằm trong hay ngoài đường tròn.</p>
+
+<details class="proof"><summary>Chứng minh chiều đảo (phản chứng: điểm thứ tư nằm trong hoặc ngoài)</summary>
+<p>Cho tứ giác lồi $ABCD$ có $\widehat{B}+\widehat{D}=180^\circ$. Vẽ đường tròn $(ABC)$ qua ba điểm không thẳng hàng $A$, $B$, $C$. Vì tứ giác lồi, tia $BD$ nằm trong góc $\widehat{ABC}$, nên nó cắt đường tròn tại một điểm thứ hai $D'$ nằm trên cung $AC$ không chứa $B$. Tứ giác $ABCD'$ nội tiếp nên theo chiều thuận $\widehat{AD'C}=180^\circ-\widehat{B}=\widehat{ADC}$. Ta chỉ ra rằng nếu $D\ne D'$ thì hai góc này khác nhau.</p>
+<p><b>$D$ nằm trong đường tròn</b> ($D$ nằm giữa $B$ và $D'$). Trong tam giác $ADD'$, góc $\widehat{ADB}$ là góc ngoài tại $D$, nên $\widehat{ADB}=\widehat{DAD'}+\widehat{AD'D}&gt;\widehat{AD'B}$. Tương tự $\widehat{CDB}&gt;\widehat{CD'B}$. Vì đường chéo $DB$ nằm trong góc $\widehat{ADC}$ và $D'B$ nằm trong góc $\widehat{AD'C}$, cộng lại được $\widehat{ADC}&gt;\widehat{AD'C}$.</p>
+<p><b>$D$ nằm ngoài đường tròn</b> ($D'$ nằm giữa $B$ và $D$). Lần này $\widehat{AD'B}$ là góc ngoài tại $D'$ của tam giác $ADD'$, nên $\widehat{AD'B}&gt;\widehat{ADB}$; tương tự $\widehat{CD'B}&gt;\widehat{CDB}$; cộng lại được $\widehat{AD'C}&gt;\widehat{ADC}$.</p>
+<p>Cả hai trường hợp đều mâu thuẫn với $\widehat{ADC}=\widehat{AD'C}$. Vậy $D=D'$ nằm trên đường tròn. Đồng thời ta vừa chứng minh: với tứ giác lồi $ABCD$, điểm $D$ nằm trong đường tròn $(ABC)$ khi và chỉ khi $\widehat{B}+\widehat{D}&gt;180^\circ$, nằm ngoài khi và chỉ khi $\widehat{B}+\widehat{D}&lt;180^\circ$.</p></details>
+
+<div class="widget" id="w-quad">
+  <div class="widget-head"><span class="widget-title">Khi nào bốn điểm cùng nằm trên một đường tròn?</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Kéo tự do bốn đỉnh. Đường tròn vẽ qua $A$, $B$, $C$. Theo dõi tổng $\widehat{B}+\widehat{D}$: lớn hơn $180^\circ$ khi $D$ ở trong đường tròn, nhỏ hơn khi ở ngoài, và đúng bằng $180^\circ$ khi đường tròn đi qua $D$ (hình chuyển xanh). Nút "Đặt D lên đường tròn" kéo $D$ về điểm gần nhất trên đường tròn. Thử làm tứ giác lõm.</p>
+  <canvas id="quad-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w3-snap">Đặt D lên đường tròn</button>
+    <button class="btn" id="w3-reset">Vị trí ban đầu</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Các dấu hiệu nhận biết và cung chứa góc</h2>
+
+<p>Muốn chứng minh một tứ giác lồi $ABCD$ nội tiếp, chỉ cần chỉ ra <b>một</b> trong các điều sau:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Dấu hiệu</th><th>Viết bằng góc</th><th>Lưu ý</th></tr>
+<tr><td>1. Tổng hai góc đối bằng $180^\circ$</td><td>$\widehat{A}+\widehat{C}=180^\circ$</td><td>Mục 3</td></tr>
+<tr><td>2. Góc ngoài tại một đỉnh bằng góc trong của đỉnh đối</td><td>$\widehat{xAB}=\widehat{C}$, với $Ax$ là tia đối của tia $AD$</td><td>Chỉ là dấu hiệu 1 viết lại: góc ngoài $=180^\circ-\widehat{A}$</td></tr>
+<tr><td>3. Hai đỉnh kề nhau cùng nhìn cạnh nối hai đỉnh còn lại dưới hai góc bằng nhau</td><td>$\widehat{ACB}=\widehat{ADB}$</td><td>$C$ và $D$ phải nằm <b>cùng phía</b> với đường thẳng $AB$ (với tứ giác lồi $ABCD$ điều này tự có)</td></tr>
+<tr><td>4. Bốn đỉnh cách đều một điểm</td><td>$OA=OB=OC=OD$</td><td>Đó chính là định nghĩa</td></tr>
+<tr><td>3′. Trường hợp riêng: hai đỉnh cùng nhìn một cạnh dưới góc vuông</td><td>$\widehat{ACB}=\widehat{ADB}=90^\circ$</td><td>Cả bốn điểm nằm trên đường tròn đường kính $AB$, kể cả khi $C$, $D$ khác phía</td></tr>
+</table></div>
+
+<p>Dấu hiệu 3 dựa trên một định lý về <b>quỹ tích</b> (tập hợp điểm), gọi là <b>cung chứa góc</b>:</p>
+<div class="callout key"><div class="icon">📌</div><div>
+<b>Cung chứa góc.</b> Cho đoạn thẳng $AB$ và góc $\alpha$ với $0^\circ&lt;\alpha&lt;180^\circ$. Tập hợp các điểm $M$ nằm về <b>một phía</b> của đường thẳng $AB$ sao cho $\widehat{AMB}=\alpha$ là một cung tròn có hai đầu mút $A$, $B$ (không kể $A$, $B$). Lấy cả hai phía thì được hai cung đối xứng nhau qua $AB$.
+</div></div>
+
+<details class="proof"><summary>Chứng minh cung chứa góc, và vì thế dấu hiệu 3</summary>
+<p><b>Dựng cung.</b> Kẻ tia $Ax$ tạo với $AB$ một góc $\alpha$, nằm ở phía <b>kia</b> của $AB$ so với nửa mặt phẳng đang xét. Đường thẳng qua $A$ vuông góc với $Ax$ cắt trung trực của $AB$ tại $O$. Đường tròn $(O;OA)$ đi qua $B$ và tiếp xúc với $Ax$ tại $A$. Theo mục 2, góc tạo bởi tiếp tuyến $Ax$ và dây $AB$ bằng $\alpha$ thì cung $AB$ nằm trong góc đó có số đo $2\alpha$; cung còn lại nằm ở nửa mặt phẳng đang xét. Mọi điểm $M$ trên cung còn lại này nhìn $AB$ dưới góc nội tiếp chắn cung $2\alpha$, tức $\widehat{AMB}=\alpha$.</p>
+<p><b>Không còn điểm nào khác.</b> Lấy $M$ bất kỳ ở nửa mặt phẳng đang xét với $\widehat{AMB}=\alpha$. Vẽ đường tròn qua $A$, $B$, $M$ và tiếp tuyến $Ay$ của nó tại $A$, chọn tia $Ay$ ở phía kia của $AB$ (khác phía với $M$). Theo mục 2, $\widehat{yAB}$ bằng nửa số đo cung $AB$ không chứa $M$, tức bằng góc nội tiếp $\widehat{AMB}=\alpha$. Hai tia $Ax$, $Ay$ cùng phía và cùng tạo với $AB$ góc $\alpha$, nên trùng nhau. Tâm của đường tròn $(ABM)$ vì thế nằm trên đường vuông góc với $Ax$ tại $A$ và trên trung trực của $AB$, tức là $O$. Vậy $M$ nằm trên $(O)$, ở nửa mặt phẳng đang xét: đúng trên cung đã dựng.</p>
+<p><b>Dấu hiệu 3.</b> Nếu $C$, $D$ cùng phía với $AB$ và $\widehat{ACB}=\widehat{ADB}=\alpha$ thì $C$ và $D$ cùng thuộc một cung chứa góc $\alpha$ dựng trên $AB$ ở phía đó, tức cùng nằm trên một đường tròn qua $A$, $B$. Nếu $C$, $D$ khác phía và $\widehat{ACB}=\widehat{ADB}$ thì chúng nằm trên hai cung đối xứng nhau qua $AB$: hai cung này chỉ ghép thành một đường tròn khi $\alpha=90^\circ$. Đó là lý do có dòng 3′ trong bảng.</p></details>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp.</b> Viết "$\widehat{ACB}=\widehat{ADB}$ nên $ABCD$ nội tiếp" mà không kiểm tra $C$, $D$ cùng phía với $AB$. Lấy $C$ và $D$ đối xứng nhau qua $AB$ với $\widehat{ACB}=60^\circ$: hai góc bằng nhau nhưng $D$ nằm trên đường tròn đối xứng của $(ABC)$, không phải trên $(ABC)$. Khi hai đỉnh khác phía, điều kiện đúng là hai góc <b>bù nhau</b> (đó lại là dấu hiệu 1).
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Hình nào nội tiếp được?</h2>
+
+<p><b>Mọi tam giác đều nội tiếp được</b> (đúng hơn: ba điểm không thẳng hàng luôn nằm trên đúng một đường tròn). Hai đường trung trực của $AB$ và $BC$ không song song (vì $AB$, $BC$ không cùng phương), nên cắt nhau tại một điểm $O$. Điểm $O$ cách đều $A$, $B$ và cách đều $B$, $C$, nên cách đều cả ba; do đó nó nằm trên trung trực thứ ba. Ba điểm thẳng hàng thì không có đường tròn nào qua cả ba: hai trung trực song song.</p>
+
+<p>Với tứ giác thì không phải lúc nào cũng được. Đường tròn qua ba đỉnh đầu tiên đã được xác định duy nhất; đỉnh thứ tư phải "tình cờ" nằm trên nó. Một tứ giác (đơn) nội tiếp được khi và chỉ khi bốn đường trung trực của bốn cạnh đồng quy. Áp dụng dấu hiệu 1 cho các hình quen thuộc:</p>
+<div class="tscroll"><table class="t">
+<tr><th>Hình</th><th>Nội tiếp được khi nào?</th><th>Lý do</th></tr>
+<tr><td>Hình chữ nhật, hình vuông</td><td>Luôn luôn</td><td>Hai góc đối đều $90^\circ$; tâm là giao hai đường chéo</td></tr>
+<tr><td>Hình thang ($AB\parallel CD$)</td><td>Khi và chỉ khi là hình thang cân</td><td>$\widehat{A}+\widehat{D}=180^\circ$ (góc trong cùng phía), nên $\widehat{A}+\widehat{C}=180^\circ\iff\widehat{C}=\widehat{D}$</td></tr>
+<tr><td>Hình bình hành</td><td>Khi và chỉ khi là hình chữ nhật</td><td>$\widehat{A}=\widehat{C}$, cộng lại bằng $180^\circ$ thì mỗi góc là $90^\circ$</td></tr>
+<tr><td>Hình thoi</td><td>Khi và chỉ khi là hình vuông</td><td>Hình thoi là hình bình hành</td></tr>
+<tr><td>Hình diều ($AB=AD$, $CB=CD$)</td><td>Khi và chỉ khi $\widehat{B}=\widehat{D}=90^\circ$</td><td>Đối xứng qua $AC$ cho $\widehat{B}=\widehat{D}$</td></tr>
+<tr><td>Tứ giác lõm</td><td>Không bao giờ</td><td>Xem dưới đây</td></tr>
+</table></div>
+
+<p><b>Tứ giác lõm không nội tiếp được.</b> Một tứ giác lõm có một đỉnh nằm <b>bên trong</b> tam giác tạo bởi ba đỉnh còn lại. Nhưng mọi điểm trong của một tam giác nội tiếp đều nằm <b>trong</b> đường tròn ngoại tiếp (hình tròn là hình lồi, và chỉ có ba đỉnh chạm biên), nên đỉnh đó không thể nằm trên đường tròn. Bốn điểm nằm trên một đường tròn, nối theo thứ tự trên đường tròn, luôn cho tứ giác lồi; nối theo thứ tự khác thì được tứ giác "tự cắt" (hai cạnh cắt nhau), không phải tứ giác theo nghĩa sách giáo khoa.</p>
+
+<div class="callout tip"><div class="icon">✏️</div><div>
+<b>Đa giác đều</b> luôn nội tiếp được: tâm đối xứng của nó cách đều các đỉnh. Một tam giác cũng luôn có đường tròn nội tiếp (tiếp xúc ba cạnh); với tứ giác, "ngoại tiếp đường tròn" có điều kiện riêng: với tứ giác lồi, đó là tổng hai cặp cạnh đối bằng nhau (định lý Pitot và chiều đảo của nó). Đừng nhầm hai khái niệm "tứ giác nội tiếp" và "tứ giác ngoại tiếp".
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Phương tích của một điểm và trục đẳng phương</h2>
+
+<p>Cho đường tròn $(O;R)$ và một điểm $P$ cách tâm $d=OP$. Kẻ một đường thẳng bất kỳ qua $P$ cắt đường tròn tại $A$ và $B$. Điều bất ngờ là tích $PA\cdot PB$ <b>không phụ thuộc</b> vào đường thẳng được chọn:</p>
+<div class="eq"><span class="tag">phương tích</span>
+$$PA\cdot PB=\left|d^2-R^2\right|.$$
+</div>
+<p>Số $\mathcal P(P)=d^2-R^2$ (có dấu) gọi là <b>phương tích</b> của $P$ đối với đường tròn: dương khi $P$ ở ngoài, âm khi ở trong, bằng 0 khi $P$ nằm trên đường tròn. Khi $P$ ở ngoài và $PT$ là tiếp tuyến ($T$ là tiếp điểm), tam giác $OTP$ vuông tại $T$ nên</p>
+<div class="eq"><span class="tag">tiếp tuyến</span>
+$$PT^2=d^2-R^2=PA\cdot PB.$$
+</div>
+<p>Ví dụ: $R=5$, $P$ cách tâm $13$. Tiếp tuyến dài $\sqrt{169-25}=12$, và mọi cát tuyến qua $P$ đều có $PA\cdot PB=144$. Nếu $P$ ở trong, cách tâm $3$, thì mọi dây qua $P$ có $PA\cdot PB=25-9=16$; dây vuông góc với $OP$ bị $P$ chia thành hai đoạn $4$ và $4$.</p>
+
+<details class="proof"><summary>Chứng minh bằng tam giác đồng dạng</summary>
+<p>Kẻ hai đường thẳng qua $P$, đường thứ nhất cắt đường tròn tại $A$, $B$, đường thứ hai tại $C$, $D$ (bốn điểm phân biệt, hai đường không trùng nhau).</p>
+<p><b>$P$ ở trong đường tròn</b> (hai dây $AB$, $CD$ cắt nhau tại $P$). Hai tam giác $PAC$ và $PDB$ có $\widehat{APC}=\widehat{DPB}$ (đối đỉnh) và $\widehat{PAC}=\widehat{BAC}=\widehat{BDC}=\widehat{PDB}$ (góc nội tiếp cùng chắn cung $BC$). Vậy chúng đồng dạng, cho $\dfrac{PA}{PD}=\dfrac{PC}{PB}$, tức $PA\cdot PB=PC\cdot PD$.</p>
+<p><b>$P$ ở ngoài</b> ($A$ nằm giữa $P$ và $B$, $C$ nằm giữa $P$ và $D$). Hai tam giác $PAC$ và $PDB$ có chung góc $P$, và $\widehat{PAC}=\widehat{CDB}=\widehat{PDB}$ vì $\widehat{PAC}$ là góc ngoài tại $A$ của tứ giác nội tiếp $ABDC$ (dấu hiệu 2). Lại đồng dạng, lại được $PA\cdot PB=PC\cdot PD$.</p>
+<p>Vậy tích không đổi khi xoay đường thẳng. Để tính nó, chọn đường thẳng đi qua tâm $O$ (nếu $P\ne O$): nó cắt đường tròn tại hai điểm cách $P$ lần lượt $|d-R|$ và $d+R$, tích là $|d^2-R^2|$. Nếu $P=O$ thì mọi đoạn đều bằng $R$, tích là $R^2$, vẫn đúng công thức. Cuối cùng, khi đường thẳng thứ hai là tiếp tuyến thì $C\equiv D\equiv T$, và đẳng thức thành $PT^2$.</p></details>
+
+<details class="proof"><summary>Chứng minh thứ hai, không cần chia trường hợp (vectơ)</summary>
+<p>Gọi $M$ là trung điểm dây $AB$, nên $OM\perp AB$ và $\vec{MB}=-\vec{MA}$. Tích vô hướng</p>
+$$\begin{aligned}\vec{PA}\cdot\vec{PB}&=(\vec{PM}+\vec{MA})\cdot(\vec{PM}-\vec{MA})\\&=PM^2-MA^2.\end{aligned}$$
+<p>Theo Pythagoras trong hai tam giác vuông tại $M$: $PM^2=d^2-OM^2$ và $MA^2=R^2-OM^2$. Vậy $\vec{PA}\cdot\vec{PB}=d^2-R^2$ cho mọi đường thẳng qua $P$. Tích vô hướng này mang đúng dấu của phương tích: hai vectơ cùng hướng khi $P$ ở ngoài, ngược hướng khi $P$ ở trong. (Khi $M\equiv P$ hoặc $OM=0$ các bước vẫn đúng.)</p></details>
+
+<p><b>Định lý đảo</b>, rất hay dùng: nếu hai đường thẳng $AB$ và $CD$ cắt nhau tại $P$ và $PA\cdot PB=PC\cdot PD$, với $P$ cùng nằm trong (hoặc cùng nằm ngoài) hai đoạn $AB$, $CD$, thì $A$, $B$, $C$, $D$ cùng nằm trên một đường tròn. Lý do: tỉ số $\frac{PA}{PD}=\frac{PC}{PB}$ cùng góc xen giữa cho hai tam giác đồng dạng như trên, rồi dùng dấu hiệu 3 hoặc 2.</p>
+
+<h3 id="s6-axis" data-toc="Trục đẳng phương">Trục đẳng phương và tâm đẳng phương</h3>
+<p>Cho hai đường tròn $(O_1;R_1)$ và $(O_2;R_2)$ <b>không đồng tâm</b>. Tập hợp các điểm có cùng phương tích đối với hai đường tròn là một <b>đường thẳng vuông góc với $O_1O_2$</b>, gọi là trục đẳng phương. Chọn hệ trục với $O_1=(0;0)$, $O_2=(c;0)$, $c\ne0$. Điểm $(x;y)$ có cùng phương tích khi</p>
+<div class="eq"><span class="tag">số hạng $x^2+y^2$ triệt tiêu</span>
+$$\begin{aligned}&x^2+y^2-R_1^2=(x-c)^2+y^2-R_2^2\\&\iff x=\frac{c^2+R_1^2-R_2^2}{2c},\end{aligned}$$
+</div>
+<p>một đường thẳng vuông góc với $O_1O_2$. Nếu hai đường tròn cắt nhau tại $A$, $B$ thì $A$, $B$ có phương tích 0 với cả hai, nên trục đẳng phương chính là đường thẳng $AB$. Hệ quả đẹp: mọi điểm $M$ trên đường thẳng $AB$, ở ngoài đoạn $AB$, kẻ được hai tiếp tuyến bằng nhau tới hai đường tròn.</p>
+<p>Với <b>ba</b> đường tròn có tâm không thẳng hàng, ba trục đẳng phương (của từng cặp) <b>đồng quy</b> tại một điểm, gọi là tâm đẳng phương: giao điểm của hai trục có cùng phương tích với cả ba đường tròn, nên nằm trên trục thứ ba. (Nếu ba tâm thẳng hàng thì ba trục cùng vuông góc với một đường thẳng, nên song song hoặc trùng nhau.)</p>
+
+<div class="widget" id="w-power">
+  <div class="widget-head"><span class="widget-title">Tích $PA\cdot PB$ không đổi</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Chế độ "Cát tuyến": kéo $P$ (trong hoặc ngoài đường tròn) và kéo điểm tròn rỗng để xoay đường thẳng qua $P$ (hoặc bấm "Xoay"). Hai đoạn $PA$, $PB$ thay đổi, nhưng tích không đổi; khi $P$ ở ngoài, tiếp tuyến $PT$ có $PT^2$ bằng đúng tích ấy. Chế độ "Hai đường tròn": kéo hai tâm, rồi kéo $P$ dọc trục đẳng phương; hai tiếp tuyến luôn dài bằng nhau.</p>
+  <canvas id="power-cv" style="height:380px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-pm="0">Cát tuyến</button>
+    <button class="btn" data-pm="1">Hai đường tròn</button>
+    <button class="btn" id="w4-spin">Xoay</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Định lý Ptolemy và công thức Brahmagupta</h2>
+
+<p>Hai công thức đẹp nhất về tứ giác nội tiếp đều liên quan đến độ dài cạnh. Định lý đầu tiên do Ptolemy (thế kỷ 2) dùng để lập bảng dây cung cho thiên văn học.</p>
+
+<div class="eq"><span class="tag">định lý Ptolemy</span>
+$$AC\cdot BD=AB\cdot CD+AD\cdot BC$$
+</div>
+<p>với $ABCD$ là tứ giác lồi nội tiếp, các đỉnh theo thứ tự đó trên đường tròn: tích hai đường chéo bằng tổng tích các cặp cạnh đối. Với bốn điểm $A$, $B$, $C$, $D$ <b>bất kỳ</b> trong mặt phẳng, ta có <b>bất đẳng thức Ptolemy</b></p>
+<div class="eq"><span class="tag">bất đẳng thức Ptolemy</span>
+$$AC\cdot BD\le AB\cdot CD+AD\cdot BC,$$
+</div>
+<p>và dấu bằng xảy ra khi và chỉ khi $ABCD$ là tứ giác nội tiếp (theo đúng thứ tự đó) hoặc bốn điểm thẳng hàng theo thứ tự $A$, $B$, $C$, $D$. Ví dụ trường hợp thẳng hàng: $A=0$, $B=1$, $C=3$, $D=6$ trên trục số cho $3\cdot5=1\cdot3+6\cdot2=15$.</p>
+
+<details class="proof"><summary>Chứng minh bất đẳng thức Ptolemy (và phác thảo trường hợp dấu bằng)</summary>
+<p>Bài <a href="../trig-identities/index.html#s9">Lượng giác bằng hình</a> đã chứng minh chiều "nội tiếp thì có đẳng thức" bằng một điểm phụ trên đường chéo. Ở đây ta đi đường khác, chứng minh luôn bất đẳng thức cho bốn điểm bất kỳ ($A$ khác $B$, $C$, $D$).</p>
+<p><b>Dựng điểm phụ.</b> Dựng điểm $E$ sao cho tam giác $ABE$ đồng dạng với tam giác $ACD$, <b>cùng hướng</b> (đi $A\to B\to E$ và $A\to C\to D$ cùng chiều quay). Nói cách khác, $E$ là ảnh của $D$ qua phép quay quanh $A$ một góc bằng góc quay từ tia $AC$ sang tia $AB$, kèm phép vị tự tâm $A$ tỉ số $k=\frac{AB}{AC}$. Từ đồng dạng:</p>
+$$\begin{aligned}&\frac{AB}{AC}=\frac{BE}{CD}=\frac{AE}{AD}\\&\Rightarrow\ BE=\frac{AB\cdot CD}{AC}.\end{aligned}$$
+<p><b>Một cặp tam giác đồng dạng nữa.</b> Phép quay ở trên đưa tia $AC$ thành tia $AB$ và tia $AD$ thành tia $AE$ cùng một góc, nên góc có hướng từ tia $AC$ sang tia $AB$ bằng góc có hướng từ tia $AD$ sang tia $AE$; bỏ hướng đi ta được $\widehat{CAB}=\widehat{DAE}$. Cùng với $\frac{AB}{AC}=\frac{AE}{AD}$, hai tam giác $ACB$ và $ADE$ đồng dạng (cạnh, góc, cạnh), cho</p>
+$$\frac{DE}{CB}=\frac{AD}{AC}\ \Rightarrow\ DE=\frac{AD\cdot BC}{AC}.$$
+<p><b>Bất đẳng thức tam giác.</b> $BD\le BE+ED=\dfrac{AB\cdot CD+AD\cdot BC}{AC}$. Nhân hai vế với $AC$ là xong.</p>
+<p><b>Dấu bằng (phác thảo).</b> Dấu bằng xảy ra khi và chỉ khi $E$ nằm trên đoạn $BD$. Khi đó $\widehat{ABD}=\widehat{ABE}=\widehat{ACD}$, tức $B$ và $C$ nhìn $AD$ dưới hai góc bằng nhau; kiểm tra thêm $B$, $C$ cùng phía với $AD$ rồi dùng dấu hiệu 3, ta được $ABCD$ nội tiếp (hoặc bốn điểm thẳng hàng khi các góc suy biến về $0^\circ$ hay $180^\circ$). Chiều ngược lại đi ngược các bước. Phần kiểm tra "cùng phía" và thứ tự các điểm cần xét vị trí cẩn thận, nên ở đây chỉ phác thảo; dùng số phức thì gọn hơn: $E$ ứng với $e=a+\frac{(b-a)(d-a)}{c-a}$, và điều kiện dấu bằng là một tỉ số kép là số thực dương.</p></details>
+
+<div class="callout ok"><div class="icon">🔺</div><div>
+<b>Ứng dụng: tam giác đều.</b> Cho tam giác đều $ABC$ nội tiếp đường tròn, $P$ là một điểm trên cung $BC$ không chứa $A$. Tứ giác $ABPC$ nội tiếp theo thứ tự đó, Ptolemy cho $PA\cdot BC=PB\cdot AC+PC\cdot AB$. Chia cho cạnh tam giác: $\boxed{PA=PB+PC}$. Với $P$ bất kỳ trong mặt phẳng, bất đẳng thức Ptolemy cho $PA\le PB+PC$: ba đoạn $PA$, $PB$, $PC$ luôn là ba cạnh của một tam giác (có thể suy biến), và tam giác ấy suy biến đúng khi $P$ nằm trên đường tròn ngoại tiếp (định lý Pompeiu).
+</div></div>
+
+<p><b>Công thức Brahmagupta</b> (thế kỷ 7). Tứ giác nội tiếp có các cạnh $a$, $b$, $c$, $d$ và nửa chu vi $s=\frac{a+b+c+d}{2}$ có diện tích</p>
+<div class="eq"><span class="tag">công thức Brahmagupta</span>
+$$S=\sqrt{(s-a)(s-b)(s-c)(s-d)}.$$
+</div>
+<p>Cho $d=0$ (tứ giác suy biến thành tam giác, vẫn nội tiếp) ta được công thức Heron $S=\sqrt{s(s-a)(s-b)(s-c)}$. Ví dụ: tứ giác nội tiếp cạnh $2,3,4,5$ có $s=7$, $S=\sqrt{5\cdot4\cdot3\cdot2}=\sqrt{120}\approx10{,}95$. Hình chữ nhật $3\times4$: $s=7$, $S=\sqrt{4\cdot3\cdot4\cdot3}=12$, đúng như mong đợi.</p>
+
+<details class="proof"><summary>Chứng minh công thức Brahmagupta</summary>
+<p>Đặt $AB=a$, $BC=b$, $CD=c$, $DA=d$. Vì $\widehat{A}+\widehat{C}=180^\circ$ nên $\sin C=\sin A$ và $\cos C=-\cos A$. Chia tứ giác theo đường chéo $BD$:</p>
+$$S=\tfrac12ad\sin A+\tfrac12bc\sin C=\tfrac12(ad+bc)\sin A.$$
+<p>Định lý cos cho $BD^2$ theo hai cách:</p>
+$$\begin{aligned}BD^2&=a^2+d^2-2ad\cos A\\&=b^2+c^2+2bc\cos A,\end{aligned}$$
+<p>suy ra $2(ad+bc)\cos A=a^2+d^2-b^2-c^2$. Từ $\sin^2A+\cos^2A=1$, nhân với $4(ad+bc)^2$:</p>
+$$\begin{aligned}16S^2&=4(ad+bc)^2\\&\quad-(a^2+d^2-b^2-c^2)^2\\
+&=\big[(b+c)^2-(a-d)^2\big]\\&\quad\cdot\big[(a+d)^2-(b-c)^2\big]\\
+&=(b+c-a+d)(a+b+c-d)\\&\quad\cdot(a+d-b+c)(a+b+d-c).\end{aligned}$$
+<p>Bốn thừa số lần lượt là $2(s-a)$, $2(s-d)$, $2(s-b)$, $2(s-c)$. Chia cho 16 rồi lấy căn.</p></details>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+Với cùng bốn cạnh $a,b,c,d$ (thoả mãn mỗi cạnh nhỏ hơn tổng ba cạnh kia), có vô số tứ giác lồi, nhưng luôn có một tứ giác nội tiếp, và nó có <b>diện tích lớn nhất</b>. Điều này suy ra từ công thức tổng quát của Bretschneider: $S^2=(s-a)(s-b)(s-c)(s-d)-abcd\cos^2\frac{\widehat{A}+\widehat{C}}{2}$, ở đây chỉ phát biểu.
+</div></div>
+
+<div class="widget" id="w-ptol">
+  <div class="widget-head"><span class="widget-title">Ptolemy và Brahmagupta trên cùng một hình</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">$A$, $B$, $C$ trượt trên đường tròn; $D$ kéo tự do. Hai thanh so sánh $AC\cdot BD$ với $AB\cdot CD+AD\cdot BC$: thanh dưới luôn dài hơn hoặc bằng, và bằng đúng khi $D$ nằm trên cung $CA$ không chứa $B$. Khi đó dòng dưới cùng so diện tích đo trực tiếp với công thức Brahmagupta.</p>
+  <canvas id="ptol-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w5-snap">Đặt D lên đường tròn</button>
+    <button class="btn" id="w5-off">Kéo D ra ngoài</button>
+    <button class="btn" id="w5-eq">Tam giác đều</button>
+  </div>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Đường thẳng Simson</h2>
+
+<p>Cho tam giác $ABC$ và một điểm $P$. Hạ ba đường vuông góc từ $P$ xuống ba <b>đường thẳng</b> $BC$, $CA$, $AB$ (có thể phải kéo dài cạnh), được ba chân $D$, $E$, $F$. Thông thường ba điểm này tạo thành một tam giác (tam giác bàn đạp). Nhưng:</p>
+<div class="callout key"><div class="icon">📏</div><div>
+<b>Định lý Simson–Wallace.</b> Cho $P$ không trùng với đỉnh nào của tam giác $ABC$. Ba chân đường vuông góc $D$, $E$, $F$ thẳng hàng <b>khi và chỉ khi</b> $P$ nằm trên đường tròn ngoại tiếp tam giác $ABC$. Đường thẳng chứa chúng gọi là đường thẳng Simson của $P$.
+</div></div>
+<p>Định lý mang tên Robert Simson nhưng không thấy trong các công trình của ông; người công bố đầu tiên là William Wallace năm 1797.</p>
+
+<details class="proof"><summary>Chứng minh hai chiều cùng lúc (dùng góc có hướng giữa hai đường thẳng)</summary>
+<p><b>Góc có hướng.</b> Với hai đường thẳng $\ell$, $m$, kí hiệu $\measuredangle(\ell,m)$ là góc quay ngược chiều kim đồng hồ để đưa $\ell$ về phương của $m$, tính theo modulo $180^\circ$ (hai góc khác nhau một bội của $180^\circ$ coi là bằng nhau). Dùng góc có hướng để khỏi phải chia trường hợp theo hình vẽ ($P$ ở cung nào, chân đường vuông góc ở trên cạnh hay trên phần kéo dài). Ta cần hai sự kiện:</p>
+<ul class="ex">
+<li>Ba điểm $X$, $Y$, $Z$ thẳng hàng khi và chỉ khi $\measuredangle(XY,XP)=\measuredangle(XZ,XP)$ với một điểm $P$ không nằm trên đường thẳng ấy (hai đường thẳng qua $X$ tạo cùng góc với $XP$ thì trùng nhau).</li>
+<li>Bốn điểm $X$, $Y$, $Z$, $W$ (không có ba điểm nào thẳng hàng) cùng nằm trên một đường tròn khi và chỉ khi $\measuredangle(ZX,ZY)=\measuredangle(WX,WY)$. Đây là dấu hiệu 1 và dấu hiệu 3 gộp làm một: viết theo modulo $180^\circ$ thì "bằng nhau" và "bù nhau" trở thành cùng một điều kiện.</li>
+</ul>
+<p><b>Ba tứ giác nội tiếp.</b> Vì $\widehat{PDB}=\widehat{PFB}=90^\circ$, bốn điểm $P$, $D$, $B$, $F$ nằm trên đường tròn đường kính $PB$ (dấu hiệu 3′). Tương tự $P$, $D$, $C$, $E$ nằm trên đường tròn đường kính $PC$. Giả sử thêm $P$ không nằm trên đường thẳng nào chứa cạnh và $D$, $E$, $F$ khác các đỉnh, để các bộ bốn điểm dưới đây không có ba điểm thẳng hàng (các trường hợp suy biến kiểm tra trực tiếp hoặc lấy giới hạn).</p>
+<p><b>Tính góc.</b> Trên đường tròn $(PDBF)$: $\measuredangle(DF,DP)=\measuredangle(BF,BP)=\measuredangle(BA,BP)$, vì $F$ nằm trên đường thẳng $BA$. Trên đường tròn $(PDCE)$: $\measuredangle(DE,DP)=\measuredangle(CE,CP)=\measuredangle(CA,CP)$. Do đó</p>
+$$\begin{aligned}&D,E,F\ \text{thẳng hàng}\\&\iff\measuredangle(BA,BP)=\measuredangle(CA,CP)\\&\iff A,B,C,P\ \text{cùng nằm trên một đường tròn}.\end{aligned}$$
+<p>Cả hai chiều được chứng minh cùng một lúc. Nếu muốn tránh góc có hướng, hãy vẽ một cấu hình cụ thể (ví dụ $P$ trên cung $BC$ không chứa $A$, $D$ nằm trên đoạn $BC$) và lặp lại lập luận với góc thường; mỗi cấu hình khác cần kiểm tra lại "bằng nhau" hay "bù nhau".</p></details>
+
+<div class="widget" id="w-simson">
+  <div class="widget-head"><span class="widget-title">Ba chân đường vuông góc thẳng hàng</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Kéo $P$ đi khắp nơi. Tam giác $DEF$ (tô vàng) xẹp thành một đoạn thẳng đúng khi $P$ chạm đường tròn ngoại tiếp. Kéo $A$, $B$, $C$ trên đường tròn để đổi tam giác. Nút "Cho P chạy" đưa $P$ đi một vòng trên đường tròn: đường Simson quay theo.</p>
+  <canvas id="simson-cv" style="height:400px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w6-run">Cho P chạy</button>
+    <button class="btn" id="w6-snap">Đặt P lên đường tròn</button>
+    <button class="btn" id="w6-in">P vào trong</button>
+  </div>
+</div>
+
+<p>Mô phỏng cho thấy nhiều hơn: diện tích tam giác $DEF$ tỉ lệ với $\left|R^2-OP^2\right|$. Đây là một định lý của Euler (ở đây chỉ phát biểu, đã kiểm bằng máy với hàng nghìn cấu hình ngẫu nhiên):</p>
+<div class="eq"><span class="tag">diện tích tam giác bàn đạp</span>
+$$S_{DEF}=\frac{\left|R^2-OP^2\right|}{4R^2}\,S_{ABC}.$$
+</div>
+<p>Diện tích bằng 0 đúng khi $OP=R$: một cách nhìn khác của định lý Simson. Các điểm $P$ cho tam giác bàn đạp cùng một diện tích nằm trên các đường tròn tâm $O$ (một hoặc hai đường tròn, tuỳ giá trị diện tích). Tâm $O$ cho diện tích lớn nhất trong hình tròn, bằng $\frac14S_{ABC}$: tam giác bàn đạp của $O$ chính là tam giác nối trung điểm ba cạnh.</p>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Trực tâm và đường tròn chín điểm</h2>
+
+<p>Cho tam giác $ABC$ với ba đường cao $AD$, $BE$, $CF$ cắt nhau tại trực tâm $H$. Xét trường hợp tam giác nhọn để các chân đường cao nằm trên cạnh và $H$ nằm trong tam giác. Ba góc vuông tại $D$, $E$, $F$ đẻ ra <b>sáu tứ giác nội tiếp</b>:</p>
+<ul class="ex">
+<li>$AEHF$, $BFHD$, $CDHE$: mỗi tứ giác có hai góc vuông đối nhau (dấu hiệu 1); đường kính lần lượt là $AH$, $BH$, $CH$.</li>
+<li>$BCEF$, $CAFD$, $ABDE$: hai đỉnh kề nhau cùng nhìn một cạnh dưới góc vuông (dấu hiệu 3′); đường kính là $BC$, $CA$, $AB$.</li>
+</ul>
+<p>Từ đó ra hàng loạt góc bằng nhau. Chẳng hạn, trong $BCEF$: $\widehat{AFE}=\widehat{ACB}$ (góc ngoài bằng góc trong đối), nên <b>$EF$ đối song với $BC$</b> và tam giác $AEF$ đồng dạng với tam giác $ABC$. Một hệ quả khác: $H$ là tâm đường tròn nội tiếp tam giác $DEF$ (bài tập 2 ở mục 10).</p>
+
+<p>Bây giờ là định lý đẹp nhất của chương:</p>
+<div class="callout key"><div class="icon">⭕</div><div>
+<b>Đường tròn chín điểm (đường tròn Euler).</b> Với mọi tam giác $ABC$ (không suy biến), chín điểm sau cùng nằm trên một đường tròn: trung điểm ba cạnh, chân ba đường cao, và trung điểm ba đoạn $AH$, $BH$, $CH$. Tâm $N$ của nó là trung điểm đoạn $OH$, bán kính bằng $\frac R2$.
+</div></div>
+
+<p><b>Ý tưởng: phép vị tự tâm $H$ tỉ số $\frac12$.</b> Phép vị tự này biến mỗi điểm $X$ thành trung điểm của $HX$, và biến đường tròn ngoại tiếp $(O;R)$ thành đường tròn tâm $N$ (trung điểm $OH$), bán kính $\frac R2$. Vậy chỉ cần chỉ ra cả chín điểm đều là trung điểm của $H$ với một điểm nằm trên đường tròn ngoại tiếp:</p>
+<ul class="ex">
+<li>Trung điểm $AH$, $BH$, $CH$: ảnh của chính $A$, $B$, $C$.</li>
+<li>Trung điểm $M_a$ của $BC$: ảnh của điểm $A'$ đối xứng tâm với $A$ qua $O$ (vì $BHCA'$ là hình bình hành, đường chéo $HA'$ đi qua trung điểm $BC$).</li>
+<li>Chân đường cao $D$: ảnh của điểm đối xứng với $H$ qua $BC$, một điểm cũng nằm trên đường tròn ngoại tiếp.</li>
+</ul>
+<p>Hai ý cuối cần chứng minh, và chứng minh bằng góc thì phải chia trường hợp tam giác nhọn, tù. Dùng vectơ thì gọn và không phải chia trường hợp:</p>
+
+<details class="proof"><summary>Chứng minh bằng vectơ (đúng cho mọi tam giác)</summary>
+<p>Đặt gốc tại tâm đường tròn ngoại tiếp $O$, và viết $\vec a=\vec{OA}$, $\vec b$, $\vec c$ tương tự; $|\vec a|=|\vec b|=|\vec c|=R$.</p>
+<p><b>Bước 1: trực tâm.</b> Đặt $\vec h=\vec a+\vec b+\vec c$ và gọi $H$ là điểm ứng với nó. Khi đó $(\vec h-\vec a)\cdot(\vec b-\vec c)=(\vec b+\vec c)\cdot(\vec b-\vec c)=|\vec b|^2-|\vec c|^2=0$, nên $AH\perp BC$ (hoặc $H\equiv A$). Tương tự $BH\perp CA$, $CH\perp AB$. Vậy $H$ chính là trực tâm. (Đây là hệ thức $\vec{OH}=\vec{OA}+\vec{OB}+\vec{OC}$; nó cũng cho thấy $O$, trọng tâm $G$, $H$ thẳng hàng, gọi là đường thẳng Euler.)</p>
+<p><b>Bước 2: tâm.</b> Đặt $\vec n=\frac12(\vec a+\vec b+\vec c)$, trung điểm của $OH$.</p>
+<p><b>Bước 3: sáu điểm dễ.</b> Trung điểm $BC$ là $\vec m_a=\frac12(\vec b+\vec c)$, nên $\vec m_a-\vec n=-\frac12\vec a$, độ dài $\frac R2$. Trung điểm $AH$ là $\vec k_a=\frac12(\vec a+\vec h)$, nên $\vec k_a-\vec n=\frac12\vec a$, độ dài $\frac R2$. Tương tự cho các đỉnh khác: sáu điểm nằm trên đường tròn $(N;\frac R2)$. Thêm nữa, $M_a$ và $K_a$ đối xứng nhau qua $N$: $M_aK_a$ là một <b>đường kính</b>.</p>
+<p><b>Bước 4: chân đường cao.</b> $K_a$ nằm trên đường cao $AD$, còn $M_a$ nằm trên $BC$. Nếu $D\ne M_a$ và $D\ne K_a$ thì $\widehat{K_aDM_a}=90^\circ$, nên $D$ nằm trên đường tròn đường kính $K_aM_a$, chính là $(N;\frac R2)$. Nếu $D$ trùng $M_a$ hoặc $K_a$ thì hiển nhiên nằm trên đường tròn. Tương tự cho $E$, $F$.</p></details>
+
+<div class="widget" id="w-nine">
+  <div class="widget-head"><span class="widget-title">Chín điểm, một đường tròn</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Kéo ba đỉnh, kể cả khi tam giác tù ($H$ ra ngoài). Xanh dương: trung điểm cạnh; đỏ: chân đường cao; xanh lá: trung điểm $AH$, $BH$, $CH$. Đường tròn chín điểm (tím) có tâm $N$ luôn là trung điểm của $OH$ và bán kính đúng bằng nửa $R$. Bật "Vị tự" để thấy mỗi điểm là trung điểm của $H$ với một điểm trên đường tròn ngoại tiếp.</p>
+  <canvas id="nine-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w7-homo">Vị tự tâm H</button>
+    <button class="btn" id="w7-euler">Đường thẳng Euler</button>
+    <button class="btn" id="w7-reset">Tam giác ban đầu</button>
+  </div>
+</div>
+
+<div class="callout tip"><div class="icon">✨</div><div>
+<b>Còn nữa.</b> Năm 1822, Karl Feuerbach chứng minh đường tròn chín điểm <b>tiếp xúc</b> với đường tròn nội tiếp và cả ba đường tròn bàng tiếp của tam giác (định lý Feuerbach; ở đây chỉ phát biểu). Trên đường thẳng Euler, bốn điểm $O$, $G$, $N$, $H$ xếp theo tỉ lệ $OG:GN:NH=2:1:3$, suy ra trực tiếp từ $\vec{OG}=\frac13\vec h$, $\vec{ON}=\frac12\vec h$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Bài tập kiểu đề thi</h2>
+
+<p>Bốn bài dưới đây đi từ mức đề thi vào lớp 10 tới mức học sinh giỏi. Hãy tự vẽ hình và thử ít nhất mười phút trước khi mở lời giải.</p>
+
+<div class="callout key"><div class="icon">1</div><div>
+<b>Bài 1 (tiếp tuyến và cát tuyến).</b> Từ điểm $M$ nằm ngoài đường tròn $(O)$, kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là tiếp điểm) và một cát tuyến $MCD$ không đi qua $O$ ($C$ nằm giữa $M$ và $D$). Gọi $H$ là giao điểm của $AB$ và $MO$. Chứng minh: a) tứ giác $MAOB$ nội tiếp; b) $MA^2=MC\cdot MD$; c) tứ giác $CHOD$ nội tiếp.
+</div></div>
+<details><summary>Lời giải bài 1</summary>
+<p>a) $\widehat{MAO}=\widehat{MBO}=90^\circ$ (tiếp tuyến vuông góc bán kính), tổng hai góc đối bằng $180^\circ$, nên $MAOB$ nội tiếp (đường tròn đường kính $MO$).</p>
+<p>b) Đây là phương tích của $M$: $MA^2=MO^2-R^2=MC\cdot MD$. Muốn chứng minh "kiểu lớp 9" thì dùng tam giác đồng dạng: $\triangle MAC\sim\triangle MDA$ vì chung góc $M$ và $\widehat{MAC}=\widehat{MDA}$ (góc tạo bởi tiếp tuyến và dây bằng góc nội tiếp cùng chắn cung $AC$).</p>
+<p>c) $MA=MB$ và $OA=OB$ nên $MO$ là trung trực của $AB$: $AH\perp MO$. Trong tam giác $MAO$ vuông tại $A$ với đường cao $AH$: $MA^2=MH\cdot MO$. Kết hợp với b): $MC\cdot MD=MH\cdot MO$, tức $\dfrac{MC}{MO}=\dfrac{MH}{MD}$. Hai tam giác $MCH$ và $MOD$ có chung góc $M$ nên đồng dạng, suy ra $\widehat{MHC}=\widehat{MDO}=\widehat{CDO}$. Góc $\widehat{MHC}$ là góc ngoài tại $H$ của tứ giác $CHOD$, bằng góc trong tại đỉnh đối $D$: theo dấu hiệu 2, $CHOD$ nội tiếp. (Cát tuyến không qua $O$ để $C$, $H$, $O$, $D$ không thẳng hàng.)</p></details>
+
+<div class="callout key"><div class="icon">2</div><div>
+<b>Bài 2 (trực tâm).</b> Tam giác nhọn $ABC$ có các đường cao $AD$, $BE$, $CF$ cắt nhau tại $H$. Chứng minh: a) $BCEF$ nội tiếp; b) $AE\cdot AC=AF\cdot AB$; c) $H$ là tâm đường tròn nội tiếp tam giác $DEF$.
+</div></div>
+<details><summary>Lời giải bài 2</summary>
+<p>a) $\widehat{BEC}=\widehat{BFC}=90^\circ$, hai đỉnh $E$, $F$ cùng nhìn $BC$ dưới góc vuông nên $B$, $C$, $E$, $F$ nằm trên đường tròn đường kính $BC$.</p>
+<p>b) Phương tích của $A$ đối với đường tròn đó ($A$ nằm ngoài, hai cát tuyến $AFB$ và $AEC$): $AF\cdot AB=AE\cdot AC$. Hoặc: $\triangle AEB\sim\triangle AFC$ (hai tam giác vuông chung góc $A$).</p>
+<p>c) Tứ giác $BDHF$ nội tiếp (hai góc vuông đối nhau tại $D$, $F$), nên $\widehat{HDF}=\widehat{HBF}=\widehat{EBA}$ (cùng chắn cung $HF$). Tứ giác $CDHE$ nội tiếp, nên $\widehat{HDE}=\widehat{HCE}=\widehat{FCA}$. Mà $\widehat{EBA}=\widehat{FCA}=90^\circ-\widehat{A}$ (trong hai tam giác vuông $AEB$, $AFC$). Vậy $DH$ là phân giác của $\widehat{EDF}$. Tương tự $EH$, $FH$ là phân giác của hai góc còn lại, nên $H$ là giao ba đường phân giác của tam giác $DEF$, tức tâm đường tròn nội tiếp. (Tam giác nhọn đảm bảo $H$ nằm trong tam giác $DEF$.)</p></details>
+
+<div class="callout key"><div class="icon">3</div><div>
+<b>Bài 3 (định lý Brahmagupta về trung điểm).</b> Tứ giác lồi $ABCD$ nội tiếp có hai đường chéo vuông góc tại $P$. Chứng minh rằng đường thẳng qua $P$ vuông góc với $BC$ đi qua trung điểm của $AD$.
+</div></div>
+<details><summary>Lời giải bài 3</summary>
+<p>Gọi $K$ là chân đường vuông góc từ $P$ xuống $BC$, và $M$ là giao điểm của đường thẳng $KP$ với $AD$. Trong tam giác $PKC$ vuông tại $K$: $\widehat{KPC}=90^\circ-\widehat{PCB}$. Trong tam giác $BPC$ vuông tại $P$: $\widehat{PBC}=90^\circ-\widehat{PCB}$. Vậy $\widehat{KPC}=\widehat{PBC}=\widehat{DBC}$.</p>
+<p>Góc $\widehat{MPA}$ đối đỉnh với $\widehat{KPC}$, còn $\widehat{DBC}=\widehat{DAC}$ (góc nội tiếp cùng chắn cung $DC$). Do đó $\widehat{MPA}=\widehat{DAC}=\widehat{MAP}$: tam giác $MAP$ cân tại $M$, $MA=MP$. Lập luận tương tự (đổi vai $A\leftrightarrow D$, $B\leftrightarrow C$) cho $MD=MP$. Vậy $MA=MD$: $M$ là trung điểm $AD$.</p></details>
+
+<div class="callout key"><div class="icon">4</div><div>
+<b>Bài 4 (tính toán).</b> Tứ giác $ABCD$ nội tiếp có $AB=25$, $BC=39$, $CD=52$, $DA=60$. Tính diện tích tứ giác, bán kính đường tròn ngoại tiếp và hai đường chéo.
+</div></div>
+<details><summary>Lời giải bài 4</summary>
+<p>Brahmagupta: $s=88$, $S=\sqrt{63\cdot49\cdot36\cdot28}=\sqrt{3\,111\,696}=1764$.</p>
+<p>Để ý $25^2+60^2=4225=65^2$ và $39^2+52^2=4225=65^2$. Nếu $BD=65$ thì cả hai tam giác $ABD$ và $CBD$ vuông (tại $A$ và $C$), tổng hai góc đối $\widehat{A}+\widehat{C}=180^\circ$, và tứ giác đúng là nội tiếp; vì tứ giác nội tiếp có bốn cạnh cho trước là xác định (sai khác một phép dời hình), đó chính là tứ giác của đề. Vậy $BD=65$ là đường kính, $R=32{,}5$. Kiểm lại diện tích: $\frac12(25\cdot60+39\cdot52)=\frac12(1500+2028)=1764$. Đường chéo còn lại từ Ptolemy: $AC\cdot65=25\cdot52+39\cdot60=1300+2340=3640$, nên $AC=56$.</p></details>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+
+<details><summary>Góc nội tiếp $\widehat{AMB}$ chắn cung $AB$ có số đo $100^\circ$. Góc nội tiếp $\widehat{ANB}$ với $N$ nằm trên cung còn lại bằng bao nhiêu?</summary>
+<p>$\widehat{AMB}=50^\circ$; $N$ chắn cung lớn $260^\circ$, nên $\widehat{ANB}=130^\circ=180^\circ-50^\circ$.</p></details>
+
+<details><summary>Tứ giác lồi $ABCD$ có $\widehat{A}=80^\circ$, $\widehat{B}=95^\circ$, $\widehat{C}=100^\circ$. Nó có nội tiếp được không? Góc $D$ bằng bao nhiêu?</summary>
+<p>$\widehat{A}+\widehat{C}=180^\circ$ nên nội tiếp được; $\widehat{D}=360^\circ-80^\circ-95^\circ-100^\circ=85^\circ$, và đúng là $\widehat{B}+\widehat{D}=180^\circ$.</p></details>
+
+<details><summary>Từ $P$ ở ngoài đường tròn, một cát tuyến cắt đường tròn tại $A$, $B$ với $PA=4$, $PB=9$. Tiếp tuyến từ $P$ dài bao nhiêu?</summary>
+<p>$PT^2=PA\cdot PB=36$, nên $PT=6$.</p></details>
+
+<details><summary>Vì sao hình thang nội tiếp được phải là hình thang cân, và hình bình hành nội tiếp được phải là hình chữ nhật?</summary>
+<p>Hình thang $AB\parallel CD$ có $\widehat{A}+\widehat{D}=180^\circ$; nội tiếp đòi $\widehat{A}+\widehat{C}=180^\circ$, nên $\widehat{C}=\widehat{D}$. Hình bình hành có $\widehat{A}=\widehat{C}$, cộng lại bằng $180^\circ$ thì mỗi góc là $90^\circ$.</p></details>
+
+<details><summary>Hai đường tròn cắt nhau tại $A$, $B$. Điểm $M$ nằm trên đường thẳng $AB$, ngoài đoạn $AB$. Vì sao hai tiếp tuyến từ $M$ tới hai đường tròn dài bằng nhau?</summary>
+<p>Bình phương mỗi tiếp tuyến bằng phương tích của $M$ đối với đường tròn tương ứng, và cả hai đều bằng $MA\cdot MB$. Đường thẳng $AB$ là trục đẳng phương.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Góc nội tiếp bằng nửa số đo cung bị chắn; dời đỉnh vào trong thì lấy nửa tổng hai cung, ra ngoài thì nửa hiệu.</li>
+<li>Tứ giác lồi nội tiếp khi và chỉ khi hai góc đối bù nhau, hoặc hai đỉnh kề cùng phía nhìn một cạnh dưới hai góc bằng nhau. Tứ giác lõm không bao giờ nội tiếp.</li>
+<li>Mọi đường thẳng qua $P$ cắt đường tròn tại $A$, $B$ thì $PA\cdot PB=|OP^2-R^2|$; tập điểm có cùng phương tích với hai đường tròn là một đường thẳng.</li>
+<li>Ptolemy: $AC\cdot BD\le AB\cdot CD+AD\cdot BC$, bằng nhau khi và chỉ khi nội tiếp (hoặc thẳng hàng) theo đúng thứ tự; Brahmagupta: $S=\sqrt{(s-a)(s-b)(s-c)(s-d)}$.</li>
+<li>Ba chân đường vuông góc từ $P$ thẳng hàng khi và chỉ khi $P$ nằm trên đường tròn ngoại tiếp; chín điểm đặc biệt của tam giác nằm trên đường tròn tâm là trung điểm $OH$, bán kính $\frac R2$.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../taylor/index.html"><small>← Bài trước</small>Khai triển Taylor</a>
+  <a href="../distributions/index.html" style="text-align:right"><small>Đọc tiếp →</small>Một số phân phối xác suất</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>T. L. Heath (dịch và chú giải), <em>The Thirteen Books of Euclid's Elements</em>, 2nd ed., Cambridge University Press, 1926 (Dover tái bản 1956), Quyển III, các mệnh đề 20–22, 31, 35–36. (Góc nội tiếp, tứ giác nội tiếp, phương tích; mục 1, 3, 6.)</li>
+<li>Phan Đức Chính (Tổng chủ biên), Tôn Thân (Chủ biên) và cộng sự, <em>Toán 9, tập hai</em>, NXB Giáo dục Việt Nam, chương III "Góc với đường tròn". (Thuật ngữ và các dấu hiệu nhận biết; mục 1–5.)</li>
+<li>H. S. M. Coxeter, S. L. Greitzer, <em>Geometry Revisited</em>, Mathematical Association of America, 1967. (Phương tích, trục đẳng phương, Ptolemy, Simson, đường tròn chín điểm; mục 6–9.)</li>
+<li>R. A. Johnson, <em>Advanced Euclidean Geometry</em>, Dover, 1960 (bản gốc <em>Modern Geometry</em>, Houghton Mifflin, 1929). (Đường thẳng Simson, diện tích tam giác bàn đạp, đường tròn chín điểm; mục 8–9.)</li>
+<li>E. Chen, <em>Euclidean Geometry in Mathematical Olympiads</em>, Mathematical Association of America, 2016. (Góc có hướng, phương tích, trục đẳng phương; mục 4, 6, 8.)</li>
+<li>G. J. Toomer (dịch), <em>Ptolemy's Almagest</em>, Duckworth, 1984, Quyển I, chương 10. (Định lý Ptolemy và bảng dây cung; mục 7.)</li>
+<li>K. Plofker, <em>Mathematics in India</em>, Princeton University Press, 2009. (Công thức Brahmagupta; mục 7.)</li>
+<li>K. W. Feuerbach, <em>Eigenschaften einiger merkwürdigen Punkte des geradlinigen Dreiecks und mehrerer durch sie bestimmten Linien und Figuren</em>, Nürnberg, 1822. (Đường tròn chín điểm và định lý Feuerbach; mục 9.)</li>
+<li>R. Honsberger, <em>Episodes in Nineteenth and Twentieth Century Euclidean Geometry</em>, Mathematical Association of America, 1995. (Đường tròn chín điểm, đường thẳng Simson; mục 8–9.)</li>
+</ol>
+
+<footer class="page">
+Mọi mô phỏng vẽ trực tiếp trên máy bạn bằng toạ độ thật; số đo góc và độ dài hiển thị được làm tròn, nên "bằng nhau" trên màn hình nghĩa là bằng nhau tới chữ số cuối cùng được hiện.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

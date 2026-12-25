@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -1026,6 +1026,59 @@
         text(ctx, "Gần a, hàm như đa thức", xt, h * 0.36, P.ink, { size: 22, weight: 700, font: serif });
         text(ctx, "f(x) = Σ f⁽ⁿ⁾(a)/n! · (x − a)ⁿ", xt, h * 0.36 + 36, P.red, { size: 19, weight: 700, font: serif });
         text(ctx, "mỗi bậc khớp thêm một đạo hàm tại a", xt, h * 0.36 + 66, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Đường tròn: góc nội tiếp AMB không đổi, bằng nửa góc ở tâm AOB ---------- */
+  SCENES.cyclic = {
+    still: 2.2,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const area = wide ? w * 0.56 : w, R = Math.min(h * 0.4, area * 0.38), cx = area / 2, cy = h / 2 + 4;
+      const pt = a => [cx + R * Math.cos(a), cy - R * Math.sin(a)];
+      const aA = -PI * (0.5 + 50 / 180), aB = -PI * (0.5 - 50 / 180), aM = PI * 0.5 + 0.95 * Math.sin(t * 0.45);
+      const A = pt(aA), B = pt(aB), M = pt(aM), O = [cx, cy];
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); stroke(ctx, P, P.ink, 1.6);
+      // cung AB bị chắn
+      ctx.beginPath(); ctx.arc(cx, cy, R, -aA, -aB, true); stroke(ctx, P, P.c2, 4);
+      const seg = (p, q, c, wdt) => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); stroke(ctx, P, c, wdt); };
+      seg(M, A, P.c1, 2.2); seg(M, B, P.c1, 2.2); seg(O, A, P.c4, 1.8); seg(O, B, P.c4, 1.8);
+      const ang = (V, p, q, r, c) => { const a1 = Math.atan2(p[1] - V[1], p[0] - V[0]), a2 = Math.atan2(q[1] - V[1], q[0] - V[0]); let d = a2 - a1; while (d > PI) d -= TAU; while (d < -PI) d += TAU; ctx.beginPath(); ctx.arc(V[0], V[1], r, a1, a1 + d, d < 0); stroke(ctx, P, c, 2); return Math.abs(d); };
+      const inA = ang(M, A, B, 26, P.c1), ceA = ang(O, A, B, 22, P.c4);
+      for (const [p, n, dx, dy] of [[A, "A", -16, 14], [B, "B", 8, 14], [M, "M", -6, -10], [O, "O", 6, -8]]) { ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, TAU); ctx.fillStyle = n === "M" ? P.red : P.ink; ctx.fill(); text(ctx, n, p[0] + dx, p[1] + dy, P.ink, { size: 14, weight: 700, font: serif }); }
+      const deg = x => Math.round(x * 180 / PI) + "°";
+      text(ctx, "∠AMB = " + deg(inA), 12, 22, P.c1, { size: 14, weight: 700 });
+      text(ctx, "∠AOB = " + deg(ceA), 12, 42, P.c4, { size: 14, weight: 700 });
+      if (wide) {
+        const xt = w * 0.6;
+        text(ctx, "Góc nội tiếp không đổi", xt, h * 0.36, P.ink, { size: 24, weight: 700, font: serif });
+        text(ctx, "∠AMB = ½ ∠AOB", xt, h * 0.36 + 36, P.red, { size: 20, weight: 700, font: serif });
+        text(ctx, "Â + Ĉ = 180° ⇔ ABCD nội tiếp", xt, h * 0.36 + 66, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Phân phối: cột nhị thức B(n, p) với p đổi dần, phủ đường cong chuẩn cùng kỳ vọng và phương sai ---------- */
+  SCENES.distributions = {
+    still: 3,
+    draw(ctx, w, h, t, P) {
+      const serif = "Georgia, 'Times New Roman', serif", wide = w >= 560;
+      const area = wide ? w * 0.56 : w, n = 20, p = 0.5 + 0.3 * Math.sin(t * 0.35);
+      const pmf = []; let c = Math.pow(1 - p, n); for (let k = 0; k <= n; k++) { pmf.push(c); c *= (n - k) / (k + 1) * p / (1 - p); }
+      const x0 = 14, x1 = area - 14, yb = h - 26, top = 30, bw = (x1 - x0) / (n + 1), sc = (yb - top) / 0.25;
+      ctx.strokeStyle = P.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x1, yb); ctx.stroke();
+      for (let k = 0; k <= n; k++) { const hh = pmf[k] * sc; ctx.fillStyle = rgba(P.c1, 0.75); ctx.fillRect(x0 + k * bw + 1.5, yb - hh, bw - 3, hh); }
+      const mu = n * p, sd = Math.sqrt(n * p * (1 - p));
+      ctx.beginPath(); for (let i = 0; i <= 300; i++) { const x = -0.5 + (n + 1) * i / 300, y = Math.exp(-((x - mu) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(TAU)); const X = x0 + (x + 0.5) * bw, Y = yb - y * sc; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } stroke(ctx, P, P.c2, 2.6);
+      for (const k of [0, 5, 10, 15, 20]) text(ctx, String(k), x0 + (k + 0.5) * bw - 4, yb + 16, P.muted, { size: 11, weight: 600 });
+      text(ctx, "B(20; " + p.toFixed(2).replace(".", ",") + ")", 14, 20, P.c1, { size: 14, weight: 700 });
+      text(ctx, "đường cong chuẩn", 14, 38, P.c2, { size: 12, weight: 700 });
+      if (wide) {
+        const xt = w * 0.6;
+        text(ctx, "Một số phân phối xác suất", xt, h * 0.36, P.ink, { size: 23, weight: 700, font: serif });
+        text(ctx, "P(X = k) = Cₙᵏ pᵏ (1 − p)ⁿ⁻ᵏ", xt, h * 0.36 + 36, P.red, { size: 19, weight: 700, font: serif });
+        text(ctx, "nhị thức · Poisson · chuẩn · mũ", xt, h * 0.36 + 66, P.muted, { size: 14, weight: 600 });
       }
     },
   };

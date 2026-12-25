@@ -1,0 +1,21 @@
+/* ==========================================================
+   Một số phân phối xác suất — style riêng của bài
+   ========================================================== */
+.dist-table th, .dist-table td { text-align: center; padding: 8px 9px; white-space: nowrap; }
+.dist-table th { text-align: left; }
+.sum-table td:first-child { white-space: nowrap; font-weight: 600; }
+.sum-table td { font-size: 14.5px; }
+.sum-table td:nth-child(n+3) { white-space: nowrap; }
+
+/* cây chọn phân phối */
+.dtree { margin: 20px 0; font-size: 15px; }
+.dt-root { text-align: center; font-weight: 700; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; max-width: 360px; margin: 0 auto 12px; }
+.dt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dt-col { border-top: 3px solid var(--c1); padding-top: 8px; }
+.dt-col + .dt-col { border-top-color: var(--c2); }
+.dt-head { font-weight: 700; margin-bottom: 8px; }
+.dt-q { background: var(--paper); border: 1px solid var(--faint); border-radius: 9px; padding: 7px 10px; margin-bottom: 8px; line-height: 1.45; }
+.dt-a { display: inline-block; margin-left: 4px; font-weight: 700; color: var(--c1); white-space: nowrap; }
+.dt-a::before { content: "→ "; color: var(--muted); font-weight: 400; }
+.dt-col + .dt-col .dt-a { color: var(--c2); }
+@media (max-width: 640px) { .dt-cols { grid-template-columns: 1fr; } }

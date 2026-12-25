@@ -39,6 +39,8 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Khúc xạ ánh sáng | [`refraction/`](refraction/index.html) |
 | Lượng giác bằng hình | [`trig-identities/`](trig-identities/index.html) |
 | Khai triển Taylor | [`taylor/`](taylor/index.html) |
+| Đường tròn và tứ giác nội tiếp | [`cyclic/`](cyclic/index.html) |
+| Một số phân phối xác suất | [`distributions/`](distributions/index.html) |
 
 ## Cấu trúc
 

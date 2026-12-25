@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="distributions" data-page="distributions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Một số phân phối xác suất">
+<meta property="og:description" content="Danh mục có ví dụ các phân phối xác suất quen thuộc cho học sinh cấp 3: đều, Bernoulli, nhị thức, hình học, siêu bội, Poisson, mũ và chuẩn. Mỗi phân phối có giả thiết, công thức, kỳ vọng, phương sai, ví dụ giải bằng số và một lỗi hay gặp.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/distributions/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/distributions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Một số phân phối xác suất">
+<meta name="twitter:card" content="summary_large_image">
+<title>Một số phân phối xác suất</title>
+<meta name="description" content="Các phân phối xác suất quen thuộc giải thích bằng ví dụ gần gũi: tung xúc xắc, đoán bừa trắc nghiệm, sút phạt đền, gọi điện đến khi bắt máy, rút thẻ trúng thưởng, cuộc gọi đến tổng đài, chờ xe buýt, chiều cao học sinh. Có mô phỏng tương tác, bảng tổng kết và bài tập có đáp án.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="distributions.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="distributions.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../probability/index.html">Bài liên quan: Xác suất →</a>
+  <a class="back" href="../moments/index.html">Bài liên quan: Các số đặc trưng →</a>
+  <a class="back" href="../statistics/index.html">Bài liên quan: Thống kê →</a>
+  <h4>Một số phân phối xác suất</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+
+<header class="hero">
+  <p class="eyebrow">Xác suất</p>
+  <h1>Một số phân phối xác suất</h1>
+  <p class="lead">Đoán bừa cả bài trắc nghiệm thì được mấy câu? Gọi điện bao nhiêu lần thì bạn mới bắt máy? Một phút tổng đài nhận bao nhiêu cuộc gọi? Mỗi câu hỏi như vậy có một "khuôn" xác suất riêng, gọi là <b>phân phối</b>. Bài này đi chậm qua tám khuôn hay gặp nhất. Với mỗi khuôn: khi nào được dùng, công thức, kỳ vọng, phương sai, một ví dụ giải bằng số, và một lỗi hay gặp.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="distributions" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Biểu đồ cột là phân phối nhị thức B(20; p): số lần thành công trong 20 lần thử, mỗi lần xác suất p. Khi p thay đổi, khối cột trượt qua lại, và đường cong hình chuông màu cam của phân phối chuẩn (cùng kỳ vọng, cùng phương sai) luôn ôm sát lấy nó.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">1. Phân phối là gì</span>
+    <span class="box">2. Đều rời rạc</span>
+    <span class="box">3. Bernoulli</span>
+    <span class="box">4. Nhị thức</span>
+    <span class="box">5. Hình học</span>
+    <span class="box">6. Siêu bội</span>
+    <span class="box">7. Poisson</span>
+    <span class="arr">→</span>
+    <span class="box">8. Đều liên tục</span>
+    <span class="box">9. Mũ</span>
+    <span class="box">10. Chuẩn</span>
+    <span class="box">11. Chọn phân phối nào</span>
+  </div>
+</div>
+
+<div class="callout tip"><div class="icon">🎒</div><div>
+<b>Cần biết trước:</b> tổ hợp $\binom nk$, xác suất cổ điển, biến ngẫu nhiên rời rạc, kỳ vọng và phương sai như trong chương trình lớp 11–12. Phần liên tục (mục 8–10) chỉ cần hiểu "diện tích dưới đường cong"; ai đã học tích phân có thể mở các ô chứng minh. Muốn đi sâu về kỳ vọng, phương sai, xem bài <a href="../moments/index.html">Các số đặc trưng của phân phối</a>; về luật số lớn và định lý giới hạn trung tâm, xem bài <a href="../probability/index.html">Xác suất</a>.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s1"><span class="num">1</span>Biến ngẫu nhiên và "phân phối" là gì?</h2>
+
+<p>Tung hai con xúc xắc và cộng điểm. Kết quả $S$ là một <b>biến ngẫu nhiên</b>: một con số mà ta chưa biết trước, chỉ biết nó có thể nhận giá trị nào. Ở đây $S$ nhận một trong các giá trị $2,3,\dots,12$.</p>
+<p>Biết các giá trị thôi chưa đủ: tổng 7 dễ ra hơn tổng 2 nhiều. Hai xúc xắc cho $6\cdot6=36$ kết quả đồng khả năng (coi hai con là phân biệt, cân đối, tung độc lập). Tổng 2 chỉ có một cách $(1,1)$; tổng 7 có sáu cách $(1,6),(2,5),\dots,(6,1)$. Đếm hết, ta được <b>bảng phân phối</b>:</p>
+
+<div class="tscroll"><table class="t dist-table">
+<tr><th>$s$</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><th>$P(S=s)$</th><td>$\frac1{36}$</td><td>$\frac2{36}$</td><td>$\frac3{36}$</td><td>$\frac4{36}$</td><td>$\frac5{36}$</td><td>$\frac6{36}$</td><td>$\frac5{36}$</td><td>$\frac4{36}$</td><td>$\frac3{36}$</td><td>$\frac2{36}$</td><td>$\frac1{36}$</td></tr>
+</table></div>
+
+<p>Đó chính là <b>phân phối</b> của $S$: danh sách các giá trị cùng xác suất của từng giá trị. Các xác suất luôn không âm và cộng lại bằng 1. Vẽ thành biểu đồ cột, ta thấy ngay hình dạng: cao ở giữa, thấp dần hai bên. Từ bảng tính được</p>
+<div class="eq"><span class="tag">kỳ vọng và phương sai</span>
+$$\E[S]=\sum_s s\,P(S=s)=7,$$
+$$\Var S=\sum_s (s-7)^2P(S=s)=\frac{35}6\approx5{,}83.$$
+</div>
+<p>Kỳ vọng là "trọng tâm" của biểu đồ, phương sai đo độ "bè" của nó. Độ lệch chuẩn $\sigma=\sqrt{\Var S}\approx2{,}42$ cùng đơn vị với $S$ (điểm).</p>
+
+<div class="widget" id="w-dice">
+  <div class="widget-head"><span class="widget-title">Tung hai xúc xắc</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint">Viền đứt là phân phối lý thuyết (đếm trên 36 khả năng), cột màu là tần suất bạn tung được. Tung ít lần thì cột lởm chởm; tung vài nghìn lần thì cột bám sát viền. Đó là ý nghĩa thống kê của xác suất.</p>
+  <canvas id="dice-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w1-one">Tung 1 lần</button>
+    <button class="btn" id="w1-100">Tung 100 lần</button>
+    <button class="btn" id="w1-auto">Tự động</button>
+    <button class="btn" id="w1-reset">Xoá</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> coi 11 tổng điểm là đồng khả năng, mỗi tổng $1/11$. Sai, vì các tổng không phải là kết quả sơ cấp; kết quả sơ cấp là các <em>cặp</em> điểm. Luôn tự hỏi: không gian mẫu nào thật sự đồng khả năng?
+</div></div>
+
+<p>Phần còn lại của bài là một danh mục: những phân phối xuất hiện đi xuất hiện lại đến mức người ta đặt tên cho chúng. Nhận ra đúng "khuôn" thì không cần đếm lại từ đầu mỗi lần.</p>
+
+<!-- ======================================================= -->
+<h2 id="s2"><span class="num">2</span>Phân phối đều rời rạc</h2>
+
+<p><b>Khi nào dùng.</b> $X$ nhận $n$ giá trị $1,2,\dots,n$ và <b>mọi giá trị đồng khả năng</b>. Ví dụ: điểm một con xúc xắc cân đối ($n=6$); lớp 40 bạn bốc thăm số thứ tự trả bài, $X$ là số bạn bốc được ($n=40$).</p>
+<div class="eq"><span class="tag">đều trên {1, …, n}</span>
+$$P(X=k)=\frac1n\ \ (k=1,\dots,n),\qquad \E[X]=\frac{n+1}2,\qquad \Var X=\frac{n^2-1}{12}.$$
+</div>
+
+<details class="proof"><summary>Chứng minh kỳ vọng và phương sai</summary>
+<p>Dùng hai tổng quen thuộc $1+2+\dots+n=\frac{n(n+1)}2$ và $1^2+2^2+\dots+n^2=\frac{n(n+1)(2n+1)}6$:</p>
+$$\E[X]=\frac1n\cdot\frac{n(n+1)}2=\frac{n+1}2,\qquad \E[X^2]=\frac{(n+1)(2n+1)}6.$$
+$$\begin{aligned}\Var X&=\E[X^2]-(\E X)^2\\&=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4\\&=\frac{(n+1)(n-1)}{12}=\frac{n^2-1}{12}.\end{aligned}$$
+</details>
+
+<p><b>Ví dụ.</b> Xúc xắc: $\E[X]=3{,}5$, $\Var X=35/12\approx2{,}92$. Không mặt nào ghi 3,5; kỳ vọng là trung bình về lâu dài, không phải giá trị "hay ra nhất". Bốc thăm 40 số: xác suất bạn phải trả bài trong 10 lượt đầu là $10/40=1/4$; số thứ tự trung bình là $41/2=20{,}5$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> dùng phân phối đều khi các khả năng không cân bằng. "Ngày mai mưa hoặc không mưa, nên xác suất mưa là 1/2" là sai: có hai khả năng không có nghĩa là hai khả năng như nhau. Phân phối đều là một <em>giả thiết</em> (xúc xắc cân đối, thăm trộn kỹ), cần có lý do để tin.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s3"><span class="num">3</span>Phân phối Bernoulli: một phép thử, hai kết cục</h2>
+
+<p><b>Khi nào dùng.</b> Một phép thử chỉ có hai kết cục, gọi là "thành công" (xác suất $p$) và "thất bại" (xác suất $1-p$). Đặt $X=1$ nếu thành công, $X=0$ nếu thất bại. Ta viết $X\sim\mathrm{Bernoulli}(p)$.</p>
+<div class="eq"><span class="tag">Bernoulli(p)</span>
+$$P(X=1)=p,\quad P(X=0)=1-p,\qquad \E[X]=p,\quad \Var X=p(1-p).$$
+</div>
+<p><b>Chứng minh.</b> $\E[X]=1\cdot p+0\cdot(1-p)=p$. Vì $X$ chỉ là 0 hoặc 1 nên $X^2=X$, do đó $\E[X^2]=p$ và $\Var X=p-p^2=p(1-p)$.</p>
+<p><b>Ví dụ.</b> Một câu trắc nghiệm có 4 phương án, đúng một phương án. Bạn không biết gì và chọn bừa, mỗi phương án như nhau. Khi đó $X$ (đúng hay sai) là Bernoulli với $p=1/4$: $\E[X]=0{,}25$, $\Var X=\frac14\cdot\frac34=\frac3{16}=0{,}1875$.</p>
+
+<div class="callout idea"><div class="icon">💡</div><div>
+<b>Vì sao quan trọng?</b> Bernoulli là "viên gạch" của các phân phối rời rạc ở mục 4–6: nhị thức là tổng nhiều viên gạch độc lập, hình học là số viên phải lấy đến khi gặp viên đầu tiên bằng 1, siêu bội là tổng các viên gạch <em>không</em> độc lập. Phương sai $p(1-p)$ lớn nhất khi $p=1/2$: đồng xu cân đối là phép thử "khó đoán" nhất.
+</div></div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> quên định nghĩa rõ "thành công" là gì. Nếu đặt $X=1$ khi <em>sai</em>, thì $p=3/4$. Công thức không đổi, nhưng mọi con số đổi theo.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s4"><span class="num">4</span>Phân phối nhị thức: đoán bừa cả bài trắc nghiệm</h2>
+
+<p><b>Khi nào dùng.</b> Lặp lại một phép thử Bernoulli $n$ lần, với bốn điều kiện:</p>
+<ul class="ex">
+<li>số lần thử $n$ cố định từ trước;</li>
+<li>mỗi lần chỉ có hai kết cục, thành công hoặc thất bại;</li>
+<li>xác suất thành công $p$ <b>như nhau</b> ở mọi lần;</li>
+<li>các lần thử <b>độc lập</b> với nhau.</li>
+</ul>
+<p>Khi đó số lần thành công $X$ có phân phối nhị thức, viết $X\sim\Bin(n,p)$:</p>
+<div class="eq"><span class="tag">nhị thức B(n, p)</span>
+$$P(X=k)=\binom nk p^k(1-p)^{n-k},\qquad k=0,1,\dots,n.$$
+$$\E[X]=np,\qquad \Var X=np(1-p).$$
+</div>
+<p><b>Công thức từ đâu ra?</b> Một dãy cụ thể gồm $k$ lần thành công và $n-k$ lần thất bại, chẳng hạn "đúng, đúng, sai, …", có xác suất $p^k(1-p)^{n-k}$ (nhân được vì độc lập). Có $\binom nk$ cách chọn vị trí cho $k$ lần thành công, nên nhân thêm $\binom nk$.</p>
+
+<details class="proof"><summary>Chứng minh $\E[X]=np$ và $\Var X=np(1-p)$</summary>
+<p>Viết $X=X_1+X_2+\dots+X_n$, trong đó $X_i=1$ nếu lần thử thứ $i$ thành công, $X_i=0$ nếu không. Mỗi $X_i\sim\mathrm{Bernoulli}(p)$.</p>
+<p>Kỳ vọng của tổng bằng tổng các kỳ vọng (luôn đúng, không cần độc lập): $\E[X]=p+p+\dots+p=np$.</p>
+<p>Phương sai của tổng các biến <b>độc lập</b> bằng tổng các phương sai: $\Var X=n\cdot p(1-p)$. Ở đây cần đến giả thiết độc lập; mục 6 cho thấy khi mất độc lập thì công thức phương sai đổi.</p>
+</details>
+
+<p><b>Ví dụ 1: đoán bừa 10 câu.</b> Mỗi câu 4 phương án, chọn bừa độc lập, nên số câu đúng $X\sim\Bin(10;\,0{,}25)$.</p>
+<ul class="ex">
+<li>Sai hết: $P(X=0)=0{,}75^{10}\approx0{,}0563$, khoảng 5,6%.</li>
+<li>Đúng ít nhất 1 câu: $1-0{,}75^{10}\approx0{,}9437$.</li>
+<li>Đúng đúng 2 câu: $\binom{10}2(0{,}25)^2(0{,}75)^8=45\cdot0{,}0625\cdot0{,}1001\approx0{,}2816$.</li>
+<li>Đúng từ 5 câu trở lên: cộng $P(X=5)+\dots+P(X=10)\approx0{,}0781$.</li>
+</ul>
+
+<p><b>Ví dụ 2: một bài 40 câu.</b> Một bài trắc nghiệm 40 câu, mỗi câu 4 phương án, mỗi câu 0,25 điểm. Đoán bừa cả bài: $X\sim\Bin(40;\,0{,}25)$, kỳ vọng $np=10$ câu, tức 2,5 điểm; $\Var X=7{,}5$, độ lệch chuẩn $\approx2{,}74$ câu. Muốn từ 5 điểm trở lên phải đúng ít nhất 20 câu:</p>
+<div class="eq"><span class="tag">đoán bừa mà được ≥ 5 điểm</span>
+$$\begin{aligned}P(X\ge20)&=\sum_{k=20}^{40}\binom{40}k\Big(\frac14\Big)^k\Big(\frac34\Big)^{40-k}\\&\approx0{,}00057,\end{aligned}$$
+</div>
+<p>tức khoảng 6 trên 10.000 người đoán bừa. Thực tế khác hơn: bạn thường chắc chắn một số câu. Giả sử bạn làm chắc 24 câu, còn 16 câu đoán bừa. Muốn đạt 7 điểm (28 câu) cần đoán đúng ít nhất 4 trong 16 câu: $Y\sim\Bin(16;\,0{,}25)$, $P(Y\ge4)\approx0{,}595$. Kỳ vọng của $Y$ là đúng 4 câu, nhưng xác suất đạt được "kỳ vọng" chỉ khoảng 60%.</p>
+
+<p><b>Ví dụ 3: sút phạt đền.</b> Một cầu thủ sút thành công với xác suất 0,8 mỗi quả, và (giả định) các quả độc lập, cùng xác suất. Sút 5 quả: số quả vào $X\sim\Bin(5;\,0{,}8)$. Vào cả 5 quả: $0{,}8^5\approx0{,}328$. Vào ít nhất 4 quả: $5\cdot0{,}8^4\cdot0{,}2+0{,}8^5\approx0{,}737$.</p>
+
+<div class="widget" id="w-binom">
+  <div class="widget-head"><span class="widget-title">Phân phối nhị thức</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint">Kéo $n$, $p$ để đổi phân phối; kéo $k$ để chọn ngưỡng. Các cột tô cam là vùng đang tính xác suất, con số chính xác hiện ở góc. Vạch đứt là kỳ vọng $np$. Thử các nút ví dụ ở trên, rồi thử $p=0{,}5$ với $n$ lớn: hình dạng gần như một quả chuông.</p>
+  <canvas id="binom-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-bx="10,0.25,5">10 câu, ≥ 5</button>
+    <button class="btn" data-bx="40,0.25,20">40 câu, ≥ 20</button>
+    <button class="btn" data-bx="16,0.25,4">16 câu, ≥ 4</button>
+    <button class="btn" data-bx="5,0.8,4">Sút 5 quả, ≥ 4</button>
+  </div>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$n$ <input type="range" id="w2-n" min="1" max="60" step="1" value="10"><output id="w2-n-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$p$ <input type="range" id="w2-p" min="0.01" max="0.99" step="0.01" value="0.25"><output id="w2-p-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$k$ <input type="range" id="w2-k" min="0" max="10" step="1" value="5"><output id="w2-k-out"></output></label>
+    <button class="btn on" data-bm="ge">$P(X\ge k)$</button>
+    <button class="btn" data-bm="eq">$P(X=k)$</button>
+    <button class="btn" data-bm="le">$P(X\le k)$</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> (1) quên hệ số $\binom nk$, tính $P(X=2)$ thành $0{,}25^2\cdot0{,}75^8$, chỉ là xác suất của <em>một</em> dãy cụ thể. (2) Dùng nhị thức khi các lần thử không độc lập hoặc $p$ thay đổi, ví dụ rút thăm không trả lại (xem mục 6). (3) Nhầm "ít nhất $k$" với "nhiều nhất $k$": $P(X\ge k)=1-P(X\le k-1)$, chú ý chữ $k-1$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s5"><span class="num">5</span>Phân phối hình học: thử đến khi được</h2>
+
+<p><b>Khi nào dùng.</b> Lặp lại các phép thử Bernoulli <b>độc lập</b>, cùng xác suất thành công $p$ (với $0&lt;p\le1$), cho đến khi thành công lần đầu. Gọi $X$ là <b>số lần thử</b>, tính cả lần thành công, nên $X\in\{1,2,3,\dots\}$. Muốn $X=k$ thì $k-1$ lần đầu thất bại và lần thứ $k$ thành công:</p>
+<div class="eq"><span class="tag">hình học, X đếm số lần thử</span>
+$$P(X=k)=(1-p)^{k-1}p,\qquad P(X>k)=(1-p)^k.$$
+$$\E[X]=\frac1p,\qquad \Var X=\frac{1-p}{p^2}.$$
+</div>
+<p>Công thức $P(X>k)=(1-p)^k$ dễ thấy: "cần hơn $k$ lần" nghĩa là $k$ lần đầu đều thất bại.</p>
+
+<details class="proof"><summary>Chứng minh $\E[X]=1/p$</summary>
+<p>Với biến nhận giá trị nguyên dương, $\E[X]=P(X\ge1)+P(X\ge2)+P(X\ge3)+\cdots$ (mỗi giá trị $k$ được đếm đúng $k$ lần ở vế phải). Ở đây $P(X\ge j)=P(X>j-1)=(1-p)^{j-1}$, nên đó là cấp số nhân lùi vô hạn với công bội $1-p$, cộng được khi $0&lt;p\le1$:</p>
+$$\begin{aligned}\E[X]&=1+(1-p)+(1-p)^2+\cdots\\&=\frac1{1-(1-p)}=\frac1p.\end{aligned}$$
+<p>Phương sai tính tương tự (hơi dài hơn) và ra $(1-p)/p^2$.</p>
+</details>
+
+<p><b>Ví dụ 1.</b> Tung đồng xu cân đối đến khi ra mặt ngửa: $p=1/2$, $P(X=3)=\frac12\cdot\frac12\cdot\frac12=\frac18$, trung bình cần $2$ lần. Tung xúc xắc đến khi ra mặt 6: trung bình cần 6 lần, nhưng xác suất phải tung <em>hơn</em> 6 lần là $(5/6)^6\approx0{,}335$, tức gần một phần ba.</p>
+<p><b>Ví dụ 2.</b> Bạn gọi cho một người bạn hay bận; giả sử mỗi lần gọi, bạn ấy bắt máy với xác suất 0,3, độc lập giữa các lần. Xác suất bắt máy trong 3 lần gọi đầu là $1-0{,}7^3=0{,}657$. Trung bình phải gọi $1/0{,}3\approx3{,}33$ lần.</p>
+
+<p><b>Tính không nhớ.</b> Giả sử đã thất bại $m$ lần. Xác suất cần thêm hơn $j$ lần nữa là</p>
+<div class="eq"><span class="tag">không nhớ</span>
+$$\begin{aligned}&P(X>m+j\mid X>m)\\&\quad=\frac{(1-p)^{m+j}}{(1-p)^m}=(1-p)^j=P(X>j).\end{aligned}$$
+</div>
+<p>Những lần thất bại trước <b>không</b> làm thành công "sắp đến". Mọi thứ bắt đầu lại như mới.</p>
+
+<div class="widget" id="w-geom">
+  <div class="widget-head"><span class="widget-title">Thất bại m lần rồi thì sao?</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint">Biểu đồ trên: phân phối hình học $P(X=k)$. Kéo $m$ để giả sử đã thất bại $m$ lần: các cột $k\le m$ bị loại. Biểu đồ dưới: phân phối của số lần <em>còn phải</em> thử, tính lại từ những cột còn lại. Nó trùng khít với phân phối ban đầu (chấm tròn), dù $m$ lớn đến đâu.</p>
+  <canvas id="geom-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$p$ <input type="range" id="w3-p" min="0.05" max="0.9" step="0.05" value="0.3"><output id="w3-p-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$m$ <input type="range" id="w3-m" min="0" max="10" step="1" value="3"><output id="w3-m-out"></output></label>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> (1) "Ngụy biện con bạc": xúc xắc 10 lần chưa ra 6, nên lần sau "chắc chắn sắp ra". Sai, với các lần tung độc lập, xác suất lần sau vẫn là $1/6$. (2) Lẫn quy ước: có sách cho $Y$ là số lần <em>thất bại</em> trước thành công đầu, $Y=X-1\in\{0,1,\dots\}$, khi đó $P(Y=k)=(1-p)^kp$ và $\E[Y]=\frac{1-p}p$. Đọc kỹ đề đang đếm gì.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s6"><span class="num">6</span>Phân phối siêu bội: rút không hoàn lại</h2>
+
+<p><b>Khi nào dùng.</b> Một tập hữu hạn gồm $N$ phần tử, trong đó $K$ phần tử "đặc biệt". Rút ngẫu nhiên $n$ phần tử <b>không hoàn lại</b> (mọi bộ $n$ phần tử đồng khả năng). Số phần tử đặc biệt rút được $X$ có phân phối siêu bội:</p>
+<div class="eq"><span class="tag">siêu bội</span>
+$$P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn},\qquad \E[X]=n\cdot\frac KN.$$
+$$\Var X=n\cdot\frac KN\Big(1-\frac KN\Big)\cdot\frac{N-n}{N-1}.$$
+</div>
+<p>Công thức xác suất là đếm thuần tuý: chọn $k$ trong $K$ phần tử đặc biệt, $n-k$ trong $N-K$ phần tử còn lại, chia cho tổng số cách chọn. Kỳ vọng giống nhị thức với $p=K/N$, vì lần rút thứ $i$ (xét riêng) trúng phần tử đặc biệt với xác suất $K/N$ do tính đối xứng. Phương sai thì nhỏ hơn nhị thức một hệ số $\frac{N-n}{N-1}$: các lần rút không độc lập, rút trúng lần này làm lần sau khó trúng hơn.</p>
+
+<p><b>Ví dụ.</b> Hộp có 20 thẻ, trong đó 4 thẻ trúng thưởng. Bạn rút 5 thẻ cùng lúc. Có $\binom{20}5=15.504$ cách rút; số cách không trúng thẻ nào là $\binom{16}5=4.368$. Vậy</p>
+<div class="eq"><span class="tag">trúng ít nhất một thẻ</span>
+$$P(X\ge1)=1-\frac{4368}{15504}\approx1-0{,}2817=0{,}7183.$$
+</div>
+<p>Kỳ vọng $5\cdot\frac4{20}=1$ thẻ, phương sai $5\cdot0{,}2\cdot0{,}8\cdot\frac{15}{19}\approx0{,}632$. So với rút <b>có hoàn lại</b> (rút xong trả thẻ vào, trộn lại), khi đó số thẻ trúng là $\Bin(5;\,0{,}2)$ với phương sai $0{,}8$:</p>
+
+<div class="tscroll"><table class="t dist-table">
+<tr><th>Số thẻ trúng $k$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>Không hoàn lại (siêu bội)</th><td>0,2817</td><td>0,4696</td><td>0,2167</td><td>0,0310</td><td>0,0010</td><td>0</td></tr>
+<tr><th>Có hoàn lại $\Bin(5;\,0{,}2)$</th><td>0,3277</td><td>0,4096</td><td>0,2048</td><td>0,0512</td><td>0,0064</td><td>0,0003</td></tr>
+</table></div>
+<p class="small muted">Các số làm tròn đến 4 chữ số thập phân.</p>
+
+<p>Không hoàn lại thì kết quả "tập trung" hơn quanh kỳ vọng: không thể trúng 5 thẻ (chỉ có 4), và khó trúng 0 thẻ hơn. Khi $N$ rất lớn so với $n$, rút một vài phần tử gần như không làm thay đổi tỉ lệ trong hộp, nên siêu bội xấp xỉ nhị thức với $p=K/N$. Một quy tắc kinh nghiệm hay dùng là $n$ không quá 5% của $N$. Đó là lý do khảo sát 1.000 người trong một thành phố vài triệu dân vẫn được tính như nhị thức.</p>
+
+<p><b>Một ví dụ khác.</b> Lớp có 30 bạn, 12 nữ. Chọn ngẫu nhiên 4 bạn đi dự thi. Xác suất có đúng 2 nữ là $\binom{12}2\binom{18}2/\binom{30}4=66\cdot153/27405\approx0{,}368$.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> thấy "rút 5 thẻ, mỗi thẻ trúng với xác suất 4/20" rồi dùng nhị thức. Khi tập nhỏ và rút không hoàn lại, xác suất trúng thay đổi sau mỗi lần rút; phải dùng siêu bội. Ở ví dụ trên, nhị thức cho $P(X\ge1)\approx0{,}672$, lệch gần 5 điểm phần trăm so với đáp số đúng $0{,}718$.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s7"><span class="num">7</span>Phân phối Poisson: đếm sự kiện hiếm</h2>
+
+<p><b>Khi nào dùng.</b> Đếm số lần một sự kiện xảy ra trong một khoảng thời gian (hoặc một vùng không gian) cố định: số cuộc gọi đến tổng đài trong 1 phút, số lỗi chính tả trên một trang, số xe qua trạm thu phí trong 10 giây. Mô hình Poisson hợp lý khi:</p>
+<ul class="ex">
+<li>các sự kiện xảy ra <b>độc lập</b> với nhau, không kéo theo nhau thành chùm;</li>
+<li><b>tốc độ trung bình không đổi</b> trong khoảng đang xét;</li>
+<li>trong một khoảng rất ngắn, gần như không có hai sự kiện xảy ra cùng lúc.</li>
+</ul>
+<p>Gọi $\lambda>0$ là số sự kiện <b>trung bình</b> trong khoảng đó. Khi đó số sự kiện $X\sim\mathrm{Poisson}(\lambda)$:</p>
+<div class="eq"><span class="tag">Poisson(λ)</span>
+$$P(X=k)=e^{-\lambda}\,\frac{\lambda^k}{k!},\qquad k=0,1,2,\dots$$
+$$\E[X]=\lambda,\qquad \Var X=\lambda.$$
+</div>
+<p>Ở đây $e\approx2{,}718$ và $k!=1\cdot2\cdots k$, quy ước $0!=1$. Điểm đặc trưng: kỳ vọng bằng phương sai.</p>
+
+<details class="proof"><summary>Chứng minh $\E[X]=\lambda$ (cần chuỗi $e^\lambda=\sum\lambda^j/j!$)</summary>
+<p>Dùng khai triển $e^\lambda=1+\lambda+\frac{\lambda^2}{2!}+\cdots=\sum_{j\ge0}\frac{\lambda^j}{j!}$ (xem bài <a href="../taylor/index.html">Khai triển Taylor</a>). Trước hết, các xác suất cộng lại bằng $e^{-\lambda}e^\lambda=1$. Kỳ vọng:</p>
+$$\begin{aligned}\E[X]&=\sum_{k\ge1}k\,e^{-\lambda}\frac{\lambda^k}{k!}=\lambda e^{-\lambda}\sum_{k\ge1}\frac{\lambda^{k-1}}{(k-1)!}\\&=\lambda e^{-\lambda}e^{\lambda}=\lambda.\end{aligned}$$
+<p>Làm tương tự với $\E[X(X-1)]=\lambda^2$, suy ra $\E[X^2]=\lambda^2+\lambda$ và $\Var X=\lambda$.</p>
+</details>
+
+<p><b>Ví dụ 1: tổng đài.</b> Một tổng đài nhận trung bình 3 cuộc gọi mỗi phút, và giả sử mô hình Poisson phù hợp. Trong một phút:</p>
+<ul class="ex">
+<li>không có cuộc nào: $P(X=0)=e^{-3}\approx0{,}0498$;</li>
+<li>nhiều nhất 2 cuộc: $e^{-3}\big(1+3+\frac{9}{2}\big)\approx0{,}4232$;</li>
+<li>từ 5 cuộc trở lên: $1-P(X\le4)\approx0{,}1847$.</li>
+</ul>
+<p>Nếu tổng đài chỉ có 4 nhân viên, mỗi người nghe tối đa một cuộc mỗi phút, thì khoảng 18% số phút sẽ có người phải chờ.</p>
+
+<p><b>Ví dụ 2: lỗi chính tả.</b> Một cuốn sách trung bình có 0,5 lỗi mỗi trang. Xác suất một trang không có lỗi là $e^{-0{,}5}\approx0{,}607$; có từ 2 lỗi trở lên là $1-e^{-0{,}5}(1+0{,}5)\approx0{,}090$.</p>
+
+<p><b>Poisson là giới hạn của nhị thức.</b> Chia một phút thành $n$ khoảng rất nhỏ, mỗi khoảng có cuộc gọi với xác suất nhỏ $p=\lambda/n$. Số cuộc gọi là $\Bin(n,\lambda/n)$. Khi $n$ lớn (giữ $np=\lambda$ cố định), phân phối này tiến về $\mathrm{Poisson}(\lambda)$; chứng minh có trong bài <a href="../probability/index.html#s6">Xác suất, mục 6</a>. Trong tính toán, người ta dùng điều này như một <b>xấp xỉ</b>: khi $n$ lớn, $p$ nhỏ, $np$ vừa phải thì</p>
+<div class="eq"><span class="tag">xấp xỉ, không phải đẳng thức</span>
+$$\binom nk p^k(1-p)^{n-k}\ \approx\ e^{-np}\frac{(np)^k}{k!}.$$
+</div>
+<p>Ví dụ: một lô 2.000 bóng đèn, mỗi bóng lỗi với xác suất 0,001, độc lập. Xác suất cả lô không bóng nào lỗi: nhị thức cho chính xác $0{,}999^{2000}\approx0{,}13520$, Poisson với $\lambda=2$ cho $e^{-2}\approx0{,}13534$. Sai khác chưa tới 0,0002, mà Poisson tính nhẹ hơn nhiều.</p>
+
+<div class="widget" id="w-poisson">
+  <div class="widget-head"><span class="widget-title">Tổng đài trong từng phút</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint">Dải trên là phút đang chạy: mỗi chấm là một cuộc gọi đến, vào thời điểm ngẫu nhiên. Hết phút, số cuộc gọi được cộng vào biểu đồ bên dưới. Cột là tần suất quan sát, chấm là công thức Poisson. Bật "so với nhị thức" để thấy $\Bin(60,\lambda/60)$ (mỗi giây tối đa một cuộc) gần như trùng Poisson.</p>
+  <canvas id="poisson-cv" style="height:360px"></canvas>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$\lambda$/phút <input type="range" id="w4-l" min="0.5" max="10" step="0.5" value="3"><output id="w4-l-out"></output></label>
+    <button class="btn" id="w4-fast">Chạy nhanh 100 phút</button>
+    <button class="btn" id="w4-bin">So với nhị thức</button>
+    <button class="btn" id="w4-reset">Xoá</button>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> (1) Quên đổi $\lambda$ theo độ dài khoảng. Trung bình 3 cuộc mỗi phút thì trong 5 phút là $\lambda=15$, không phải 3. (2) Dùng Poisson khi sự kiện kéo theo nhau: sau một sự cố mất điện, cuộc gọi đến dồn dập thành chùm, giả thiết độc lập và tốc độ không đổi không còn đúng. Dấu hiệu nhận biết từ dữ liệu: phương sai lớn hơn hẳn trung bình.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s8"><span class="num">8</span>Phân phối đều liên tục: chờ xe buýt</h2>
+
+<p>Từ đây sang biến <b>liên tục</b>: thời gian, chiều cao, cân nặng, nhận mọi giá trị trong một khoảng. Có một điều lạ cần làm quen ngay.</p>
+
+<p><b>Ví dụ.</b> Xe buýt chạy đúng giờ, 15 phút một chuyến. Bạn ra trạm vào thời điểm ngẫu nhiên, không xem giờ. Thời gian chờ $X$ (phút) nằm đâu đó trong $[0;15]$, và không có lý do gì để đoạn này dễ hơn đoạn kia: mọi đoạn con cùng độ dài có xác suất như nhau. Ta nói $X$ có <b>phân phối đều</b> trên $[0;15]$.</p>
+<ul class="ex">
+<li>Xác suất chờ quá 10 phút: đoạn $(10;15]$ dài 5 trong tổng 15, nên $P(X>10)=5/15=1/3$.</li>
+<li>Xác suất chờ từ 3 đến 6 phút: $3/15=0{,}2$.</li>
+<li>Xác suất chờ <b>đúng</b> 5 phút, không hơn không kém một phần tỉ giây: bằng $0$.</li>
+</ul>
+<p>Cách nhìn tổng quát: vẽ một <b>đường mật độ</b> $f(x)$ nằm trên trục số sao cho diện tích toàn bộ dưới nó bằng 1. Xác suất $X$ rơi vào $[a;b]$ là <b>diện tích</b> phần dưới đường cong, từ $a$ đến $b$. Với phân phối đều trên $[0;15]$, đường mật độ là một đoạn nằm ngang ở độ cao $1/15$, nên diện tích là hình chữ nhật: $(b-a)\cdot\frac1{15}$. Một điểm đơn lẻ có bề rộng 0, nên diện tích 0.</p>
+
+<div class="eq"><span class="tag">đều trên [a; b], với a &lt; b</span>
+$$f(x)=\frac1{b-a}\ \text{ với } a\le x\le b,\qquad f(x)=0\ \text{ ngoài đoạn}.$$
+$$\E[X]=\frac{a+b}2,\qquad \Var X=\frac{(b-a)^2}{12}.$$
+</div>
+<p>Với xe buýt: chờ trung bình 7,5 phút, phương sai $225/12=18{,}75$, độ lệch chuẩn $\approx4{,}33$ phút.</p>
+
+<details class="proof"><summary>Cho bạn đã học tích phân: xác suất là tích phân của mật độ</summary>
+<p>Nói chính xác, $P(a\le X\le b)=\int_a^b f(x)\,dx$, $\E[X]=\int x f(x)\,dx$, $\Var X=\int(x-\E X)^2f(x)\,dx$. Với phân phối đều trên $[a;b]$:</p>
+$$\E[X]=\frac1{b-a}\int_a^b x\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2.$$
+$$\E[X^2]=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3.$$
+$$\Var X=\frac{a^2+ab+b^2}3-\frac{(a+b)^2}4=\frac{(b-a)^2}{12}.$$
+</details>
+
+<div class="widget" id="w-cont">
+  <div class="widget-head"><span class="widget-title">Xác suất là diện tích</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint">Kéo hai thanh $a$, $b$ để chọn một khoảng; phần tô màu là xác suất. Kéo $a$ và $b$ sát nhau: diện tích teo về 0. Bật "gieo 2.000 lần" để thấy biểu đồ tần suất của các lần chờ thật bám theo đường mật độ. Nút thứ hai chuyển sang phân phối mũ của mục 9.</p>
+  <canvas id="cont-cv" style="height:300px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-cm="u">Đều: chờ xe buýt 15 phút</button>
+    <button class="btn" data-cm="e">Mũ: chờ cuộc gọi, λ = 3/phút</button>
+    <button class="btn" id="w5-sample">Gieo 2.000 lần</button>
+  </div>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$a$ <input type="range" id="w5-a" min="0" max="100" step="1" value="50"><output id="w5-a-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$b$ <input type="range" id="w5-b" min="0" max="100" step="1" value="75"><output id="w5-b-out"></output></label>
+  </div>
+</div>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> tưởng giá trị mật độ $f(x)$ là xác suất. Không phải: $f(x)$ có thể lớn hơn 1. Phân phối đều trên $[0;\,0{,}5]$ có mật độ bằng 2, vẫn hợp lệ vì diện tích là $0{,}5\cdot2=1$. Chỉ <em>diện tích</em> mới là xác suất. Hệ quả dễ chịu: với biến liên tục, $P(X\le c)=P(X&lt;c)$, dấu bằng không làm thay đổi gì.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s9"><span class="num">9</span>Phân phối mũ: chờ sự kiện tiếp theo</h2>
+
+<p>Quay lại tổng đài nhận trung bình $\lambda=3$ cuộc mỗi phút theo mô hình Poisson. Vừa có một cuộc gọi. Phải chờ bao lâu đến cuộc tiếp theo?</p>
+<p>Gọi $T$ là thời gian chờ (phút). "Chờ quá $t$ phút" nghĩa là "trong $t$ phút tới không có cuộc nào". Nếu số cuộc gọi trong mọi khoảng dài $t$ phút là Poisson với trung bình $\lambda t$ (giả thiết của <b>quá trình Poisson</b>), thì xác suất không có cuộc nào là $e^{-\lambda t}$. Vậy</p>
+<div class="eq"><span class="tag">mũ với tham số λ &gt; 0</span>
+$$P(T>t)=e^{-\lambda t}\ \ (t\ge0),\qquad f(t)=\lambda e^{-\lambda t}.$$
+$$\E[T]=\frac1\lambda,\qquad \Var T=\frac1{\lambda^2}.$$
+</div>
+<p>Ta viết $T\sim\mathrm{Exp}(\lambda)$. Đường mật độ cao nhất tại $t=0$ rồi giảm dần: chờ ngắn thì hay gặp, chờ lâu thì hiếm nhưng vẫn có. Phân phối mũ hay dùng cho thời gian chờ khi các sự kiện đến theo quá trình Poisson: chờ cuộc gọi, chờ khách tiếp theo vào cửa hàng, thời gian đến lần phân rã tiếp theo của hạt nhân phóng xạ.</p>
+
+<p><b>Ví dụ: tổng đài.</b> Với $\lambda=3$/phút: thời gian chờ trung bình $1/3$ phút, tức 20 giây. Xác suất chờ quá 1 phút là $e^{-3}\approx0{,}0498$, đúng bằng xác suất "một phút không có cuộc gọi nào" ở mục 7, như phải thế. Xác suất có cuộc gọi trong 30 giây tới: $1-e^{-1{,}5}\approx0{,}777$. Một nửa số lần chờ ngắn hơn $\frac{\ln2}{\lambda}$ phút, khoảng 13,9 giây; con số này (trung vị) nhỏ hơn trung bình 20 giây, vì vài lần chờ rất lâu kéo trung bình lên. Chọn nút "Mũ" ở mô phỏng mục 8 để kéo khoảng và đọc diện tích.</p>
+
+<p><b>Tính không nhớ, bản liên tục.</b> Giống phân phối hình học (mục 5):</p>
+<div class="eq"><span class="tag">không nhớ</span>
+$$\begin{aligned}P(T>s+t\mid T>s)&=\frac{e^{-\lambda(s+t)}}{e^{-\lambda s}}\\&=e^{-\lambda t}=P(T>t).\end{aligned}$$
+</div>
+<p>Đã chờ 2 phút mà chưa có cuộc nào thì thời gian còn phải chờ vẫn trung bình 20 giây. Người ta chứng minh được rằng trong các phân phối liên tục trên $[0;+\infty)$, chỉ phân phối mũ có tính chất này.</p>
+
+<details class="proof"><summary>Cho bạn đã học tích phân: kỳ vọng của phân phối mũ</summary>
+<p>Diện tích toàn phần $\int_0^\infty\lambda e^{-\lambda t}dt=1$. Tích phân từng phần:</p>
+$$\begin{aligned}\E[T]&=\int_0^\infty t\,\lambda e^{-\lambda t}\,dt\\&=\Big[-te^{-\lambda t}\Big]_0^\infty+\int_0^\infty e^{-\lambda t}\,dt=\frac1\lambda.\end{aligned}$$
+<p>Làm thêm một lần từng phần được $\E[T^2]=2/\lambda^2$, nên $\Var T=1/\lambda^2$.</p>
+</details>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> (1) Nhầm tham số. $\lambda$ là <em>tốc độ</em> (số sự kiện mỗi đơn vị thời gian), còn $1/\lambda$ là <em>thời gian chờ trung bình</em>. Một số sách và phần mềm tham số hoá theo $1/\lambda$, đọc kỹ trước khi thay số. (2) Dùng mũ cho thứ bị hao mòn. Có thể mô hình hoá tuổi thọ bóng đèn bằng $\mathrm{Exp}$ với trung bình 1.000 giờ, khi đó $P(\text{sống quá }1.000\text{ giờ})=e^{-1}\approx0{,}368$. Nhưng tính không nhớ nói rằng bóng đã sáng 1.000 giờ vẫn "như mới", điều chỉ hợp lý khi bóng hỏng vì sự cố ngẫu nhiên (sụt áp) chứ không vì lão hoá. Với đồ vật hao mòn, người ta dùng các phân phối khác.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s10"><span class="num">10</span>Phân phối chuẩn: hình chuông</h2>
+
+<p>Đo chiều cao học sinh nam lớp 12 của một tỉnh, vẽ biểu đồ tần suất: ta thường được một hình gần như quả chuông, cao ở giữa, đối xứng, thoải dần hai bên. Đường cong lý tưởng của hình dạng ấy là <b>phân phối chuẩn</b> $\N(\mu,\sigma^2)$, với hai tham số: trung bình $\mu$ (vị trí đỉnh) và độ lệch chuẩn $\sigma>0$ (độ bè).</p>
+<div class="eq"><span class="tag">mật độ chuẩn N(μ, σ²)</span>
+$$f(x)=\frac1{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}},\qquad \E[X]=\mu,\quad \Var X=\sigma^2.$$
+</div>
+<p>Không cần nhớ công thức này để dùng. Điều cần nhớ là hai việc.</p>
+
+<p><b>1. Quy tắc 68–95–99,7.</b> Với một biến có phân phối chuẩn, xác suất nằm trong khoảng $\mu\pm\sigma$ là khoảng 68,27%, trong $\mu\pm2\sigma$ khoảng 95,45%, trong $\mu\pm3\sigma$ khoảng 99,73%. Các con số này đúng cho mọi $\mu,\sigma$.</p>
+
+<p><b>2. Điểm chuẩn hoá $z$.</b> Đặt $Z=\dfrac{X-\mu}\sigma$. Nếu $X\sim\N(\mu,\sigma^2)$ thì $Z\sim\N(0,1)$, gọi là phân phối chuẩn tắc. Số $z$ cho biết một giá trị cách trung bình bao nhiêu lần độ lệch chuẩn, nên mọi bài toán chuẩn quy về một đường cong duy nhất. Ký hiệu $\Phi(z)=P(Z\le z)$.</p>
+
+<p><b>Ví dụ.</b> Giả định (số liệu minh hoạ, không phải số đo thật) chiều cao nam lớp 12 ở một trường có phân phối xấp xỉ $\N(165;\,7^2)$, đơn vị cm.</p>
+<ul class="ex">
+<li>Từ 158 đến 172 cm (tức $\mu\pm\sigma$): khoảng 68,3%.</li>
+<li>Từ 151 đến 179 cm ($\mu\pm2\sigma$): khoảng 95,4%.</li>
+<li>Cao trên 180 cm: $z=\frac{180-165}7\approx2{,}14$, $P(Z>2{,}14)\approx0{,}016$, khoảng 1,6%, tức cỡ 3 bạn trong 200 bạn.</li>
+<li>Thấp hơn 160 cm: $z=\frac{160-165}{7}\approx-0{,}71$, $P\approx0{,}238$.</li>
+</ul>
+
+<div class="widget" id="w-normal">
+  <div class="widget-head"><span class="widget-title">Tra xác suất chuẩn không cần bảng</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint">Kéo $\mu$, $\sigma$ để đổi đường cong; kéo $a$, $b$ để chọn khoảng. Kéo $a$ hết cỡ sang trái là $-\infty$, kéo $b$ hết cỡ sang phải là $+\infty$. Diện tích tô màu là xác suất; điểm $z$ của hai đầu hiện ở dưới trục.</p>
+  <canvas id="normal-cv" style="height:320px"></canvas>
+  <div class="controls">
+    <button class="btn on" data-np="1">μ ± σ</button>
+    <button class="btn" data-np="2">μ ± 2σ</button>
+    <button class="btn" data-np="3">μ ± 3σ</button>
+    <button class="btn" data-np="gt">&gt; 180 cm</button>
+    <button class="btn" data-np="lt">&lt; 160 cm</button>
+  </div>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">$\mu$ <input type="range" id="w6-mu" min="150" max="180" step="0.5" value="165"><output id="w6-mu-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$\sigma$ <input type="range" id="w6-s" min="2" max="12" step="0.5" value="7"><output id="w6-s-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$a$ <input type="range" id="w6-a" min="120" max="210" step="0.5" value="158"><output id="w6-a-out"></output></label>
+    <label class="lab" style="--c:var(--c2)">$b$ <input type="range" id="w6-b" min="120" max="210" step="0.5" value="172"><output id="w6-b-out"></output></label>
+  </div>
+</div>
+
+<p><b>Vì sao hình chuông xuất hiện khắp nơi?</b> Chiều cao chịu ảnh hưởng của rất nhiều yếu tố nhỏ (nhiều gen, dinh dưỡng, giấc ngủ…) cộng dồn lại. <b>Định lý giới hạn trung tâm</b> nói rằng, dưới những điều kiện khá rộng (chẳng hạn các yếu tố độc lập, cùng phân phối, có phương sai hữu hạn), tổng của nhiều yếu tố như vậy có phân phối xấp xỉ chuẩn. Phát biểu và mô phỏng có trong bài <a href="../probability/index.html#s5">Xác suất, mục 5</a>. Máng Galton dưới đây là phiên bản dễ thấy nhất: mỗi viên bi chạm $n$ cây đinh, mỗi lần nảy trái hay phải như tung đồng xu, nên ô bi rơi vào là $\Bin(n;\,\frac12)$; khi $n$ lớn, các cột ôm sát hình chuông.</p>
+
+<div class="widget" id="w-galton">
+  <div class="widget-head"><span class="widget-title">Máng Galton</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint">Bi rơi từ đỉnh, ở mỗi hàng đinh nảy sang phải với xác suất $p$. Viền đứt là số bi kỳ vọng theo nhị thức, đường cong là xấp xỉ chuẩn với cùng trung bình $np$ và phương sai $np(1-p)$. Tăng số hàng, hoặc kéo $p$ lệch khỏi 0,5 để thấy cần $n$ lớn hơn thì hình chuông mới khớp.</p>
+  <canvas id="galton-cv" style="height:420px"></canvas>
+  <div class="controls">
+    <button class="btn" id="w7-run">Thả bi</button>
+    <button class="btn" id="w7-fast">Thả nhanh 1.000 bi</button>
+    <button class="btn" id="w7-reset">Xoá</button>
+  </div>
+  <div class="controls">
+    <label class="lab" style="--c:var(--c1)">số hàng $n$ <input type="range" id="w7-n" min="2" max="16" step="1" value="10"><output id="w7-n-out"></output></label>
+    <label class="lab" style="--c:var(--c3)">$p$ <input type="range" id="w7-p" min="0.1" max="0.9" step="0.05" value="0.5"><output id="w7-p-out"></output></label>
+  </div>
+</div>
+
+<p><b>Xấp xỉ nhị thức bằng chuẩn.</b> Từ đây có một công cụ tính nhanh: nếu $X\sim\Bin(n,p)$ thì $X$ xấp xỉ $\N\big(np,\,np(1-p)\big)$ khi $n$ đủ lớn. Một <b>quy tắc kinh nghiệm</b> thường dùng là $np\ge5$ và $n(1-p)\ge5$ (có sách đòi 10). Vì $X$ chỉ nhận giá trị nguyên, ta thay "$X\ge15$" bằng "$X\ge14{,}5$" (hiệu chỉnh liên tục). Với bài 40 câu đoán bừa ($np=10$, $n(1-p)=30$):</p>
+<div class="eq"><span class="tag">chính xác và xấp xỉ</span>
+$$P(X\ge15)=\sum_{k=15}^{40}\binom{40}k\frac{3^{40-k}}{4^{40}}\approx0{,}0544\ \text{(chính xác)}$$
+$$\begin{aligned}&P\Big(Z\ge\frac{14{,}5-10}{\sqrt{7{,}5}}\Big)\\&\quad=P(Z\ge1{,}64)\approx0{,}0502\ \text{(xấp xỉ)}\end{aligned}$$
+</div>
+<p>Hai số gần nhau, nhưng không bằng nhau: xấp xỉ chuẩn tốt ở vùng giữa, kém hơn ở đuôi xa. Với $P(X\ge20)$ ở mục 4, đuôi rất xa, nên tính chính xác bằng công thức nhị thức (máy tính bỏ túi làm được) đáng tin hơn.</p>
+
+<div class="callout warn"><div class="icon">⚠️</div><div>
+<b>Lỗi hay gặp:</b> (1) Cho rằng dữ liệu nào cũng chuẩn. Thu nhập, thời gian chờ, số cuộc gọi thường lệch hẳn về một phía; dùng quy tắc 68–95–99,7 cho chúng sẽ sai. (2) Quên chuẩn hoá: $P(X>180)$ không phải là $P(Z>180)$. (3) Quên rằng chuẩn chỉ là mô hình xấp xỉ. Phân phối $\N(165;\,7^2)$ gán một xác suất (cực nhỏ, nhưng dương) cho chiều cao âm; mô hình chỉ tốt ở vùng có dữ liệu.
+</div></div>
+
+<!-- ======================================================= -->
+<h2 id="s11"><span class="num">11</span>Bảng tổng kết và chọn phân phối nào</h2>
+
+<div class="tscroll"><table class="t sum-table">
+<tr><th>Phân phối</th><th>Khi nào dùng</th><th>Công thức</th><th>$\E[X]$</th><th>$\Var X$</th></tr>
+<tr><td>Đều rời rạc</td><td>$n$ giá trị $1,\dots,n$ đồng khả năng</td><td>$P(X=k)=\frac1n$</td><td>$\frac{n+1}2$</td><td>$\frac{n^2-1}{12}$</td></tr>
+<tr><td>Bernoulli$(p)$</td><td>một phép thử, hai kết cục</td><td>$P(X=1)=p$</td><td>$p$</td><td>$p(1-p)$</td></tr>
+<tr><td>Nhị thức $\Bin(n,p)$</td><td>số thành công trong $n$ lần thử độc lập, cùng $p$</td><td>$\binom nkp^k(1-p)^{n-k}$</td><td>$np$</td><td>$np(1-p)$</td></tr>
+<tr><td>Hình học$(p)$</td><td>số lần thử độc lập, cùng $p$, đến khi thành công lần đầu</td><td>$(1-p)^{k-1}p$, $k\ge1$</td><td>$\frac1p$</td><td>$\frac{1-p}{p^2}$</td></tr>
+<tr><td>Siêu bội</td><td>rút $n$ không hoàn lại từ $N$, có $K$ đặc biệt</td><td>$\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}$</td><td>$\frac{nK}N$</td><td>$\frac{nK}N\big(1-\frac KN\big)\frac{N-n}{N-1}$</td></tr>
+<tr><td>Poisson$(\lambda)$</td><td>đếm sự kiện độc lập, tốc độ không đổi, trong một khoảng</td><td>$e^{-\lambda}\frac{\lambda^k}{k!}$</td><td>$\lambda$</td><td>$\lambda$</td></tr>
+<tr><td>Đều $[a;b]$</td><td>mọi đoạn con cùng độ dài như nhau</td><td>$f(x)=\frac1{b-a}$</td><td>$\frac{a+b}2$</td><td>$\frac{(b-a)^2}{12}$</td></tr>
+<tr><td>Mũ $\mathrm{Exp}(\lambda)$</td><td>thời gian chờ trong quá trình Poisson; không nhớ</td><td>$P(T>t)=e^{-\lambda t}$</td><td>$\frac1\lambda$</td><td>$\frac1{\lambda^2}$</td></tr>
+<tr><td>Chuẩn $\N(\mu,\sigma^2)$</td><td>tổng nhiều yếu tố nhỏ; đối xứng hình chuông</td><td>dùng $z=\frac{x-\mu}\sigma$</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
+</table></div>
+
+<p>Khi gặp một bài toán, hãy đi theo các câu hỏi dưới đây. Đây là hướng dẫn thô; bài toán thật có thể cần kiểm tra giả thiết kỹ hơn.</p>
+
+<div class="dtree">
+  <div class="dt-root">Biến ngẫu nhiên của bạn là gì?</div>
+  <div class="dt-cols">
+    <div class="dt-col">
+      <div class="dt-head">Đếm được (0, 1, 2, …)</div>
+      <div class="dt-q">Các giá trị đồng khả năng? <span class="dt-a">Đều rời rạc</span></div>
+      <div class="dt-q">Chỉ một phép thử, kết quả 0 hoặc 1? <span class="dt-a">Bernoulli</span></div>
+      <div class="dt-q">Số lần thử $n$ cố định, độc lập, cùng $p$; đếm số thành công? <span class="dt-a">Nhị thức</span></div>
+      <div class="dt-q">Rút không hoàn lại từ một tập nhỏ? <span class="dt-a">Siêu bội</span></div>
+      <div class="dt-q">Thử đến khi thành công lần đầu; đếm số lần thử? <span class="dt-a">Hình học</span></div>
+      <div class="dt-q">Không có "số lần thử", chỉ biết số sự kiện trung bình trong một khoảng? <span class="dt-a">Poisson</span></div>
+    </div>
+    <div class="dt-col">
+      <div class="dt-head">Đo được (thời gian, độ dài…)</div>
+      <div class="dt-q">Mọi giá trị trong một đoạn như nhau? <span class="dt-a">Đều liên tục</span></div>
+      <div class="dt-q">Thời gian chờ sự kiện kế tiếp, sự kiện đến ngẫu nhiên với tốc độ không đổi? <span class="dt-a">Mũ</span></div>
+      <div class="dt-q">Tổng hoặc trung bình của nhiều yếu tố nhỏ; dữ liệu đối xứng hình chuông? <span class="dt-a">Chuẩn (xấp xỉ)</span></div>
+    </div>
+  </div>
+</div>
+
+<p>Và các mối nối giữa chúng: Bernoulli cộng lại thành nhị thức; siêu bội xấp xỉ nhị thức khi tập lớn; nhị thức xấp xỉ Poisson khi $n$ lớn, $p$ nhỏ, $np$ vừa phải; nhị thức xấp xỉ chuẩn khi $np$ và $n(1-p)$ đủ lớn; Poisson đếm sự kiện còn mũ đo thời gian chờ giữa chúng; hình học là "anh em rời rạc" của mũ, cả hai đều không nhớ.</p>
+
+<!-- ======================================================= -->
+<h2 id="quiz">Bài tập tự luyện</h2>
+
+<p>Các bài dưới đây theo kiểu đề kiểm tra lớp 12. Hãy tự giải trước rồi mới mở đáp án. Kết quả làm tròn đến 4 chữ số thập phân nếu không nói khác.</p>
+
+<details><summary>Bài 1. Một bài trắc nghiệm có 20 câu, mỗi câu 4 phương án, chỉ một phương án đúng. Một bạn chọn bừa tất cả các câu, độc lập. Tính số câu đúng kỳ vọng, xác suất đúng đúng 5 câu, và xác suất đúng ít nhất 1 câu.</summary>
+<p>Số câu đúng $X\sim\Bin(20;\,0{,}25)$. Kỳ vọng $np=5$ câu. $P(X=5)=\binom{20}5(0{,}25)^5(0{,}75)^{15}\approx0{,}2023$. $P(X\ge1)=1-0{,}75^{20}\approx0{,}9968$. Lưu ý: dù 5 là kỳ vọng, xác suất đúng đúng 5 câu chỉ khoảng 20%.</p></details>
+
+<details><summary>Bài 2. Mỗi lần gọi đến một tổng đài chăm sóc khách hàng, xác suất có người nghe máy là 0,2, độc lập giữa các lần. Tính xác suất phải gọi đúng 3 lần mới có người nghe, số lần gọi trung bình, và xác suất phải gọi hơn 5 lần.</summary>
+<p>Số lần gọi $X$ có phân phối hình học với $p=0{,}2$. $P(X=3)=0{,}8^2\cdot0{,}2=0{,}128$. $\E[X]=1/0{,}2=5$ lần. $P(X>5)=0{,}8^5\approx0{,}3277$.</p></details>
+
+<details><summary>Bài 3. Lớp có 30 học sinh, trong đó 12 nữ. Chọn ngẫu nhiên 4 bạn. Tính xác suất chọn được đúng 2 nữ, xác suất không có nữ nào, và số nữ trung bình được chọn.</summary>
+<p>Siêu bội với $N=30$, $K=12$, $n=4$. $\binom{30}4=27405$. $P(X=2)=\frac{\binom{12}2\binom{18}2}{27405}=\frac{66\cdot153}{27405}\approx0{,}3685$. $P(X=0)=\frac{\binom{18}4}{27405}=\frac{3060}{27405}\approx0{,}1117$. $\E[X]=4\cdot\frac{12}{30}=1{,}6$.</p></details>
+
+<details><summary>Bài 4. Tại một ngã tư, trung bình có 2 vụ va chạm nhỏ mỗi tuần. Giả sử số vụ trong một tuần có phân phối Poisson. Tính xác suất một tuần không có vụ nào, và xác suất có ít nhất 3 vụ. Trong 2 tuần thì trung bình bao nhiêu vụ?</summary>
+<p>$X\sim\mathrm{Poisson}(2)$. $P(X=0)=e^{-2}\approx0{,}1353$. $P(X\ge3)=1-e^{-2}(1+2+2)=1-5e^{-2}\approx0{,}3233$. Trong 2 tuần, nếu tốc độ không đổi thì $\lambda=4$ vụ (nhân $\lambda$ theo độ dài khoảng).</p></details>
+
+<details><summary>Bài 5. Điểm một bài kiểm tra có phân phối xấp xỉ chuẩn với trung bình 6,5 và độ lệch chuẩn 1,2. Khoảng bao nhiêu phần trăm học sinh đạt từ 8 điểm trở lên? Bao nhiêu phần trăm nằm trong khoảng từ 5,3 đến 7,7?</summary>
+<p>$z=\frac{8-6{,}5}{1{,}2}=1{,}25$, $P(Z\ge1{,}25)\approx0{,}1056$, khoảng 10,6%. Muốn kiểm bằng mô phỏng ở mục 10 (thang cm), chỉ cần cùng điểm $z$: đặt $\mu=165$, $\sigma=8$, $a=175$, kéo $b$ hết cỡ sang phải. Khoảng $[5{,}3;\,7{,}7]$ chính là $\mu\pm\sigma$, nên khoảng 68,3%.</p></details>
+
+<details><summary>Bài 6. Xe buýt chạy đúng giờ, 20 phút một chuyến. Bạn đến trạm vào thời điểm ngẫu nhiên. Tính xác suất chờ không quá 5 phút, thời gian chờ trung bình, và xác suất chờ đúng 10 phút.</summary>
+<p>Thời gian chờ có phân phối đều trên $[0;20]$. $P(X\le5)=5/20=0{,}25$. $\E[X]=10$ phút. $P(X=10)=0$, vì biến liên tục có xác suất bằng 0 tại từng điểm.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol style="margin:0;padding-left:20px">
+<li>Một phân phối cho biết biến ngẫu nhiên nhận giá trị nào với xác suất bao nhiêu; với biến liên tục, xác suất là diện tích dưới đường mật độ.</li>
+<li>Nhị thức cần $n$ cố định, hai kết cục, cùng $p$, độc lập. Rút không hoàn lại từ tập nhỏ thì dùng siêu bội.</li>
+<li>Hình học và mũ đều không nhớ: thất bại hay chờ đợi trước đó không làm thành công "sắp đến".</li>
+<li>Poisson đếm sự kiện hiếm, độc lập, tốc độ không đổi; kỳ vọng bằng phương sai bằng $\lambda$, và $\lambda$ tỉ lệ với độ dài khoảng.</li>
+<li>Chuẩn: chuẩn hoá về $z$, nhớ 68–95–99,7; nhị thức ≈ Poisson và nhị thức ≈ chuẩn chỉ là xấp xỉ, theo quy tắc kinh nghiệm.</li>
+</ol>
+</div>
+
+<div class="next">
+  <a href="../cyclic/index.html"><small>← Bài trước</small>Đường tròn và tứ giác nội tiếp</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>W. Feller, <em>An Introduction to Probability Theory and Its Applications</em>, Vol. 1, 3rd ed., Wiley, 1968. (Mục 4–7.)</li>
+<li>S. M. Ross, <em>A First Course in Probability</em>, 10th ed., Pearson, 2019. (Mục 1–10.)</li>
+<li>J. Pitman, <em>Probability</em>, Springer, 1993. (Mục 4, 6, 10.)</li>
+<li>D. Freedman, R. Pisani, R. Purves, <em>Statistics</em>, 4th ed., W. W. Norton, 2007. (Mục 10, xấp xỉ chuẩn.)</li>
+<li>J. Bernoulli, <em>Ars Conjectandi</em>, Basel, 1713. (Mục 3–4.)</li>
+<li>A. de Moivre, <em>The Doctrine of Chances</em>, 2nd ed., London, 1738. (Mục 10, nhị thức xấp xỉ chuẩn.)</li>
+<li>S. D. Poisson, <em>Recherches sur la probabilité des jugements en matière criminelle et en matière civile</em>, Bachelier, Paris, 1837. (Mục 7.)</li>
+<li>F. Galton, <em>Natural Inheritance</em>, Macmillan, London, 1889. (Mục 10, máng Galton.)</li>
+<li>M. Abramowitz, I. A. Stegun (eds.), <em>Handbook of Mathematical Functions</em>, National Bureau of Standards, 1964, công thức 7.1.26. (Mục 10, cách tính $\Phi$ trong mô phỏng.)</li>
+</ol>
+
+<footer class="page">
+Các con số trong bài được tính lại bằng máy và làm tròn như ghi trong bài. Mô phỏng dùng bộ sinh số ngẫu nhiên của trình duyệt; hàm $\Phi$ được tính bằng công thức xấp xỉ Abramowitz–Stegun 7.1.26, sai số dưới $10^{-7}$.
+</footer>
+
+</div></main>
+</div>
+</body>
+</html>

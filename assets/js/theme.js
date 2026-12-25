@@ -39,7 +39,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -89,6 +89,8 @@
     refraction: ["n₁ sin i = n₂ sin r", "sin i / sin r = v₁/v₂", "n = c/v", "λ = v/f", "k sin θ = const", "sin i꜀ = n₂/n₁", "T = √(a²+x²)/v₁ + √(b²+(d−x)²)/v₂", "D = 180° + 2i − 4r", "n(λ) ≈ A + B/λ²", "n(y) sin θ(y) = const"],
     "trig-identities": ["sin²x + cos²x = 1", "sin(α+β) = sin α cos β + cos α sin β", "cos(α−β) = cos α cos β + sin α sin β", "sin 2x = 2 sin x cos x", "cos²x = (1 + cos 2x)/2", "tan(x/2) = sin x/(1 + cos x)", "cos 3x = 4cos³x − 3cos x", "sin a + sin b = 2 sin((a+b)/2) cos((a−b)/2)", "cos(π/5) = (1+√5)/4", "a/sin A = 2R"],
     taylor: ["Pₙ(x) = Σ f⁽ᵏ⁾(a)(x−a)ᵏ/k!", "eˣ = Σ xⁿ/n!", "sin x = x − x³/3! + x⁵/5! − …", "Rₙ = f⁽ⁿ⁺¹⁾(ξ)(x−a)ⁿ⁺¹/(n+1)!", "Mⁿ/n! → 0", "ln(1+x) = x − x²/2 + x³/3 − …", "1/(1+x²) = Σ (−1)ⁿx²ⁿ", "e^(−1/x²)", "f(x) = Pₙ(x) + o((x−a)ⁿ)", "T/T₀ = 1 + θ₀²/16 + …"],
+    cyclic: ["∠AMB = ½ sđ AB", "Â + Ĉ = 180°", "PA·PB = |d² − R²|", "PT² = PA·PB", "AC·BD = AB·CD + AD·BC", "S = √((s−a)(s−b)(s−c)(s−d))", "OH = OA + OB + OC", "r₉ = R/2", "a = 2R sin A", "PA = PB + PC"],
+    distributions: ["P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ", "E[X] = np", "Var X = np(1−p)", "P(X=k) = e^(−λ)λᵏ/k!", "P(X=k) = (1−p)ᵏ⁻¹p", "E[X] = 1/p", "P(T>t) = e^(−λt)", "f(x) = e^(−(x−μ)²/2σ²)/(σ√2π)", "z = (x−μ)/σ", "68 – 95 – 99,7"],
     pww: ["1 + 3 + 5 + … = n²", "1 + 2 + … + n = n(n+1)/2", "c² = a² + b²", "(a+b)² ≥ 4ab", "¼ + ¹⁄₁₆ + ¹⁄₆₄ + … = ⅓",
       "1³ + 2³ + … + n³ = (1 + … + n)²", "S = πr · r", "arctan ½ + arctan ⅓ = π/4", "3/8 ≠ 2/5", "Hãy nhìn!"],
     diffgeo: ["κ = dθ/ds", "κ = 1/r", "dT/ds = κN", "dB/ds = −τN", "K = κ₁κ₂", "κ(φ) = κ₁cos²φ + κ₂sin²φ",
