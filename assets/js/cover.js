@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -1079,6 +1079,41 @@
         text(ctx, "Một số phân phối xác suất", xt, h * 0.36, P.ink, { size: 23, weight: 700, font: serif });
         text(ctx, "P(X = k) = Cₙᵏ pᵏ (1 − p)ⁿ⁻ᵏ", xt, h * 0.36 + 36, P.red, { size: 19, weight: 700, font: serif });
         text(ctx, "nhị thức · Poisson · chuẩn · mũ", xt, h * 0.36 + 66, P.muted, { size: 14, weight: 600 });
+      }
+    },
+  };
+
+  /* ---------- Ánh xạ bảo giác: lưới qua phép bình phương ---------- */
+  SCENES["conformal-maps"] = {
+    still: 1.5,
+    draw(ctx, w, h, t, P) {
+      const wide = w >= 560, area = wide ? w * 0.57 : w;
+      const half = area * 0.46, gap = area * 0.08, cy = h * 0.53;
+      const centers = [half * 0.53, half * 1.53 + gap];
+      const scale = Math.min(half * 0.36, h * 0.30), twist = 0.13 * Math.sin(t * 0.8);
+      const proj = (j, x, y) => [centers[j] + x * scale, cy - y * scale];
+      const sq = (x, y) => [x*x-y*y, 2*x*y];
+      for (let j = 0; j < 2; j++) {
+        for (let k = -3; k <= 3; k++) {
+          for (let dir = 0; dir < 2; dir++) {
+            ctx.beginPath();
+            for (let n = 0; n <= 70; n++) {
+              const q = -1.2 + 2.4*n/70;
+              let x = dir ? q : k*0.36, y = dir ? k*0.36 : q;
+              if (j) { x += twist; [x,y] = sq(x,y); x *= 0.67; y *= 0.67; }
+              const p = proj(j,x,y); n ? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1]);
+            }
+            stroke(ctx,P,dir ? P.c2 : P.c1,k===0?2.2:1.15);
+          }
+        }
+        text(ctx,j ? "w = z²" : "mặt phẳng z",centers[j],h*0.88,P.muted,{size:13,align:"center"});
+      }
+      arrow(ctx,centers[0]+half*0.42,cy,centers[1]-half*0.45,cy,P.red,1.8);
+      if (wide) {
+        const x=w*0.62, serif="Georgia, 'Times New Roman', serif";
+        text(ctx,"Uốn lưới, giữ góc",x,h*0.37,P.ink,{size:24,weight:700,font:serif});
+        text(ctx,"f′(z) ≠ 0",x,h*0.37+37,P.red,{size:22,weight:700,font:serif});
+        text(ctx,"bảo giác tại từng điểm",x,h*0.37+68,P.muted,{size:14});
       }
     },
   };

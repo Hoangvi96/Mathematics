@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="conformal-maps" data-page="conformal-maps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Ánh xạ bảo giác: uốn lưới mà giữ góc">
+<meta property="og:description" content="Ánh xạ bảo giác qua hình lưới tương tác: đạo hàm phức, điều kiện Cauchy–Riemann, điểm tới hạn, hàm mũ, phép Möbius và phép nghịch đảo. Phân biệt bảo toàn góc tại một điểm với bảo toàn hình dạng trên cả miền.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/conformal-maps/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/conformal-maps.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ánh xạ bảo giác: uốn lưới mà giữ góc">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ánh xạ bảo giác: uốn lưới mà giữ góc</title>
+<meta name="description" content="Bài viết trực quan về ánh xạ bảo giác trong giải tích phức. Tự kéo các lưới dưới phép nhân số phức, z bình phương, hàm mũ, phép Möbius và nghịch đảo; hiểu Cauchy–Riemann, đạo hàm khác không, điểm tới hạn, bảo giác địa phương và giới hạn của định lý ánh xạ Riemann.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="conformal-maps.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js"></script>
+<script defer src="../assets/js/cover.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="conformal-maps.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../complex-numbers/index.html">Bài liên quan: Số phức →</a>
+  <a class="back" href="../refraction/index.html">Bài liên quan: Khúc xạ →</a>
+  <h4>Ánh xạ bảo giác</h4><ol></ol>
+</aside>
+<main><div class="content">
+<header class="hero">
+  <p class="eyebrow">Giải tích phức · Hình học</p>
+  <h1>Ánh xạ bảo giác: uốn lưới mà giữ góc</h1>
+  <p class="lead">Hãy vẽ một lưới ô vuông lên tờ giấy rồi uốn nó thành những đường cong. Ô vuông có thể méo, to nhỏ khác nhau, nhưng hai họ đường vẫn cắt nhau vuông góc. Điều gì cho phép một phép biến hình làm được chuyện ấy? Câu trả lời là <b>đạo hàm phức khác không</b>, và chữ “bảo giác” nói chính xác về góc tại từng điểm, không nói về kích thước cả bức hình.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+<figure class="cover" data-scene="conformal-maps" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Lưới thẳng ở bên trái đi qua phép $w=z^2$ để thành hai họ đường cong ở bên phải. Tại ảnh của mỗi giao điểm nguồn khác gốc, hai đường tương ứng vẫn vuông góc; ngay gốc, đạo hàm bằng không nên không còn kết luận bảo giác.</p>
+<div class="summary"><h3>Lộ trình</h3><div class="flow"><span class="box">Góc tại một điểm</span><span class="box">Đạo hàm phức</span><span class="box">Cauchy–Riemann</span><span class="box">Điểm tới hạn</span><span class="box">Mũ và Möbius</span><span class="box">Ứng dụng, giới hạn</span></div></div>
+<div class="callout tip"><div class="icon">🧭</div><div><b>Cần biết trước:</b> số phức $z=x+iy$, phép nhân số phức và đạo hàm thông thường. Có thể ôn ở bài <a href="../complex-numbers/index.html">Số phức</a>. Trong bài này, góc được đo bằng radian trong công thức; hình minh hoạ đôi khi ghi độ cho dễ nhìn.</div></div>
+
+<h2 id="s1"><span class="num">1</span>“Giữ góc” là giữ điều gì?</h2>
+<p>Cho hai đường cong trơn gặp nhau tại $z_0$ với hai vectơ tiếp tuyến khác không $v_1,v_2$. Góc có hướng từ đường thứ nhất sang đường thứ hai là $\arg(v_2/v_1)$, tính theo môđun $2\pi$. Một phép biến hình $f$ <b>bảo giác và giữ hướng</b> tại $z_0$ nếu nó là một vi phôi địa phương ở đó và giữ góc có hướng giữa mọi cặp đường như vậy. Đây là tính chất <em>tại một điểm</em>.</p>
+<div class="callout key"><div class="icon">✦</div><div>Phóng thật gần một điểm của ánh xạ bảo giác: hình chỉ bị quay và phóng cùng một tỉ lệ theo mọi hướng. Nhìn toàn cảnh, một đoạn thẳng vẫn có thể thành đường cong.</div></div>
+<p>Ví dụ, phóng bản đồ quanh một ngã tư: các con đường vuông góc ở thực địa vẫn vuông góc trên bản đồ tại giao điểm nếu phép chiếu bảo giác ở đó. Nhưng tỉ lệ bản đồ có thể thay đổi giữa Hà Nội và Cà Mau.</p>
+<div class="widget"><div class="widget-head"><span class="widget-title">Một phép nhân phức</span><span class="stat" id="linear-stat"></span></div><p class="widget-hint">Kéo hai thanh để quay và phóng lưới. Góc cắt ở mọi nút vẫn là góc vuông.</p><canvas id="linear-cv"></canvas><div class="controls"><label class="lab">Tỉ lệ <input id="linear-scale" type="range" min="50" max="160" value="105"><output id="linear-scale-out"></output></label><label class="lab">Góc <input id="linear-angle" type="range" min="-90" max="90" value="32"><output id="linear-angle-out"></output></label></div></div>
+
+<h2 id="s2"><span class="num">2</span>Đạo hàm phức là phép quay và co giãn</h2>
+<p>Giả sử $f$ khả vi theo nghĩa phức trên một miền mở chứa $z_0$. Đặt $a=f'(z_0)$. Theo định nghĩa đạo hàm, khi $h\to0$ trong <em>mọi hướng</em>,</p>
+<div class="eq"><span class="tag">xấp xỉ địa phương</span>$$f(z_0+h)=f(z_0)+ah+o(|h|).$$</div>
+<p>Nếu $a\ne0$, nhân với $a=|a|e^{i\theta}$ quay một góc $\theta$ rồi nhân mọi độ dài với $|a|$. Với đường cong có tiếp tuyến $v$, tiếp tuyến ảnh là $av$. Vì thế góc có hướng giữa hai tiếp tuyến ảnh bằng $\arg(av_2/av_1)=\arg(v_2/v_1)$. Định lý hàm ngược cho hàm chỉnh hình còn bảo đảm $f$ có nghịch đảo địa phương gần $z_0$.</p>
+<details class="proof"><summary>Chứng minh trực tiếp bằng tiếp tuyến</summary><p>Với đường cong khả vi $\gamma(t)$, $\gamma(0)=z_0$, $\gamma'(0)=v\ne0$, quy tắc dây chuyền cho $(f\circ\gamma)'(0)=f'(z_0)v=av$. Hai ảnh có tiếp tuyến khác không vì $a\ne0$. Tỉ số hai tiếp tuyến ảnh là $(av_2)/(av_1)=v_2/v_1$, nên góc có hướng và cả góc không hướng đều được giữ. Tính một-một địa phương là phần thêm từ định lý hàm ngược chỉnh hình.</p></details>
+<div class="callout warn"><div class="icon">⚠️</div><div><b>Chú ý:</b> công thức vi phân chỉ nói về lân cận rất nhỏ. Nó không nói một hình vuông hữu hạn biến thành hình vuông, cũng không nói ánh xạ là một-một trên toàn miền.</div></div>
+
+<h2 id="s3"><span class="num">3</span>Cauchy–Riemann: kiểm bằng đạo hàm thực</h2>
+<p>Viết $f(x+iy)=u(x,y)+iv(x,y)$. Nếu $u,v$ có đạo hàm riêng liên tục trên một lân cận của $z_0$, thì $f$ chỉnh hình trên lân cận ấy khi và chỉ khi các phương trình sau đúng tại mọi điểm trong lân cận:</p>
+<div class="eq"><span class="tag">Cauchy–Riemann</span>$$u_x=v_y,\qquad u_y=-v_x.$$</div>
+<p>Ma trận đạo hàm thực khi ấy có dạng</p>
+<div class="eq"><span class="tag">một quay nhân một tỉ lệ</span>$$Df=\begin{pmatrix}u_x&-v_x\\v_x&u_x\end{pmatrix},\qquad \det Df=u_x^2+v_x^2=|f'(z)|^2.$$</div>
+<p>Hai cột của ma trận vuông góc và dài bằng nhau. Nếu định thức dương, có quay và phóng; nếu nó bằng không, cả hai cột đều bằng không. Điều kiện liên tục của các đạo hàm riêng trong phát biểu trên là một giả thiết đủ thuận tiện cho chiều đảo.</p>
+<details class="proof"><summary>Vì sao xuất hiện hai phương trình?</summary><p>Tính giới hạn thương sai phân theo hướng thực được $u_x+iv_x$. Theo hướng thuần ảo được $v_y-iu_y$. Một đạo hàm phức duy nhất buộc hai số này bằng nhau, tức $u_x=v_y$ và $v_x=-u_y$. Ngược lại, khi các đạo hàm riêng liên tục gần điểm đang xét, vi phân thực tồn tại; hai phương trình khiến nó đúng bằng phép nhân với $u_x+iv_x$.</p></details>
+<div class="callout idea"><div class="icon">💡</div><div>Phép liên hợp $f(z)=\bar z$ cũng giữ <em>độ lớn</em> góc, nhưng đổi dấu góc có hướng: nó phản chiếu gương. Vì thế bài này dành chữ “bảo giác” cho phép giữ hướng. Nếu tính cả phản chiếu, cần nói rõ “bảo giác đảo hướng”.</div></div>
+
+<h2 id="s4"><span class="num">4</span>$z^2$: nơi lưới gập lại</h2>
+<p>Cho $f(z)=z^2$. Đạo hàm $f'(z)=2z$, nên phép này bảo giác tại mọi $z\ne0$. Tại $z=0$, đạo hàm bằng không: một góc nhỏ bị nhân đôi và hai điểm $z,-z$ có cùng ảnh. Trên miền bỏ gốc, phép này vẫn chưa một-một toàn cục; chỉ khi thu hẹp miền thích hợp mới có nghịch đảo là một nhánh căn bậc hai.</p>
+<p>Viết $z=x+iy$ thì $w=(x^2-y^2)+i(2xy)$. Với $c\ne0$, các đường $x=c$ và $y=c$ biến thành hai họ parabol. Các đường qua gốc là trường hợp suy biến thành tia. Kéo tâm lưới trong mô phỏng: gần gốc, những ô nhỏ bị nén mạnh; đúng tại gốc không còn hai tiếp tuyến ảnh khác không để so góc.</p>
+<div class="widget"><div class="widget-head"><span class="widget-title">Lưới đi qua $z^2$</span><span class="stat" id="square-stat"></span></div><p class="widget-hint">Kéo chấm đỏ trên lưới nguồn để đổi điểm đang xét. Hai khung dùng cùng phép chiếu, không cùng tỉ lệ toán học giữa $z$ và $w$.</p><canvas id="square-cv"></canvas><div class="controls"><button class="btn" id="square-origin">Đặt tại gốc</button><button class="btn" id="square-regular">Điểm thường</button></div></div>
+<details class="proof"><summary>Điều gì xảy ra với góc ở gốc?</summary><p>Hai tia $z=re^{i\alpha}$ và $z=re^{i\beta}$ đi tới các tia ảnh có góc $2\alpha$ và $2\beta$. Với $\alpha=0$, $\beta=\pi/4$, góc nguồn là $\pi/4$ nhưng góc ảnh là $\pi/2$. Đó là phản ví dụ cụ thể cho tính bảo giác tại gốc. Nếu hai tia ảnh trùng nhau theo môđun $2\pi$, sự gập còn rõ hơn.</p></details>
+
+<h2 id="s5"><span class="num">5</span>Hàm mũ: đường thẳng thành đường tròn</h2>
+<p>Đặt $z=x+iy$. Khi đó $e^z=e^x(\cos y+i\sin y)$. Đường $x=c$ thành đường tròn bán kính $e^c$; đường $y=c$ thành tia tạo góc $c$ với trục thực dương. Đường tròn và tia cắt nhau vuông góc ở mọi điểm ảnh khác $0$. Vì $(e^z)'=e^z\ne0$, phép mũ bảo giác tại mọi điểm của mặt phẳng.</p>
+<p>Nhưng $e^{z+2\pi i}=e^z$. Phép mũ không một-một trên cả mặt phẳng. Trên dải ngang $a&lt;\operatorname{Im}z&lt;a+2\pi$, nó một-một và ánh xạ lên mặt phẳng bỏ đi tia có góc $a$ cùng gốc. Hai biên của dải tiến về cùng tia bị bỏ.</p>
+<div class="widget"><div class="widget-head"><span class="widget-title">Lưới chữ nhật thành lưới cực</span><span class="stat" id="exp-stat"></span></div><p class="widget-hint">Kéo thanh “Cao” để đổi chiều cao dải nguồn. Khi vượt $2\pi$, ảnh bắt đầu phủ chồng.</p><canvas id="exp-cv"></canvas><div class="controls"><label class="lab">Cao <input id="exp-height" type="range" min="100" max="720" value="480"><output id="exp-height-out"></output></label></div></div>
+<div class="callout ok"><div class="icon">✓</div><div><b>Ví dụ:</b> $z=\ln2+i\pi/2$ được gửi tới $2i$. Còn $z+2\pi i$ cho đúng cùng ảnh. Đạo hàm khác không bảo đảm bảo giác <em>địa phương</em>, không bảo đảm một-một toàn cục.</div></div>
+
+<h2 id="s6"><span class="num">6</span>Phép Möbius: đường tròn thành đường tròn</h2>
+<p>Một phép Möbius có dạng $f(z)=(az+b)/(cz+d)$ với $ad-bc\ne0$. Trên miền không chứa cực $z=-d/c$ (khi $c\ne0$), ta có $f'(z)=(ad-bc)/(cz+d)^2\ne0$. Vì vậy nó bảo giác ở mọi điểm hữu hạn thuộc miền xác định. Trên mặt cầu Riemann, cực được gửi tới vô cực; phép biến hình vẫn là một song ánh bảo giác của mặt cầu.</p>
+<p>Đường tròn và đường thẳng được xem chung là “đường tròn suy rộng”, vì đường thẳng đi qua điểm vô cực. Phép Möbius gửi đường tròn suy rộng thành đường tròn suy rộng. Ví dụ $f(z)=(z-1)/(z+1)$ gửi nửa mặt phẳng phải $\operatorname{Re}z>0$ vào đĩa đơn vị; trục ảo được gửi lên đường tròn đơn vị trừ điểm $1$. Điểm $1$ là giới hạn khi $|z|$ trên trục ảo tiến ra vô cực.</p>
+<div class="eq"><span class="tag">kiểm nửa mặt phẳng</span>$$\left|\frac{z-1}{z+1}\right|<1\quad\Longleftrightarrow\quad |z-1|^2<|z+1|^2\quad\Longleftrightarrow\quad \operatorname{Re}z>0.$$</div>
+<div class="widget"><div class="widget-head"><span class="widget-title">Nửa mặt phẳng vào đĩa</span><span class="stat" id="mobius-stat"></span></div><p class="widget-hint">Kéo điểm đỏ trong nửa mặt phẳng phải. Ở xa cực, lưới bên phải uốn thành các cung tròn.</p><canvas id="mobius-cv"></canvas><div class="controls"><button class="btn" id="mobius-reset">Đặt lại điểm</button></div></div>
+<details class="proof"><summary>Vì sao Möbius gửi đường tròn suy rộng thành đường tròn suy rộng?</summary><p>Mỗi phép Möbius là hợp của tịnh tiến $z\mapsto z+b$, nhân số khác không $z\mapsto az$, và nghịch đảo $z\mapsto1/z$. Hai phép đầu hiển nhiên giữ lớp đường tròn và đường thẳng. Một đường tròn suy rộng có phương trình $A|z|^2+Bz+\bar B\bar z+C=0$ với $A,C$ thực. Thay $z=1/w$ rồi nhân $|w|^2$ được $C|w|^2+\bar Bw+B\bar w+A=0$, vẫn cùng dạng. Trường hợp đi qua $0$ cho ảnh là đường thẳng.</p></details>
+
+<h2 id="s7"><span class="num">7</span>Nghịch đảo và điểm kỳ dị</h2>
+<p>Phép $w=1/z$ có $w'=-1/z^2$, bảo giác ở mọi $z\ne0$. Nó đổi miền gần gốc thành miền rất xa. Một đường tròn đi qua gốc biến thành đường thẳng; đường tròn không đi qua gốc vẫn thành đường tròn. Đây là lý do một đường cong rất “cong” trên bản đồ có thể đến từ đường thẳng đơn giản.</p>
+<div class="widget"><div class="widget-head"><span class="widget-title">Nghịch đảo một họ đường tròn</span><span class="stat" id="inverse-stat"></span></div><p class="widget-hint">Đổi vị trí tâm của đường tròn nguồn. Khi đường tròn đi qua gốc, ảnh tiến tới một đường thẳng.</p><canvas id="inverse-cv"></canvas><div class="controls"><label class="lab">Tâm <input id="inverse-center" type="range" min="60" max="160" value="100"><output id="inverse-center-out"></output></label></div></div>
+<p>Ở $z=0$, $1/z$ không có giá trị hữu hạn. Không thể gọi nó bảo giác tại gốc như một hàm từ mặt phẳng vào mặt phẳng. Nếu thêm điểm vô cực vào cả nguồn lẫn đích, ta thu được một phép Möbius bảo giác trên mặt cầu Riemann.</p>
+
+<h2 id="s8"><span class="num">8</span>Từ lưới đến bài toán biên</h2>
+<p>Ánh xạ bảo giác hữu ích khi cần đổi một miền khó thành miền quen. Nếu $f$ là song ánh bảo giác giữa hai miền và $U$ là một hàm điều hoà trên miền đích, thì $U\circ f$ điều hoà trên miền nguồn. Do đó bài toán nhiệt độ cân bằng hoặc điện thế hai chiều có thể được chuyển sang một miền dễ giải hơn, miễn là xử lý đúng điều kiện biên.</p>
+<div class="eq"><span class="tag">Laplace đổi theo tỉ lệ</span>$$\Delta(U\circ f)(z)=|f'(z)|^2\,(\Delta U)(f(z))=0.$$</div>
+<p>Ví dụ, nửa mặt phẳng phải biến thành đĩa đơn vị bởi phép Möbius ở mục 6. Một điều kiện nhiệt độ đặt trên trục ảo sẽ chuyển thành điều kiện trên đường tròn đơn vị sau khi theo dõi tương ứng của các điểm biên. Công thức trên đúng ở bên trong miền, nơi $f$ chỉnh hình và $f'\ne0$.</p>
+<details class="proof"><summary>Chứng minh công thức Laplace</summary><p>Viết $f=u+iv$ và $U=U(u,v)$. Áp dụng quy tắc dây chuyền hai lần cho $U(u(x,y),v(x,y))$. Các hạng chứa $U_u\Delta u$ và $U_v\Delta v$ mất vì phần thực, phần ảo của hàm chỉnh hình đều điều hoà. Cauchy–Riemann cho $\nabla u\cdot\nabla v=0$ và $|\nabla u|^2=|\nabla v|^2=|f'|^2$. Phần còn lại bằng $|f'|^2(U_{uu}+U_{vv})$.</p></details>
+
+<h2 id="s9"><span class="num">9</span>Định lý ánh xạ Riemann và ba giới hạn</h2>
+<p><b>Định lý được trích dẫn:</b> Nếu $D\subsetneq\mathbb C$ là miền mở, liên thông, đơn liên và khác rỗng, tồn tại một song ánh chỉnh hình từ $D$ lên đĩa đơn vị, với nghịch đảo chỉnh hình. Nếu cố định $z_0\in D$ và chuẩn hoá $f(z_0)=0$, $f'(z_0)>0$ (số thực), phép ánh xạ được xác định duy nhất. Xem Ahlfors và Conway trong tài liệu tham khảo.</p>
+<p>Định lý nói về <em>nội thất</em> của miền. Muốn kết luận ánh xạ kéo dài đẹp tới biên cần thêm giả thiết về biên. Miền có lỗ, như vành khăn, không thoả giả thiết đơn liên. Cả mặt phẳng cũng không song ánh chỉnh hình lên đĩa. Vì vậy không thể dùng định lý như một chiếc “máy làm phẳng” cho bất kỳ hình nào.</p>
+<div class="callout warn"><div class="icon">⚠️</div><div><b>Ba điều dễ nhầm:</b> giữ góc không giữ diện tích; đạo hàm khác không chỉ bảo đảm một-một ở gần điểm; bảo giác trên nội thất không tự động bảo đảm tính tốt trên biên.</div></div>
+
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+<details><summary>1. $f(z)=3iz$ quay và phóng bao nhiêu?</summary><p>Phóng mọi độ dài $3$ lần và quay góc $\pi/2$ ngược chiều kim đồng hồ. $f'=3i\ne0$ trên toàn mặt phẳng.</p></details>
+<details><summary>2. $f(z)=z^2$ có bảo giác tại $z=2i$ và $z=0$ không?</summary><p>Tại $2i$, $f'=4i\ne0$, nên có. Tại $0$, $f'=0$, nên không theo định nghĩa trong bài.</p></details>
+<details><summary>3. Vì sao $e^z$ không có nghịch đảo một giá trị trên cả mặt phẳng?</summary><p>Vì $e^{z+2\pi i}=e^z$. Chỉ trên một dải ngang có chiều cao $2\pi$ và bỏ hai biên thích hợp, ta chọn được một nhánh logarit làm nghịch đảo.</p></details>
+<details><summary>4. Ảnh của điểm $z=3$ qua $(z-1)/(z+1)$ là gì?</summary><p>$f(3)=2/4=1/2$, nằm trong đĩa đơn vị như dự đoán vì $\operatorname{Re}3>0$.</p></details>
+<details><summary>5. Một ánh xạ giữ độ lớn góc nhưng đổi hướng: ví dụ?</summary><p>$f(z)=\bar z$ phản chiếu qua trục thực. Nó gửi góc có hướng $\alpha$ thành $-\alpha$, nên là bảo giác đảo hướng, không phải bảo giác giữ hướng theo quy ước của bài.</p></details>
+<div class="summary"><h3>5 điều cần nhớ</h3><ol style="margin:0;padding-left:20px"><li>Bảo giác giữ góc có hướng giữa các tiếp tuyến tại từng điểm.</li><li>Hàm chỉnh hình có $f'(z_0)\ne0$ là bảo giác tại $z_0$; vi phân là quay rồi phóng đều.</li><li>Cauchy–Riemann biến ma trận đạo hàm thành hai cột vuông góc, dài bằng nhau.</li><li>$z^2$ mất tính bảo giác ở gốc; $e^z$ bảo giác ở mọi điểm nhưng không một-một toàn cục.</li><li>Đổi miền bằng ánh xạ bảo giác giúp giải bài toán điều hoà, nhưng phải kiểm điều kiện miền và biên.</li></ol></div>
+<div class="next"><a href="../distributions/index.html"><small>← Bài trước</small>Một số phân phối xác suất</a><a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a></div>
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>L. V. Ahlfors, <em>Complex Analysis</em>, 3rd ed., McGraw-Hill, 1979. <a href="https://ocw.mit.edu/courses/18-112-functions-of-a-complex-variable-fall-2008/pages/lecture-notes/">Thông tin sách</a>. (Mục 2, 6, 9.)</li>
+<li>T. Needham, <em>Visual Complex Analysis</em>, Oxford University Press, 1997. <a href="https://academic.oup.com/book/52945">Thông tin sách</a>. (Mục 1, 4–7.)</li>
+<li>J. B. Conway, <em>Functions of One Complex Variable I</em>, 2nd ed., Springer, 1978. <a href="https://link.springer.com/book/10.1007/978-1-4612-6313-5">Thông tin sách</a>. (Mục 2, 9.)</li>
+<li>J. W. Brown, R. V. Churchill, <em>Complex Variables and Applications</em>, 9th ed., McGraw-Hill Education, 2014. <a href="https://www.mheducation.com.au/ebook-online-access-for-complex-variables-and-applications-9780073530857-aus">Thông tin sách</a>. (Mục 3, 5, 8.)</li>
+<li>E. M. Stein, R. Shakarchi, <em>Complex Analysis</em>, Princeton University Press, 2003. <a href="https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis">Thông tin sách</a>. (Mục 3, 8, 9.)</li>
+<li>J. Bak, D. J. Newman, <em>Complex Analysis</em>, 3rd ed., Springer, 2010. <a href="https://link.springer.com/book/10.1007/978-1-4419-7288-0">Thông tin sách</a>. (Mục 2, 6, 9.)</li>
+</ol>
+<footer class="page">Các lưới được lấy mẫu để vẽ, không phải đường cong chính xác ở mọi mức phóng đại. Các phát biểu bảo giác áp dụng tại các điểm có đạo hàm phức khác không.</footer>
+</div></main></div>
+</body></html>
