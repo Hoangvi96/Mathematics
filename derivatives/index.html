@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="derivatives" data-page="derivatives">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đạo hàm và đạo hàm riêng">
+<meta property="og:description" content="Đạo hàm và đạo hàm riêng qua 7 mô phỏng tương tác. Kéo cát tuyến, đọc đồ thị đạo hàm, thử quy tắc dây chuyền, cắt mặt 3D và khám phá gradient, mặt phẳng tiếp xúc, đạo hàm theo hướng, Hessian và cực trị.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/derivatives/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/derivatives.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Đạo hàm và đạo hàm riêng">
+<meta name="twitter:card" content="summary_large_image">
+<title>Đạo hàm và đạo hàm riêng</title>
+<meta name="description" content="Đạo hàm và đạo hàm riêng qua 7 mô phỏng tương tác. Kéo cát tuyến, đọc đồ thị đạo hàm, thử quy tắc dây chuyền, cắt mặt 3D và khám phá gradient, mặt phẳng tiếp xúc, đạo hàm theo hướng, Hessian và cực trị.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="derivatives.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=4"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js?v=4"></script>
+<script defer src="../assets/js/cover.js?v=derivatives1"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="derivatives.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../epsilon-delta/index.html">Bài liên quan: Giới hạn →</a>
+  <a class="back" href="../vector-fields/index.html">Bài liên quan: Trường vector →</a>
+  <a class="back" href="../integrals/index.html">Bài liên quan: Tích phân →</a>
+  <h4>Đạo hàm và đạo hàm riêng</h4><ol></ol>
+</aside>
+<main><div class="content">
+<header class="hero">
+  <p class="eyebrow">Giải tích</p>
+  <h1>Đạo hàm và đạo hàm riêng</h1>
+  <p class="lead">Bạn đứng giữa sườn đồi. Đi về phía đông thì lên dốc, đi về phía bắc cũng lên dốc. Nếu muốn tăng độ cao nhanh nhất trong vài bước đầu, bạn sẽ đi về đâu? <b>Hướng tốt nhất có thể nằm giữa hai hướng vừa thử.</b> Để tìm nó, ta bắt đầu với một con đường và hai cọc mốc.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+<figure class="cover" data-scene="derivatives" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Cắt sườn đồi bằng mặt phẳng $y=0$, ta được đường màu xanh. Khi chấm đỏ di chuyển, tiếp tuyến xoay theo. Con số bên cạnh hình là độ dốc theo chiều tăng của $x$.</p>
+<nav class="summary itinerary" aria-label="Các hình tương tác">
+  <h3>Thử trên hình</h3>
+  <div><b>Một biến</b><a href="#d1">Cát tuyến</a><a href="#d2">Đồ thị đạo hàm</a><a href="#d3">Hàm hợp</a></div>
+  <div><b>Hai biến</b><a href="#d4">Cắt sườn đồi</a><a href="#d5">Phóng đại</a><a href="#d6">Chọn hướng</a><a href="#d7">Yên ngựa</a></div>
+</nav>
+<div class="callout tip"><div class="icon">✦</div><div>Chỉ cần biết hàm số và đồ thị để bắt đầu. Từ mục 5, ta dùng thêm toạ độ không gian và tích vô hướng. Các góc tính bằng radian. Trên hình 3D, kéo để xoay, dùng + và − để thu phóng, hoặc chọn hình rồi dùng các phím mũi tên.</div></div>
+
+<h2 id="s1"><span class="num">1</span>Từ hai cọc mốc đến một tiếp tuyến</h2>
+<p>Giả sử giữa hai cọc mốc, đường lên cao $6$ m sau khi tiến ngang $100$ m. Độ dốc trung bình là $6/100=0{,}06$, thường ghi là $6\%$ (số giả định). Nhưng ngay sát cọc đầu, đường có thể còn đang đổ xuống. Muốn đo độ dốc tại cọc ấy, ta thử dời cọc thứ hai ngày một gần hơn.</p>
+<p>Trên đồ thị $y=f(x)$, giữ $P=(a,f(a))$ và cho $Q=(a+h,f(a+h))$ di chuyển. Đường thẳng qua hai điểm gọi là <b>cát tuyến</b>. Khi $h\ne0$, hệ số góc của nó bằng độ thay đổi theo chiều đứng chia cho bước ngang.</p>
+<div class="widget" id="d1">
+  <div class="widget-head"><span class="widget-title">Hai điểm dần nhập làm một</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d1-hint">Giữ cọc đỏ, cho cọc cam tiến lại gần từ hai phía. Ở hình thứ hai, trục ngang là bước có dấu h. Đến h = 0, chỉ còn giới hạn nếu hai phía cùng tiến về một số.</p>
+  <div class="modes"><button class="btn" aria-pressed="true">Từ phải</button><button class="btn" aria-pressed="false">Từ trái</button><button class="btn" aria-pressed="false">Góc nhọn</button></div>
+  <canvas role="img" aria-label="Hai điểm dần nhập làm một" aria-describedby="d1-hint d1-values" ></canvas>
+  <div class="metrics" id="d1-values"><span>Bước h<b></b></span><span>Cát tuyến<b></b></span><span>Đạo hàm<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Độ lớn bước <input type="range" min="0" max="100" value="15" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<p>Ở $f(x)=x^2$ và $a=1$, ta rút gọn được</p>
+<div class="eq"><span class="tag">trước khi lấy giới hạn</span>$$\frac{(1+h)^2-1}{h}=\frac{2h+h^2}{h}=2+h,\qquad h\ne0.$$</div>
+<p>Đi từ phải sang với $h=0{,}1$ cho độ dốc $2{,}1$. Đi từ trái sang với $h=-0{,}1$ cho $1{,}9$. Cả hai tiến về $2$. Ta gọi giới hạn chung ấy là <b>đạo hàm tại điểm</b>.</p>
+<div class="eq"><span class="tag">định nghĩa</span>$$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.$$</div>
+<p>Ở đây $f$ xác định trên một khoảng mở chứa $a$ và giới hạn hai phía phải tồn tại, hữu hạn. Khi đó tiếp tuyến có phương trình $y=f(a)+f'(a)(x-a)$. Với parabol vừa xét, tiếp tuyến là $y=2x-1$.</p>
+<div class="callout warn"><div class="icon">!</div><div><b>Thử góc nhọn.</b> Với $f(x)=|x|$ tại $0$, thương sai phân là $|h|/h$. Bên trái cho $-1$, bên phải cho $1$. Đồ thị liền nét nhưng không có đạo hàm tại gốc. Xem thêm cách đọc <a href="../epsilon-delta/index.html#s3">giới hạn của hàm số</a>.</div></div>
+<details class="proof"><summary>Vì sao có đạo hàm thì liên tục?</summary><p>Với $h\ne0$, viết $f(a+h)-f(a)=h\cdot\frac{f(a+h)-f(a)}h$. Nếu đạo hàm tồn tại, thừa số thứ hai tiến tới số hữu hạn $f'(a)$ và thừa số đầu tiến tới $0$. Vậy hiệu tiến tới $0$. Góc nhọn ở trên cho thấy chiều ngược lại sai.</p></details>
+
+<h2 id="s2"><span class="num">2</span>Vẽ đồ thị của độ dốc</h2>
+<p>Hãy tưởng tượng một cây bút thứ hai. Bút thứ nhất chạy trên đồ thị $f$. Ở cùng hoành độ $x$, bút thứ hai chấm một điểm có tung độ bằng hệ số góc tiếp tuyến của bút thứ nhất. Vệt mà bút thứ hai để lại chính là đồ thị $f'$.</p>
+<div class="widget" id="d2">
+  <div class="widget-head"><span class="widget-title">Từ tiếp tuyến sang một đồ thị mới</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d2-hint">Kéo trên đồ thị thứ nhất. Theo dõi chấm đỏ trên đồ thị thứ hai khi tiếp tuyến đi qua vị trí nằm ngang. Các chấm xanh lá đánh dấu nghiệm của đạo hàm.</p>
+  <div class="modes"><button class="btn" aria-pressed="true">Hàm bậc ba</button><button class="btn" aria-pressed="false">Hàm sin</button></div>
+  <canvas role="img" aria-label="Từ tiếp tuyến sang một đồ thị mới" aria-describedby="d2-hint d2-values" ></canvas>
+  <div class="metrics" id="d2-values"><span>Hoành độ<b></b></span><span>Giá trị f<b></b></span><span>Độ dốc f′<b></b></span></div>
+  <div class="controls">
+    <label class="lab">x <input type="range" min="-200" max="200" value="-145" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<p>Xét $f(x)=x^3-3x$. Ta có $f'(x)=3(x-1)(x+1)$. Khi đi qua $x=-1$, độ dốc đổi từ dương sang âm nên ta gặp một đỉnh ở $(-1,2)$. Khi đi qua $x=1$, dấu đổi ngược lại và ta gặp một đáy ở $(1,-2)$.</p>
+<div class="callout key"><div class="icon">✦</div><div><b>Nhìn dấu ở cả hai bên.</b> Hàm $x^3$ có tiếp tuyến ngang tại $0$ nhưng vẫn tăng qua điểm đó. Giải $f'=0$ mới chỉ cho ta các điểm dừng. Khi tìm cực trị trên đoạn đóng, còn phải xét đầu mút và các điểm trong đoạn nơi đạo hàm không tồn tại.</div></div>
+<details class="proof"><summary>Vì sao đạo hàm dương trên một khoảng thì hàm tăng?</summary><p>Định lý giá trị trung bình (trích dẫn từ tài liệu 2) nói rằng nếu $f$ liên tục trên $[a,b]$, khả vi trên $(a,b)$ và $a&lt;b$, có $c\in(a,b)$ sao cho $f(b)-f(a)=f'(c)(b-a)$. Lấy hai điểm bất kỳ $a&lt;b$ trong khoảng mà $f'&gt;0$. Tích bên phải dương, nên $f(b)&gt;f(a)$.</p></details>
+
+<h2 id="s3"><span class="num">3</span>Tính đạo hàm và đọc hàm hợp</h2>
+<p>Một hình chữ nhật có hai cạnh $u$ và $v$ cùng thay đổi. Nếu tăng mỗi cạnh một ít, phần diện tích thêm vào gồm hai dải dọc cạnh và một ô nhỏ ở góc. Đó là hình ảnh của quy tắc tích.</p>
+<div class="eq"><span class="tag">hai dải và một góc</span>$$\Delta(uv)=v\,\Delta u+u\,\Delta v+\Delta u\,\Delta v.$$</div>
+<p>Nếu $u,v$ khả vi tại $x$, chia cho bước $h$ rồi cho $h\to0$. Số hạng cuối trở thành $(\Delta u/h)\Delta v\to0$. Hai dải còn lại cho $(uv)'=u'v+uv'$.</p>
+<div class="tscroll"><table class="t"><thead><tr><th>Hàm</th><th>Đạo hàm</th><th>Điều kiện</th></tr></thead><tbody>
+<tr><td>$c,\ x^n$</td><td>$0,\ nx^{n-1}$</td><td>$c$ hằng, $n$ nguyên dương</td></tr>
+<tr><td>$\sin x,\ \cos x$</td><td>$\cos x,\ -\sin x$</td><td>Góc tính bằng radian</td></tr>
+<tr><td>$e^x,\ \ln x$</td><td>$e^x,\ 1/x$</td><td>$x&gt;0$ với logarit</td></tr>
+<tr><td>$au+bv$</td><td>$au'+bv'$</td><td>$a,b$ hằng, $u,v$ khả vi</td></tr>
+<tr><td>$u/v$</td><td>$(u'v-uv')/v^2$</td><td>$u,v$ khả vi, $v\ne0$</td></tr>
+</tbody></table></div>
+<p>Bây giờ cho $x$ thay đổi, $u=x^2$ thay đổi theo và $y=\sin u$ lại phụ thuộc vào $u$. Ở bước đầu, biến thiên được nhân gần đúng với $2x$. Bước sau nhân tiếp với $\cos u$. Vì thế hai hệ số phải <b>nhân với nhau</b>.</p>
+<div class="widget" id="d3">
+  <div class="widget-head"><span class="widget-title">Hai độ dốc nhân nhau</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d3-hint">Kéo x qua gốc rồi thử hai giá trị đối nhau. Chấm thứ hai trở lại cùng một vị trí, trong khi độ dốc ở bước đầu đổi dấu.</p>
+  <div class="modes"><button class="btn" aria-pressed="true">sin u</button><button class="btn" aria-pressed="false">u²</button></div>
+  <canvas role="img" aria-label="Hai độ dốc nhân nhau" aria-describedby="d3-hint d3-values" ></canvas>
+  <div class="metrics" id="d3-values"><span>du/dx<b></b></span><span>dy/du<b></b></span><span>dy/dx<b></b></span></div>
+  <div class="controls">
+    <label class="lab">x <input type="range" min="-200" max="200" value="100" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<div class="eq"><span class="tag">quy tắc dây chuyền</span>$$\frac{dy}{dx}=g'(u(x))\,u'(x),\qquad y=g(u(x)).$$</div>
+<p>Cần $u$ khả vi tại $x$ và $g$ khả vi tại $u(x)$. Với ví dụ trên, $y'=2x\cos(x^2)$. Đặt $x=1$ được $2\cos1\approx1{,}081$. Đổi sang $y=u^2$ thì $y'=2x^2\cdot 2x=4x^3$, đúng với cách viết thẳng $y=x^4$.</p>
+<details class="proof"><summary>Nếu bước trung gian bằng 0, có được chia cho nó?</summary><p>Đặt $b=u(x)$. Gọi $q(k)=(g(b+k)-g(b))/k$ khi $k\ne0$, và $q(0)=g'(b)$. Theo định nghĩa đạo hàm, $q$ liên tục tại $0$. Với $k=u(x+h)-u(x)$, thương sai phân của hàm hợp bằng $q(k)\,k/h$ cả khi $k=0$. Khi $h\to0$, tính liên tục của $u$ cho $k\to0$. Hai thừa số tiến tới $g'(b)$ và $u'(x)$.</p></details>
+
+<h2 id="s4"><span class="num">4</span>Dùng tiếp tuyến để tính nhẩm</h2>
+<p>Không dùng máy tính, bạn ước lượng $\sqrt{4{,}04}$ thế nào? Gần $4$, đồ thị căn bậc hai có độ dốc $1/(2\sqrt4)=1/4$. Tăng đầu vào thêm $0{,}04$ thì đầu ra tăng khoảng $0{,}01$. Vậy căn cần tìm xấp xỉ $2{,}01$.</p>
+<div class="eq"><span class="tag">xấp xỉ tuyến tính</span>$$f(a+h)=f(a)+f'(a)h+R(h),\qquad \lim_{h\to0}\frac{R(h)}{|h|}=0.$$</div>
+<p>Điều đáng giá ở đây là sai số nhỏ đi nhanh hơn độ dài bước. Trong ví dụ trên, $2{,}01^2=4{,}0401$. Lấy hiệu hai bình phương cho thấy ta đã ước lượng cao hơn giá trị thật chưa tới $0{,}000025$. Muốn thêm số hạng bậc hai, xem <a href="../taylor/index.html#s4">định lý Taylor</a>.</p>
+<div class="callout info"><div class="icon">✦</div><div>Nếu $s(t)$ là vị trí tính bằng mét và $t$ tính bằng giây, thì $s'(t)$ có đơn vị m/s. Chẳng hạn $s(t)=t^2$ cho vận tốc tức thời $6$ m/s tại giây thứ ba (số giả định). Bài <a href="../jerk/index.html">Đạo hàm bậc cao</a> tiếp tục từ vận tốc sang gia tốc.</div></div>
+
+<h2 id="s5"><span class="num">5</span>Đạo hàm riêng qua hai lát cắt</h2>
+<p>Trở lại sườn đồi. Gọi $x$ là toạ độ về phía đông, $y$ về phía bắc, $z=F(x,y)$ là độ cao. Giữ nguyên $y=b$ và đi theo chiều tăng của $x$. Chân ta đi trên một đường cong trong mặt phẳng đứng. Độ dốc của đường ấy tại $x=a$ là <b>đạo hàm riêng theo $x$</b>.</p>
+<div class="widget" id="d4">
+  <div class="widget-head"><span class="widget-title">Cắt một sườn đồi theo hai hướng</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d4-hint">Đường xanh là lát cắt, đoạn đỏ là tiếp tuyến. Chọn một trục rồi kéo điểm dọc theo trục ấy. Hình bên cạnh vẽ riêng lát cắt đang xem.</p>
+  <div class="modes"><button class="btn" aria-pressed="true">Theo x</button><button class="btn" aria-pressed="false">Theo y</button></div>
+  <canvas role="img" aria-label="Cắt một sườn đồi theo hai hướng" aria-describedby="d4-hint d4-values" tabindex="0"></canvas>
+  <div class="camera"><button class="btn out" aria-label="Thu nhỏ">−</button><button class="btn in" aria-label="Phóng to">+</button><button class="btn grid" aria-pressed="true">Lưới</button><button class="btn reset">Đặt lại góc</button></div>
+  <div class="metrics" id="d4-values"><span>(x, y)<b></b></span><span>Độ cao<b></b></span><span>Độ dốc<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Vị trí <input type="range" min="-150" max="150" value="-65" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<div class="eq"><span class="tag">mỗi lần chỉ đổi một biến</span>$$\begin{aligned}
+F_x(a,b)&=\lim_{h\to0}\frac{F(a+h,b)-F(a,b)}{h},\\
+F_y(a,b)&=\lim_{k\to0}\frac{F(a,b+k)-F(a,b)}{k}.
+\end{aligned}$$</div>
+<p>Mỗi giới hạn phải tồn tại và hữu hạn để có đạo hàm riêng tương ứng. Ký hiệu $F_x$ và $\partial F/\partial x$ có cùng nghĩa. Chẳng hạn với $G(x,y)=x^2y+3y^2$, coi $y$ là hằng số cho $G_x=2xy$. Coi $x$ là hằng số cho $G_y=x^2+6y$. Tại $(2,1)$ ta được $4$ và $10$.</p>
+<p>Để có cả đỉnh lẫn hõm trên hình, ta dùng một địa hình giả định. Các khoảng cách và độ cao đều tính bằng mét, các biến trong công thức là trị số theo đơn vị ấy.</p>
+<div class="eq"><span class="tag">sườn đồi trong bài</span>$$\begin{aligned}
+F(x,y)={}&0{,}6\sin(2x+y)+0{,}4\cos(2y)\\
+&+0{,}3xy+0{,}3y.
+\end{aligned}$$</div>
+<details class="proof"><summary>Tính hai độ dốc trên hình bìa</summary><p>Đặt $u=2x+y$. Vì $u_x=2$ và $u_y=1$, quy tắc dây chuyền cho</p>
+<div class="eq"><span class="tag">hai đạo hàm riêng</span>$$\begin{aligned}
+F_x&=1{,}2\cos u+0{,}3y,\\
+F_y&=0{,}6\cos u-0{,}8\sin(2y)\\
+&\quad+0{,}3x+0{,}3.
+\end{aligned}$$</div>
+<p>Ở gốc, $\cos0=1$ và $\sin0=0$. Do đó $F_x(0,0)=1{,}2$ và $F_y(0,0)=0{,}9$.</p></details>
+<div class="callout key"><div class="icon">✦</div><div>Đặt thanh trượt về $0$ rồi đổi lát cắt. Cùng một điểm cao $0{,}4$ m, ta đọc được hai độ dốc $1{,}2$ và $0{,}9$. Trong một bước ngang rất ngắn, hướng đông giúp lên nhanh hơn hướng bắc. Liệu còn hướng tốt hơn?</div></div>
+
+<h2 id="s6"><span class="num">6</span>Khi nào hai độ dốc ghép thành một mặt phẳng?</h2>
+<p>Ta muốn dự đoán độ cao sau một bước chéo $(h,k)$. Nếu có thể thay mặt cong gần điểm đang đứng bằng một mặt phẳng, mỗi độ dốc đóng góp một phần vào thay đổi độ cao. Tại gốc trên sườn đồi, phương trình mặt phẳng tiếp xúc là</p>
+<div class="eq"><span class="tag">mặt phẳng tiếp xúc</span>$$z=0{,}4+1{,}2x+0{,}9y.$$</div>
+<p>Thử đi $0{,}02$ m về phía đông và $0{,}01$ m về phía bắc. Mặt phẳng dự đoán ta lên thêm $0{,}024+0{,}009=0{,}033$ m, tức $3{,}3$ cm. Muốn biết phép dự đoán có đáng tin ở quy mô nhỏ hay không, ta phải so sai số với chiều dài bước.</p>
+<div class="eq"><span class="tag">khả vi tại P</span>$$\begin{aligned}
+F(P+\mathbf v)-F(P)&=Ah+Bk+R(h,k),\\
+\lim_{(h,k)\to(0,0)}\frac{R(h,k)}{\sqrt{h^2+k^2}}&=0,\quad\mathbf v=(h,k).
+\end{aligned}$$</div>
+<p>Với $P$ là điểm trong miền xác định, nếu có hai số $A,B$ thoả điều kiện trên, ta nói $F$ khả vi tại $P$. Cho $k=0$ rồi cho $h=0$ lần lượt xác định $A=F_x(P)$ và $B=F_y(P)$. Phần tuyến tính $Ah+Bk$ gọi là vi phân toàn phần tác dụng lên bước $(h,k)$.</p>
+<div class="widget" id="d5">
+  <div class="widget-head"><span class="widget-title">Cùng phóng đại, hai kết quả</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d5-hint">Thu nhỏ nửa cạnh r của ô quan sát. Mô phỏng trừ độ cao tại gốc, rồi chia cả ba toạ độ cho r. Đường đỏ là lát chéo, đường cam là dự đoán tuyến tính. Sai số đo tại (r, r).</p>
+  <div class="modes"><button class="btn" aria-pressed="true">Sườn đồi F</button><button class="btn" aria-pressed="false">Nếp gấp G</button></div>
+  <canvas role="img" aria-label="Cùng phóng đại, hai kết quả" aria-describedby="d5-hint d5-values" tabindex="0"></canvas>
+  <div class="camera"><button class="btn out" aria-label="Thu nhỏ">−</button><button class="btn in" aria-label="Phóng to">+</button><button class="btn grid" aria-pressed="true">Lưới</button><button class="btn reset">Đặt lại góc</button></div>
+  <div class="metrics" id="d5-values"><span>Nửa cạnh r<b></b></span><span>Sai số<b></b></span><span>Sai số / bước<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Nửa cạnh <input type="range" min="1" max="100" value="22" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<div class="callout warn"><div class="icon">!</div><div><b>Hai lát cắt có thể đánh lừa ta.</b> Đặt $G(0,0)=0$ và $G(x,y)=xy/\sqrt{x^2+y^2}$ ngoài gốc. Dọc cả hai trục, hàm bằng $0$. Hai đạo hàm riêng tại gốc đều bằng $0$, nhưng khi đi chéo lại xuất hiện một nếp gấp.</div></div>
+<details class="proof"><summary>Vì sao nếp gấp không biến mất khi phóng đại?</summary>
+<p>Bất đẳng thức $2|xy|\le x^2+y^2$ cho $|G(x,y)|\le\sqrt{x^2+y^2}/2$, nên $G$ liên tục tại gốc. Nếu khả vi, cả hai hệ số tuyến tính phải bằng $0$. Nhưng với $t\ne0$ ta có</p>
+<div class="eq"><span class="tag">dọc đường chéo</span>$$G(t,t)=\frac{|t|}{\sqrt2},\qquad
+\frac{|G(t,t)|}{\sqrt{t^2+t^2}}=\frac12.$$</div>
+<p>Tỉ số không tiến tới $0$, trái với định nghĩa khả vi. Chỉ một đường đi đã đủ bác bỏ một giới hạn. Ngược lại, thử vài đường đi cho kết quả đúng chưa đủ chứng minh giới hạn tồn tại.</p></details>
+<details class="proof"><summary>Điều kiện đủ thường dùng để bảo đảm khả vi</summary><p>Giả sử hai đạo hàm riêng tồn tại trong một lân cận mở của $P=(a,b)$ và liên tục tại $P$. Tách bước thành hai đoạn ngang và dọc. Theo định lý giá trị trung bình một biến trên mỗi đoạn, độ tăng thật bằng $F_x(\xi,b)h+F_y(a+h,\eta)k$, với $\xi$ nằm giữa $a$ và $a+h$, $\eta$ nằm giữa $b$ và $b+k$. Nếu một bước bằng $0$ thì bỏ số hạng tương ứng.</p><p>Trừ dự đoán tuyến tính rồi chia trị tuyệt đối của sai số cho độ dài bước. Vì mỗi thành phần của bước có trị tuyệt đối không vượt quá độ dài ấy, thương bị chặn trên bởi tổng hai độ lệch của đạo hàm riêng so với giá trị tại $P$. Cả hai đều về $0$ do liên tục.</p></details>
+
+<h2 id="s7"><span class="num">7</span>Hướng nào lên dốc nhanh nhất?</h2>
+<p>Bây giờ ta có thể đi theo hướng bất kỳ. Để so công bằng, mỗi hướng được biểu diễn bởi một vectơ đơn vị $\mathbf u=(\cos\theta,\sin\theta)$. Đạo hàm theo hướng tại $P$ được định nghĩa bằng giới hạn hai phía nếu giới hạn hữu hạn này tồn tại.</p>
+<div class="eq"><span class="tag">đo dọc đường thẳng</span>$$D_{\mathbf u}F(P)=\lim_{t\to0}\frac{F(P+t\mathbf u)-F(P)}{t}.$$</div>
+<p>Khi $F$ khả vi tại $P$, thay $(h,k)=t\mathbf u$ vào công thức ở mục 6 rồi chia cho $t$. Số hạng dư tiến về $0$. Gom hai đạo hàm riêng vào vectơ <b>gradient</b> $\nabla F=(F_x,F_y)$, ta được</p>
+<div class="eq"><span class="tag">độ dốc theo hướng</span>$$D_{\mathbf u}F(P)=\nabla F(P)\cdot\mathbf u.$$</div>
+<div class="widget" id="d6">
+  <div class="widget-head"><span class="widget-title">Tự chọn hướng leo</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d6-hint">Phía trên bản đồ là hướng bắc, bên phải là hướng đông. Kéo chấm đỏ hoặc chọn một hướng gần đúng. Mũi tên xanh là gradient, đường sẫm màu đi qua tâm là đường đồng mức. Đồ thị bên cạnh cho biết độ dốc ở từng góc.</p>
+  <div class="modes"><button class="btn" data-target="644">Dốc nhất</button><button class="btn" data-target="2214">Đi ngang</button><button class="btn" data-target="3785">Xuống dốc</button></div>
+  <canvas role="img" aria-label="Tự chọn hướng leo" aria-describedby="d6-hint d6-values" ></canvas>
+  <div class="metrics" id="d6-values"><span>cos θ<b></b></span><span>sin θ<b></b></span><span>Độ dốc<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Góc θ <input type="range" min="0" max="6283" value="1190" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<p>Ngay tại gốc, gradient là $(1{,}2;0{,}9)$, có độ dài $\sqrt{1{,}2^2+0{,}9^2}=1{,}5$. Chia cho độ dài ấy cho ta <b>hướng leo dốc nhất $(0{,}8;0{,}6)$</b>. Nói cách khác, cứ 4 phần về đông thì đi thêm 3 phần về bắc. Hướng này cho độ dốc $1{,}5$, lớn hơn cả hai độ dốc đã đo riêng.</p>
+<details class="proof"><summary>Vì sao không có hướng nào tốt hơn?</summary><p>Nếu gradient khác $0$, gọi $\alpha$ là góc giữa nó và $\mathbf u$. Vì $|\mathbf u|=1$, tích vô hướng bằng $|\nabla F|\cos\alpha$. Giá trị lớn nhất là $|\nabla F|$ khi cùng hướng, nhỏ nhất là $-|\nabla F|$ khi ngược hướng. Nếu gradient bằng $0$, mọi đạo hàm theo hướng đều bằng $0$ tại điểm ấy.</p></details>
+<div class="callout idea"><div class="icon">✦</div><div>Chọn hướng $(-0{,}6;0{,}8)$. Độ dốc bằng $0$ vì hai đóng góp $-0{,}72$ và $0{,}72$ triệt tiêu. Hướng này tiếp xúc với đường đồng mức tại gốc. Đi thẳng theo tiếp tuyến một quãng dài vẫn có thể làm thay đổi độ cao.</div></div>
+
+<h2 id="s8"><span class="num">8</span>Khi cả hai toạ độ cùng thay đổi</h2>
+<p>Một người đi theo lối mòn $\mathbf r(t)=(x(t),y(t))$. Đồng hồ chỉ thời gian, còn máy đo cao ghi $z(t)=F(x(t),y(t))$. Nếu đường đi khả vi tại $t$ và $F$ khả vi tại điểm đang đi qua, quy tắc dây chuyền cho</p>
+<div class="eq"><span class="tag">tốc độ tăng độ cao</span>$$\frac{dz}{dt}=F_x(\mathbf r(t))\,x'(t)+F_y(\mathbf r(t))\,y'(t).$$</div>
+<p>Giả sử lúc qua gốc người ấy có vận tốc ngang $(0{,}4;0{,}3)$ m/s. Tốc độ tăng độ cao là $1{,}2\cdot0{,}4+0{,}9\cdot0{,}3=0{,}75$ m/s. Chia cho tốc độ ngang $0{,}5$ m/s, ta tìm lại độ dốc $1{,}5$ (số giả định).</p>
+<div class="callout key"><div class="icon">✦</div><div>Nếu lối mòn đi dọc một đường đồng mức thì $z(t)$ không đổi. Do đó $\nabla F\cdot\mathbf r'=0$. Khi cả hai vectơ khác $0$, gradient vuông góc với tiếp tuyến của đường đồng mức. Xem thêm <a href="../vector-fields/index.html#s6">gradient và trường bảo toàn</a>.</div></div>
+
+<h2 id="s9"><span class="num">9</span>Đạo hàm riêng cấp hai và điểm yên ngựa</h2>
+<p>Đứng ở đáy bát, trên đỉnh đồi hay chính giữa yên ngựa, ta đều có thể thấy tiếp tuyến ngang theo mọi hướng. Muốn phân biệt ba trường hợp ấy, hãy bước ra khỏi điểm giữa một chút. Độ dốc bắt đầu thay đổi thế nào?</p>
+<p>Đặt $F_{xy}=\partial_y(F_x)$, tức lấy đạo hàm theo $x$ trước, rồi theo $y$. Nếu các đạo hàm riêng cấp hai liên tục trong một lân cận, định lý về đạo hàm hỗn hợp cho $F_{xy}=F_{yx}$ (trích dẫn từ tài liệu 3). Ví dụ $F=x^2y+3y^2$ cho $F_{xy}=2x=F_{yx}$.</p>
+<div class="eq"><span class="tag">ma trận Hessian</span>$$H=\begin{pmatrix}F_{xx}&F_{xy}\\F_{yx}&F_{yy}\end{pmatrix},\qquad D=F_{xx}F_{yy}-F_{xy}^2.$$</div>
+<div class="widget" id="d7">
+  <div class="widget-head"><span class="widget-title">Cắt qua một điểm dừng</span><span class="stat"></span></div>
+  <p class="widget-hint" id="d7-hint">Xoay lát đỏ quanh trục đứng. K là đạo hàm cấp hai theo hướng cắt tại gốc. Thử yên ngựa để tìm góc mà lát cắt đổi từ dạng chữ U sang chữ U ngược.</p>
+  <div class="modes"><button class="btn" aria-pressed="false">Đáy bát</button><button class="btn" aria-pressed="true">Yên ngựa</button><button class="btn" aria-pressed="false">Đỉnh đồi</button></div>
+  <canvas role="img" aria-label="Cắt qua một điểm dừng" aria-describedby="d7-hint d7-values" tabindex="0"></canvas>
+  <div class="camera"><button class="btn out" aria-label="Thu nhỏ">−</button><button class="btn in" aria-label="Phóng to">+</button><button class="btn grid" aria-pressed="true">Lưới</button><button class="btn reset">Đặt lại góc</button></div>
+  <div class="metrics" id="d7-values"><span>Độ dốc ở tâm<b></b></span><span>Định thức D<b></b></span><span>K<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Góc θ <input type="range" min="0" max="6283" value="340" step="1"><output></output></label>
+    <button class="btn primary play">Chạy</button>
+    <select aria-label="Tốc độ hoạt ảnh"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+</div>
+<p>Ba mặt trong hình có chung dạng $z=(ax^2+by^2)/2$. Đáy bát ứng với $(a,b)=(1,2)$, yên ngựa với $(1,-2)$ và đỉnh đồi với $(-1,-2)$. Dọc một đường qua gốc, đặt $x=t\cos\theta$ và $y=t\sin\theta$. Ta được $z=Kt^2/2$, trong đó</p>
+<div class="eq"><span class="tag">đạo hàm cấp hai dọc lát cắt</span>$$K=a\cos^2\theta+b\sin^2\theta.$$</div>
+<p>Trên yên ngựa $F=(x^2-2y^2)/2$, lát theo $x$ mở lên, lát theo $y$ mở xuống. Một bước nhỏ theo $x$ làm tăng độ cao, một bước nhỏ theo $y$ lại làm giảm. Gốc là <b>điểm yên ngựa</b>.</p>
+<div class="callout info"><div class="icon">✦</div><div><b>Tiêu chuẩn đạo hàm cấp hai</b> (trích dẫn từ tài liệu 3). Giả sử $F$ có các đạo hàm riêng cấp hai liên tục quanh điểm trong $P$ và $\nabla F(P)=0$. Tính các số sau tại $P$.</div></div>
+<div class="tscroll"><table class="t"><thead><tr><th>Điều kiện</th><th>Kết luận tại điểm dừng</th></tr></thead><tbody>
+<tr><td>$D&gt;0$, $F_{xx}&gt;0$</td><td>Cực tiểu địa phương nghiêm ngặt</td></tr>
+<tr><td>$D&gt;0$, $F_{xx}&lt;0$</td><td>Cực đại địa phương nghiêm ngặt</td></tr>
+<tr><td>$D&lt;0$</td><td>Điểm yên ngựa</td></tr>
+<tr><td>$D=0$</td><td>Chưa kết luận được bằng tiêu chuẩn này</td></tr>
+</tbody></table></div>
+<details class="proof"><summary>Hai ví dụ cùng có D bằng 0 nhưng kết quả khác nhau</summary><p>Cả $x^4+y^4$ và $x^4-y^4$ đều có gradient và Hessian bằng $0$ tại gốc. Hàm đầu dương ở mọi điểm khác gốc, nên gốc là cực tiểu nghiêm ngặt. Hàm sau nhận cả giá trị dương và âm gần gốc, lần lượt theo hai trục.</p></details>
+
+<h2 id="s10"><span class="num">10</span>Một bài toán chọn vị trí</h2>
+<p>Giả sử cần đặt một trạm phát tại $(x,y)$ để phục vụ ba điểm $(0,0)$, $(6,0)$ và $(0,3)$ trên bản đồ phẳng. Ta dùng mô hình đơn giản với chi phí bằng tổng bình phương khoảng cách, các điểm có trọng số bằng nhau và không có ràng buộc vị trí (số giả định).</p>
+<div class="eq"><span class="tag">chi phí</span>$$\begin{aligned}
+C(x,y)&=x^2+y^2+(x-6)^2+y^2\\
+&\quad+x^2+(y-3)^2.
+\end{aligned}$$</div>
+<p>Ta có $C_x=6x-12$ và $C_y=6y-6$. Cho cả hai bằng $0$ được $(2,1)$. Tại đó $C_{xx}=C_{yy}=6$, $C_{xy}=0$ và $D=36$, nên đây là cực tiểu địa phương. Muốn biết có điểm nào xa hơn cho chi phí thấp hơn không, ta hoàn thành bình phương.</p>
+<div class="eq"><span class="tag">kiểm tra toàn cục</span>$$C(x,y)=3(x-2)^2+3(y-1)^2+30.$$</div>
+<p>Hai bình phương chỉ đồng thời bằng $0$ tại $(2,1)$. Do đó trạm ở đây đạt chi phí nhỏ nhất toàn cục bằng $30$. Nếu sân bị giới hạn bởi một hàng rào, ta còn phải xem nghiệm có nằm trong sân và kiểm tra cả trên biên.</p>
+<div class="callout ok"><div class="icon">✦</div><div>Đạo hàm cho biết điều gì xảy ra khi ta nhích đi một chút. Để kết luận cho cả miền, đôi khi ta cần một lập luận riêng như hai bình phương ở trên. Còn khi biết tốc độ thay đổi và muốn cộng dồn các bước, hãy trở lại bài <a href="../integrals/index.html#s3">Tích phân</a>.</div></div>
+
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+<details><summary>1. Với $f(x)=x^2$, độ dốc cát tuyến từ $2$ đến $2{,}1$ lệch bao nhiêu so với $f'(2)$?</summary><p>Thương sai phân bằng $4+h$ với $h=0{,}1$. Kết quả $4{,}1$ lớn hơn đạo hàm $4$ một lượng $0{,}1$.</p></details>
+<details><summary>2. Tại sao $(\sin(x^2))'$ bằng 0 ở gốc dù $\cos0=1$?</summary><p>Phải nhân thêm đạo hàm của hàm bên trong. Tích $2x\cos(x^2)$ bằng $0$ tại $x=0$.</p></details>
+<details><summary>3. Tìm mặt phẳng tiếp xúc của $z=x^2y+3y^2$ tại $(2,1,7)$.</summary><p>Hai đạo hàm riêng tại $(2,1)$ là $4$ và $10$. Do đó $z=7+4(x-2)+10(y-1)$.</p></details>
+<details><summary>4. Đi theo vectơ $(3,4)$ trên sườn đồi ở gốc, độ dốc bằng bao nhiêu?</summary><p>Chuẩn hoá thành $(3/5,4/5)$. Độ dốc bằng $1{,}2\cdot3/5+0{,}9\cdot4/5=1{,}44$. Đổi chỗ hai thành phần sẽ được hướng dốc nhất.</p></details>
+<details><summary>5. Gốc của $F(x,y)=xy$ là loại điểm nào?</summary><p>Gradient tại gốc bằng $0$. Vì $F_{xx}=F_{yy}=0$ và $F_{xy}=1$, ta có $D=-1$. Đây là điểm yên ngựa. Dọc $y=x$ hàm bằng $x^2$, dọc $y=-x$ hàm bằng $-x^2$.</p></details>
+<div class="summary"><h3>5 điều cần nhớ</h3><ol>
+<li>Đạo hàm là giới hạn hữu hạn của độ dốc cát tuyến khi bước tiến về 0.</li>
+<li>Khi qua hai hàm hợp, nhân các hệ số thay đổi tại đúng điểm trung gian.</li>
+<li>Đạo hàm riêng đo dọc một trục trong khi giữ các biến còn lại cố định.</li>
+<li>Khả vi đòi hỏi cùng một xấp xỉ tuyến tính dùng được cho mọi bước đủ nhỏ.</li>
+<li>Với hàm khả vi, gradient khác 0 chỉ hướng tăng nhanh nhất. Khi gradient bằng 0, cần xét thêm hình dạng lân cận.</li>
+</ol></div>
+<div class="next"><a href="../integrals/index.html"><small>← Bài trước</small>Tích phân</a><a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a></div>
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>J. Stewart, D. K. Clegg, S. Watson, <em>Calculus: Early Transcendentals</em>, ấn bản 9, Cengage, 2021. Chương 2, 3 và 14. (Mục 1–10.)</li>
+<li>G. Strang, E. Herman, <em>Calculus Volume 1</em>, OpenStax, 2016. Chương 3 và 4. (Mục 1–4.)</li>
+<li>G. Strang, E. Herman, <em>Calculus Volume 3</em>, OpenStax, 2016. Chương 4 về đạo hàm của hàm nhiều biến. (Mục 5–10.)</li>
+<li>T. M. Apostol, <em>Calculus, Volume 2</em>, ấn bản 2, Wiley, 1969. (Mục 5–9.)</li>
+<li>J. E. Marsden, A. J. Tromba, <em>Vector Calculus</em>, ấn bản 6, W. H. Freeman, 2013. (Mục 5–10.)</li>
+<li>M. Spivak, <em>Calculus on Manifolds</em>, W. A. Benjamin, 1965. (Mục 6–8.)</li>
+</ol>
+<footer class="page">Các độ dốc được tính từ công thức đạo hàm và làm tròn khi hiển thị. Đường đồng mức được nội suy từ lưới. Góc nhìn và tỉ lệ trục có thể làm độ dốc trên màn hình trông khác giá trị số.</footer>
+</div></main></div>
+</body></html>

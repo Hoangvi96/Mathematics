@@ -42,6 +42,8 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Đường tròn và tứ giác nội tiếp | [`cyclic/`](cyclic/index.html) |
 | Một số phân phối xác suất | [`distributions/`](distributions/index.html) |
 | Ánh xạ bảo giác | [`conformal-maps/`](conformal-maps/index.html) |
+| Tích phân | [`integrals/`](integrals/index.html) |
+| Đạo hàm và đạo hàm riêng | [`derivatives/`](derivatives/index.html) |
 
 ## Cấu trúc
 

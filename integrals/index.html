@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="integrals" data-page="integrals">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tích phân: cộng những mảnh rất nhỏ">
+<meta property="og:description" content="Tích phân một biến, tích phân bội hai, bội ba, tích phân đường và tích phân mặt qua 16 mô phỏng tương tác. Hiểu tổng Riemann, định lý cơ bản, Fubini, đổi biến, độ dài, công, diện tích mặt và thông lượng.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/integrals/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/integrals.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tích phân: cộng những mảnh rất nhỏ">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tích phân: cộng những mảnh rất nhỏ</title>
+<meta name="description" content="Bài viết trực quan bằng tiếng Việt về tích phân xác định và nguyên hàm, tích phân hai lớp và ba lớp, Fubini, toạ độ cực và cầu, tích phân đường loại một và loại hai, tích phân mặt vô hướng và thông lượng. 16 mô phỏng canvas có đồ thị, lưới, lát cắt và hoạt ảnh.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="integrals.css?v=4">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=3"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js?v=4"></script>
+<script defer src="../assets/js/cover.js?v=integrals4"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="integrals.js?v=4"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../epsilon-delta/index.html">Bài liên quan: Giới hạn →</a>
+  <a class="back" href="../vector-fields/index.html">Bài liên quan: Trường vector →</a>
+  <a class="back" href="../diffgeo/index.html">Bài liên quan: Hình học vi phân →</a>
+  <h4>Tích phân</h4><ol></ol>
+</aside>
+<main><div class="content">
+<header class="hero">
+  <p class="eyebrow">Giải tích · Hình học</p>
+  <h1>Tích phân: cộng những mảnh rất nhỏ</h1>
+  <p class="lead">Một mái nhà uốn lượn trên sân vuông cạnh hai mét. Thợ sơn phải phủ cả sườn dốc lẫn những hõm sâu. Còn mưa rơi thẳng đứng thì sao? <b>Nếu làm các nếp gợn cao gấp đôi, ta cần thêm bao nhiêu sơn và hứng thêm được bao nhiêu nước?</b></p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+<figure class="cover" data-scene="integrals" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Đường đỏ là giao tuyến của mái với một mặt phẳng đứng. Khi mặt phẳng ấy trượt ngang, hai đỉnh cao thấp khác nhau lần lượt nhường chỗ cho những hõm sâu. Lưới bên dưới là hình chiếu của mái xuống sân.</p>
+<nav class="summary itinerary" aria-label="Đi đến mô phỏng"><h3>16 mô phỏng</h3>
+<div><b>Một biến</b><span><a href="#w1">Chia cột</a><a href="#w8">Tích luỹ</a><a href="#w9">Khối tròn xoay</a></span></div>
+<div><b>Bội hai</b><span><a href="#w10">Cột hộp</a><a href="#w7">Lát đứng</a><a href="#w11">Đổi cận</a><a href="#w2">Chia đĩa</a></span></div>
+<div><b>Bội ba</b><span><a href="#w3">Lát ngang</a><a href="#w12">Nêm cầu</a></span></div>
+<div><b>Đường</b><span><a href="#w4">Duỗi dây</a><a href="#w13">Trải rèm</a><a href="#w5">Công</a><a href="#w14">Chiếu lực</a></span></div>
+<div><b>Mặt</b><span><a href="#w15">Ô tiếp xúc</a><a href="#w6">Mái gợn</a><a href="#w16">Dòng hạt</a></span></div>
+</nav>
+<p class="widget-hint">Kéo hình 3D theo hai chiều để xoay và nghiêng. Dùng +, − để thu phóng, chọn 0,25× để xem chậm. Khi chọn hình bằng bàn phím, dùng các phím mũi tên để xoay và Home để về góc ban đầu.</p>
+<div class="callout tip"><div class="icon">🧭</div><div><b>Cần biết trước:</b> hàm số, đạo hàm và diện tích hình phẳng. Từ mục 4 cần thêm toạ độ $(x,y)$; từ mục 6 cần toạ độ $(x,y,z)$ và tích vô hướng. Bài <a href="../vector-fields/index.html">Trường vector</a> đi sâu hơn vào Green, Stokes, Gauss.</div></div>
+
+<h2 id="s1"><span class="num">1</span>Cùng một ý, năm kiểu miền</h2>
+<p>Hãy đặt một chiếc cốc có miệng nằm ngang dưới mưa. Nghiêng cốc một chút, miệng cốc vẫn rộng như cũ, nhưng nhìn từ trên xuống, ta chỉ còn thấy một hình elip hẹp hơn. Ít hạt mưa lọt vào cốc hơn. Mỗi mảnh mái cũng giống một miệng cốc nhỏ, với độ nghiêng riêng.</p>
+<p>Muốn tính lượng sơn cho một lớp phủ đều, ta cộng diện tích thật của từng mảnh. Muốn tính lượng mưa rơi thẳng đứng, ta cộng diện tích hình chiếu của chúng xuống mặt đất. Còn muốn tính thể tích bên dưới mái, ta có thể tưởng tượng dựng một hàng cột mỏng dưới đường đỏ trên bìa, rồi quét hàng cột ấy qua cả sân.</p>
+<p>Trong cả ba phép tính, mỗi mảnh đóng góp “giá trị tại mảnh” nhân với “kích thước mảnh”. Tích phân là giới hạn của tổng các đóng góp ấy, khi cách chia ngày càng mịn. Dấu tích phân cho biết <em>miền đang cộng</em>; ký hiệu vi phân cho biết <em>đo mảnh bằng gì</em>.</p>
+<div class="tscroll"><table class="t kind-table"><tr><th>Miền</th><th>Vi phân</th><th>Một câu hỏi tự nhiên</th></tr><tr><td>Đoạn thẳng</td><td>$dx$</td><td>Diện tích có dấu dưới đồ thị?</td></tr><tr><td>Miền phẳng</td><td>$dA$</td><td>Khối lượng tấm mỏng?</td></tr><tr><td>Khối không gian</td><td>$dV$</td><td>Khối lượng vật thể?</td></tr><tr><td>Đường cong</td><td>$ds$ hoặc $d\mathbf r$</td><td>Chiều dài dây hay công của lực?</td></tr><tr><td>Mặt cong</td><td>$dS$ hoặc $\mathbf n\,dS$</td><td>Diện tích mặt hay thông lượng?</td></tr></table></div>
+<div class="callout key"><div class="icon">✦</div><div>Đường cong trong không gian vẫn là miền một chiều; mặt cong vẫn là miền hai chiều. “Bội hai” và “bội ba” nói về số chiều của miền đang cộng, không chỉ về số biến có mặt trong công thức.</div></div>
+
+<h2 id="s2"><span class="num">2</span>Tích phân thường: hình chữ nhật nhỏ dần</h2>
+<p>Với $f$ liên tục trên $[a,b]$, chia đoạn thành $n$ phần bằng nhau, $\Delta x=(b-a)/n$. Chọn một điểm $x_k^*$ trong mỗi phần. Khi $n$ tăng, tổng $\sum f(x_k^*)\Delta x$ tiến tới cùng một giá trị, đó là <b>tích phân xác định</b>:</p>
+<div class="eq"><span class="tag">tổng Riemann</span>$$\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{k=1}^{n}f(x_k^*)\,\Delta x.$$</div>
+<p>Nếu $f\ge0$, đó là diện tích dưới đồ thị. Nếu $f$ âm trên một đoạn, phần ấy được trừ đi: tích phân là <b>diện tích có dấu</b>. Ví dụ $\int_{-1}^{1}x\,dx=0$, dù tổng diện tích hình học giữa đồ thị và trục hoành là $1$. Đổi cận cũng đổi dấu: $\int_b^a f\,dx=-\int_a^b f\,dx$.</p>
+<div class="widget" id="w1">
+  <div class="widget-head"><span class="widget-title">Đặt chiều cao cột ở đâu?</span><span class="stat" id="w1-stat"></span></div>
+  <p class="widget-hint" id="w1-hint">Chọn đầu trái, trung điểm hoặc đầu phải. Chấm cam là điểm lấy mẫu. Chấm đen đánh dấu giá trị đúng. Thang sai số tự điều chỉnh theo độ lệch lớn nhất của ba tổng.</p>
+  <div class="modes" id="w1-mode"><button class="btn" aria-pressed="false">Đầu trái</button><button class="btn" aria-pressed="true">Trung điểm</button><button class="btn" aria-pressed="false">Đầu phải</button></div>
+  <canvas id="w1-cv" role="img" aria-label="Đặt chiều cao cột ở đâu?" aria-describedby="w1-hint w1-values" ></canvas>
+  <div class="values" id="w1-values"><span>Tổng<b></b></span><span>Tích phân<b></b></span><span>Sai số tuyệt đối<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Số cột <input id="w1-range" type="range" min="2" max="60" value="8" step="1"><output id="w1-out"></output></label>
+    <button class="btn primary" id="w1-play">Chạy</button><button class="btn" id="w1-alt" aria-pressed="false">Dùng x² − 1</button>
+  </div>
+</div>
+<p>Ví dụ định lượng: với $f(x)=x^2$ trên $[0,2]$, tích phân đúng bằng $8/3\approx2{,}6667$. Dùng $8$ cột trung điểm được $2{,}65625$, thiếu $1/96$; nếu chia dày hơn, sai số giảm theo $1/n^2$ trong ví dụ này.</p>
+<p>Trong chế độ $x^2-1$, phần âm trên $[0;1]$ có diện tích $2/3$, phần dương trên $[1;2]$ có diện tích $4/3$. Tích phân có dấu là $4/3-2/3=2/3$, còn diện tích hình học là $2$. Cùng một đồ thị, hai câu hỏi cho hai đáp số khác nhau.</p>
+<div class="callout info"><div class="icon">📏</div><div>Giá trị trung bình của một hàm liên tục trên $[a,b]$, với $a&lt;b$, là $\frac1{b-a}\int_a^b f(x)\,dx$. Với $f=x^2$ trên $[0;2]$, trung bình bằng $(8/3)/2=4/3$, không phải $8/3$.</div></div>
+<details class="proof"><summary>Tính đúng tổng trung điểm của $x^2$</summary><p>Trung điểm cột thứ $k$ là $x_k=(2k-1)/n$, độ rộng $2/n$. Dùng $\sum_{k=1}^n(2k-1)^2=n(4n^2-1)/3$, ta được $\frac2n\sum x_k^2=\frac83-\frac{2}{3n^2}$. Với $n=8$, giá trị là $8/3-1/96=2{,}65625$.</p></details>
+
+<h2 id="s3"><span class="num">3</span>Nguyên hàm và định lý cơ bản</h2>
+<p>Chia nhỏ cho ta ý nghĩa; <b>định lý cơ bản của giải tích</b> cho cách tính. Nếu $f$ liên tục trên $[a,b]$ và $F'=f$ trên đoạn ấy, thì $\int_a^b f(x)dx=F(b)-F(a)$. Hàm tích luỹ $A(x)=\int_a^x f(t)dt$ còn thoả $A'(x)=f(x)$ ở các điểm trong khoảng $(a,b)$.</p>
+<div class="eq"><span class="tag">tính bằng nguyên hàm</span>$$\int_0^2x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83.$$</div>
+<p>Điều gì xảy ra đúng lúc đồ thị $f$ băng qua trục hoành? Với $f(t)=2t-1$, ta có $A(x)=\int_0^x f(t)\,dt=x^2-x$. Khi $x$ đi qua $1/2$, phần mới cộng chuyển từ âm sang dương. Lúc ấy $A$ chạm đáy ở $-1/4$ và tiếp tuyến nằm ngang.</p>
+<div class="widget" id="w8">
+  <div class="widget-head"><span class="widget-title">Diện tích tăng nhanh đến đâu?</span><span class="stat" id="w8-stat"></span></div>
+  <p class="widget-hint" id="w8-hint">Kéo $x$ qua $0{,}5$. So chiều cao của điểm trên đồ thị $f$ với độ dốc của đường đỏ trên đồ thị $A$. Đổi sang hàm cosin để tìm cả cực đại lẫn cực tiểu.</p>
+  <div class="modes" id="w8-mode"><button class="btn" aria-pressed="true">Hàm bậc nhất</button><button class="btn" aria-pressed="false">Cosin</button></div>
+  <canvas id="w8-cv" role="img" aria-label="Diện tích tăng nhanh đến đâu?" aria-describedby="w8-hint w8-values"></canvas>
+  <div class="values" id="w8-values"><span>Giá trị f<b></b></span><span>Diện tích có dấu<b></b></span><span>Độ dốc A′<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Cận x <input id="w8-range" type="range" min="0" max="100" step="1" value="67"><output id="w8-out"></output></label>
+    <button class="btn primary" id="w8-play">Chạy</button>
+  </div>
+</div>
+<p>Ví dụ giả định: lưu lượng nước qua vòi là $q(t)=2+t$ lít/phút trong ba phút đầu, $t$ tính bằng phút. Thể tích thu được là $\int_0^3(2+t)\,dt=[2t+t^2/2]_0^3=10{,}5$ lít. Diện tích dưới đồ thị ở đây mang đơn vị lít, vì (lít/phút) nhân phút thành lít.</p>
+<p>Trong thực hành, <b>đổi biến</b> là quy tắc dây chuyền đọc ngược: nếu $u=g(x)$ trơn và $h$ liên tục trên miền giá trị liên quan, $\int_a^b h(g(x))g'(x)dx=\int_{g(a)}^{g(b)}h(u)du$. <b>Từng phần</b> là quy tắc tích đọc ngược: $\int_a^b u\,v'=[uv]_a^b-\int_a^b u'v$. Đổi cận theo $g(a),g(b)$ kể cả khi $g$ giảm. Chẳng hạn $u=x^2$ cho $\int_0^1 2xe^{x^2}\,dx=\int_0^1e^u\,du=e-1$; từng phần cho $\int_0^1xe^x\,dx=[xe^x]_0^1-\int_0^1e^x\,dx=1$.</p>
+<p>Một tích phân một biến còn đo được thể tích ba chiều: quay miền $0\le y\le x$, $0\le x\le1$ quanh trục $x$ tạo thành hình nón. Mỗi lát vuông góc trục quay là đĩa bán kính $x$, diện tích $\pi x^2$. Cộng các đĩa cho $V=\pi\int_0^1x^2\,dx=\pi/3$. Đây là <em>phương pháp lát cắt</em>: miền vật thể ba chiều, nhưng chỉ cần một tích phân theo $x$ vì diện tích lát cắt đã được tính trước.</p>
+<div class="widget" id="w9">
+  <div class="widget-head"><span class="widget-title">Từ một miền phẳng đến khối tròn xoay</span><span class="stat" id="w9-stat"></span></div>
+  <p class="widget-hint" id="w9-hint">Quay miền màu cam quanh trục $x$. Khi góc quét là $\alpha$, lát vuông góc trục có diện tích $\alpha f(x)^2/2$. Đổi sang $f(x)=x^2$ để thấy thể tích cả vòng giảm từ $\pi/3$ xuống $\pi/5$.</p>
+  <div class="modes" id="w9-mode"><button class="btn" aria-pressed="true">y = x</button><button class="btn" aria-pressed="false">y = x²</button></div>
+  <canvas id="w9-cv" role="img" aria-label="Từ một miền phẳng đến khối tròn xoay" aria-describedby="w9-hint w9-values" tabindex="0"></canvas>
+  <div class="values" id="w9-values"><span>Góc (rad)<b></b></span><span>Đã quét<b></b></span><span>Cả vòng<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Góc <input id="w9-range" type="range" min="0" max="100" step="1" value="62"><output id="w9-out"></output></label>
+    <button class="btn primary" id="w9-play">Chạy</button><button class="btn" id="w9-reset">Đặt lại góc</button>
+  </div>
+</div>
+<div class="callout warn"><div class="icon">⚠️</div><div><b>Phân biệt:</b> nguyên hàm $F+C$ là một họ hàm; tích phân xác định là một số. Với tích phân suy rộng trên miền vô hạn hoặc hàm không bị chặn, phải xét giới hạn riêng và kiểm hội tụ, không thay cận vô cực như một số bình thường. Chẳng hạn $\int_1^{\infty}x^{-2}dx=1$, còn $\int_1^{\infty}x^{-1}dx$ phân kỳ.</div></div>
+
+<h2 id="s4"><span class="num">4</span>Tích phân bội hai: cộng trên một miền phẳng</h2>
+<p>Cho miền phẳng đóng, bị chặn $D$ và hàm $f(x,y)$ liên tục trên $D$; giả sử biên $D$ đủ tốt, chẳng hạn trơn từng khúc. Chia $D$ thành ô nhỏ diện tích $\Delta A_k$. Tổng $\sum f(x_k,y_k)\Delta A_k$ tiến tới $\iint_D f\,dA$. Nếu $f$ là mật độ khối lượng của tấm mỏng (kg/m²), tích phân cho khối lượng (kg). Nếu $f=1$, nó cho diện tích $D$.</p>
+<p>Hãy dựng một cột trên mỗi ô của sân vuông $[-1,1]^2$. Để nhìn rõ sai số khi chia ô, ta nâng mái trên bìa lên nhiều hơn ở những điểm xa tâm sân. Chiều cao mới là $f(x,y)=h(x,y)+(x^2+y^2)/4$, trong đó $h$ là <a href="#roof-formula">độ cao mái gợn</a>. Với $n$ ô mỗi chiều, mỗi cột đóng góp chiều cao tại tâm nhân với diện tích đáy $4/n^2$.</p>
+<div class="widget" id="w10">
+  <div class="widget-head"><span class="widget-title">Những cột hộp ghép thành mặt cong</span><span class="stat" id="w10-stat"></span></div>
+  <p class="widget-hint" id="w10-hint">Tăng số ô từ 3 lên 25 mỗi chiều. Đồ thị riêng phóng to hàng cột cam tại $y=0$. Tắt lưới để nhìn các mặt trên của cột.</p>
+  <canvas id="w10-cv" role="img" aria-label="Những cột hộp ghép thành mặt cong" aria-describedby="w10-hint w10-values" tabindex="0"></canvas>
+  <div class="values" id="w10-values"><span>Số cột<b></b></span><span>Tổng gần đúng<b></b></span><span>Sai số tuyệt đối<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Mỗi chiều <input id="w10-range" type="range" min="3" max="25" step="2" value="7"><output id="w10-out"></output></label>
+    <button class="btn primary" id="w10-play">Chạy</button><button class="btn" id="w10-reset">Đặt lại góc</button>
+  </div>
+</div>
+<details class="proof"><summary>Vì sao thể tích là $8/3$?</summary><p>Phần mái ban đầu cho thể tích $2$ như ta sẽ tính ở mục 6. Phần thêm vào cho $\frac14\iint_D(x^2+y^2)\,dA$. Hai số hạng có tích phân bằng nhau do tính đối xứng của đáy. Mỗi số hạng đóng góp $\frac14\cdot2\int_{-1}^1x^2\,dx=1/3$. Vậy thể tích là $2+2/3=8/3$.</p></details>
+<div class="eq"><span class="tag">lặp hai tích phân trên hình chữ nhật</span>$$\iint_{[a,b]\times[c,d]} f(x,y)\,dA=\int_a^b\!\left(\int_c^d f(x,y)\,dy\right)dx.$$</div>
+<p>Với $f$ liên tục, định lý Fubini cho đổi thứ tự $dx,dy$. Trên miền cong, phải đọc đúng cận. Ví dụ tam giác $D=\{(x,y):0\le x\le1,\ 0\le y\le x\}$ có diện tích $\int_0^1\int_0^x1\,dy\,dx=1/2$. Nếu đổi thứ tự, cùng miền được mô tả bởi $0\le y\le1$, $y\le x\le1$, nên diện tích cũng bằng $\int_0^1\int_y^1 1\,dx\,dy=1/2$.</p>
+<div class="callout idea"><div class="icon">🧱</div><div><b>Đọc Fubini bằng lát cắt:</b> tính tích phân trong trước, như cộng dọc một cột. Sau đó cộng kết quả của mọi cột bằng tích phân ngoài. Cận của tích phân trong có thể phụ thuộc biến ngoài; với tam giác, đó là $0\le y\le x$.</div></div>
+<p>Dựng mặt $z=x+y$ trên hình vuông đơn vị. Giữ $x$ cố định, ta thấy một vách hình thang có hai cạnh song song dài $x$ và $x+1$, cách nhau một đơn vị. Diện tích vách là $A(x)=\int_0^1(x+y)\,dy=x+1/2$. Quét tới $s$ cho thể tích $\int_0^s A(x)\,dx=s^2/2+s/2$. Khi $s=1$, ta thu được cả khối có thể tích $1$.</p>
+<p>Thử cắt bỏ phần đáy nằm phía trên đường $y=x$. Vách đỏ bây giờ chỉ chạy từ $y=0$ đến $y=x$. Diện tích vách bằng $\int_0^x(x+y)\,dy=3x^2/2$. Khi quét từ $0$ tới $s$, ta thu được $s^3/2$. Ở giữa hành trình, ta mới quét được $1/8$ thể tích của khối có đáy tam giác.</p>
+<div class="widget" id="w7">
+  <div class="widget-head"><span class="widget-title">Quét một vách qua khối</span><span class="stat" id="w7-stat"></span></div>
+  <p class="widget-hint" id="w7-hint">Vách đỏ có diện tích $A(x)$. Phần tô dưới đồ thị $A$ cho thể tích đã quét. Chuyển sang đáy tam giác và quan sát cạnh dưới của vách.</p>
+  <div class="modes" id="w7-mode"><button class="btn" aria-pressed="true">Đáy vuông</button><button class="btn" aria-pressed="false">Đáy tam giác</button></div>
+  <canvas id="w7-cv" role="img" aria-label="Quét một vách qua khối" aria-describedby="w7-hint w7-values" tabindex="0"></canvas>
+  <div class="values" id="w7-values"><span>Diện tích lát<b></b></span><span>Đã quét<b></b></span><span>Toàn khối<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Tới x <input id="w7-range" type="range" min="0" max="100" value="55" step="1"><output id="w7-out"></output></label>
+    <button class="btn primary" id="w7-play">Chạy</button><button class="btn" id="w7-reset">Đặt lại góc</button>
+  </div>
+</div>
+<p><b>Nếu một cạnh của miền là đường cong thì sao?</b> Xét phần nằm giữa $y=x^2$ và $y=x$ trong hình vuông đơn vị. Lát đứng bắt đầu từ parabol và dừng ở đường thẳng. Lát ngang đi từ đường thẳng tới nhánh phải của parabol, nơi $x=\sqrt y$.</p>
+<div class="eq"><span class="tag">hai cách đo cùng một miền</span>$$\begin{aligned}
+\int_0^1\!\int_{x^2}^x 1\,dy\,dx&=\int_0^1(x-x^2)\,dx\\
+&=\int_0^1\!\int_y^{\sqrt y}1\,dx\,dy=\frac16.
+\end{aligned}$$</div>
+<div class="widget" id="w11">
+  <div class="widget-head"><span class="widget-title">Đổi thứ tự, đổi cả cận</span><span class="stat" id="w11-stat"></span></div>
+  <p class="widget-hint" id="w11-hint">Đoạn đỏ nối hai cận của tích phân trong. So diện tích đã quét ở nửa đường rồi kéo tới cuối. Hai hướng quét có thể cho tổng tạm thời khác nhau.</p>
+  <div class="modes" id="w11-mode"><button class="btn" aria-pressed="true">Lát đứng</button><button class="btn" aria-pressed="false">Lát ngang</button></div>
+  <canvas id="w11-cv" role="img" aria-label="Đổi thứ tự, đổi cả cận" aria-describedby="w11-hint w11-values"></canvas>
+  <div class="values" id="w11-values"><span>Cận dưới<b></b></span><span>Cận trên<b></b></span><span>Đã quét<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Tới <input id="w11-range" type="range" min="0" max="100" step="1" value="50"><output id="w11-out"></output></label>
+    <button class="btn primary" id="w11-play">Chạy</button>
+  </div>
+</div>
+<h2 id="s5"><span class="num">5</span>Vì sao toạ độ cực có thêm thừa số <i>r</i>?</h2>
+<p>Đĩa tròn hợp với toạ độ cực $x=r\cos\theta$, $y=r\sin\theta$. Một miếng quạt nhỏ có chiều dài theo bán kính gần $dr$, chiều ngang gần $r\,d\theta$, nên $dA=r\,dr\,d\theta$. Nhân tử $r$ chính là độ lớn định thức Jacobi (Jacobian) của phép đổi biến, ở nơi $r>0$. Gốc $r=0$ là điểm suy biến nhưng không làm đổi giá trị tích phân của hàm liên tục trên đĩa.</p>
+<div class="eq"><span class="tag">tích phân của bình phương khoảng cách tới tâm</span>$$\iint_{x^2+y^2\le1}(x^2+y^2)\,dA=\int_0^{2\pi}\!\int_0^1 r^2\,r\,dr\,d\theta=\frac\pi2.$$</div>
+<p>Nếu thiếu $r$, kết quả thành $2\pi/3$, sai vì các miếng quạt gần mép ngoài lớn hơn các miếng gần tâm. Chia $\pi/2$ cho diện tích đĩa $\pi$, ta còn biết giá trị trung bình của $x^2+y^2$ trên đĩa là $1/2$. Với vành khăn $1\le r\le2$, cùng phép đổi biến cho diện tích $\int_0^{2\pi}\int_1^2r\,dr\,d\theta=3\pi$. Với phép đổi biến trơn, một-một từng phần trên miền thích hợp và định thức Jacobi khác không ở bên trong, công thức tổng quát là $dA=|\det D\Phi|\,du\,dv$; các biên hay điểm suy biến có diện tích bằng $0$ được xử lý riêng.</p>
+<p>Hãy giữ nguyên độ rộng $\Delta r$ và góc mở $\Delta\theta$ của một ô. Nếu hai bán kính biên là $r_1,r_2$, lấy hiệu diện tích hai hình quạt, ta được công thức <em>chính xác</em></p>
+<div class="eq"><span class="tag">diện tích một ô cực</span>$$\Delta A=\frac{r_2^2-r_1^2}{2}\Delta\theta=\frac{r_1+r_2}{2}\Delta r\,\Delta\theta.$$</div>
+<p>Với một vành tròn, $\Delta\theta=2\pi$. Mỗi vành mỏng đóng góp xấp xỉ $2\pi r^3\Delta r$ vào tích phân của $r^2$. Đó là lý do đồ thị bên cạnh đĩa tăng rất nhanh ở mép ngoài. Với lưới vuông, khi tăng số ô, có lúc sai số tăng vì một số tâm ô vừa vượt qua đường tròn.</p>
+<div class="widget" id="w2">
+  <div class="widget-head"><span class="widget-title">Một đĩa, hai cách chia</span><span class="stat" id="w2-stat"></span></div>
+  <p class="widget-hint" id="w2-hint">Ở lưới vuông, giữ ô có tâm nằm trong đĩa. Ở lưới cực, so hai ô viền đỏ cùng độ mở và bề dày. Đường cong cho biết mỗi vành đóng góp bao nhiêu trên một đơn vị bán kính.</p>
+  <div class="modes" id="w2-mode"><button class="btn" aria-pressed="false">Ô vuông</button><button class="btn" aria-pressed="true">Vành và quạt</button></div>
+  <canvas id="w2-cv" role="img" aria-label="Một đĩa, hai cách chia" aria-describedby="w2-hint w2-values" ></canvas>
+  <div class="values" id="w2-values"><span>Số ô giữ lại<b></b></span><span>Tổng gần đúng<b></b></span><span>Sai số tuyệt đối<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Số phần <input id="w2-range" type="range" min="6" max="48" value="10" step="1"><output id="w2-out"></output></label>
+    <button class="btn primary" id="w2-play">Chạy</button>
+  </div>
+</div>
+
+<div class="callout key"><div class="icon">✦</div><div><b>Vì sao lại chọn toạ độ cực?</b> Các điểm trên cùng một đường tròn đồng tâm có cùng giá trị $r^2$. Còn với mái gợn trên bìa, hai điểm cách tâm sân như nhau có thể nằm ở hai độ cao khác hẳn. Ta giữ toạ độ vuông góc để tận dụng bốn cạnh thẳng của sân.</div></div>
+<details class="proof"><summary>Kiểm định thức Jacobi của toạ độ cực</summary><p>Ma trận $D\Phi=\begin{pmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{pmatrix}$ có định thức $r(\cos^2\theta+\sin^2\theta)=r$. Bởi thế $dx\,dy=r\,dr\,d\theta$ khi đổi biến trên miền không chồng phủ. Tại gốc, mọi góc $\theta$ cho cùng một điểm, nên không dùng tính một-một ở đúng điểm ấy.</p></details>
+
+<h2 id="s6"><span class="num">6</span>Tích phân bội ba: cộng những khối nhỏ</h2>
+<p>Với khối $V\subset\mathbb R^3$ bị chặn, biên trơn từng khúc, và mật độ liên tục $\rho(x,y,z)$, ta cộng $\rho\,\Delta V$ trên các hộp nhỏ rồi cho hộp nhỏ dần. Kết quả $\iiint_V\rho\,dV$ là khối lượng. Khi $\rho=1$, kết quả là thể tích. Trên khối hộp, ta tính bằng ba tích phân lặp; với hàm liên tục, Fubini cho đổi thứ tự.</p>
+<p><b>Ví dụ giả định:</b> một khối lập phương cạnh $1$ m có mật độ $\rho(z)=1+z$ kg/m³, trong đó $z$ là trị số độ cao tính bằng mét, nặng hơn ở phía trên. Khối lượng phần từ đáy đến độ cao $h\in[0,1]$ là $\int_0^h(1+z)dz=h+h^2/2$ kg. Cả khối nặng $3/2$ kg. Để thấy rõ ba lớp, có thể viết $\int_0^h\int_0^1\int_0^1(1+z)\,dx\,dy\,dz$: hai tích phân trong đều nhân với độ dài cạnh đáy bằng $1$ m.</p>
+<p><b>Thử tưởng tượng nước đang dâng dưới mái.</b> Lúc nước còn thấp, mặt nước là cả hình vuông. Khi nước chạm vào một hõm, phần mặt nước ở đó biến mất. Lên cao nữa, ta có thể thấy nhiều mảng nước rời nhau, mỗi mảng nằm bên dưới một đỉnh.</p>
+<p>Gọi $h(x,y)$ là độ cao của mái trên sân $D=[-1,1]^2$, các toạ độ tính bằng mét. Diện tích lát ngang $A(z)$ chính là diện tích phần sân có $h(x,y)\ge z$. Đến cao độ $s$, mỗi cột nước chỉ cao tới $\min(s,h(x,y))$. Cộng theo hai cách cho cùng một thể tích.</p>
+<div class="eq"><span class="tag">lát ngang và cột đứng</span>$$\begin{aligned}V(s)&=\int_0^s A(z)\,dz\\&=\iint_D\int_0^{\min(s,h(x,y))}1\,dz\,dA.\end{aligned}$$</div>
+<details class="proof" id="roof-formula"><summary>Mặt gợn được tạo thế nào? Vì sao cả khối có thể tích đúng 2 m³?</summary>
+<p>Ta ghép hai sóng lệch hướng. Đặt $u=\pi(2x+y/3)$, $v=2\pi y/3$ và $w=\pi x-v$. Mái trên bìa dùng hàm</p>
+<div class="eq"><span class="tag">độ cao mái</span>$$\begin{aligned}h(x,y)={}&0{,}5-0{,}28\cos u\cos v\\&+0{,}18\sin w.\end{aligned}$$</div>
+<p>Vì $0{,}04\le h\le0{,}96$, toàn bộ mái nằm giữa hai mức $0$ và $1$. Giữ $y$ cố định rồi chạy $x$ từ $-1$ đến $1$. Sóng $\cos u$ đi trọn hai chu kỳ, sóng $\sin w$ đi trọn một chu kỳ. Hai phần gợn đều có tích phân bằng $0$. Độ cao trung bình còn $0{,}5$ m, nên cả khối có thể tích $4\times0{,}5=2$ m³.</p></details>
+<p>Ở $s=0{,}5$ m, thể tích nước xấp xỉ $1{,}71$ m³. Thử kéo lát cắt lên cao hơn để tìm lúc hai mảng màu cam tách nhau. Chuyển sang tứ diện, lát ngang trở thành một tam giác vuông cân có cạnh góc vuông dài $1-z$.</p>
+<div class="widget" id="w3">
+  <div class="widget-head"><span class="widget-title">Càng lên cao, mỗi lớp góp bao nhiêu?</span><span class="stat" id="w3-stat"></span></div>
+  <p class="widget-hint" id="w3-hint">Nâng lát cắt từ đáy lên đỉnh. Với mái gợn, phần màu cam là mặt nước, lưới mờ là phần mái phía trên. Phần tô dưới đồ thị cho thể tích đã cộng, riêng với lập phương là khối lượng. Cột số đầu cho biết lượng tăng trên mỗi đơn vị chiều cao.</p>
+  <div class="modes" id="w3-mode"><button class="btn" aria-pressed="true">Mái gợn</button><button class="btn" aria-pressed="false">Lập phương</button><button class="btn" aria-pressed="false">Tứ diện</button></div>
+  <canvas id="w3-cv" role="img" aria-label="Càng lên cao, mỗi lớp góp bao nhiêu?" aria-describedby="w3-hint w3-values" tabindex="0"></canvas>
+  <div class="values" id="w3-values"><span>Tốc độ tăng<b></b></span><span>Đã cộng<b></b></span><span>Toàn khối<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Độ cao <input id="w3-range" type="range" min="0" max="100" value="50" step="1"><output id="w3-out"></output></label>
+    <button class="btn primary" id="w3-play">Chạy</button><button class="btn" id="w3-reset">Đặt lại góc</button>
+  </div>
+</div>
+<p>Miền không phải khối hộp cần cận biến thiên. Chẳng hạn tứ diện $T=\{(x,y,z):x,y,z\ge0,\ x+y+z\le1\}$ có thể tích $\int_0^1\int_0^{1-x}\int_0^{1-x-y}1\,dz\,dy\,dx=1/6$. Mỗi cận mô tả phần còn lại sau khi đã chọn các biến bên ngoài.</p>
+<p>Với khối cầu đơn vị, ta có thể dùng toạ độ cầu: $x=r\sin\varphi\cos\theta$, $y=r\sin\varphi\sin\theta$, $z=r\cos\varphi$, với $0\le r\le1$, $0\le\varphi\le\pi$, $0\le\theta&lt;2\pi$. Lúc này $dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta$, nên thể tích bằng $4\pi/3$. Các điểm suy biến ở trục và gốc có thể tích $0$.</p>
+<p>Vì sao lại có $\sin\varphi$? Trên quả cầu bán kính $r$, vĩ tuyến ở góc cực $\varphi$ có bán kính $r\sin\varphi$. Cùng một bước góc $\Delta\theta$ bao lấy một cung ngắn hơn khi đến gần cực. Nhân ba cạnh gần đúng $\Delta r$, $r\Delta\varphi$ và $r\sin\varphi\,\Delta\theta$ cho ta phần tử thể tích.</p>
+<div class="widget" id="w12">
+  <div class="widget-head"><span class="widget-title">Một nêm cầu từ cực Bắc tới cực Nam</span><span class="stat" id="w12-stat"></span></div>
+  <p class="widget-hint" id="w12-hint">Nêm nằm giữa hai bán kính $0{,}55$ và $1$, có độ mở $\Delta\theta=\pi/4$ và $\Delta\varphi=\pi/6$. Tách nêm ra để nhìn các mặt cong, rồi kéo góc giữa $\varphi$ qua xích đạo. Đồ thị cho thể tích tính bằng tích phân trên cả nêm.</p>
+  <canvas id="w12-cv" role="img" aria-label="Một nêm cầu từ cực Bắc tới cực Nam" aria-describedby="w12-hint w12-values" tabindex="0"></canvas>
+  <div class="values" id="w12-values"><span>sin φ<b></b></span><span>Thể tích nêm<b></b></span><span>Lớn nhất<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Góc φ <input id="w12-range" type="range" min="9" max="91" step="1" value="32"><output id="w12-out"></output></label>
+    <button class="btn primary" id="w12-play">Chạy</button><button class="btn" id="w12-alt" aria-pressed="false">Tách nêm</button><button class="btn" id="w12-reset">Đặt lại góc</button>
+  </div>
+</div>
+<details class="proof"><summary>Tính thể tích nêm hữu hạn</summary><p>Đặt $\delta=\pi/12$. Tích phân theo bán kính cho $(1-0{,}55^3)/3$, theo kinh độ cho $\pi/4$. Tích phân theo góc cực cho $\cos(\varphi-\delta)-\cos(\varphi+\delta)=2\sin\varphi\sin\delta$. Tích ba thừa số lớn nhất ở $\varphi=\pi/2$.</p></details>
+<div class="callout warn"><div class="icon">⚠️</div><div>Đừng lấy $dx\,dy\,dz$ rồi thay chữ thành $dr\,d\varphi\,d\theta$. Phải nhân định thức Jacobi $r^2\sin\varphi$ khi đổi sang toạ độ cầu.</div></div>
+
+<h2 id="s7"><span class="num">7</span>Tích phân đường loại một: cộng theo chiều dài</h2>
+<p>Một sợi dây nằm trên đường cong $C$, có mật độ dài $g$ (kg/m). Khối lượng là $\int_C g\,ds$. Nếu $g$ liên tục và $C$ được đi qua một lần theo tham số hoá $\mathbf r(t)$ trơn từng khúc, $a\le t\le b$, thì mỗi đoạn rất ngắn dài gần $|\mathbf r'(t)|dt$:</p>
+<div class="eq"><span class="tag">độ dài cung</span>$$\int_C g\,ds=\int_a^b g(\mathbf r(t))\,|\mathbf r'(t)|\,dt.$$</div>
+<p>Với $g=1$, tích phân cho chiều dài. Đường $\mathbf r(t)=(t,t^2)$, $0\le t\le1$, dài $\int_0^1\sqrt{1+4t^2}\,dt=\frac{\sqrt5}{2}+\frac{\operatorname{arsinh}2}{4}\approx1{,}47894$. Đảo hướng đi không đổi chiều dài vì dấu giá trị tuyệt đối. Nếu thay tham số $t$ bằng một biến mới chạy cùng chiều, biểu thức $|\mathbf r'(t)|dt$ tự điều chỉnh để vẫn cho đúng chiều dài hình học.</p>
+<p><b>Ví dụ đời thường:</b> một sợi dây thẳng đi từ $(0;0)$ đến $(3;4)$ m, nên dài $5$ m. Giả sử mật độ dài tăng đều từ $1$ lên $2$ kg/m, tức $g(\mathbf r(t))=1+t$ với $\mathbf r(t)=(3t,4t)$, $0\le t\le1$. Khối lượng là $\int_0^1(1+t)\sqrt{3^2+4^2}\,dt=5(1+1/2)=7{,}5$ kg. Con số mật độ là giả định; hình dạng đường và đơn vị là điều làm công thức có nghĩa.</p>
+<p>Trong hình dưới, lấy đơn vị chiều dài là mét. So một sợi dây có mật độ $1$ kg/m với một sợi cùng hình dạng có mật độ $(1+t)$ kg/m (số giả định). Gần cuối dây, cùng một bước $\Delta t$ vừa đi được xa hơn, vừa gặp phần dây nặng hơn. Vì thế hàm dưới dấu tích phân là $(1+t)\sqrt{1+4t^2}$.</p>
+<details class="proof"><summary>Phần khối lượng tăng thêm tính thế nào?</summary><p>Lấy khối lượng dây nặng dần trừ khối lượng dây đều. Đặt $u=1+4t^2$ trong phần chênh lệch, ta được $\int_0^s t\sqrt{1+4t^2}\,dt=((1+4s^2)^{3/2}-1)/12$ kg.</p></details>
+<div class="widget" id="w4">
+  <div class="widget-head"><span class="widget-title">Duỗi một sợi dây cong</span><span class="stat" id="w4-stat"></span></div>
+  <p class="widget-hint" id="w4-hint">Các chấm tím trên thước là vị trí sau khi duỗi thẳng dây. Chúng ứng với những bước $t$ bằng nhau. Chọn dây nặng dần để thấy cùng chiều dài có thể mang khối lượng khác nhau.</p>
+  <div class="modes" id="w4-mode"><button class="btn" aria-pressed="true">Dây đều</button><button class="btn" aria-pressed="false">Nặng dần</button></div>
+  <canvas id="w4-cv" role="img" aria-label="Duỗi một sợi dây cong" aria-describedby="w4-hint w4-values" ></canvas>
+  <div class="values" id="w4-values"><span>Tốc độ<b></b></span><span>Độ dài (m)<b></b></span><span>Khối lượng (kg)<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Tới t <input id="w4-range" type="range" min="0" max="100" value="68" step="1"><output id="w4-out"></output></label>
+    <button class="btn primary" id="w4-play">Chạy</button>
+  </div>
+</div>
+
+<p><b>Nếu treo một bức rèm dọc đường cong?</b> Chân rèm đi theo nửa đường tròn đơn vị $(\cos t,\sin t)$ với $0\le t\le\pi$, nên $ds=dt$. Chiều cao là $g(t)=1+0{,}6\cos t$. Mỗi dải vải hẹp có diện tích xấp xỉ $g(t)\Delta s$. Khi trải rèm ra, đáy trở thành đoạn thẳng dài $\pi$.</p>
+<div class="eq"><span class="tag">diện tích rèm tới góc t</span>$$S(t)=\int_0^t(1+0{,}6\cos u)\,du=t+0{,}6\sin t.$$</div>
+<div class="widget" id="w13">
+  <div class="widget-head"><span class="widget-title">Trải phẳng một bức rèm cong</span><span class="stat" id="w13-stat"></span></div>
+  <p class="widget-hint" id="w13-hint">So rèm gợn với rèm cao đều một đơn vị. Ở nửa đường, rèm gợn có thêm $0{,}6$ đơn vị diện tích. Kéo tới cuối để thấy phần chênh lệch biến mất.</p>
+  <div class="modes" id="w13-mode"><button class="btn" aria-pressed="true">Rèm gợn</button><button class="btn" aria-pressed="false">Rèm đều</button></div>
+  <canvas id="w13-cv" role="img" aria-label="Trải phẳng một bức rèm cong" aria-describedby="w13-hint w13-values" tabindex="0"></canvas>
+  <div class="values" id="w13-values"><span>Độ dài cung<b></b></span><span>Chiều cao<b></b></span><span>Diện tích<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Góc t <input id="w13-range" type="range" min="0" max="100" step="1" value="58"><output id="w13-out"></output></label>
+    <button class="btn primary" id="w13-play">Chạy</button><button class="btn" id="w13-reset">Đặt lại góc</button>
+  </div>
+</div>
+<h2 id="s8"><span class="num">8</span>Tích phân đường loại hai: lực đẩy dọc đường</h2>
+<p>Nếu $\mathbf F$ là trường lực liên tục dọc đường có hướng $C$, công của lực là $\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)dt$. Tích vô hướng chỉ giữ thành phần lực dọc chiều chuyển động. Đảo hướng đường đi thì công đổi dấu, khác với tích phân theo $ds$.</p>
+<p>Thử $\mathbf F(x,y)=(-y,x)$ trên đường tròn đơn vị đi ngược chiều kim đồng hồ, $\mathbf r(t)=(\cos t,\sin t)$, $0\le t\le2\pi$. Khi ấy $\mathbf F(\mathbf r(t))=\mathbf r'(t)$, nên công là $\int_0^{2\pi}1\,dt=2\pi$. Đi ngược lại cho $-2\pi$. Tổng công trên vòng khép kín này không bằng $0$, nên trường xoáy đó không thể là gradient của một thế năng xác định trên toàn mặt phẳng.</p>
+<p>Thay bằng trường $\mathbf F=(x,y)$ hướng từ tâm ra ngoài. Trên đường tròn, $\mathbf F\cdot\mathbf r'=-\cos t\sin t+\sin t\cos t=0$. Dù lực có độ lớn bằng $1$ ở từng điểm, nó vuông góc với hướng đi nên công bằng $0$ trên một cung bất kỳ.</p>
+<div class="widget" id="w5">
+  <div class="widget-head"><span class="widget-title">Đi một vòng, lực sinh bao nhiêu công?</span><span class="stat" id="w5-stat"></span></div>
+  <p class="widget-hint" id="w5-hint">Đổi chiều tại cùng một phần vòng đã đi. Mũi tên xanh lá chỉ lực, mũi tên đỏ chỉ chiều đi. Thử trường hướng ra ngoài và quan sát góc giữa hai mũi tên.</p>
+  <div class="modes" id="w5-mode"><button class="btn" aria-pressed="true">Trường xoáy</button><button class="btn" aria-pressed="false">Hướng ra ngoài</button></div>
+  <canvas id="w5-cv" role="img" aria-label="Đi một vòng, lực sinh bao nhiêu công?" aria-describedby="w5-hint w5-values" ></canvas>
+  <div class="values" id="w5-values"><span>Độ dài<b></b></span><span>Lực dọc đường<b></b></span><span>Công<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Đã đi <input id="w5-range" type="range" min="0" max="100" value="32" step="1"><output id="w5-out"></output></label>
+    <button class="btn primary" id="w5-play">Chạy</button><button class="btn" id="w5-alt" aria-pressed="false">Đảo chiều</button>
+  </div>
+</div>
+<div class="callout info"><div class="icon">📎</div><div>Nếu $\mathbf F=\nabla\phi$ trên miền chứa đường đi, định lý cơ bản cho tích phân đường cho $\int_C\mathbf F\cdot d\mathbf r=\phi(B)-\phi(A)$. Với $\phi$ khả vi liên tục và đường đi trơn từng khúc, đường đi cụ thể khi đó không ảnh hưởng kết quả. Xem chứng minh và trường hợp có lỗ ở bài <a href="../vector-fields/index.html#s6">Trường vector</a>.</div></div>
+
+<p><b>Lực giữ nguyên, sao lúc đầu kéo tới, lúc sau lại cản?</b> Cho vật đi theo $\mathbf r(t)=(t,t^2)$ trong trường $\mathbf F=(1,-1)$. Trên đoạn đầu, lực kéo vật đi tới. Khi đường dốc hơn, thành phần hướng xuống bắt đầu cản chuyển động. Tại $t=1/2$ lực vuông góc với đường đi.</p>
+<div class="eq"><span class="tag">công tích luỹ</span>$$W(t)=\int_0^t (1-2u)\,du=t-t^2.$$</div>
+<div class="widget" id="w14">
+  <div class="widget-head"><span class="widget-title">Chiếu lực lên đường đi</span><span class="stat" id="w14-stat"></span></div>
+  <p class="widget-hint" id="w14-hint">Mũi tên xanh lá là lực, mũi tên đỏ là hình chiếu của lực lên tiếp tuyến. So sánh lực dọc đường $\mathbf F\cdot\mathbf T$ với tốc độ sinh công $W'(t)=\mathbf F\cdot\mathbf r'(t)$, trong đó $\mathbf T$ là tiếp tuyến đơn vị.</p>
+  <div class="modes" id="w14-mode"><button class="btn" aria-pressed="true">Lực xiên</button><button class="btn" aria-pressed="false">Lực ngang</button></div>
+  <canvas id="w14-cv" role="img" aria-label="Chiếu lực lên đường đi" aria-describedby="w14-hint w14-values"></canvas>
+  <div class="values" id="w14-values"><span>Lực dọc đường<b></b></span><span>W′(t)<b></b></span><span>Công<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Tới t <input id="w14-range" type="range" min="0" max="100" step="1" value="32"><output id="w14-out"></output></label>
+    <button class="btn primary" id="w14-play">Chạy</button>
+  </div>
+</div>
+<h2 id="s9"><span class="num">9</span>Tích phân mặt vô hướng: diện tích mảnh nghiêng</h2>
+<p>Mặt $S$ được tham số hoá trơn, một-một (trừ biên) bởi $\mathbf r(u,v)$, với hai vectơ tiếp tuyến $\mathbf r_u,\mathbf r_v$ độc lập. Một ô $du\,dv$ trong miền tham số thành hình bình hành nhỏ có diện tích gần $|\mathbf r_u\times\mathbf r_v|du\,dv$. Với mật độ mặt $g$ (kg/m²), $\iint_S g\,dS$ là khối lượng lớp phủ.</p>
+<div class="eq"><span class="tag">mặt tham số</span>$$\iint_S g\,dS=\iint_D g(\mathbf r(u,v))\,|\mathbf r_u\times\mathbf r_v|\,du\,dv.$$</div>
+<p>Ví dụ mặt phẳng $\mathbf r(u,v)=(u,v,au+v/2)$ trên hình vuông đơn vị, với $0\le u,v\le1$. Hai tiếp tuyến là $(1,0,a)$ và $(0,1,1/2)$; tích có hướng là $(-a,-1/2,1)$. Vì vậy diện tích mặt là $\sqrt{a^2+5/4}$. Khi $a=0$, mặt vẫn nghiêng theo $v$, nên diện tích bằng $\sqrt5/2$, lớn hơn diện tích đáy $1$.</p>
+<p>Với một mặt là đồ thị $z=h(x,y)$ trên miền đáy $D$ và $h$ khả vi liên tục, lấy $\mathbf r(x,y)=(x,y,h(x,y))$. Khi ấy $\mathbf r_x\times\mathbf r_y=(-h_x,-h_y,1)$, nên công thức quen dùng là $dS=\sqrt{1+h_x^2+h_y^2}\,dx\,dy$. Hệ số căn đo mức nghiêng: cùng một ô đáy, ô trên mặt sẽ rộng hơn khi độ dốc tăng.</p>
+<p>Thử lấy một ô vuông cạnh $\ell$ quanh $(0{,}2;0)$ trên sân. Đưa ô ấy lên mái, ta được một mảnh cong. Nếu thay hai cạnh bằng các vectơ tiếp tuyến $\ell\mathbf r_x$ và $\ell\mathbf r_y$ tại tâm, hình bình hành tương ứng có diện tích $\ell^2|\mathbf r_x\times\mathbf r_y|$. Khi thu nhỏ ô, độ dốc trên mảnh ngày càng gần độ dốc ở tâm.</p>
+<div class="widget" id="w15">
+  <div class="widget-head"><span class="widget-title">Phóng to một mảnh mái</span><span class="stat" id="w15-stat"></span></div>
+  <p class="widget-hint" id="w15-hint">Thu nhỏ ô bằng cách kéo sang phải. Hình phóng to giữ mảnh cong màu xanh và hình bình hành đỏ trong cùng khung. Diện tích mảnh cong được ước tính trên lưới $48\times48$. Sai số tương đối lấy diện tích ước tính làm mốc.</p>
+  <canvas id="w15-cv" role="img" aria-label="Phóng to một mảnh mái" aria-describedby="w15-hint w15-values" tabindex="0"></canvas>
+  <div class="values" id="w15-values"><span>Mảnh cong<b></b></span><span>Tiếp xúc<b></b></span><span>Sai số tương đối<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Cạnh ℓ <input id="w15-range" type="range" min="1" max="96" step="1" value="32"><output id="w15-out"></output></label>
+    <button class="btn primary" id="w15-play">Chạy</button><button class="btn" id="w15-reset">Đặt lại góc</button>
+  </div>
+</div>
+<p><b>Chỗ nào tốn sơn nhất?</b> Chọn hai ô bằng nhau dưới sân, một ô dưới đỉnh mái và một ô dưới sườn dốc. Ngay tại đỉnh trơn, mặt tiếp tuyến nằm ngang. Trên sườn, cùng một bước ngang lại phải đi thêm một đoạn theo chiều cao. Mảnh mái trên sườn vì thế có thể rộng hơn hẳn mảnh ở đỉnh.</p>
+<p>Dùng lại hàm $h$ ở <a href="#s6">mục 6</a>. Nhân độ cao với $a\ge0$ cũng nhân cả hai độ dốc với $a$. Ta được</p>
+<div class="eq"><span class="tag">diện tích mái gợn</span>$$S(a)=\iint_D\sqrt{1+a^2(h_x^2+h_y^2)}\,dA.$$</div>
+<p>Khi $a=0$, mái phẳng rộng $4$ m². Tính gần đúng bằng quy tắc trung điểm cho $S(1)\approx5{,}47$ m² và $S(2)\approx8{,}25$ m². Nếu phủ một lớp đều, ta cần thêm khoảng $51\%$ sơn khi tăng $a$ từ $1$ lên $2$.</p>
+<div class="widget" id="w6">
+  <div class="widget-head"><span class="widget-title">Nâng mái lên, hình chiếu có rộng hơn?</span><span class="stat" id="w6-stat"></span></div>
+  <p class="widget-hint" id="w6-hint">Kéo thanh “Lát y” để quét đường đỏ qua các đỉnh và hõm. Quan sát pháp tuyến đỏ đổi hướng ở chấm đánh dấu. Mũi tên xanh lá chỉ chiều dòng.</p>
+  <div class="modes" id="w6-mode"><button class="btn" aria-pressed="false">Tấm phẳng</button><button class="btn" aria-pressed="true">Mái gợn</button></div>
+  <canvas id="w6-cv" role="img" aria-label="Nâng mái lên, hình chiếu có rộng hơn?" aria-describedby="w6-hint w6-values" tabindex="0"></canvas>
+  <div class="values" id="w6-values"><span>Diện tích mặt<b></b></span><span>Đáy<b></b></span><span>Thông lượng<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Lát y <input id="w6-section" type="range" min="-100" max="100" value="0"><output id="w6-position"></output></label>
+    <label class="lab">Hệ số a <input id="w6-range" type="range" min="0" max="200" value="100" step="1"><output id="w6-out"></output></label>
+    <button class="btn primary" id="w6-play">Chạy</button><button class="btn" id="w6-rain" aria-pressed="false">Mưa rơi xuống</button><button class="btn" id="w6-alt" aria-pressed="false">Đảo pháp tuyến</button><button class="btn" id="w6-reset">Đặt lại góc</button>
+  </div>
+</div>
+
+<h2 id="s10"><span class="num">10</span>Thông lượng: cái gì xuyên qua mặt?</h2>
+<p>Với mặt trơn từng mảnh có định hướng và trường $\mathbf F$ liên tục trên mặt, chọn pháp tuyến đơn vị $\mathbf n$. Thông lượng của trường vector $\mathbf F$ là $\iint_S\mathbf F\cdot\mathbf n\,dS$. Dòng song song mặt không đóng góp; dòng xuyên theo chiều pháp tuyến góp dương, ngược chiều góp âm. Đổi pháp tuyến sẽ đổi dấu thông lượng.</p>
+<div class="eq"><span class="tag">thông lượng qua mặt tham số</span>$$\iint_S\mathbf F\cdot\mathbf n\,dS=\iint_D\mathbf F(\mathbf r(u,v))\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv,$$</div>
+<p>khi $\mathbf r_u\times\mathbf r_v$ hướng theo pháp tuyến đã chọn. Với tấm nghiêng ở mục 9 và $\mathbf F=(0,0,1)$, tích vô hướng với $(-a,-1/2,1)$ bằng $1$. Vậy thông lượng hướng lên luôn bằng $1$, dù diện tích mặt thay đổi theo $a$. Trực giác: luồng thẳng đứng chỉ “thấy” diện tích hình chiếu của tấm xuống đáy, đúng bằng $1$. Chọn pháp tuyến hướng xuống thì kết quả là $-1$.</p>
+<p><b>Còn nước mưa?</b> Bật <a href="#w6">Mưa rơi xuống</a> và giữ pháp tuyến hướng lên. Gọi $q$ là lượng nước qua một đơn vị diện tích ngang trong một đơn vị thời gian. Với mưa thẳng đứng, đều, trường $\mathbf F=(0,0,-q)$ cho thấy mỗi mảnh mái đóng góp $-q\,dx\,dy$. Tích phân trên sân rộng $4$ m² cho thông lượng $-4q$ m³/s nếu $q$ tính bằng m/s. Dấu âm cho biết nước đi ngược pháp tuyến.</p>
+<p>Giả sử mưa rơi đều được $10$ mm, không có gió, toàn bộ nước trên mái chảy vào máng (số giả định). Mỗi mét vuông nằm ngang hứng $10$ lít. Cả mái hứng $10\times4=40$ lít. Tăng mọi độ cao lên gấp đôi, ta cần nhiều sơn hơn, còn lượng nước vẫn như cũ.</p>
+<p><b>Nhìn theo từng đường đi của nước.</b> Thay mái bằng một tấm lưới có cùng hình dạng. Chia sân thành $16\times16$ ô, cho một hạt đi thẳng đứng qua tâm mỗi ô, với thời điểm xuất phát lệch nhau. Vì mái là đồ thị của một hàm, mỗi đường thẳng ấy cắt mái đúng một lần.</p>
+<div class="widget" id="w16">
+  <div class="widget-head"><span class="widget-title">256 hạt xuyên qua mặt cong</span><span class="stat" id="w16-stat"></span></div>
+  <p class="widget-hint" id="w16-hint">Hạt chuyển sang màu cam khi xuyên qua lưới. Đảo pháp tuyến để kiểm tra dấu. Bộ đếm ghi số hạt đã đi qua trong một đợt. Thông lượng tính riêng cho trường đều $\mathbf F=(0,0,\pm1)$ trên đáy rộng $4$ đơn vị diện tích.</p>
+  <div class="modes" id="w16-mode"><button class="btn" aria-pressed="true">Đi xuống</button><button class="btn" aria-pressed="false">Đi lên</button></div>
+  <canvas id="w16-cv" role="img" aria-label="256 hạt xuyên qua mặt cong" aria-describedby="w16-hint w16-values" tabindex="0"></canvas>
+  <div class="values" id="w16-values"><span>Đã xuyên qua<b></b></span><span>Chưa qua<b></b></span><span>Thông lượng<b></b></span></div>
+  <div class="controls">
+    <label class="lab">Thời gian <input id="w16-range" type="range" min="0" max="100" step="1" value="44"><output id="w16-out"></output></label>
+    <button class="btn primary" id="w16-play">Chạy</button><button class="btn" id="w16-alt" aria-pressed="false">Đảo pháp tuyến</button><button class="btn" id="w16-reset">Đặt lại góc</button>
+  </div>
+</div>
+<p>Với <em>mặt kín</em>, “hướng ra ngoài” là quy ước. Ví dụ khối lập phương đơn vị trong trường $\mathbf F=(0,0,z)$: chỉ mặt trên có $\mathbf F\cdot\mathbf n=1$ và diện tích $1$, nên thông lượng ra ngoài bằng $1$. Mặt đáy có $z=0$; bốn mặt bên có pháp tuyến nằm ngang, do đó góp $0$. Định lý Gauss cũng cho $\iiint_V\nabla\cdot\mathbf F\,dV=\iiint_V1\,dV=1$.</p>
+<details class="proof"><summary>Vì sao phải có tích có hướng?</summary><p>Vi phân diện tích mặt là $dS=|\mathbf r_u\times\mathbf r_v|du\,dv$; pháp tuyến hướng lên là $(\mathbf r_u\times\mathbf r_v)/|\mathbf r_u\times\mathbf r_v|$. Nhân hai biểu thức cho $\mathbf n\,dS=(\mathbf r_u\times\mathbf r_v)du\,dv$. Đổi hướng pháp tuyến thì đặt dấu trừ trước tích có hướng.</p></details>
+
+<h2 id="s11"><span class="num">11</span>Từ miền tới biên: chọn đúng tích phân</h2>
+<p>Định lý cơ bản nối tích phân trên đoạn với giá trị ở hai đầu. Green nối tích phân đường quanh biên với tích phân bội hai trên miền phẳng. Stokes nối lưu số quanh biên với tích phân mặt của độ xoáy. Gauss nối thông lượng qua mặt kín với tích phân bội ba của độ phân kỳ. Các định lý này cần miền, trường và hướng biên đủ tốt; bài <a href="../vector-fields/index.html#s7">Trường vector</a> trình bày phát biểu và chứng minh chi tiết.</p>
+<div class="tscroll"><table class="t kind-table"><tr><th>Nếu muốn đo…</th><th>Hãy cộng…</th><th>Dạng tích phân</th></tr><tr><td>diện tích có dấu dưới đồ thị</td><td>giá trị × độ rộng</td><td>$\int f\,dx$</td></tr><tr><td>khối lượng tấm hoặc khối</td><td>mật độ × diện tích/thể tích</td><td>$\iint\rho\,dA$, $\iiint\rho\,dV$</td></tr><tr><td>khối lượng dây</td><td>mật độ × chiều dài cung</td><td>$\int_C g\,ds$</td></tr><tr><td>công của lực</td><td>thành phần lực dọc đường</td><td>$\int_C\mathbf F\cdot d\mathbf r$</td></tr><tr><td>khối lượng mặt hoặc luồng xuyên mặt</td><td>mật độ mặt hoặc thành phần pháp tuyến</td><td>$\iint_S g\,dS$, $\iint_S\mathbf F\cdot\mathbf n\,dS$</td></tr></table></div>
+<div class="callout key"><div class="icon">✦</div><div><b>Cách kiểm nhanh:</b> xem đơn vị. Mật độ kg/m nhân $ds$ (m) ra kg. Trường vận tốc m/s nhân diện tích mặt m² cho thông lượng thể tích m³/s. Sai đơn vị thường báo rằng bạn đã chọn sai vi phân.</div></div>
+<p><b>Ba bước khi gặp bài mới:</b> (1) xác định miền thực sự là đoạn, miền phẳng, khối, đường hay mặt; (2) chọn tham số hoặc toạ độ khiến cận rõ ràng; (3) viết kích thước mảnh đúng, gồm hệ số Jacobi hay độ dài của vectơ tiếp tuyến và, nếu đo công hoặc thông lượng, chọn hướng trước khi tính.</p>
+
+<h2 id="quiz">Câu hỏi tự kiểm tra</h2>
+<details><summary>1. Tính $\int_{-1}^1x\,dx$ và tổng diện tích hình học tương ứng.</summary><p>Tích phân bằng $0$ do hai phần có dấu trái nhau. Diện tích hình học là $\int_{-1}^1|x|dx=1$.</p></details>
+<details><summary>2. Tính diện tích tam giác $0\le y\le x\le1$ bằng tích phân bội hai.</summary><p>$\int_0^1\int_0^x1\,dy\,dx=\int_0^1x\,dx=1/2$.</p></details>
+<details><summary>3. Trong khối lập phương ở mục 6, phần dưới độ cao $h=1/2$ nặng bao nhiêu?</summary><p>$h+h^2/2=1/2+1/8=5/8=0{,}625$ kg, với mật độ giả định $1+z$ kg/m³.</p></details>
+<details><summary>4. Đi hết một cung rồi quay về theo đúng cung ấy. Hai lượt cộng lại được gì?</summary><p>Nếu cung dài $L$, ta đi tổng cộng $2L$. Với cùng một trường lực liên tục, công của hai lượt triệt tiêu vì vectơ tiếp tuyến đổi chiều. Tổng công bằng $0$ ngay cả khi trường không có hàm thế.</p></details>
+<details><summary>5. Với tấm nghiêng $a=0$, diện tích và thông lượng hướng lên của $\mathbf F=(0,0,1)$ là bao nhiêu?</summary><p>Diện tích $\sqrt{0+5/4}=\sqrt5/2\approx1{,}1180$; thông lượng hướng lên bằng $1$.</p></details>
+<div class="summary"><h3>5 điều cần nhớ</h3><ol style="margin:0;padding-left:20px"><li>Tích phân là giới hạn của tổng “giá trị × kích thước mảnh”.</li><li>$dx$, $dA$, $dV$ lần lượt cộng trên đoạn, miền phẳng và khối; đổi toạ độ phải kèm Jacobi.</li><li>$ds$ đo chiều dài đường, $dS$ đo diện tích mặt; chúng không đổi khi đảo hướng.</li><li>$\mathbf F\cdot d\mathbf r$ đo tác dụng dọc đường; $\mathbf F\cdot\mathbf n\,dS$ đo tác dụng xuyên mặt. Cả hai phụ thuộc hướng.</li><li>Định lý cơ bản, Green, Stokes và Gauss nối phép cộng trong miền với dữ liệu trên biên, khi đủ giả thiết.</li></ol></div>
+<div class="next"><a href="../conformal-maps/index.html"><small>← Bài trước</small>Ánh xạ bảo giác</a><a href="../derivatives/index.html" style="text-align:right"><small>Đọc tiếp →</small>Đạo hàm và đạo hàm riêng</a></div>
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+<li>J. Stewart, D. K. Clegg, S. Watson, <em>Calculus: Early Transcendentals</em>, 9th ed., Cengage, 2021. <a href="https://www.cengage.com/c/calculus-early-transcendentals-9e-stewart-clegg-watson/9781337613927">Thông tin sách</a>. (Mục 2–10: tích phân, tích phân bội và giải tích vector.)</li>
+<li>G. Strang, E. Herman, <em>Calculus Volume 1</em>, OpenStax, 2016, Chương 5. <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">Bản trực tuyến</a>. (Mục 2–3.)</li>
+<li>G. Strang, E. Herman, <em>Calculus Volume 3</em>, OpenStax, 2016, Chương 5–6. <a href="https://openstax.org/books/calculus-volume-3/pages/5-introduction">Bản trực tuyến</a>. (Mục 4–10.)</li>
+<li>T. M. Apostol, <em>Calculus, Volume 2</em>, 2nd ed., Wiley, 1969. <a href="https://www.wiley.com/en-hk/calculus-volume-2-2nd-edition-p-9780471000075">Thông tin sách</a>. (Mục 4–6.)</li>
+<li>J. E. Marsden, A. J. Tromba, <em>Vector Calculus</em>, 6th ed., W. H. Freeman, 2013. <a href="https://store.macmillanlearning.com/us/product/Vector-Calculus/p/1429215089">Thông tin sách</a>. (Mục 7–11.)</li>
+<li>M. Spivak, <em>Calculus on Manifolds</em>, W. A. Benjamin, 1965. <a href="https://www.routledge.com/Calculus-On-Manifolds/Spivak/p/book/9780805390216">Thông tin sách</a>. (Mục 5, 9–11.)</li>
+<li>G. B. Folland, <em>Advanced Calculus</em>, Prentice Hall, 2002. <a href="https://sites.math.washington.edu/~folland/">Trang tác giả</a>. (Mục 4–6, 9–11.)</li>
+</ol>
+<footer class="page">Với mái gợn, mô phỏng dùng lưới 400 × 400 cho lát ngang và thể tích, 200 × 200 cho diện tích mặt. Các kết quả số được làm tròn khi hiển thị. Các công thức giải tích là giá trị đúng dưới những giả thiết nêu trong bài.</footer>
+</div></main></div>
+</body></html>

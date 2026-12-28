@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps|integrals|derivatives">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -1118,6 +1118,189 @@
     },
   };
 
+  /* ---------- Tích phân: mái gợn, lát đứng và lát ngang ---------- */
+  const integralRoof = (() => {
+    // Trả về độ cao và hai đạo hàm riêng trên hình vuông [-1,1]².
+    function sample(x,y) {
+      const u=PI*(2*x+y/3), v=PI*2*y/3, w=PI*x-v;
+      const p=.28*Math.sin(u)*Math.cos(v), q=.18*Math.cos(w);
+      return [.5-.28*Math.cos(u)*Math.cos(v)+.18*Math.sin(w),
+        PI*(2*p+q), PI/3*(p+.56*Math.cos(u)*Math.sin(v)-2*q)];
+    }
+    const N=40, coords=Array.from({length:N+1},(_,i)=>2*i/N-1);
+    let grid, tiles;
+    function init() {
+      grid=coords.map(y=>coords.map(x=>[x,y,sample(x,y)[0]]));
+      tiles=coords.slice(1).map(y=>coords.slice(1).map(x=>sample(x-1/N,y-1/N)));
+    }
+    function mix(a,b,t) {
+      const A=parseInt(a.slice(1),16), B=parseInt(b.slice(1),16);
+      const channel=k=>Math.round((1-t)*((A>>k)&255)+t*((B>>k)&255));
+      return "#"+[16,8,0].map(k=>channel(k).toString(16).padStart(2,"0")).join("");
+    }
+    // Nội suy giao điểm của cạnh lưới với mặt nước để viền lát cắt trơn.
+    function split(ctx,P,project,tri,cut,land,water) {
+      const high=[], low=[], edge=[];
+      for(let i=0;i<3;i++){
+        const [x,y,z]=tri[i], [u,v,w]=tri[(i+1)%3];
+        (z>=cut?high:low).push(project(x,y,Math.min(z,cut)));
+        if((z>=cut)===(w>=cut))continue;
+        const t=(cut-z)/(w-z), p=project(x+t*(u-x),y+t*(v-y),cut);
+        high.push(p);low.push(p);edge.push(p);
+      }
+      for(const [pts,col] of [[high,water],[low,land]]){
+        if(!pts.length)continue;
+        ctx.beginPath();ctx.moveTo(...pts[0]);
+        for(let i=1;i<pts.length;i++)ctx.lineTo(...pts[i]);
+        ctx.closePath();ctx.fillStyle=col;ctx.fill();stroke(ctx,P,col,.8);
+      }
+      if(edge.length===2){
+        ctx.beginPath();ctx.moveTo(...edge[0]);ctx.lineTo(...edge[1]);stroke(ctx,P,P.red,1.2);
+      }
+    }
+    function draw(ctx,P,project,angle,a=1,cut=null,showGrid=true) {
+      if(!grid)init();
+      const zMax=cut??Infinity;
+      const pts=grid.map(row=>row.map(([x,y,z])=>project(x,y,Math.min(a*z,zMax))));
+      const ramp=[P.c4,P.c1,P.c3,P.c2], water=mix(P.c2,P.grid,.28);
+      const tones=Array.from({length:61},(_,i)=>{
+        const k=Math.min(2,Math.floor(i/20));
+        const col=mix(ramp[k],ramp[k+1],i/20-k);
+        return Array.from({length:12},(_,j)=>mix(col,P.grid,.08+j*.046));
+      });
+      // Tô ô từ xa đến gần. Lưới thưa hơn lưới dùng để dựng mặt.
+      const flipX=Math.sin(angle)<0, flipY=Math.cos(angle)<0;
+      ctx.lineJoin="round";
+      for(let r=0;r<N;r++)for(let s=0;s<N;s++){
+        const i=flipX?N-1-s:s, j=flipY?N-1-r:r;
+        const [z,dx,dy]=tiles[j][i];
+        const light=(.75+a*(.5*dx-.42*dy))/Math.hypot(1,a*dx,a*dy);
+        const land=tones[Math.round(z*60)][Math.round(5+5*light)];
+        let top=false;
+        if(cut!==null){
+          const p=grid[j][i],q=grid[j][i+1],r=grid[j+1][i+1],s=grid[j+1][i];
+          top=Math.min(p[2],q[2],r[2],s[2])>=cut;
+          if(!top && Math.max(p[2],q[2],r[2],s[2])>=cut){
+            split(ctx,P,project,[p,q,r],cut,land,water);
+            split(ctx,P,project,[p,r,s],cut,land,water);
+            continue;
+          }
+        }
+        const color=top?water:land;
+        const A=pts[j][i],B=pts[j][i+1],C=pts[j+1][i+1],D=pts[j+1][i];
+        ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.lineTo(...C);ctx.lineTo(...D);
+        ctx.closePath();ctx.fillStyle=color;ctx.fill();stroke(ctx,P,color,.85);
+        if(!showGrid)continue;
+        ctx.beginPath();
+        if(i%2===0){ctx.moveTo(...A);ctx.lineTo(...D);}
+        if(j%2===0){ctx.moveTo(...A);ctx.lineTo(...B);}
+        if(i===N-1){ctx.moveTo(...B);ctx.lineTo(...C);}
+        if(j===N-1){ctx.moveTo(...D);ctx.lineTo(...C);}
+        stroke(ctx,P,rgba(P.ink,top ? .15 : .39),.75);
+      }
+      if(cut===null)return;
+      // Phần mái trên lát cắt chỉ hiện nét lưới.
+      ctx.beginPath();
+      for(let j=0;j<=N;j+=4)for(let i=0;i<N;i++){
+        for(const [u,v] of [[grid[j][i],grid[j][i+1]],[grid[i][j],grid[i+1][j]]]){
+          if(Math.max(u[2],v[2])<=cut)continue;
+          ctx.moveTo(...project(...u));ctx.lineTo(...project(...v));
+        }
+      }
+      stroke(ctx,P,rgba(P.muted,.42),.8);
+    }
+    function profile(ctx,P,project,a,y) {
+      ctx.beginPath();
+      for(let i=0;i<=96;i++){
+        const x=i/48-1, p=project(x,y,a*sample(x,y)[0]);
+        if(i)ctx.lineTo(...p);else ctx.moveTo(...p);
+      }
+      stroke(ctx,P,P.grid,4.5);stroke(ctx,P,P.red,2.3);
+    }
+    return {sample,draw,profile};
+  })();
+
+  SCENES.integrals = {
+    still: 0,
+    draw(ctx,w,h,t,P,st) {
+      const wide=w>=560, cx=wide?w*.28:w/2, k=Math.min(cx*.73,h*.51);
+      const angle=-.36, y=.78*Math.sin(t*.76);
+      const project=(u,v,z)=>[cx+k*(.936*u+.352*v),h*.72+k*(.39*(.936*v-.352*u)-1.23*z)];
+      const key=[w,h,P.c1].join("/");
+      if(st.key!==key){
+        st.key=key;
+        st.layer=document.createElement("canvas");
+        st.layer.width=Math.ceil(4*cx);st.layer.height=Math.ceil(2*h);
+        const c=st.layer.getContext("2d");c.scale(2,2);
+        for(let i=0;i<=10;i++){
+          const d=i/5-1;
+          c.beginPath();c.moveTo(...project(d,-1,0));c.lineTo(...project(d,1,0));
+          c.moveTo(...project(-1,d,0));c.lineTo(...project(1,d,0));stroke(c,P,P.faint,1);
+        }
+        integralRoof.draw(c,P,project,angle);
+      }
+      ctx.drawImage(st.layer,0,0,2*cx,h);
+      integralRoof.profile(ctx,P,project,1,y);
+      if(wide){
+        const left=w*.58, fs=Math.min(26,w*.032), font="Georgia, serif";
+        text(ctx,"Một mái gợn sóng",left,h*.46-18,P.ink,{size:fs,font,weight:700});
+        text(ctx,"V = ∬ h(x, y) dA",left,h*.46+15,P.c1,{size:fs*.9,font});
+        text(ctx,"Lát cắt tại y = "+y.toFixed(2).replace(".",",").replace("-","−"),left,h*.46+46,P.red,{size:fs*.69});
+      }
+    },
+  };
+
+  /* ---------- Đạo hàm: tiếp tuyến di động trên một lát cắt ---------- */
+  function hill(x,y) {
+    const a=2*x+y;
+    return [.6*Math.sin(a)+.4*Math.cos(2*y)+.3*x*y+.3*y,
+      1.2*Math.cos(a)+.3*y, .6*Math.cos(a)-.8*Math.sin(2*y)+.3*x+.3];
+  }
+  SCENES.derivatives = {
+    still:0,
+    draw(ctx,w,h,t,P,st) {
+      const wide=w>=560, cx=wide?w*.28:w/2, k=Math.min(cx*.455,h*.265);
+      const pt=(x,y,z)=>[cx+k*(x+.4*y), h*.433+k*(.34*y-.13*x-z)];
+      const top=(x,y)=>pt(x,y,hill(x,y)[0]);
+      const key=[w,h,P.c1].join("/");
+      if(st.key!==key){
+        st.key=key;
+        const layer=st.layer=document.createElement("canvas");
+        layer.width=Math.ceil(cx*4);layer.height=Math.ceil(h*2);
+        const c=layer.getContext("2d");c.scale(2,2);
+        const N=36;
+        for(let j=0;j<N;j++)for(let i=N-1;i>=0;i--){
+          const x=i*3/N-1.5,y=j*3/N-1.5,d=3/N;
+          const [z]=hill(x+d/2,y+d/2);
+          const tone=z<-.35?P.c4:z<.12?P.c1:z<.68?P.c3:P.c2;
+          const cell=[top(x,y),top(x+d,y),top(x+d,y+d),top(x,y+d)];
+          c.beginPath(); cell.forEach(([u,v],l)=>l?c.lineTo(u,v):c.moveTo(u,v));c.closePath();
+          c.fillStyle=P.grid;c.fill();c.fillStyle=rgba(tone,.34+.12*z);c.fill();
+          stroke(c,P,rgba(tone,.49),.65);
+        }
+      }
+      ctx.drawImage(st.layer,0,0,cx*2,h);
+      ctx.beginPath();
+      for(let i=0;i<=100;i++){
+        const p=top(i*.03-1.5,0);if(i)ctx.lineTo(...p);else ctx.moveTo(...p);
+      }
+      stroke(ctx,P,P.grid,5);stroke(ctx,P,P.c1,2.6);
+      const x=1.24*Math.sin(t*.72), [z,slope]=hill(x,0);
+      const tangent=d=>pt(x+d,0,z+slope*d);
+      ctx.beginPath();ctx.moveTo(...tangent(-.64));ctx.lineTo(...tangent(.64));
+      stroke(ctx,P,P.red,2.7);
+      ctx.beginPath();ctx.arc(...top(x,0),5,0,TAU);ctx.fillStyle=P.red;ctx.fill();stroke(ctx,P,P.grid,2);
+      if(wide){
+        const left=w*.58, size=Math.min(24,w*.033), font="Georgia, serif";
+        const vn=n=>(Math.abs(n)<.005?0:n).toFixed(2).replace(".",",").replace("-","−");
+        text(ctx,"Dốc bao nhiêu?",left,h*.46-20,P.ink,{size,font,weight:700});
+        text(ctx,"x = "+vn(x)+"     y = 0",left,h*.46+10,P.c1,{size:size*.74});
+        text(ctx,"∂f/∂x = "+vn(slope),left,h*.46+43,P.red,{size:size*.94,font,weight:700});
+      }
+    }
+  };
+
+
   /* ---------- Chứng minh không dùng lời: bốn tam giác trượt trong hình vuông cạnh a + b ---------- */
   SCENES.pww = {
     still: 0,
@@ -1313,7 +1496,7 @@
       if (played || hover.matches || reduce.matches || !es[es.length - 1].isIntersecting) return; played = true; io.disconnect();
       sim(Math.max(0, S.still - 4)); play(S.still); }, { threshold: 0.6 }); io.observe(el); }
   }
-  window.MMLCover = { thumb };
+  window.MMLCover = { thumb, integralRoof, hill };
   const startAll = () => { start(); document.querySelectorAll(".thumb[data-scene]").forEach(thumb); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", startAll) : startAll();
 })();
