@@ -44,6 +44,7 @@ Các bài viết tiếng Việt giải thích phương trình toán học bằng
 | Ánh xạ bảo giác | [`conformal-maps/`](conformal-maps/index.html) |
 | Tích phân | [`integrals/`](integrals/index.html) |
 | Đạo hàm và đạo hàm riêng | [`derivatives/`](derivatives/index.html) |
+| Cấu trúc đại số: khi quy tắc quan trọng hơn con số | [`algebraic-structures/`](algebraic-structures/index.html) |
 
 ## Cấu trúc
 

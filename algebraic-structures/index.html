@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="academia" data-wm="algebraic-structures" data-page="algebraic-structures">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="hoangvifx">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Toán học, một miền thơ">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Cấu trúc đại số: khi quy tắc quan trọng hơn con số">
+<meta property="og:description" content="Cấu trúc đại số qua 10 mô phỏng tương tác. Tự sửa bảng Cayley, xoay tam giác đều, tìm nhóm con và thử chia trên đồng hồ modulo n. Từ nhóm cyclic, nhóm đối xứng D₃ và định lý Lagrange đến vành, miền nguyên, trường hữu hạn, đồng cấu và mã sửa lỗi.">
+<meta property="og:url" content="https://hoangvi96.github.io/Mathematics/algebraic-structures/">
+<meta property="og:image" content="https://hoangvi96.github.io/Mathematics/assets/og/algebraic-structures.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cấu trúc đại số: khi quy tắc quan trọng hơn con số">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cấu trúc đại số: khi quy tắc quan trọng hơn con số</title>
+<meta name="description" content="Cấu trúc đại số qua 10 mô phỏng tương tác. Tự sửa bảng Cayley, xoay tam giác đều, tìm nhóm con và thử chia trên đồng hồ modulo n. Từ nhóm cyclic, nhóm đối xứng D₃ và định lý Lagrange đến vành, miền nguyên, trường hữu hạn, đồng cấu và mã sửa lỗi.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/mml.css">
+<link rel="stylesheet" href="../assets/css/fourier.css">
+<link rel="stylesheet" href="algebraic-structures.css">
+<link rel="stylesheet" href="../assets/css/themes.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+<script src="../assets/js/theme.js?v=5"></script>
+<script defer src="../assets/js/analytics.js"></script>
+<script defer src="../assets/js/articles.js?v=5"></script>
+<script defer src="../assets/js/cover.js?v=algebra1"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/mml.js"></script>
+<script defer src="../assets/js/fourier-common.js"></script>
+<script defer src="algebraic-structures.js"></script>
+</head>
+<body>
+<div class="progress"></div>
+<a class="home-fab" href="../index.html" aria-label="Về trang chủ">← Trang chủ</a>
+<div class="layout">
+<aside class="toc">
+  <a class="back" href="../index.html">← Trang chủ</a>
+  <a class="back" href="../isomorphism/index.html">Bài liên quan: Đẳng cấu →</a>
+  <a class="back" href="../complex-numbers/index.html">Bài liên quan: Số phức →</a>
+  <a class="back" href="../quaternion/index.html">Bài liên quan: Quaternion →</a>
+  <h4>Cấu trúc đại số</h4>
+  <ol></ol>
+</aside>
+
+<main><div class="content">
+<header class="hero">
+  <p class="eyebrow">Đại số</p>
+  <h1>Cấu trúc đại số: khi quy tắc quan trọng hơn con số</h1>
+  <p class="lead">Bạn vừa xoay mặt trên của khối Rubik, rồi xoay mặt phải. Muốn trả khối về như cũ, bạn sẽ xoay ngược mặt nào trước? Có lẽ tay bạn đã biết câu trả lời. Điều lạ là ta có thể chứng minh bàn tay ấy làm đúng mà chẳng cần biết khối Rubik có bao nhiêu mặt, mỗi mặt có mấy ô, hay thậm chí nó có hình dạng gì.</p>
+  <p class="byline">Tác giả: <span class="author">hoangvifx</span></p>
+</header>
+
+<figure class="cover" data-scene="algebraic-structures" aria-hidden="true"><canvas></canvas></figure>
+<p class="cover-cap">Hai tam giác xuất phát giống nhau. Bên trái quay rồi lấy đối xứng qua trục dọc, bên phải làm theo thứ tự ngược lại. Đợi cả hai dừng lại và tìm đỉnh A.</p>
+
+<div class="summary">
+  <h3>Lộ trình</h3>
+  <div class="flow">
+    <span class="box">Ghép hai thao tác</span><span class="arr">→</span>
+    <span class="box">Đảo ngược được không?</span><span class="arr">→</span>
+    <span class="box">Thêm phép nhân</span><span class="arr">→</span>
+    <span class="box">Khi nào chia được?</span><span class="arr">→</span>
+    <span class="box">Đổi đối tượng, giữ quy tắc</span>
+  </div>
+</div>
+
+<h2 id="s1"><span class="num">1</span>Khi toán học không còn nói về những con số</h2>
+<p>Trên đồng hồ, vặn kim tiến 5 giờ rồi tiến 9 giờ cũng như tiến 2 giờ. Hai thao tác thu lại thành một. Trên một miếng bìa hình tam giác đều, quay một phần ba vòng rồi quay thêm hai phần ba vòng cũng thu lại thành một thao tác rất đặc biệt, cứ để yên.</p>
+<p>Bây giờ lật miếng bìa qua một đường cao. Đường viền vẫn khít với vết cũ, nhưng hai đỉnh đã đổi chỗ. Nếu chỉ ghi góc quay, ta không tài nào ghi lại được nước đi vừa rồi. Phải mở rộng danh sách thao tác. Với Rubik cũng vậy, muốn gộp hai nước đi, ta phải cho phép cả những biến đổi do <em>một chuỗi</em> nước đi tạo ra.</p>
+<div class="callout idea"><div class="icon">?</div><div>
+<b>Nếu bỏ đi bản chất của các phần tử, chỉ giữ lại cách chúng tương tác với nhau, thì toán học còn lại gì?</b>
+<p>Hãy tưởng tượng bạn nhận được cuốn sổ chỉ ghi rằng làm thao tác này rồi thao tác kia thì tương đương thao tác nào. Tên các thao tác đều đã bị thay bằng ký hiệu. Liệu đọc sổ có tìm được cách hoàn tác?</p>
+</div></div>
+<p>Ta giữ lại một tập $S$ gồm các phần tử, cùng quy tắc ghép chúng. Trên đồng hồ, phần tử là độ dịch kim, chẳng hạn “tiến 5 giờ”. Trên tam giác, phần tử là một phép đối xứng của hình. Tập hợp được trang bị một hay nhiều phép toán và thoả những quy tắc đã chọn là một <b>cấu trúc đại số</b> (algebraic structure). Ta sẽ thử viết cuốn sổ nhỏ nhất đủ để thấy điều gì có thể trục trặc.</p>
+
+<h2 id="s2"><span class="num">2</span>Phép toán, viên gạch đầu tiên</h2>
+<p>Đặt $S=\{0,1,2\}$. Cứ lấy số ở đầu hàng cộng số ở đầu cột rồi chia lấy dư cho 3. Chẳng hạn hàng 2 cột 2 ghi 1. Cả cuốn sổ nằm gọn trong chín ô của <b>bảng Cayley</b> (Cayley table). Bạn được quyền sửa cả chín ô.</p>
+<div class="widget" id="editor">
+  <div class="widget-head"><span class="widget-title">Thử làm người đặt luật</span><span class="stat" id="ed-stat"></span></div>
+  <p class="widget-hint">Bấm một ô để đổi lần lượt 0, 1, 2. Ký hiệu ∅ nghĩa là không có nghịch đảo. Thử sửa riêng ô hàng 1 cột 1. Bảng còn đối xứng qua đường chéo, nhưng hai cách đặt ngoặc có còn cho cùng kết quả?</p>
+  <div class="pair">
+    <div id="ed-table" aria-label="Bảng phép toán có thể sửa"></div>
+    <div id="ed-test" class="readout" aria-live="polite"></div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="ed-add">Đặt lại (+ mod 3)</button>
+    <button class="btn" id="ed-sub">Trừ mod 3</button>
+    <button class="btn" id="ed-max">Lấy số lớn hơn</button>
+    <button class="btn" id="ed-left">Lấy bên trái</button>
+  </div>
+</div>
+<p>Với $S$ khác rỗng, tích Descartes $S\times S$ là tập tất cả các cặp <em>có thứ tự</em> $(a,b)$ lấy từ $S$. Một <b>phép toán hai ngôi nội bộ</b> (binary operation) gán cho mỗi cặp đúng một kết quả trong $S$.</p>
+<div class="eq"><span class="tag">mỗi cặp một ô</span>$$\begin{aligned}
+\star\colon S\times S&\longrightarrow S\\
+(a,b)&\longmapsto a\star b.
+\end{aligned}$$</div>
+<p><b>Tính đóng</b> (closure) đã có ngay trong đích đến $S$. Cộng hai số nguyên được số nguyên. Cộng thông thường trên ba số vừa rồi thì hỏng vì $2+2=4$ nằm ngoài tập. Lấy dư cứu được điều này. Bảng trên chỉ cho chọn ba giá trị hợp lệ nên bạn không thể phá tính đóng.</p>
+
+<h3>Đổi ngoặc khác gì đổi chỗ?</h3>
+<p>Xét phép ghép hai cụm từ, chèn một khoảng trắng ở giữa. Ghép “tôi đi” với “học” hay “tôi” với “đi học” đều cho cùng một câu. Nhưng “đi học” và “học đi” lại mang hai ý khác nhau. Đây là hai câu hỏi độc lập.</p>
+<ul>
+  <li><b>Kết hợp</b> (associativity) cho phép đổi ngoặc, $(a\star b)\star c=a\star(b\star c)$ với mọi $a,b,c$. Phép cộng số nguyên có tính này. Phép trừ thì $(8-5)-2=1$, còn $8-(5-2)=5$.</li>
+  <li><b>Giao hoán</b> (commutativity) cho phép đổi chỗ, $a\star b=b\star a$ với mọi $a,b$. Lấy trung bình cộng hai số thực có tính này, nhưng lại không kết hợp. Với $0,0,4$, gộp hai số đầu trước cho 2, gộp hai số cuối trước cho 1.</li>
+</ul>
+<p>Trong bảng, giao hoán hiện ra ngay ở hai ô soi gương qua đường chéo. Để kiểm tra kết hợp, máy phải so sánh hai đường tra bảng cho từng bộ ba, kể cả khi có số lặp. Ở đây chỉ có $3^3=27$ bộ.</p>
+
+<h3>Đứng yên và đi ngược</h3>
+<p>Một <b>phần tử đơn vị</b> (identity element) $e$ thoả $e\star a=a\star e=a$ với mọi $a$. Hàng và cột của nó đều chép lại dãy nhãn. Với phép cộng, đó là 0. Với phép trừ trên $\Z$, ta có $a-0=a$ nhưng $0-a$ thường khác $a$. Hơn nữa $a-e=a$ buộc $e=0$, nên không có đơn vị hai phía.</p>
+<p>Khi đã có $e$, ta gọi $b$ là một <b>nghịch đảo</b> (inverse) của $a$ nếu $a\star b=b\star a=e$. Cộng 2 rồi cộng 1 trên đồng hồ ba giờ đưa ta về chỗ cũ. Trong $\Z$ với phép nhân, đơn vị là 1 nhưng 2 không có nghịch đảo vì $2b=1$ vô nghiệm nguyên.</p>
+<div class="callout warn"><div class="icon">!</div><div>Chưa biết tính kết hợp thì đừng vội viết “nghịch đảo duy nhất”. Trong bảng cộng ban đầu, đổi riêng ô $(1,1)$ thành 0. Lúc ấy cả 1 lẫn 2 đều là nghịch đảo hai phía của 1. Hãy xem máy tìm ra bộ ba nào làm hỏng tính kết hợp.</div></div>
+
+<h2 id="s3"><span class="num">3</span>Từ một phép toán đến một nhóm</h2>
+<p>Mỗi khi gặp một phép biến đổi muốn làm mà chưa chắc được phép, ta có thể ghi rõ điều kiện cần dùng. Những điều kiện nhận làm điểm xuất phát ấy gọi là <b>tiên đề</b> (axioms). Thử đi từ trái sang phải trong sơ đồ và xem ví dụ nào bị loại ngay ở bước tiếp theo.</p>
+<div class="widget" id="ladder">
+  <div class="widget-head"><span class="widget-title">Thêm một điều kiện</span><span class="stat" id="lad-stat"></span></div>
+  <p class="widget-hint">Chọn một bậc. Các bậc cùng được tô là những điều đã có. Đổi sang bậc kế để biết ta vừa được phép làm thêm điều gì.</p>
+  <div class="chain" id="lad-steps"></div>
+  <div class="readout" id="lad-result" aria-live="polite"></div>
+</div>
+<ol>
+  <li><b>Magma.</b> Một tập khác rỗng cùng một phép toán hai ngôi nội bộ. Ta ghép được hai phần tử. Với phép trừ số nguyên, muốn ghép ba số vẫn phải hỏi ngoặc ở đâu.</li>
+  <li><b>Nửa nhóm</b> (semigroup). Thêm tính kết hợp, ta viết được tích dài không cần ngoặc. Cộng các số nguyên dương là một ví dụ. Muốn biểu diễn tổng của danh sách rỗng, ta thiếu số 0.</li>
+  <li><b>Vị nhóm</b> (monoid). Thêm đơn vị, tích rỗng có giá trị $e$. Các chuỗi ký tự với phép nối thông thường có chuỗi rỗng làm đơn vị. Nối thêm chữ vào “toán” không bao giờ thu được chuỗi rỗng, vì độ dài chỉ tăng hoặc giữ nguyên.</li>
+  <li><b>Nhóm</b> (group). Đòi mỗi phần tử có nghịch đảo hai phía. Giờ ta gỡ được từng thao tác, kể cả khi thứ tự rất quan trọng như trên tam giác.</li>
+  <li><b>Nhóm Abel</b> (Abelian group), hay nhóm giao hoán. Thêm quyền đổi chỗ hai phần tử. Chẳng hạn với $(\Z,+)$, ta tuỳ ý gom các khoản thu và chi để tính số dư cuối cùng.</li>
+</ol>
+<details class="proof"><summary>Vì sao trong nhóm chỉ có một đơn vị và mỗi phần tử chỉ có một nghịch đảo?</summary>
+<p>Viết $ab$ thay cho $a\star b$. Nếu $e,f$ đều là đơn vị thì $e=ef=f$, lần lượt dùng $f$ ở bên phải và $e$ ở bên trái. Đoạn này chưa cần kết hợp.</p>
+<p>Nếu $b,c$ cùng là nghịch đảo của $a$, thì $b=b(ac)=(ba)c=c$. Chính dấu bằng giữa cần tính kết hợp. Từ đây ta viết $a^{-1}$ cho nghịch đảo duy nhất. ∎</p></details>
+<p>Có một phần thưởng nữa. Muốn giải $ax=b$ trong nhóm, nhân bên trái với $a^{-1}$ cho $x=a^{-1}b$. Thế ngược vào quả thật được $b$. Nếu ẩn nằm bên trái, $xa=b$ lại cho $x=ba^{-1}$. Chỉ khi biết hai thừa số giao hoán mới được tráo chúng.</p>
+<div class="callout key"><div class="icon">↶</div><div><b>Trở lại Rubik.</b> Quy ước $ab$ nghĩa là làm $b$ trước rồi làm $a$ khi các phần tử là phép biến đổi. Làm $u$ rồi $v$ được $vu$. Để gỡ, tay bạn làm $v^{-1}$ rồi $u^{-1}$.</div></div>
+<div class="eq"><span class="tag">đảo thứ tự</span>$$ (vu)^{-1}=u^{-1}v^{-1}. $$</div>
+<p>Thật vậy, trong $(vu)(u^{-1}v^{-1})$ ta gom $uu^{-1}$ ở giữa thành $e$, rồi còn $vv^{-1}=e$. Nhân theo thứ tự ngược lại, cặp giữa là $v^{-1}v$, kết quả vẫn là $e$. Không hề có bước nào đổi chỗ hai nước đi.</p>
+
+<h2 id="s4"><span class="num">4</span>Nhóm, đại số của sự đối xứng</h2>
+<p>Đặt một miếng bìa tam giác đều lên khuôn có ba vị trí 1, 2, 3, lần lượt ở trên, dưới trái, dưới phải. Lúc đầu A, B, C nằm đúng ở ba vị trí ấy. Có bao nhiêu cách đặt miếng bìa khít với khuôn, kể cả lật mặt?</p>
+<p>A có ba chỗ để đến. B còn hai chỗ. C hết đường chọn. Cả $3\cdot2=6$ cách đều làm được, vì sau khi quay A đến nơi, ta có thể đổi hai đỉnh còn lại bằng cách lật qua đường cao đi qua A. Sáu phép đẳng cự của mặt phẳng giữ nguyên tam giác như một tập hợp lập thành <b>nhóm đối xứng</b> (symmetry group) $D_3$.</p>
+<p>Gọi $r$ là quay ngược chiều kim đồng hồ $120^\circ$ quanh tâm, $s$ là phản xạ qua đường thẳng đứng cố định qua tâm. Viết $r^k$ cho việc lặp $r$ đúng $k$ lần khi $k$ dương. Ta có $r^3=s^2=e$. Ba phép quay là $e,r,r^2$. Ba phép phản xạ là $s,rs,r^2s$, vì ta có thể lật trước rồi quay để đưa A đến bất kỳ đỉnh nào.</p>
+
+<div class="widget" id="triangle">
+  <div class="widget-head"><span class="widget-title">Sáu cách đặt một tam giác</span><span class="stat" id="tri-stat"></span></div>
+  <p class="widget-hint">Bấm “Quay” rồi “Lật”, ghi lại vị trí A. Đặt lại và bấm theo thứ tự ngược. Hoặc chọn một ô để thực hiện từ đầu, cột trước rồi hàng. Các số là vị trí cố định trên khuôn.</p>
+  <div class="pair">
+    <canvas id="tri-cv" aria-label="Tam giác có ba đỉnh A, B, C trên khuôn đánh số"></canvas>
+    <div id="tri-table" aria-label="Bảng hợp thành của D₃, cột trước rồi hàng"></div>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="tri-r">Quay r</button>
+    <button class="btn" id="tri-s">Lật s</button>
+    <button class="btn" id="tri-swap">Đảo hai thừa số</button>
+    <button class="btn" id="tri-reset">Đặt lại</button>
+  </div>
+  <div id="tri-result" class="readout" aria-live="polite"></div>
+</div>
+<p>Chỉ cần theo dõi A. Với $sr$, A sang trái rồi bị lật sang phải. Với $rs$, A đứng yên khi lật rồi mới sang trái. Vậy $sr\ne rs$. So cả ba đỉnh, ta còn đọc được $sr=r^2s$. Phép hợp thành vẫn kết hợp, vì cả $(fg)h$ và $f(gh)$ đều đưa $x$ tới $f(g(h(x)))$. Làm liên tiếp hai đối xứng vẫn giữ hình, để yên là đơn vị, đi ngược là nghịch đảo. Đó là một nhóm <b>không Abel</b>.</p>
+<p>Một cách ghi gọn là viết <b>hoán vị</b> (permutation) các vị trí. Chẳng hạn $r=(1\,2\,3)$ đọc là $1\to2\to3\to1$, còn $s=(2\,3)$ đổi 2 với 3, bỏ qua vị trí đứng yên. Hoán vị của ba đỉnh xác định duy nhất phép đối xứng vì ba điểm ấy không thẳng hàng.</p>
+
+<h3>Một nút bấm có đi được khắp nơi?</h3>
+<p><b>Cấp của nhóm</b> (order of a group) là số phần tử của nó, ký hiệu $|G|$. <b>Cấp của phần tử</b> $g$ là số nguyên dương nhỏ nhất $m$ sao cho $g^m=e$, hay vô hạn nếu không có $m$ như thế. Nhóm $D_3$ có cấp 6, nhưng $r$ có cấp 3 và $s$ có cấp 2. Bấm mãi nút quay chỉ gặp $e,r,r^2$.</p>
+<p>Quy ước $g^0=e$ và $g^{-k}=(g^{-1})^k$ với $k>0$. Tập $\langle g\rangle=\{g^k:k\in\Z\}$ gồm cả các bước đi lùi. Nếu tập ấy bằng $G$, ta gọi $g$ là <b>phần tử sinh</b> (generator) và $G$ là <b>nhóm cyclic</b> (cyclic group, còn gọi là nhóm xiclic). Hai luỹ thừa của cùng một phần tử giao hoán vì $g^i g^j=g^{i+j}=g^{j+i}$. Thế là mọi nhóm cyclic đều Abel và $D_3$ không thể cyclic.</p>
+<p>Trên đồng hồ $n$ giờ, ký hiệu $\Z_n$ chỉ các lớp số nguyên có cùng số dư khi chia cho $n$. Ta ghi mỗi lớp bằng đại diện từ 0 đến $n-1$. Với phép cộng lấy dư, $g^k$ trong lối viết nhân trở thành $ka$ trong lối viết cộng, tức đi $k$ bước, mỗi bước dài $a$.</p>
+
+<div class="widget" id="clock">
+  <div class="widget-head"><span class="widget-title">Đi quanh đồng hồ</span><span class="stat" id="clock-stat"></span></div>
+  <p class="widget-hint">Giữ n = 12, đổi bước a từ 4 sang 5. Đường nối vẽ trọn quỹ đạo. Bấm từng bước để theo dõi kim, rồi thử a = 0.</p>
+  <canvas id="clock-cv" aria-label="Quỹ đạo của các bội của a trên đồng hồ modulo n"></canvas>
+  <div class="controls">
+    <label class="lab">n <input id="clock-n" type="range" min="2" max="18" value="12"><output id="clock-n-out"></output></label>
+    <label class="lab">a <input id="clock-a" type="range" min="0" max="11" value="4"><output id="clock-a-out"></output></label>
+    <button class="btn" id="clock-step">Đi một bước</button>
+    <button class="btn" id="clock-reset">Đặt lại</button>
+  </div>
+  <div id="clock-result" class="readout" aria-live="polite"></div>
+</div>
+<p>Với bước 4, ta gặp $0,4,8$ rồi về 0. Với bước 5, ta đi hết 12 vạch. Viết $d=\gcd(n,a)$ cho ước chung lớn nhất của $n$ và $a$. Ta có</p>
+<div class="eq"><span class="tag">nhóm cộng</span>$$\operatorname{ord}(a)=\frac{n}{d}.$$</div>
+<details class="proof"><summary>Vì sao bước nguyên tố cùng nhau với n sinh cả đồng hồ?</summary>
+<p>Về 0 sau $k$ bước nghĩa là $ka$ chia hết cho $n$, tức $n\mid ka$. Chia cả hai số cho $d$ ta được $(n/d)\mid k(a/d)$. Vì $n/d$ và $a/d$ nguyên tố cùng nhau, điều này tương đương $(n/d)\mid k$ theo bổ đề Euclid. Số $k$ dương nhỏ nhất là $n/d$. Trước đó không thể có hai vị trí trùng nhau, vì hiệu số bước khi ấy cho một lần về 0 sớm hơn. Do đó có đúng $n/d$ vị trí, bằng $n$ khi và chỉ khi $d=1$. ∎</p></details>
+
+<h3>Những nhóm nhỏ nằm trong nhóm lớn</h3>
+<p>Một tập con $H$ của $G$ là <b>nhóm con</b> (subgroup) nếu nó là nhóm với phép toán thừa hưởng từ $G$. Ba phép quay của tam giác lập thành một nhóm con. Hai phép $e,s$ cũng vậy. Còn nếu chỉ giữ $e,r$ thì sao?</p>
+<div class="widget" id="subgroup">
+  <div class="widget-head"><span class="widget-title">Chọn một nhóm con của D₃</span><span class="stat" id="sub-stat"></span></div>
+  <p class="widget-hint">Bật hoặc tắt từng phần tử của H. Nếu H là nhóm con, mỗi dải bên dưới là một bản sao gH. Thử bỏ r², rồi chọn cặp e và s.</p>
+  <div class="controls" id="sub-pick"></div>
+  <div id="sub-result" class="readout" aria-live="polite"></div>
+  <div class="controls"><button class="btn" id="sub-rot">Các phép quay</button><button class="btn" id="sub-flip">Chỉ e và s</button><button class="btn" id="sub-all">Cả nhóm</button></div>
+</div>
+<div class="callout info"><div class="icon">✓</div><div><b>Tiêu chuẩn nhóm con.</b> Cho $H\subseteq G$, với $G$ là nhóm. Khi ấy $H$ là nhóm con khi và chỉ khi $H$ khác rỗng và $ab^{-1}\in H$ với mọi $a,b\in H$.</div></div>
+<details class="proof"><summary>Một phép thử đủ cho cả đơn vị, nghịch đảo và tích</summary>
+<p>Trong nhóm con, đơn vị cũng là $e$ của $G$ vì $h^2=h$ buộc $h=e$ sau khi khử $h$. Do đó nghịch đảo cũng như trong $G$. Tính đóng cho $ab^{-1}\in H$.</p>
+<p>Ngược lại, chọn $a\in H$ do $H$ khác rỗng. Lấy hai đầu vào bằng nhau, được $aa^{-1}=e\in H$. Tiếp theo $eb^{-1}\in H$. Cuối cùng dùng $a$ và $b^{-1}$ làm đầu vào, được $a(b^{-1})^{-1}=ab\in H$. Tính kết hợp đã có từ $G$. ∎</p></details>
+<p>Với $H=\{e,s\}$, nhân bên trái lần lượt bởi $e,r,r^2$ cho ba cặp phủ kín bảng tên. Mỗi tập $gH=\{gh:h\in H\}$ gọi là một <b>lớp kề trái</b> (left coset). Không cần biết hình tam giác trông ra sao, ta vẫn chứng minh được các lớp này chia đều cả nhóm.</p>
+<p><b>Định lý Lagrange.</b> Nếu $G$ là nhóm hữu hạn và $H$ là nhóm con của $G$, ký hiệu $[G:H]$ là số lớp kề trái phân biệt của $H$ trong $G$. Khi đó</p>
+<div class="eq"><span class="tag">đếm theo lớp</span>$$|G|=[G:H]\,|H|.$$</div>
+<p>Đặc biệt $|G|$ chia hết cho $|H|$, tức $|H|\mid |G|$. Không thể có nhóm con bốn phần tử trong $D_3$.</p>
+<details class="proof"><summary>Vì sao hai lớp kề hoặc rời nhau, hoặc trùng hẳn?</summary>
+<p>Mỗi $g$ thuộc $gH$ vì $e\in H$. Ánh xạ $h\mapsto gh$ từ $H$ lên $gH$ có phép ngược là nhân trái với $g^{-1}$, nên mỗi lớp có $|H|$ phần tử. Nếu $gh_1=kh_2$ với $h_1,h_2\in H$ thì $g=k(h_2h_1^{-1})$. Vì $uH=H$ với mọi $u\in H$ (nhân trái bởi $u$ có phép ngược trong $H$), suy ra $gH=kH$. Đếm mỗi lớp đúng một lần cho công thức trên. ∎</p></details>
+<p>Áp dụng cho $\langle g\rangle$ trong nhóm hữu hạn, ta thấy cấp của $g$ cũng chia cấp của nhóm. Thật vậy, các luỹ thừa phải có hai số mũ khác nhau cho cùng kết quả vì nhóm hữu hạn. Lấy hiệu hai số mũ cho một lần về $e$. Nếu lần đầu là $m$, thì $e,g,\ldots,g^{m-1}$ đôi một khác nhau và mọi số mũ đều rút gọn theo modulo $m$.</p>
+
+<h2 id="s5"><span class="num">5</span>Vành, khi một phép toán là chưa đủ</h2>
+<p>Bạn mua 3 bộ vở, mỗi bộ gồm 4 quyển kẻ ngang và 2 quyển ô li. Đếm theo bộ hay theo loại đều được 18 quyển. Đẳng thức $3(4+2)=3\cdot4+3\cdot2$ liên hệ hai việc khác nhau, gộp đồ và lặp lại một số lần. Liệu ta có thể giữ cách tính ấy khi “số lần” cũng là một đa thức, thậm chí là một ma trận?</p>
+<p>Một <b>vành</b> (ring) $R$ mang hai phép toán nội bộ $+$ và $\cdot$. Với phép cộng, $R$ là nhóm Abel, đơn vị viết là 0, nghịch đảo của $a$ viết là $-a$. Phép nhân kết hợp. Để hai phép toán ăn khớp, ta đòi cả hai <b>luật phân phối</b> (distributive laws) với mọi $a,b,c\in R$.</p>
+<div class="eq"><span class="tag">nhân từ hai phía</span>$$\begin{aligned}
+a(b+c)&=ab+ac,\\
+(a+b)c&=ac+bc.
+\end{aligned}$$</div>
+<p>Nếu bỏ phân phối, có thể lấy phép “nhân” kỳ quặc $a\star b=a+b$ trên số nguyên. Nó kết hợp, nhưng $1\star(2+3)=6$ trong khi $(1\star2)+(1\star3)=7$. Chỉ biết từng phép toán riêng lẻ chưa đủ để khai triển một biểu thức.</p>
+<div class="callout key"><div class="icon">1</div><div><b>Quy ước của bài.</b> Vành có thể thiếu đơn vị nhân. Nếu có phần tử $1$ thoả $1a=a1=a$ với mọi $a$, ta nói <b>vành có đơn vị</b> (ring with identity). Một số sách yêu cầu sẵn điều này. Ta cho phép $1=0$ ở vành chỉ có một phần tử. Vành <b>giao hoán</b> (commutative ring) nghĩa là phép nhân giao hoán. Chẳng hạn tập số chẵn $2\Z$ là vành giao hoán thiếu đơn vị nhân, vì $2e=2$ buộc $e=1$.</div></div>
+
+<details class="proof"><summary>Vì sao đòi phép cộng giao hoán mà lại để ngỏ phép nhân?</summary>
+<p>Giả thử vành có đơn vị nhân. Thử bỏ yêu cầu cộng giao hoán, chỉ giữ phép cộng là một nhóm cùng hai luật phân phối. Khai triển $(1+1)(a+b)$ theo hai hướng cho</p>
+<div class="eq"><span class="tag">cùng một tích</span>$$a+b+a+b=a+a+b+b.$$</div>
+<p>Khử $a$ bên trái và $b$ bên phải, ta được $b+a=a+b$. Vậy trong trường hợp có đơn vị nhân, giao hoán của phép cộng đã bị các luật kia ép phải đúng. Còn phép nhân thì sao? Các ma trận ở cuối mục sẽ cho một câu trả lời. ∎</p></details>
+
+<h3>Chuyện gì xảy ra ở hàng số 0?</h3>
+<p>Trong mọi vành, $a0=a(0+0)=a0+a0$. Cộng $-(a0)$ vào hai vế được $a0=0$. Tương tự $0a=0$. Thế còn chiều ngược lại, nếu $ab=0$ thì có bắt buộc một trong hai thừa số bằng 0 không?</p>
+<div class="widget" id="ring">
+  <div class="widget-head"><span class="widget-title">Hai bảng trên cùng một tập</span><span class="stat" id="ring-stat"></span></div>
+  <p class="widget-hint">Thay n, rồi chọn ô ở một trong hai bảng để so tổng với tích. Nhãn xanh lục chỉ phần tử khả nghịch, nhãn đỏ chỉ ước của không. Trong bảng nhân, tìm các ô đỏ ghi 0 và ô xanh ghi 1.</p>
+  <div class="controls">
+    <label class="lab">n <input id="ring-n" type="range" min="2" max="9" value="6"><output id="ring-n-out"></output></label>
+    <button class="btn" id="ring-reset">Đặt lại</button>
+  </div>
+  <div class="pair"><div id="ring-add" aria-label="Bảng cộng modulo n"></div><div id="ring-mul" aria-label="Bảng nhân modulo n"></div></div>
+  <div id="ring-result" class="readout" aria-live="polite"></div>
+</div>
+<p>Trong $\Z_n$ với $n\ge2$, cộng hoặc nhân rồi lấy dư cho $n$. Thay một đại diện bằng số hơn nó một bội của $n$ chỉ làm tổng và tích thay đổi một bội của $n$. Do đó kết quả không phụ thuộc cách chọn đại diện. Các luật kết hợp, giao hoán và phân phối được thừa hưởng từ số nguyên, và $-a$ cho phần tử đối của $a$. Ta có một vành giao hoán với đơn vị 1.</p>
+<p>Ở $\Z_6$, bước dài 2 đi ba lần vừa tròn một vòng. Cả 2 lẫn 3 đều khác 0, nhưng $2\cdot3=0$ trong vành này. Hàng 2 chỉ đi qua $0,2,4$ rồi lặp. Nếu cố chia hai vế của $2\cdot3=2\cdot0$ cho 2, ta sẽ suy ra $3=0$!</p>
+<ul>
+  <li>Trong vành có đơn vị, một <b>phần tử khả nghịch</b> (unit) $a$ có $b$ sao cho $ab=ba=1$. Chẳng hạn $5\cdot5=1$ trong $\Z_6$.</li>
+  <li>Một <b>ước của không</b> (zero divisor) là $a\ne0$ sao cho có $b\ne0$ với $ab=0$ hoặc $ba=0$. Nó không thể khả nghịch, vì nhân với nghịch đảo ở phía thích hợp sẽ cho $b=0$.</li>
+  <li>Một <b>miền nguyên</b> (integral domain) là vành giao hoán có đơn vị $1\ne0$ và không có ước của không. Ở đây khử được thừa số $a\ne0$, vì $ab=ac$ kéo theo $a(b-c)=0$, suy ra $b=c$.</li>
+</ul>
+<details class="proof"><summary>Vì sao trong bảng nhân modulo n, mỗi nhãn khác 0 đều có một trong hai màu?</summary>
+<p>Nếu $a\ne0$ không là ước của không thì $ax=ay$ kéo theo $x=y$ như trên. Hàng $a$ có $n$ ô đôi một khác nhau nhưng chỉ có $n$ giá trị để điền, nên phải có cả 1. Vậy $a$ khả nghịch. Bước đếm ấy dùng tính hữu hạn. Trong $\Z$, số 2 không thuộc loại nào trong hai loại này. ∎</p></details>
+
+<h3>Ba vành quen, ba cách nhân</h3>
+<p>Trong $\Z$, tích hai số khác 0 có giá trị tuyệt đối ít nhất là 1. Đây là miền nguyên và chỉ $1,-1$ khả nghịch. Trong vành đa thức hệ số thực $\R[x]$, nhân hai đa thức khác 0 có bậc $m,n$ cho hệ số đầu bằng tích hai hệ số đầu, khác 0. Tích có bậc $m+n$, nên đây cũng là miền nguyên và chỉ các đa thức hằng khác 0 mới khả nghịch.</p>
+<p>Còn trong $M_2(\R)$, vành các ma trận thực hai hàng hai cột, cộng theo từng ô, nhân theo phép hợp thành các biến đổi tuyến tính. Hãy coi $P$ là chiếu xuống trục ngang và $Q$ là đưa độ cao của điểm thành hoành độ mới.</p>
+<div class="eq"><span class="tag">hai biến đổi tuyến tính</span>$$\begin{aligned}
+P(x,y)&=(x,0),\\
+Q(x,y)&=(y,0).
+\end{aligned}$$</div>
+<p>Đầu ra của $Q$ đã nằm ngang nên $PQ=Q$. Đầu ra của $P$ mất hết độ cao nên $QP=0$. Hai ma trận khác 0 vừa chứng tỏ phép nhân không giao hoán, vừa cho ví dụ ước của không. Muốn nhìn thấy ma trận tác động lên cả một hình, thử <a href="../svd/index.html#s1">kéo hình tròn trong bài SVD</a>.</p>
+
+<h2 id="s6"><span class="num">6</span>Trường, khi nào chia được?</h2>
+<p>Khử và chia khác nhau ở một chữ “có”. Trong $\Z$, $2x=1$ có <em>nhiều nhất</em> một nghiệm vì khử được 2. Nhưng chẳng có nghiệm nào. Muốn chia được cho mọi $a\ne0$, ta cần $ax=b$ có đúng một nghiệm với mỗi $b$. Thử tìm số 1 trong từng hàng bên dưới.</p>
+<div class="widget" id="fields">
+  <div class="widget-head"><span class="widget-title">Hai đồng hồ, hai cách chia</span><span class="stat" id="field-stat"></span></div>
+  <p class="widget-hint">Thay từng môđun, chọn một hàng a bằng cách bấm vào ô bất kỳ của hàng đó. Đọc các nghiệm của ax = 1. Màu xanh và đỏ có cùng nghĩa như ở mục 5.</p>
+  <div class="pair">
+    <div>
+      <label class="lab">n₁ <input type="range" min="2" max="9" value="5" id="field-l"><output id="field-l-out"></output></label>
+      <div id="field-l-table" aria-label="Bảng nhân thứ nhất"></div><div class="readout" id="field-l-info"></div>
+    </div>
+    <div>
+      <label class="lab">n₂ <input type="range" min="2" max="9" value="6" id="field-r"><output id="field-r-out"></output></label>
+      <div id="field-r-table" aria-label="Bảng nhân thứ hai"></div><div class="readout" id="field-r-info"></div>
+    </div>
+  </div>
+  <div class="controls"><button class="btn" id="field-reset">So lại 5 và 6</button></div>
+</div>
+<p>Trong $\Z_5$, hàng 2 lần lượt là $0,2,4,1,3$. Muốn chia cho 2, hãy nhân với 3. Mỗi hàng khác hàng 0 đều là một hoán vị của cả bảng nhãn. Đến $\Z_6$, cùng hàng 2 lại có hai số 0 và không có số 1 nào. Phương trình $2x=0$ có hai nghiệm, còn $2x=1$ vô nghiệm.</p>
+<div class="callout ok"><div class="icon">÷</div><div>Một <b>trường</b> (field) là vành giao hoán có $1\ne0$ trong đó mọi phần tử khác 0 đều có nghịch đảo nhân. Khi đó $ax=b$ với $a\ne0$ có nghiệm duy nhất $a^{-1}b$. Riêng $0x$ luôn bằng 0 nên không thể chia cho 0.</div></div>
+<p>Một trường $F$ có hai nhóm Abel rất dễ lẫn. Nhóm cộng $(F,+)$ chứa 0. Nhóm nhân $(F^\times,\cdot)$ dùng $F^\times=F\setminus\{0\}$. Tập này đóng với phép nhân vì $ab=0$ mà $a\ne0$ thì nhân với $a^{-1}$ cho $b=0$. Điều đó cũng chứng minh mọi trường đều là miền nguyên.</p>
+<p>Trong $\mathbb Q$, phân số khác 0 có nghịch đảo bằng cách đổi tử và mẫu. Trong $\R$, với $a\ne0$, số thực $1/a$ làm việc ấy. Trong $\mathbb C$, nếu $z=x+iy\ne0$ thì $x^2+y^2>0$, và nhân với liên hợp cho</p>
+<div class="eq"><span class="tag">nghịch đảo phức</span>$$z^{-1}=\frac{x-iy}{x^2+y^2}.$$</div>
+<p>Cùng các luật cộng, nhân quen thuộc, điều này cho ba trường. Về hình học, số nghịch đảo đảo dấu góc quay và lấy nghịch đảo tỉ số co giãn, như trong bài <a href="../complex-numbers/index.html#s3">Số phức</a>.</p>
+
+<h3>5 và 6 khác nhau ở đâu?</h3>
+<div class="eq"><span class="tag">định lý, n nguyên ≥ 2</span>$$\Z_n\text{ là trường}\iff n\text{ nguyên tố}.$$</div>
+<details class="proof" open><summary>Chứng minh cả hai chiều bằng đẳng thức Bézout</summary>
+<p><b>Nếu $n$ nguyên tố.</b> Lấy một lớp khác 0 với đại diện $1\le a&lt;n$. Vì $n$ nguyên tố nên $\gcd(a,n)=1$. Bởi đẳng thức Bézout, có $u,v\in\Z$ sao cho $au+nv=1$. Lấy dư hai vế cho $n$, ta được $au\equiv1\pmod n$. Vậy lớp của $u$ là nghịch đảo của lớp $a$. Vành $\Z_n$ giao hoán, $1\ne0$ vì $n\ge2$, nên nó là trường.</p>
+<p><b>Nếu $\Z_n$ là trường.</b> Giả sử $n$ là hợp số. Viết $n=ab$ với $1&lt;a,b&lt;n$. Hai lớp của $a,b$ đều khác 0 nhưng tích của chúng bằng 0. Điều này mâu thuẫn với việc trường không có ước của không. Vì $n\ge2$, chỉ còn khả năng $n$ nguyên tố. ∎</p></details>
+<details class="proof"><summary>Tại sao có hai số nguyên u và v như thế?</summary>
+<p>Trong các số dương dạng $au+nv$ với $u,v$ nguyên, chọn số nhỏ nhất $d$ (có ít nhất $n$). Chia $a$ cho $d$, số dư $a-qd$ cũng có dạng ấy và nhỏ hơn $d$, nên chỉ có thể bằng 0. Tương tự $d\mid n$. Mọi ước chung của $a,n$ đều chia $d$, nên $d=\gcd(a,n)$. Đó chính là đẳng thức Bézout. ∎</p></details>
+
+<h3>Cộng 1 mãi có về 0 không?</h3>
+<p><b>Đặc số</b> (characteristic) của trường là số nguyên dương nhỏ nhất $m$ sao cho cộng $m$ bản sao của 1 được 0. Nếu không có $m$ ấy, ta quy ước đặc số bằng 0, như ở $\mathbb Q,\R,\mathbb C$. Trường $\Z_5$ có đặc số 5. Nếu đặc số dương là hợp số $ab$ với $1&lt;a,b&lt;ab$, thì $(a\cdot1)(b\cdot1)=0$ dù hai thừa số đều khác 0 theo tính nhỏ nhất. Vậy đặc số dương phải nguyên tố.</p>
+<p>Trong một <b>trường hữu hạn</b> (finite field), dãy các tổng ấy phải lặp nên đặc số là một số nguyên tố $p$. Các bội của 1 tạo thành một bản sao của $\Z_p$. Trường có thể còn những phần tử khác.</p>
+<div class="callout idea"><div class="icon">4</div><div><b>Bốn phần tử có hai câu chuyện.</b> Trong $\Z_4$, $2\cdot2=0$. Muốn có trường bốn phần tử, lấy $0,1,t,1+t$, tính hệ số theo modulo 2 và thay $t^2$ bằng $t+1$. Khi ấy $t(t+1)=1$, nên $t$ và $t+1$ nghịch đảo nhau, còn 1 tự nghịch đảo. Ở đây $1+1=0$.</div></div>
+<details class="proof"><summary>Vì sao phép thay thế hợp lệ và số phần tử phải là luỹ thừa của p?</summary>
+<p>Trong ví dụ, lấy phần dư của đa thức hệ số trong $\Z_2$ khi chia cho $t^2+t+1$. Hai đa thức cùng dư nếu hiệu là bội của đa thức chia. Cộng hay nhân với cùng một đa thức vẫn giữ tính ấy. Bởi vậy có thể lấy dư ở bất kỳ bước nào, các luật vành vẫn đúng. Bốn phần dư khác nhau có bậc dưới 2 hoặc bằng 0. Kiểm tra nghịch đảo ở trên hoàn tất chứng minh đây là trường.</p>
+<p>Tổng quát, chọn lần lượt các phần tử trong trường hữu hạn, mỗi lần chọn một phần tử chưa viết được thành tổng các bội của những phần tử trước với hệ số trong bản sao $\Z_p$. Bắt đầu với tổng rỗng bằng 0. Khi không chọn thêm được nữa, giả sử đã chọn $k$ phần tử. Mọi phần tử đều viết được, và chỉ có một cách viết. Thật vậy, nếu hai bộ hệ số khác nhau cho cùng tổng, trừ chúng rồi chia cho hệ số khác 0 ở vị trí cuối cùng còn khác nhau. Ta biểu diễn được phần tử ở vị trí đó qua các phần tử trước, trái với cách chọn. Vậy có đúng $p^k$ bộ hệ số, $k\ge1$. ∎</p></details>
+
+<h2 id="s7"><span class="num">7</span>Bản đồ các cấu trúc đại số</h2>
+<p>Đến đây có một cái bẫy khi vẽ sơ đồ. Nếu đi sang phải để thêm tiên đề, số đối tượng qua được phép thử chỉ có thể giảm hoặc giữ nguyên. Vì thế, muốn đọc câu “mọi trường đều là miền nguyên”, ta phải đọc ngược chiều mũi tên thêm điều kiện.</p>
+<div class="widget" id="map">
+  <div class="widget-head"><span class="widget-title">Hai dòng trên bản đồ</span><span class="stat" id="map-stat"></span></div>
+  <p class="widget-hint">Chọn một ví dụ. Các ô có dấu ✓ là những lớp chứa ví dụ ấy. Đổi chiều đọc để phân biệt việc thêm tiên đề với việc suy ra các tính chất đã biết.</p>
+  <div class="controls">
+    <label>Ví dụ <select id="map-select">
+      <option>(ℤ, −)</option><option>(ℤ dương, +)</option><option>Chuỗi và phép nối</option><option>D₃</option><option>(ℤ₆, +)</option>
+      <option>M₂(ℝ)</option><option>2ℤ</option><option selected>ℤ₆</option><option>ℤ</option><option>ℤ₅</option>
+    </select></label>
+    <button class="btn" id="map-toggle">Đổi chiều đọc</button>
+  </div>
+  <p class="map-label">Một phép toán</p><div class="chain" id="map-one"></div>
+  <p class="map-label">Hai phép toán</p><div class="chain" id="map-two"></div>
+  <div class="readout" id="map-result" aria-live="polite"></div>
+</div>
+<div class="callout warn"><div class="icon">!</div><div><b>Muốn đi từ dòng dưới lên dòng trên phải nói rõ giữ lại gì.</b> Một vành $(R,+,\cdot)$ cho ta nhóm Abel $(R,+)$ khi quên phép nhân. Nếu vành có đơn vị, riêng các phần tử khả nghịch lập thành nhóm nhân vì tích của hai phần tử khả nghịch có nghịch đảo và đơn vị cũng khả nghịch. Với trường, nhóm này gồm tất cả các phần tử khác 0.</div></div>
+<p>Chẳng hạn $\Z_6$ có nhóm cộng sáu phần tử nhưng nhóm nhân các phần tử khả nghịch chỉ gồm 1 và 5. Hãy thử chọn lần lượt $\Z_6$ và $(\Z_6,+)$ trong bản đồ. Cùng sáu phần tử, câu hỏi về chúng đã thay đổi.</p>
+<div class="tscroll"><table class="t">
+<thead><tr><th>Cấu trúc</th><th>Phép toán</th><th>Điều kiện thêm so với dòng trước cùng loại</th><th>Ví dụ</th></tr></thead>
+<tbody>
+<tr><td>Magma</td><td>$\star$</td><td>Tập khác rỗng, phép toán nội bộ</td><td>Trừ số nguyên</td></tr>
+<tr><td>Nửa nhóm</td><td>$\star$</td><td>Kết hợp</td><td>Cộng số nguyên dương</td></tr>
+<tr><td>Vị nhóm</td><td>$\star$</td><td>Có đơn vị</td><td>Nối chuỗi, kể cả chuỗi rỗng</td></tr>
+<tr><td>Nhóm</td><td>$\star$</td><td>Mỗi phần tử có nghịch đảo</td><td>$D_3$</td></tr>
+<tr><td>Nhóm Abel</td><td>$\star$</td><td>Giao hoán</td><td>$(\Z,+)$</td></tr>
+<tr><td>Vành</td><td>$+,\cdot$</td><td>Nhóm cộng Abel, nhân kết hợp, hai luật phân phối</td><td>$M_2(\R)$</td></tr>
+<tr><td>Vành giao hoán có đơn vị</td><td>$+,\cdot$</td><td>Nhân giao hoán, có 1</td><td>$\Z_6$</td></tr>
+<tr><td>Miền nguyên</td><td>$+,\cdot$</td><td>$1\ne0$, không có ước của không</td><td>$\Z$, $\R[x]$</td></tr>
+<tr><td>Trường</td><td>$+,\cdot$</td><td>Mọi phần tử khác 0 khả nghịch</td><td>$\mathbb Q$, $\Z_5$</td></tr>
+</tbody></table></div>
+
+<h2 id="s8"><span class="num">8</span>Đồng cấu, điều gì được bảo toàn?</h2>
+<p>Một người ghi giờ trên đồng hồ 12 vạch, người kia chỉ có 6 vạch. Người thứ hai nhìn 8 thành 2 và 9 thành 3. Nếu cộng trước rồi chuyển, ta được $8+9\equiv5\pmod{12}$, chuyển thành 5. Nếu chuyển trước rồi cộng, ta cũng được $2+3=5$. Thông tin đã mất, vậy mà phép cộng vẫn đúng.</p>
+<p>Một <b>đồng cấu nhóm</b> (homomorphism) $f:G\to K$ thoả điều kiện sau cho mọi $a,b\in G$. Hai phép nhân trong công thức thuộc hai nhóm tương ứng.</p>
+<div class="eq"><span class="tag">hai đường, cùng đích</span>$$ f(ab)=f(a)f(b). $$</div>
+<p>Với hai nhóm cộng, thay tích bằng tổng. Từ $\Z_{12}$ sang $\Z_6$, thử quy tắc $f(x)=kx\bmod 6$ với $k$ nguyên. Đổi đại diện $x$ thêm 12 chỉ làm $kx$ đổi một bội của 6. Luật phân phối cho $k(a+b)=ka+kb$, nên đây là đồng cấu với mọi $k$.</p>
+<div class="widget" id="hom">
+  <div class="widget-head"><span class="widget-title">Những giờ nào bị nhập làm một?</span><span class="stat" id="hom-stat"></span></div>
+  <p class="widget-hint">Đổi k, rồi đổi hai số hạng a và b. Đường đậm nối các giờ có cùng ảnh với a. So sánh hai cách tính ở dưới hình.</p>
+  <canvas id="hom-cv" aria-label="Mười hai giờ ở hàng trên nối tới ảnh của chúng trong sáu giờ ở hàng dưới"></canvas>
+  <div class="controls">
+    <label class="lab">k <input id="hom-k" type="range" min="0" max="5" value="1"><output id="hom-k-out"></output></label>
+    <label class="lab">a <input id="hom-a" type="range" min="0" max="11" value="8"><output id="hom-a-out"></output></label>
+    <label class="lab">b <input id="hom-b" type="range" min="0" max="11" value="9"><output id="hom-b-out"></output></label>
+    <button class="btn" id="hom-reset">Đặt lại</button>
+  </div>
+  <div id="hom-result" class="readout" aria-live="polite"></div>
+</div>
+<p><b>Hạt nhân</b> (kernel) là tập các phần tử về đơn vị của nhóm đích. <b>Ảnh</b> (image) là tập các giá trị thực sự tới được. Với $k=1$, hạt nhân là $\{0,6\}$ và ảnh là cả $\Z_6$. Với $k=2$, hạt nhân thành $\{0,3,6,9\}$ và ảnh chỉ còn $\{0,2,4\}$.</p>
+<details class="proof"><summary>Vì sao hạt nhân cho biết chính xác những gì bị mất?</summary>
+<p>Trong lối viết nhân, $f(e_G)=f(e_G)^2$ nên khử được $f(e_G)$ để có $f(e_G)=e_K$. Từ $f(a)f(a^{-1})=e_K$ suy ra $f(a^{-1})=f(a)^{-1}$. Vì thế</p>
+<div class="eq"><span class="tag">trùng ảnh</span>$$f(a)=f(b)\iff ab^{-1}\in\ker f.$$</div>
+<p>Thật vậy, nhân bên phải với $f(b)^{-1}$ là phép biến đổi đảo ngược được. Trong lối viết cộng, hai đầu vào trùng ảnh đúng khi hiệu của chúng thuộc hạt nhân. Cả hạt nhân lẫn ảnh đều là nhóm con của nhóm tương ứng, do có đơn vị và thoả tiêu chuẩn ở mục 4. ∎</p></details>
+<p>Nếu đồng cấu là song ánh, ta có <b>đẳng cấu</b> (isomorphism). Khi ấy không mất thông tin. Chẳng hạn đổi $0,1,2$ của nhóm cộng $\Z_3$ thành $e,r,r^2$ cho đúng bảng hợp thành ba phép quay. Quy tắc $r^i r^j=r^{i+j}$ và $r^3=e$ giải thích vì sao.</p>
+<p>Một <b>bất biến</b> (invariant) dưới đẳng cấu là một đặc điểm không đổi qua cách đổi tên ấy. Cấp phần tử là một ví dụ, vì $f(g)^m=f(g^m)$ bằng đơn vị đúng khi $g^m=e$ nếu $f$ là đẳng cấu. Cả $D_3$ và nhóm cộng $\Z_6$ đều có sáu phần tử, nhưng chỉ nhóm sau có phần tử cấp 6. Bài <a href="../isomorphism/index.html#s3">Đẳng cấu</a> cho bạn tự thử ghép hai bảng bằng cách đổi nhãn.</p>
+
+<h2 id="s9"><span class="num">9</span>Đại số trừu tượng xuất hiện ở đâu?</h2>
+<h3>Từ tay người đến tay máy</h3>
+<p>Đánh dấu từng ô màu của Rubik. Mỗi nước đi hoán vị các ô, và các chuỗi nước đi hợp lệ tạo thành một nhóm hoán vị. Nếu đã biết một chuỗi thao tác $u$ xử lý được vài ô ở mặt trên, ta có thể dùng một chuỗi $g$ đưa các ô muốn xử lý lên đó, làm $u$, rồi hoàn tác $g$. Phép $g^{-1}ug$ chuyển tác dụng của $u$ sang các vị trí mới. Những vị trí mà $g$ đưa đến chỗ $u$ giữ nguyên sẽ trở về đúng chỗ cũ.</p>
+<p>Với cánh tay robot hay máy quay ảo, ta phải theo dõi hướng của cả một hệ trục. Các phép quay quanh gốc trong không gian ba chiều lập thành nhóm $SO(3)$. Quay một phần tư vòng quanh trục đứng rồi quanh trục ngang cố định nói chung cho hướng khác khi đổi thứ tự. Trong đồ hoạ, có thể lưu hướng bằng một quaternion đơn vị $q$. Xem vectơ $v$ như quaternion có phần thực bằng 0, phép quay đưa $v$ tới $qvq^{-1}$. Hai lần quay liên tiếp bằng $p$ rồi $q$ gộp thành $qp$, vì</p>
+<div class="eq"><span class="tag">ghép phép quay</span>$$\begin{aligned}
+q(pvp^{-1})q^{-1}
+&=(qp)v(qp)^{-1}.
+\end{aligned}$$</div>
+<p>Thay $q$ bằng $-q$ cho cùng phép quay. Đây lại là một đồng cấu làm mất thông tin. Xem <a href="../quaternion/index.html#s3">Quaternion và phép quay</a> để tự xoay hình.</p>
+
+<h3>Cùng tính với số dư, khác cấu trúc</h3>
+<p>Trong <a href="../rsa/index.html#s5">RSA</a>, phép toán lõi nâng một đại diện thông điệp lên luỹ thừa rồi lấy dư theo môđun hợp số $n$. Ta đang tính trong vành $\Z_n$. Trên các phần tử khả nghịch, hợp thành hai phép nâng luỹ thừa tương ứng với nhân hai số mũ. Bài RSA giải thích riêng <a href="../rsa/index.html#s6">vì sao giải mã còn đúng với các lớp không khả nghịch</a>.</p>
+<p>Trong AES, mỗi byte được xem như một phần tử của trường có $2^8=256$ phần tử. Tám bit cho tám hệ số của một đa thức trên $\Z_2$. Cộng hệ số là phép XOR, còn nhân thì lấy dư đa thức theo một đa thức bậc 8 bất khả quy, tức không phân tích được thành tích hai đa thức bậc dương trên $\Z_2$. Bước thay thế byte dùng nghịch đảo nhân cho byte khác 0, quy ước đưa 0 về 0 ở khâu lấy nghịch đảo, rồi mới biến đổi tiếp. Nếu dùng $\Z_{256}$, ngay byte 2 đã không có nghịch đảo.</p>
+
+<h3>Gửi hai số bằng bốn số để làm gì?</h3>
+<p>Giả sử muốn gửi $u,v\in\Z_5$. Lập $f(x)=u+vx$, gửi bốn giá trị tại $x=0,1,2,3$. Nếu dọc đường sai nhiều nhất một giá trị, đa thức ban đầu vẫn khớp ít nhất ba điểm. Có thể có hai đa thức bậc không quá một cùng khớp ba điểm trong số bốn điểm nhận được không?</p>
+<div class="widget" id="code">
+  <div class="widget-head"><span class="widget-title">Sửa một ký hiệu bị sai</span><span class="stat" id="code-stat"></span></div>
+  <p class="widget-hint">Chọn hai số cần gửi. Bấm một ô ở hàng nhận để tăng giá trị theo modulo 5. Mỗi lần chỉ làm sai tối đa một ô. Máy tìm trong 25 cặp hệ số, chỉ dựa vào hàng nhận.</p>
+  <div class="controls">
+    <label class="lab">u <input id="code-u" type="range" min="0" max="4" value="2"><output id="code-u-out"></output></label>
+    <label class="lab">v <input id="code-v" type="range" min="0" max="4" value="3"><output id="code-v-out"></output></label>
+    <button class="btn" id="code-reset">Xoá lỗi</button>
+  </div>
+  <div id="code-table"></div>
+  <div class="readout" id="code-result" aria-live="polite"></div>
+</div>
+<p>Hai bộ ba vị trí trong bốn vị trí phải chung ít nhất hai vị trí. Tại hai điểm có hoành độ khác nhau, ta tìm lại được $v$ bằng cách lấy hiệu tung độ chia cho hiệu hoành độ, rồi tìm $u$ bằng phép trừ. Mẫu khác 0 nên phép chia làm được trong trường. Vậy hai đa thức ấy buộc phải trùng nhau. Đây là ý tưởng đánh giá đa thức của mã Reed–Solomon ở một ví dụ rất nhỏ. Nếu sai hai ô, lập luận không còn bảo đảm khôi phục đúng.</p>
+<p>Ngay các cặp $(u,v)$ cũng là ví dụ về <b>không gian vectơ</b> (vector space) trên $\Z_5$. Cộng hai cặp theo từng toạ độ, nhân cả hai toạ độ với cùng một vô hướng trong trường. Tổng quát, vectơ lập thành nhóm cộng Abel. Vô hướng thuộc một trường, tác động lên vectơ theo hai luật phân phối, $1w=w$ và $(ab)w=a(bw)$. Vì vô hướng khác 0 có nghịch đảo, ta có thể chia một hàng cho hệ số dẫn đầu khác 0 khi khử Gauss. Đây chính là thao tác cần dùng để tìm lại hai hệ số ở trên.</p>
+
+<h2 id="s10"><span class="num">10</span>Lịch sử của sự trừu tượng</h2>
+<p>Ta vừa đi từ bảng phép toán đến ứng dụng. Lịch sử thường đi theo hướng khác. Người ta vướng một bài toán cụ thể, rồi dần nhận ra thứ đáng giữ lại khi thay bài toán này bằng bài toán khác.</p>
+<p><b>Évariste Galois.</b> Một câu hỏi của thế kỷ XIX là khi nào có thể giải một phương trình đa thức bằng các phép toán số học và khai căn. Thay vì chỉ tìm biểu thức cho từng nghiệm, Galois nghiên cứu các hoán vị nghiệm bảo toàn những quan hệ đại số trên các hệ số đã biết. Cấu trúc của nhóm hoán vị ấy cho thông tin về khả năng giải bằng căn thức. Năm 1846, Joseph Liouville công bố các công trình của Galois về chủ đề này. Có thể bắt đầu câu chuyện ở <a href="../complex-numbers/index.html#s1">phương trình bậc ba</a>.</p>
+<p><b>Richard Dedekind.</b> Trong số nguyên, để kiểm tra $a\mid b$ với $a\ne0$, ta có thể hỏi $b$ có nằm trong tập các bội của $a$ không. Bỗng nhiên ta đang xét cả một tập thay vì một con số. Trong phần bổ sung năm 1871 cho sách lý thuyết số của Dirichlet, Dedekind trình bày lý thuyết iđêan (ideal), mở rộng cách nhìn ấy để nghiên cứu sự phân tích thành thừa số trong các vành số nguyên đại số. Có những iđêan không thể viết thành tập bội của chỉ một phần tử.</p>
+<p><b>Emmy Noether.</b> Công trình <em>Idealtheorie in Ringbereichen</em> năm 1921 đặt vấn đề phân tích iđêan trong một khung rộng hơn. Một giả thiết then chốt là các dãy iđêan tăng theo quan hệ bao hàm cuối cùng phải dừng, nghĩa là từ một chỗ trở đi các tập đều bằng nhau. Khi chứng minh chỉ dùng giả thiết ấy và các luật của vành giao hoán, kết quả đi theo ta sang nhiều vành khác nhau. Đó cũng là cách ta đã mang công thức hoàn tác từ Rubik sang phép quay của robot.</p>
+
+<h2 id="quiz"><span class="num">11</span>Câu hỏi tự kiểm tra</h2>
+<details><summary>1. Các số chẵn với phép cộng có là nhóm? Thêm phép nhân thông thường thì có vành, có trường không?</summary>
+<p>Có nhóm Abel vì tổng và số đối của số chẵn vẫn chẵn, có 0 và thừa hưởng kết hợp, giao hoán. Có vành theo quy ước mục 5 vì nhân đóng, kết hợp và phân phối. Không có đơn vị nhân nên không là trường.</p></details>
+<details><summary>2. Phép lấy số bên trái a ⋆ b = a trên {0, 1} hỏng tiên đề nào?</summary>
+<p>Hai cách đặt ngoặc đều trả về phần tử đầu nên kết hợp. Nhưng $0\star1=0$ khác $1\star0=1$. Mọi phần tử đều là đơn vị phải, còn đơn vị trái $e$ sẽ phải vừa bằng 0 vừa bằng 1. Đây là nửa nhóm không có đơn vị hai phía.</p></details>
+<details><summary>3. Chia 4 cho 3 trong ℤ₇ được mấy? Trong ℤ₆ thì sao?</summary>
+<p>Vì $3\cdot5=15\equiv1\pmod7$, nghịch đảo của 3 là 5. Vậy $4\cdot5\equiv6\pmod7$. Trong $\Z_6$, hàng 3 chỉ có 0 và 3, nên $3x=4$ vô nghiệm.</p></details>
+<details><summary>4. Những bước nào sinh cả đồng hồ 12 giờ? Phần tử 8 có cấp mấy?</summary>
+<p>Các đại diện nguyên tố cùng nhau với 12 là $1,5,7,11$. Bước 8 có cấp $12/\gcd(12,8)=3$. Quỹ đạo là $0\to8\to4\to0$.</p></details>
+<details><summary>5. Tìm hết các ước của không trong ℤ₈. Có trường tám phần tử không?</summary>
+<p>Đó là $2,4,6$ vì nhân từng số với 4 đều cho 0. Các số lẻ tự nghịch đảo modulo 8. Có thể dựng trường tám phần tử bằng đa thức hệ số modulo 2 lấy dư cho $t^3+t+1$. Đa thức bậc ba này không có nghiệm ở 0 hoặc 1 nên không có nhân tử bậc nhất, do đó bất khả quy. Có $2^3$ phần dư. Mỗi phần dư khác 0 nguyên tố cùng nhau với đa thức chia, nên có nghịch đảo nhờ Bézout cho đa thức (chứng minh như mục 6, chọn đa thức khác 0 bậc nhỏ nhất rồi chuẩn hoá hệ số đầu). Trường ấy khác $\Z_8$.</p></details>
+<details><summary>6. Biết một phép đối xứng của tam giác đưa A sang trái, đã biết đó là phép nào chưa?</summary>
+<p>Chưa. Cả $r$ và $rs$ đều làm được, vì $s$ giữ nguyên vị trí ban đầu của A. Biết thêm vị trí B sẽ xác định luôn vị trí C và toàn bộ phép đối xứng.</p></details>
+
+<div class="summary">
+<h3>5 điều cần nhớ</h3>
+<ol>
+  <li>Tập hợp cho ta các phần tử. Bảng phép toán cho biết chúng tương tác ra sao.</li>
+  <li>Kết hợp cho phép đổi ngoặc. Giao hoán cho phép đổi chỗ. Để hoàn tác một chuỗi trong nhóm, đi ngược thứ tự.</li>
+  <li>Trong vành, luật phân phối nối phép nhân với nhóm cộng. Muốn khử thừa số phải coi chừng ước của không.</li>
+  <li>Trong trường, chia được cho mọi phần tử khác 0. Với $\Z_n$, $n\ge2$, điều ấy tương đương $n$ nguyên tố.</li>
+  <li>Đồng cấu giữ quy tắc nhưng có thể nhập nhiều phần tử làm một. Đẳng cấu cho phép đổi tên trọn vẹn.</li>
+</ol>
+<p>Thử xoá chữ “Rubik” khỏi chứng minh ở mục 3. Không một dòng tính nào phải sửa. Vẻ đẹp của phương pháp tiên đề hoá nằm ở chỗ ấy. Chỉ cần chứng minh một lần từ vài quy tắc, ta có một định lý đúng đồng thời cho vô số đối tượng, kể cả những đối tượng ta chưa từng gặp.</p>
+</div>
+
+<div class="next">
+  <a href="../derivatives/index.html"><small>← Bài trước</small>Đạo hàm và đạo hàm riêng</a>
+  <a href="../index.html" style="text-align:right"><small>Về →</small>Trang chủ</a>
+</div>
+<h2 id="references">Tài liệu tham khảo</h2>
+<ol class="refs">
+  <li>T. W. Judson, <a href="https://judsonbooks.org/abstract-algebra-theory-and-applications/"><em>Abstract Algebra: Theory and Applications</em></a>, bản 2019. (Mục 1–9.)</li>
+  <li>K. Moriarty, B. Kaliski, J. Jonsson và A. Rusch, <a href="https://www.rfc-editor.org/rfc/rfc8017.html"><em>PKCS #1: RSA Cryptography Specifications Version 2.2</em></a>, RFC 8017, 2016, §5. (Mục 9.)</li>
+  <li>NIST, <a href="https://csrc.nist.gov/pubs/fips/197/final"><em>Advanced Encryption Standard (AES)</em></a>, FIPS 197, cập nhật 2023, §§4–5. (Mục 9.)</li>
+  <li>I. S. Reed và G. Solomon, <a href="https://epubs.siam.org/doi/10.1137/0108018"><em>Polynomial Codes Over Certain Finite Fields</em></a>, Journal of the Society for Industrial and Applied Mathematics 8, 1960, tr. 300–304. (Mục 9.)</li>
+  <li>J. J. O’Connor và E. F. Robertson, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galois/"><em>Évariste Galois</em></a>, MacTutor, 1996. (Mục 10.)</li>
+  <li>E. Reck, <a href="https://plato.stanford.edu/entries/dedekind-foundations/"><em>Dedekind’s Contributions to the Foundations of Mathematics</em></a>, Stanford Encyclopedia of Philosophy, bản sửa năm 2025. (Mục 10.)</li>
+  <li>J. J. O’Connor và E. F. Robertson, <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/"><em>Emmy Noether</em></a>, MacTutor, 2014. (Mục 10.)</li>
+</ol>
+<footer class="page">Các bảng hữu hạn dùng số nguyên chính xác. Mô phỏng tam giác ghi hoán vị theo vị trí cố định và đọc tích từ phải sang trái. Ví dụ sửa lỗi giả định có nhiều nhất một ký hiệu bị thay đổi.</footer>
+</div></main>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* ==========================================================
    Hình cover động ở đầu mỗi bài
-   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps|integrals|derivatives">
+   Dùng: <figure class="cover" data-scene="fourier-series|fourier-transform|svd|quaternion|cycloid|bezier|gamma|fractional|isomorphism|ode|navier-stokes|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps|integrals|derivatives|algebraic-structures">
    Trang chủ: <div class="thumb" data-scene="…"> trong thẻ bài; khung tĩnh, chạy khi rê chuột
    (màn hình cảm ứng: chạy một lần khi cuộn tới)
            <canvas></canvas><figcaption class="cover-cap">…</figcaption></figure>
@@ -1300,6 +1300,52 @@
     }
   };
 
+
+  /* ---------- Cấu trúc đại số: cùng hai thao tác, đổi chỗ cho nhau ---------- */
+  SCENES["algebraic-structures"] = {
+    still: 4,
+    draw(ctx, w, h, t, P) {
+      const wide = w >= 560, area = wide ? w * 0.56 : w;
+      const R = Math.min(area * 0.176, h * 0.31), y = h * 0.48;
+      const u = t % 4.9, first = ease((u - 0.5) / 1.35), second = ease((u - 2.25) / 1.35);
+      const font = "Georgia, 'Times New Roman', serif";
+      const size = Math.max(12, Math.min(20, R * 0.28));
+      for (let i = 0; i < 2; i++) {
+        const x = area * (i ? 0.75 : 0.25);
+        const angle = TAU / 3 * (i ? second : first);
+        const flip = Math.cos(PI * (i ? first : second));
+        ctx.save();
+        ctx.beginPath(); ctx.arc(x, y, R, 0, TAU); stroke(ctx, P, P.faint, 1.2);
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath(); ctx.moveTo(x, y - R * 1.3); ctx.lineTo(x, y + R * 1.2);
+        stroke(ctx, P, P.muted, 1); ctx.setLineDash([]);
+        // Lật quanh trục đứng, nhìn trực giao. Thứ tự nhân khác nhau ở hai hình.
+        const points = [0,1,2].map(k => {
+          const a = k * TAU / 3;
+          const dx = -Math.sin(a) * (i ? flip : 1), dy = -Math.cos(a);
+          return [x + R * (dx * Math.cos(angle) + dy * Math.sin(angle)) * (i ? 1 : flip),
+                  y + R * (dy * Math.cos(angle) - dx * Math.sin(angle))];
+        });
+        ctx.globalAlpha = ease(u / 0.32) * (1 - ease((u - 4.5) / 0.4));
+        ctx.beginPath();
+        points.forEach(([px,py]) => ctx.lineTo(px,py));
+        ctx.closePath(); ctx.fillStyle = rgba(P.c1, 0.10); ctx.fill(); stroke(ctx, P, P.c1, 2.3);
+        points.forEach(([px,py],k) => {
+          const color = [P.red, P.c1, P.c3][k];
+          ctx.beginPath(); ctx.arc(px,py,size * 0.78,0,TAU);
+          ctx.fillStyle = color; ctx.fill();
+          text(ctx,"ABC"[k],px,py+size*0.34,P.grid,{size,align:"center",weight:700});
+        });
+        ctx.restore();
+        text(ctx, i ? "Lật rồi quay" : "Quay rồi lật", x, h * 0.94, P.ink, {size, font, align:"center"});
+      }
+      if (!wide) return;
+      const x = w * 0.775, align = "center";
+      text(ctx,"Đối xứng tam giác",x,h*0.34,P.ink,{size:Math.min(24,w/29),font,align});
+      text(ctx,"sr ≠ rs",x,h*0.58,P.red,{size:32,font,align});
+      text(ctx,"r quay 120°  ·  s lật qua trục dọc",x,h*0.74,P.muted,{size:Math.min(15,w/47),align});
+    },
+  };
 
   /* ---------- Chứng minh không dùng lời: bốn tam giác trượt trong hình vuông cạnh a + b ---------- */
   SCENES.pww = {

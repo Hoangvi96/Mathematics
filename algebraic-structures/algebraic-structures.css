@@ -1,0 +1,47 @@
+.widget { container-type: inline-size; }
+.widget-head { flex-wrap: wrap; gap: 3px 12px; }
+.widget .stat { white-space: normal; }
+.widget .lab output { min-width: 22px; }
+.widget .lab input { height: 32px; width: min(145px, 50vw); }
+.widget .controls { gap: 8px; }
+.widget .readout { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.widget select { color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+  font: inherit; border-radius: 8px; padding: 7px; max-width: 100%; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; }
+#fields .pair { align-items: start; }
+.widget .grid-op { width: 100%; border-spacing: 2px; table-layout: fixed; font: 600 14px var(--font);
+  font-variant-numeric: tabular-nums; margin: 8px auto 0; }
+.grid-op td, .grid-op th { padding: 0; text-align: center; border-radius: 5px; }
+.grid-op th { background: var(--faint); }
+.grid-op td { background: color-mix(in srgb, var(--c1) 6%, transparent); }
+.grid-op button { border: none; width: 100%; height: 35px; padding: 0; font: inherit;
+  cursor: pointer; color: inherit; border-radius: inherit; background: transparent; }
+.grid-op button:hover { background: color-mix(in srgb, var(--c1) 14%, transparent); }
+.grid-op .good, .cosets span { background: color-mix(in srgb, var(--c3) 23%, transparent); }
+.grid-op .bad { background: color-mix(in srgb, var(--red) 20%, transparent); }
+.grid-op .marked { box-shadow: inset 0 0 0 2px var(--c1); }
+#ed-table .grid-op { max-width: 260px; font-size: 18px; }
+#ed-table button, #code-table button { height: 44px; }
+#code-table .grid-op { max-width: 450px; font-size: 16px; }
+#code-table th { height: 32px; }
+#sub-pick .btn { min-width: 44px; }
+.cosets { display: grid; gap: 5px; margin-top: 10px; }
+.cosets span { display: inline-block; min-width: 34px; margin: 2px; padding: 4px;
+  border-radius: 6px; text-align: center; font-weight: 600; }
+.cosets div:nth-child(even) span { background: color-mix(in srgb, var(--c1) 15%, transparent); }
+.map-label { margin: 16px 0 6px; color: var(--muted); font-size: 14px; }
+.chain { display: flex; align-items: center; gap: 4px; text-align: center; font-size: 14px; }
+.chain > :is(span,button) { flex: 1; padding: 9px 3px; border: 1px solid var(--line); border-radius: 8px; }
+.chain .passed, .widget .chain button.passed:not(.on) { background: color-mix(in srgb, var(--c1) 12%, transparent); border-color: var(--c1); }
+.chain i { font-style: normal; color: var(--muted); }
+@container (max-width: 575px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .grid-op { max-width: 360px; }
+  .chain { flex-direction: column; gap: 0; }
+  .chain > :is(span,button) { width: 100%; padding: 6px; }
+  .chain i { transform: rotate(90deg); line-height: 1.2; }
+}
+@container (max-width: 320px) {
+  .widget .grid-op { font-size: 13px; border-spacing: 1px; }
+  #tri-table button { font-size: 13px; }
+}

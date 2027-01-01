@@ -39,7 +39,7 @@
   }
   const sq5 = t => { let s = 0; for (let n = 1; n <= 9; n += 2) s += Math.sin(n * t) / n; return s * 4 / Math.PI; };
   const bell = (x0, y0, w, h) => { let d = ""; for (let i = 0; i <= 80; i++) { const u = i / 80 * 6 - 3; d += (i ? "L" : "M") + (x0 + (u + 3) / 6 * w).toFixed(1) + "," + (y0 - h * Math.exp(-u * u / 2)).toFixed(1); } return d; };
-  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps|integrals|derivatives|home">
+  // mỗi bài một bộ công thức; "^{…}" là số mũ. Chọn bằng <html data-wm="fourier|ns|quat|svd|cycloid|bezier|gamma|fractional|isomorphism|ode|fengshui|reuleaux|pid|tidal-lock|diffgeo|pww|probability|statistics|music|epsilon-delta|euler-characteristic|mcmc|jerk|counterintuitive|complex-numbers|conics|moments|rsa|complexity|vector-fields|stress|refraction|trig-identities|taylor|cyclic|distributions|conformal-maps|integrals|derivatives|algebraic-structures|home">
   const FORMULAS = {
     fourier: ["f(x) = a₀/2 + Σ (aₙ cos nx + bₙ sin nx)", "e^{iπ} + 1 = 0", "∫ sin(mx) · sin(nx) dx = π δₘₙ", "∂u/∂t = κ ∂²u/∂x²",
       "f̂(ξ) = ∫ f(t) e^{−2πiξt} dt", "1 − 1/3 + 1/5 − 1/7 + … = π/4", "Σ 1/n² = π²/6", "cₙ = (1/2π) ∫ f(x) e^{−inx} dx", "sin²θ + cos²θ = 1", "‖f‖² = Σ |cₙ|²"],
@@ -94,6 +94,7 @@
     "conformal-maps": ["f′(z) ≠ 0", "f(z₀+h) = f(z₀)+f′(z₀)h+o(|h|)", "uₓ = vᵧ", "uᵧ = −vₓ", "det Df = |f′|²", "w = z²", "w = eᶻ", "e^(z+2πi) = eᶻ", "w = (z−1)/(z+1)", "Δ(U∘f) = |f′|²(ΔU)∘f"],
     integrals: ["∫ₐᵇ f(x) dx", "∫₀² x² dx = 8/3", "F(b) − F(a)", "∬D f dA", "dA = r dr dθ", "∭V ρ dV", "dV = r² sinφ dr dφ dθ", "∫C g ds", "∫C F·dr", "∬S F·n dS"],
     derivatives: ["f′(a) = lim Δy/Δx", "(uv)′ = u′v + uv′", "(sin x)′ = cos x", "∂f/∂x", "∂f/∂y", "∇f = (fₓ, fᵧ)", "Dᵤ f = ∇f · u", "df = fₓdx + fᵧdy", "fₓᵧ = fᵧₓ  (C²)", "(x²)′ = 2x"],
+    "algebraic-structures": ["r³ = s² = e", "sr = r²s", "|D₃| = 6", "(ab)⁻¹ = b⁻¹a⁻¹", "a(b+c) = ab+ac", "|G| = [G:H] |H|", "f(ab) = f(a)f(b)", "2·3 ≡ 0 (mod 6)", "3·2 ≡ 1 (mod 5)", "1 + 1 = 0  (ℤ₂)"],
     pww: ["1 + 3 + 5 + … = n²", "1 + 2 + … + n = n(n+1)/2", "c² = a² + b²", "(a+b)² ≥ 4ab", "¼ + ¹⁄₁₆ + ¹⁄₆₄ + … = ⅓",
       "1³ + 2³ + … + n³ = (1 + … + n)²", "S = πr · r", "arctan ½ + arctan ⅓ = π/4", "3/8 ≠ 2/5", "Hãy nhìn!"],
     diffgeo: ["κ = dθ/ds", "κ = 1/r", "dT/ds = κN", "dB/ds = −τN", "K = κ₁κ₂", "κ(φ) = κ₁cos²φ + κ₂sin²φ",
